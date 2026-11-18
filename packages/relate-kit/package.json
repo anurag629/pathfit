@@ -1,0 +1,12 @@
+{
+  "name": "@pathfit/relate-kit",
+  "private": true,
+  "type": "module",
+  "description": "The one way Pathfit touches a Relate store: one writer, queued and retried writes, boot from the committed seed, health, shutdown",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@relate/relate": "1.1.0"
+  }
+}
