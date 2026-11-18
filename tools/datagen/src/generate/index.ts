@@ -1,0 +1,543 @@
+// P04.T04: the whole seeded dataset as records. No store access here: build.ts writes it.
+import { allFakers } from "@faker-js/faker";
+import { skillKey } from "@pathfit/core";
+import { loadOnet, loadOntology, type Ontology, onetPopularity, onetRelated } from "../ontology.ts";
+import { type Career, generateCareer, pickStack } from "./careers.ts";
+import type { Dataset, NodeRec, Props, RelRec } from "./model.ts";
+import { type City, loadPlaces, localeFor, type Places, rateFactor } from "./places.ts";
+import { Rng } from "./random.ts";
+import {
+  companyName,
+  companySummary,
+  decoySummary,
+  headline,
+  INDUSTRIES,
+  jobSummary,
+  projectText,
+  summary,
+} from "./text.ts";
+import {
+  GENERIC_SLOTS,
+  SENIORITY,
+  type Seniority,
+  SIGNATURE,
+  TRACKS,
+  type Track,
+  titleFor,
+} from "./tracks.ts";
+
+export interface GenerateConfig {
+  version: string;
+  seed: number;
+  asOf: string;
+  builders: number;
+  companies: number;
+  jobs: number;
+}
+
+export const SIZES: Record<string, Omit<GenerateConfig, "version">> = {
+  v0: { seed: 20261118, asOf: "2026-11", builders: 200, companies: 60, jobs: 120 },
+  v1: { seed: 20261118, asOf: "2026-11", builders: 2000, companies: 300, jobs: 600 },
+};
+
+/** Analytical warehouses a decoy must not have, so only its text sounds like ClickHouse. */
+const WAREHOUSES = new Set([
+  "ClickHouse",
+  "Snowflake",
+  "BigQuery",
+  "Redshift",
+  "Databricks",
+  "DuckDB",
+]);
+
+const CREDENTIALS = [
+  {
+    title: "AWS Certified Solutions Architect - Associate",
+    issuer: "Amazon Web Services",
+    needs: "AWS",
+  },
+  {
+    title: "Certified Kubernetes Administrator",
+    issuer: "Cloud Native Computing Foundation",
+    needs: "Kubernetes",
+  },
+  {
+    title: "Google Cloud Professional Data Engineer",
+    issuer: "Google Cloud",
+    needs: "Google Cloud",
+  },
+  {
+    title: "Microsoft Certified: Azure Developer Associate",
+    issuer: "Microsoft",
+    needs: "Microsoft Azure",
+  },
+  { title: "HashiCorp Certified: Terraform Associate", issuer: "HashiCorp", needs: "Terraform" },
+  { title: "Oracle Certified Professional: Java SE Developer", issuer: "Oracle", needs: "Java" },
+  {
+    title: "Databricks Certified Data Engineer Associate",
+    issuer: "Databricks",
+    needs: "Databricks",
+  },
+  { title: "SnowPro Core Certification", issuer: "Snowflake", needs: "Snowflake" },
+];
+const FIELDS = [
+  "Computer Science",
+  "Software Engineering",
+  "Information Systems",
+  "Mathematics",
+  "Physics",
+  "Electrical Engineering",
+  "Data Science",
+  "Statistics",
+];
+const SIZES_PEOPLE = ["11-50", "51-200", "201-1000", "1000+"] as const;
+
+class Collector {
+  readonly nodes: NodeRec[] = [];
+  readonly rels: RelRec[] = [];
+  readonly embed: Dataset["embed"] = [];
+  private readonly seen = new Set<string>();
+  private readonly src: string;
+  constructor(src: string) {
+    this.src = src;
+  }
+
+  node(label: string, key: string | number, props: Props): void {
+    const id = `${label}:${key}`;
+    if (this.seen.has(id)) return;
+    this.seen.add(id);
+    this.nodes.push({ label, key, props: { ...props, src: this.src } });
+  }
+
+  rel(
+    type: string,
+    from: [string, string | number],
+    to: [string, string | number],
+    props: Props = {},
+  ): void {
+    this.rels.push({
+      type,
+      from: { label: from[0], key: from[1] },
+      to: { label: to[0], key: to[1] },
+      props: { ...props, src: this.src },
+    });
+  }
+}
+
+const languageNames = new Intl.DisplayNames(["en"], { type: "language" });
+
+export function generate(config: GenerateConfig): Dataset {
+  const root = new Rng(config.seed);
+  const src = `seed:${config.version}`;
+  const out = new Collector(src);
+  const ontology = loadOntology();
+  const onet = loadOnet();
+  const places = loadPlaces();
+
+  out.node("Source", src, {
+    id: src,
+    generator: "tools/datagen",
+    version: config.version,
+    seed: config.seed,
+    as_of: config.asOf,
+    datasets: [
+      "O*NET 31.0 Software Skills (CC BY 4.0)",
+      "GeoNames cities15000 (CC BY 4.0)",
+      "data/sources/skills.yaml",
+    ],
+  });
+
+  writeOntology(out, ontology, onet);
+  writePlaces(out, places);
+
+  // ---------- Companies ----------
+  const companies: {
+    id: string;
+    name: string;
+    city: City;
+    industry: (typeof INDUSTRIES)[number];
+    size: string;
+  }[] = [];
+  const usedNames = new Set<string>();
+  for (let i = 0; i < config.companies; i++) {
+    const rng = root.fork(`company:${i}`);
+    const industry = rng.pick(INDUSTRIES);
+    let name = companyName(rng, industry);
+    while (usedNames.has(name)) name = companyName(rng, industry);
+    usedNames.add(name);
+    const city = places.pickHub(rng);
+    const size = rng.weighted(SIZES_PEOPLE, (s) =>
+      s === "11-50" ? 4 : s === "51-200" ? 3 : s === "201-1000" ? 2 : 1,
+    );
+    const id = `c-${String(i + 1).padStart(4, "0")}`;
+    companies.push({ id, name, city, industry, size });
+    out.node("Industry", industry.name, { name: industry.name });
+    out.node("Company", id, {
+      id,
+      name,
+      size,
+      founded: rng.int(1998, 2023),
+      summary: companySummary(name, industry, size, city.name, rng),
+    });
+    out.rel("IN_INDUSTRY", ["Company", id], ["Industry", industry.name]);
+    out.rel("BASED_IN", ["Company", id], ["City", city.id]);
+  }
+  const companyById = new Map(companies.map((c) => [c.id, c]));
+
+  // ---------- Builders ----------
+  const cohorts: Dataset["cohorts"] = { clickhouse: [], decoys: [], clickhouseJobs: [] };
+  const clickhouseCount = Math.max(8, Math.round(config.builders * 0.05));
+  const decoyCount = Math.max(12, Math.round(config.builders * 0.075));
+  for (let i = 0; i < config.builders; i++) {
+    const rng = root.fork(`builder:${i}`);
+    const id = `b-${String(i + 1).padStart(4, "0")}`;
+    const city = places.pickHub(rng);
+    const region = places.region(city);
+    const cohort =
+      i < clickhouseCount ? "clickhouse" : i < clickhouseCount + decoyCount ? "decoy" : "general";
+    if (cohort === "clickhouse") cohorts.clickhouse.push(id);
+    if (cohort === "decoy") cohorts.decoys.push(id);
+
+    const career = generateCareer(
+      {
+        ontology,
+        asOf: config.asOf,
+        pickCompany: (r, previous) => {
+          const prev = previous ? companyById.get(previous) : undefined;
+          return r.weighted(companies, (c) => {
+            if (c.id === previous) return 0;
+            let w = places.region(c.city) === region ? 4 : 1;
+            if (c.city.country === city.country) w *= 2;
+            if (prev && c.industry.name === prev.industry.name) w *= 1.5;
+            return w;
+          }).id;
+        },
+      },
+      rng.fork("career"),
+      id,
+      cohort === "clickhouse"
+        ? {
+            track: rng.chance(0.7) ? "data" : "backend",
+            force: rng.chance(0.6) ? ["ClickHouse", "Apache Kafka"] : ["ClickHouse"],
+            forceFrom: 2017,
+            years: 3 + rng.next() * 9,
+          }
+        : cohort === "decoy"
+          ? {
+              track: rng.chance(0.6) ? "data" : "backend",
+              force: ["PostgreSQL"],
+              forceFrom: 0,
+              exclude: WAREHOUSES,
+              years: 2 + rng.next() * 10,
+            }
+          : {},
+    );
+
+    const name = personName(rng, city.country);
+    const top = topSkills(ontology, career);
+    const industries = [
+      ...new Set(career.roles.map((r) => companyById.get(r.companyId)?.industry.name ?? "")),
+    ].filter(Boolean);
+    const head = headline(career.track, career.seniority, top);
+    const text =
+      cohort === "decoy"
+        ? decoySummary(rng, career.years, top)
+        : summary(rng, career.track, career.years, top, industries);
+    const factor = rateFactor(region, city.country);
+    const baseRate = { junior: 35, mid: 55, senior: 80, staff: 100, principal: 120 }[
+      career.seniority
+    ];
+
+    out.node("Builder", id, {
+      id,
+      name,
+      headline: head,
+      summary: text,
+      track: career.track,
+      seniority: career.seniority,
+      years: career.years,
+      availability: rng.weighted(["now", "2 weeks", "1 month", "3 months", "not looking"], (a) =>
+        a === "not looking" ? 1 : 2,
+      ),
+      weekly_hours: rng.pick([20, 30, 40, 40, 40]),
+      notice_weeks: rng.pick([0, 2, 4, 4, 8]),
+      work_modes: rng.sampleWeighted(["remote", "hybrid", "onsite"], rng.int(1, 3), (m) =>
+        m === "remote" ? 3 : 1,
+      ),
+      engagements: rng.sampleWeighted(
+        ["full-time", "contract", "part-time", "freelance"],
+        rng.int(1, 3),
+        (e) => (e === "full-time" ? 3 : 1),
+      ),
+      rate: Math.round(baseRate * factor * (0.85 + rng.next() * 0.3)),
+      currency: "USD",
+      relocate: rng.chance(0.25),
+    });
+    out.embed.push({ label: "Builder", key: id, text: `${head}. ${text}` });
+    out.rel("LIVES_IN", ["Builder", id], ["City", city.id]);
+    writeCareer(out, id, career);
+    writeBuilderExtras(out, rng, id, city, places, career);
+  }
+
+  // ---------- Jobs ----------
+  const clickhouseJobs = Math.max(3, Math.round(config.jobs * 0.025));
+  for (let i = 0; i < config.jobs; i++) {
+    const rng = root.fork(`job:${i}`);
+    const id = `j-${String(i + 1).padStart(4, "0")}`;
+    if (i < clickhouseJobs) cohorts.clickhouseJobs.push(id);
+    const company = rng.weighted(
+      companies,
+      (c) => SIZES_PEOPLE.indexOf(c.size as (typeof SIZES_PEOPLE)[number]) + 1,
+    );
+    const track: Track =
+      i < clickhouseJobs
+        ? "data"
+        : rng.weighted(Object.keys(TRACKS) as Track[], (t) => TRACKS[t].weight);
+    const seniority: Seniority = rng.weighted(
+      SENIORITY,
+      (s) => ({ junior: 1, mid: 3, senior: 4, staff: 1.5, principal: 0.5 })[s],
+    );
+    const stack = pickStack(ontology, rng.fork("stack"), track, Number(config.asOf.slice(0, 4)), {
+      ...(i < clickhouseJobs ? { force: ["ClickHouse"] } : {}),
+    });
+    const generic = (name: string) =>
+      ontology.byName.get(name)?.slots.every((slot) => GENERIC_SLOTS.has(slot)) ?? true;
+    const must = new Set<string>([...stack.languages.slice(0, 1)]);
+    const lead = stack.skills.find((s) => !stack.languages.includes(s) && !generic(s));
+    if (i < clickhouseJobs) must.add("ClickHouse");
+    else if (lead) must.add(lead);
+    const extra = rng.sampleWeighted(
+      stack.skills.filter((s) => !must.has(s) && !generic(s)),
+      rng.int(2, 5),
+      () => 1,
+    );
+    const title = titleFor(track, seniority);
+    const remote = rng.weighted(["remote", "hybrid", "onsite"] as const, (r) =>
+      r === "remote" ? 5 : r === "hybrid" ? 3 : 1.5,
+    );
+    const engagement = rng.weighted(["full-time", "contract", "part-time"] as const, (e) =>
+      e === "full-time" ? 7 : e === "contract" ? 2.5 : 0.5,
+    );
+    const annual =
+      { junior: 50, mid: 75, senior: 110, staff: 140, principal: 170 }[seniority] *
+      1000 *
+      rateFactor(places.region(company.city), company.city.country) *
+      (0.9 + rng.next() * 0.25);
+    const hourly = engagement === "contract";
+    const mid = hourly ? annual / 1800 : annual;
+    const text = jobSummary(rng, track, company.name, [...must, ...extra]);
+    out.node("Job", id, {
+      id,
+      title,
+      summary: text,
+      track,
+      seniority,
+      engagement,
+      remote,
+      tz: company.city.tz,
+      tz_window: [9, 17],
+      min_overlap_hours: remote === "remote" ? rng.pick([3, 4, 4, 5]) : 6,
+      budget_min: Math.round(mid * 0.88),
+      budget_max: Math.round(mid * 1.12),
+      budget_unit: hourly ? "hour" : "year",
+      currency: "USD",
+    });
+    out.embed.push({ label: "Job", key: id, text: `${title}. ${text}` });
+    out.rel("POSTED", ["Company", company.id], ["Job", id]);
+    out.rel("LOCATED_IN", ["Job", id], ["City", company.city.id]);
+    const minLevel = seniority === "junior" ? 1 : seniority === "mid" ? 2 : 3;
+    for (const skill of must) {
+      out.rel("REQUIRES", ["Job", id], ["Skill", skillKey(skill)], {
+        weight: 3,
+        must_have: true,
+        min_level: minLevel,
+      });
+    }
+    for (const skill of extra) {
+      out.rel("REQUIRES", ["Job", id], ["Skill", skillKey(skill)], {
+        weight: rng.chance(0.4) ? 2 : 1,
+        must_have: false,
+        min_level: 1,
+      });
+    }
+  }
+
+  return {
+    version: config.version,
+    seed: config.seed,
+    asOf: config.asOf,
+    nodes: out.nodes,
+    rels: out.rels,
+    embed: out.embed,
+    cohorts,
+  };
+}
+
+function writeOntology(out: Collector, o: Ontology, onet: ReturnType<typeof loadOnet>): void {
+  for (const category of o.categories) out.node("Category", category, { name: category });
+  for (const s of o.skills) {
+    out.node("Skill", s.key, {
+      key: s.key,
+      name: s.name,
+      category: s.category,
+      description: s.description,
+      since: s.since,
+      popularity: onetPopularity(s, onet) ?? s.weight / 5,
+      alias: false,
+    });
+    out.embed.push({ label: "Skill", key: s.key, text: `${s.name}: ${s.description}` });
+    out.rel("IN_CATEGORY", ["Skill", s.key], ["Category", s.category]);
+  }
+  for (const s of o.skills) {
+    for (const alias of s.aliases) {
+      const key = skillKey(alias);
+      out.node("Skill", key, { key, name: alias, alias: true, canonical: s.name });
+      out.rel("ALIAS_OF", ["Skill", key], ["Skill", s.key]);
+    }
+    for (const target of s.implies)
+      out.rel("IMPLIES", ["Skill", s.key], ["Skill", skillKey(target)]);
+    for (const target of s.partOf)
+      out.rel("PART_OF", ["Skill", s.key], ["Skill", skillKey(target)]);
+    for (const [target, weight] of Object.entries(s.related)) {
+      out.rel("RELATED_TO", ["Skill", s.key], ["Skill", skillKey(target)], {
+        weight,
+        basis: "curated",
+      });
+    }
+  }
+  for (const pair of onetRelated(o, onet)) {
+    out.rel("RELATED_TO", ["Skill", skillKey(pair.a)], ["Skill", skillKey(pair.b)], {
+      weight: pair.weight,
+      basis: "onet",
+    });
+  }
+}
+
+function writePlaces(out: Collector, places: Places): void {
+  for (const [code, c] of Object.entries(places.countries)) {
+    out.node("Country", code, { code, name: c.name, currency: c.currency });
+  }
+  for (const city of places.cities) {
+    out.node("City", city.id, {
+      id: city.id,
+      name: city.name,
+      tz: city.tz,
+      population: city.population,
+      lat: city.lat,
+      lon: city.lon,
+      hub: city.hub ?? 0,
+    });
+    out.rel("IN", ["City", city.id], ["Country", city.country]);
+  }
+}
+
+function writeCareer(out: Collector, builderId: string, career: Career): void {
+  for (const role of career.roles) {
+    out.node("Role", role.id, {
+      id: role.id,
+      title: role.title,
+      type: role.type,
+      from: role.from,
+      to: role.to,
+    });
+    out.rel("WORKED_AS", ["Builder", builderId], ["Role", role.id]);
+    out.rel("AT", ["Role", role.id], ["Company", role.companyId]);
+    for (const skill of role.skills) out.rel("USED", ["Role", role.id], ["Skill", skillKey(skill)]);
+  }
+  for (const project of career.projects) {
+    const text = projectText(career.track, project.kind, project.skills);
+    out.node("Project", project.id, {
+      id: project.id,
+      title: text.title,
+      description: text.description,
+      from: project.from,
+      to: project.to,
+    });
+    out.rel("BUILT", ["Builder", builderId], ["Project", project.id], {
+      role: project.role,
+      from: project.from,
+      to: project.to,
+    });
+    for (const skill of project.skills)
+      out.rel("USES", ["Project", project.id], ["Skill", skillKey(skill)]);
+  }
+  for (const claim of career.claims) {
+    out.rel("HAS_SKILL", ["Builder", builderId], ["Skill", skillKey(claim.skill)], {
+      level: claim.level,
+      years: claim.years,
+      last_used: claim.lastUsed,
+      basis: claim.basis,
+    });
+  }
+}
+
+function writeBuilderExtras(
+  out: Collector,
+  rng: Rng,
+  id: string,
+  city: City,
+  places: Places,
+  career: Career,
+): void {
+  const country = places.countries[city.country];
+  const local = country?.languages[0];
+  const anglophone = ["US", "GB", "IE", "AU", "NZ", "CA"].includes(city.country);
+  out.node("Language", "en", { code: "en", name: "English" });
+  out.rel("SPEAKS", ["Builder", id], ["Language", "en"], {
+    fluency: anglophone ? "native" : rng.pick(["professional", "professional", "basic"]),
+  });
+  if (local && local !== "en") {
+    out.node("Language", local, { code: local, name: languageNames.of(local) ?? local });
+    out.rel("SPEAKS", ["Builder", id], ["Language", local], { fluency: "native" });
+  }
+  if (rng.chance(0.75)) {
+    const schoolId = `s-${city.id}`;
+    out.node("School", schoolId, { id: schoolId, name: `University of ${city.name}` });
+    const startYear = Number(career.start.slice(0, 4)) - rng.int(3, 5);
+    out.rel("STUDIED", ["Builder", id], ["School", schoolId], {
+      degree: rng.weighted(["BSc", "MSc", "PhD"], (d) => (d === "BSc" ? 6 : d === "MSc" ? 3 : 0.5)),
+      field: rng.pick(FIELDS),
+      from: `${startYear}-09`,
+      to: `${startYear + rng.int(3, 4)}-06`,
+    });
+  }
+  const has = new Set(career.claims.map((c) => c.skill));
+  for (const credential of CREDENTIALS) {
+    if (!has.has(credential.needs) || !rng.chance(0.3)) continue;
+    const credId = `${id}-cert-${skillKey(credential.needs).replace(/[^a-z0-9]+/g, "-")}`;
+    out.node("Credential", credId, {
+      id: credId,
+      title: credential.title,
+      kind: "certification",
+      year: rng.int(Math.max(2015, Number(career.start.slice(0, 4))), 2026),
+    });
+    out.node("Issuer", credential.issuer, { name: credential.issuer });
+    out.rel("HOLDS", ["Builder", id], ["Credential", credId]);
+    out.rel("ISSUED_BY", ["Credential", credId], ["Issuer", credential.issuer]);
+  }
+}
+
+function personName(rng: Rng, country: string): string {
+  const faker = allFakers[localeFor(country) as keyof typeof allFakers] ?? allFakers.en;
+  faker.seed(rng.seedFor());
+  return `${faker.person.firstName()} ${faker.person.lastName()}`;
+}
+
+/** The skills that say what this builder does: the track's signature slots first, then by time. */
+function topSkills(o: Ontology, career: Career): string[] {
+  const signature = SIGNATURE[career.track];
+  const rank = (name: string) => {
+    const slots = o.byName.get(name)?.slots ?? [];
+    const i = Math.min(...slots.map((slot) => signature.indexOf(slot)).filter((x) => x >= 0));
+    return Number.isFinite(i)
+      ? i
+      : signature.length + (slots.some((s) => GENERIC_SLOTS.has(s)) ? 2 : 1);
+  };
+  return career.claims
+    .filter((c) => c.basis === "evidence")
+    .sort(
+      (a, b) =>
+        rank(a.skill) - rank(b.skill) || b.months - a.months || a.skill.localeCompare(b.skill),
+    )
+    .map((c) => c.skill);
+}
