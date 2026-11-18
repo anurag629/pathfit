@@ -1,0 +1,45 @@
+# P01.T09: one writer and one live read-only Relate server sharing a directory store.
+#
+#   docker compose -f tools/spike/sidecar/compose.yaml up -d --build
+#   node tools/spike/sidecar/check.mjs
+#   docker compose -f tools/spike/sidecar/compose.yaml down -v
+#
+# The credential below is a throwaway for this local test only; ports bind to 127.0.0.1.
+name: pathfit-spike-sidecar
+
+x-image: &image
+  build:
+    context: ../../..
+    dockerfile: tools/spike/docker/Dockerfile
+  image: pathfit-spike-sidecar
+
+services:
+  writer:
+    <<: *image
+    command: ["node", "tools/spike/sidecar/writer.mjs"]
+    volumes:
+      - live:/data
+
+  relate:
+    <<: *image
+    depends_on:
+      - writer
+    command:
+      - sh
+      - -c
+      - >-
+        until [ -f /data/ready ]; do sleep 0.2; done;
+        exec relate serve --database /data/live --read-only=live --host 0.0.0.0
+        --http 7474 --bolt 7687 --mcp 7475
+    environment:
+      DO_NOT_TRACK: "1"
+      RELATE_AUTH: "spike:local-only-spike-password"
+    ports:
+      - "127.0.0.1:17474:7474"
+      - "127.0.0.1:17687:7687"
+      - "127.0.0.1:17475:7475"
+    volumes:
+      - live:/data
+
+volumes:
+  live: {}

@@ -14,14 +14,16 @@ Done:
 - Confirmed Devpost registration for the hackathon.
 - Finished P00: pnpm workspace, TypeScript 7 strict base, Biome, Vitest with 9 tests for the status generator, the pre-commit hook (denylist, size guard, status), CI with three jobs, and the organizer questions draft.
 - Posted the organizer questions as Devpost forum topic 45915 (the user completed the reCAPTCHA).
+- Recorded the UI direction: designs first in Claude Design, new style, approved before code (D-018).
+- Finished P01, two days early: pinned and signature-checked Relate installer, 25 spike checks passing on macOS, Linux arm64 and amd64 (Docker and CI). Found that Relate's Linux builds need glibc 2.39, so the base image is trixie (D-019). Relate's half of G0 is a go (D-022).
 
 Next:
 
 - Watch the organizer questions thread for replies and record the answers.
-- Plan-mode session for P01 (Relate spike).
+- Plan-mode session for P02 (providers and embeddings). G0 is met when P02 passes.
 
 Blocked: nothing.
 
-AI used: Claude Code (Claude Opus 5.5) for researching the hackathon pages and Relate docs, brainstorming the concept, drafting the requirements docs and this plan, and writing the status generator, its tests, the git hook and the CI workflow. Claude Code subagents for read-only exploration and for a second opinion on the plan.
+AI used: Claude Code (Claude Opus 5.5) for researching the hackathon pages and Relate docs, brainstorming the concept, drafting the requirements docs and this plan, and writing the status generator, its tests, the git hook, the CI workflow, the Relate installer and the spike suite. A Claude Code subagent read the Relate docs and release assets for exact syntax and Linux requirements. Claude Code subagents for read-only exploration and for a second opinion on the plan.
 
 Hours:

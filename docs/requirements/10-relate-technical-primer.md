@@ -24,7 +24,7 @@ The rules warn that some features are experimental. Our policy is to build on th
 
 | Target | Command |
 |---|---|
-| CLI, macOS and Linux | `curl -sSfL https://relatedb.ai/install.sh \| bash` (installs to `$HOME/.local/bin`, checks the SSHSIG signature and SHA256SUMS) |
+| CLI, macOS and Linux | `curl -sSfL https://relatedb.ai/install.sh \| bash` (installs to `$HOME/.local/bin`, checks the SSHSIG signature and SHA256SUMS). It always installs the latest release and can't pin a version; our pinned installer is `tools/relate/install.mjs`. |
 | CLI, Windows | PowerShell block on the install page's Windows tab. The `install.ps1` URL in the README returned 404 on 2026-11-17 and works as of 2026-11-18. |
 | Python | `pip install relate-db`, then `import relate` |
 | Node.js 18+ | `npm install @relate/relate` |
@@ -83,10 +83,11 @@ Guide: <https://relatedb.ai/docs/guides/storage/choose-a-store-layout/>.
 
 - Bolt works with Neo4j drivers and neo4j-browser.
 - HTTP is the Neo4j Query API v2 (`POST /db/<name>/query/v2`).
-- MCP runs over streamable HTTP (`--mcp PORT`) or stdio (`--mcp stdio`). MCP tools: `get_schema`, `update_schema`, `read_cypher`, `write_cypher`, `batch_cypher`, `report_output`.
+- MCP runs over streamable HTTP (`--mcp PORT`) or stdio (`--mcp stdio`). MCP tools in 1.1.0: `get_schema`, `read_cypher` and `write_cypher` (hidden under `--read-only`). Checked against a running server on 2026-11-18; an earlier version of this primer listed six.
 - Binds to loopback only, with no default ports. Auth is on by default. A generated token is printed at startup and saved as `.auth-token`. `--auth user:password` presets one and `--auth none` disables it.
 - No TLS. Put a TLS proxy in front if it's ever exposed.
 - Docker: `make docker` in the repo builds a scratch image. Env vars like `RELATE_QUERY`, `RELATE_LOAD` and `RELATE_PULL_FROM` seed the store at startup.
+- Linux needs glibc 2.39 or newer for the CLI on both architectures and for the amd64 Node library. Debian bookworm (2.36) and Alpine don't work; `node:24-trixie-slim` and Ubuntu 24.04 do. Tested in P01 ([plan/spikes/relate.md](../../plan/spikes/relate.md)).
 
 ## Agent-oriented features
 
@@ -138,7 +139,7 @@ Relate stores and searches vectors, but we produce the embeddings ourselves (for
 
 ## Telemetry
 
-The CLI sends anonymous usage metrics by default. Turn off with `relate telemetry off`, `DO_NOT_TRACK=1`, or `RELATE_TELEMETRY=0`. Details: <https://relatedb.ai/docs/reference/privacy-and-telemetry/>.
+The CLI and `relate serve` send anonymous usage metrics by default; the Node client never does. Turn off with `relate telemetry off`, `DO_NOT_TRACK=1`, or `RELATE_TELEMETRY=0`. Details: <https://relatedb.ai/docs/reference/privacy-and-telemetry/>.
 
 ## Reading list for this hackathon
 

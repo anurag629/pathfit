@@ -23,7 +23,7 @@ Gates G3, G4 and G5 never move. If G0 fails, Relate is reached through `relate s
 
 | Date | Planned | Actual | Gate |
 |---|---|---|---|
-| Wed Nov 18 | Requirements, idea, master plan, repo bootstrap (P00 T01, T03, T04, T08). Plan sessions for P00 and P01. | Requirements docs, brainstorm, plan, private repo. P00 finished a day early. | |
+| Wed Nov 18 | Requirements, idea, master plan, repo bootstrap (P00 T01, T03, T04, T08). Plan sessions for P00 and P01. | Requirements docs, brainstorm, plan, private repo. P00 finished a day early, P01 two days early. | |
 | Thu Nov 19 | P00 T02, T05, T06, T07. P01 T01 to T07. P02 T01 to T04. | | |
 | Fri Nov 20 | P01 T08 to T10. P02 T05 to T07. G0 review. | | G0 |
 | Sat Nov 21 | P03 T01 to T05. P04 T01, T02. P05 planning session. P08 T01 design system in Claude Design. | | |

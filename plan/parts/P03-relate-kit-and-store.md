@@ -48,4 +48,9 @@ Not planned yet. Run a plan-mode session for this part before starting it.
 
 ## Notes
 
-- Depends on the P01 answers about `queryAsync`, transaction conflicts and lock release.
+- P01 answered the open questions (see [plan/spikes/relate.md](../spikes/relate.md)):
+  - Open exactly one Database per store per process. A second open fails with a bare `internal error`.
+  - Use `queryAsync()` for anything heavier than a lookup, because `query()` blocks the event loop for the whole query.
+  - Write-write conflicts surface at commit with `retryable: true`, so retry those.
+  - Locked stores and constraint violations both carry gqlStatus `42000`, so map errors by `code`.
+  - There's no `close()`: the lock is released when the process exits, reliably within 50 ms, even after SIGKILL.
