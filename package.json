@@ -1,0 +1,13 @@
+{
+  "name": "pathfit",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "plan:status": "node tools/plan/status.mjs",
+    "plan:check": "node tools/plan/status.mjs --check"
+  }
+}

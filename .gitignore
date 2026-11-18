@@ -1,0 +1,27 @@
+# dependencies and builds
+node_modules/
+dist/
+build/
+coverage/
+.vite/
+*.tsbuildinfo
+
+# environment and secrets
+.env
+.env.*
+!.env.example
+
+# Relate stores created at runtime or during a build (only the committed seed stores are tracked)
+data/build/
+data/live/
+*.rl.tmp
+
+# local-only research notes (see plan/DECISIONS.md D-004)
+docs/requirements/sources/
+docs/requirements/08-gallery-snapshot.md
+
+# OS and editor
+.DS_Store
+.idea/
+.vscode/
+*.log

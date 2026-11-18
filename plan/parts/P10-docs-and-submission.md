@@ -1,0 +1,48 @@
+---
+id: P10
+name: Docs, compliance and submission
+start: 2026-11-30
+due: 2026-12-09
+depends: [P04, P06, P07, P08, P09]
+gate: [G4, G5]
+---
+
+# P10 Docs, compliance and submission
+
+## Goal
+
+No disqualification risk and full marks on documentation: the README answers the organizer's questions in their template, a judge can explore the graph with copy-paste queries, and the Devpost entry is in on Dec 9.
+
+## Scope
+
+In: the README, `docs/queries.md`, the architecture doc and diagram, the statement of Relate capabilities, tools and AI used, data attribution, the Devpost text, making the repo public, the final checklist, keeping the repo public until Dec 17.
+
+Out: marketing pages.
+
+## Deliverables
+
+- `README.md` following [docs/requirements/templates/project-README.template.md](../../docs/requirements/templates/project-README.template.md)
+- `docs/queries.md`, `docs/ARCHITECTURE.md`, `docs/media/`
+- The Devpost submission, drafted from [docs/requirements/templates/devpost-submission.template.md](../../docs/requirements/templates/devpost-submission.template.md)
+
+## Acceptance
+
+- [ ] P10.AC1 Every Required item in COMPLIANCE.md is done
+- [ ] P10.AC2 Every query in `docs/queries.md` runs as written against `data/pathfit.rl` with the Relate CLI
+- [ ] P10.AC3 The README mode statement says: directory store at runtime so a read-only follower can run beside the writer, and a single `.rl` committed so judges get one file to inspect
+
+## Tasks
+
+- [ ] P10.T01 README v1 following the organizer template (Nov 30), updated after every gate
+- [ ] P10.T02 `docs/queries.md`: about 8 Cypher queries a judge can paste into the Relate CLI
+- [ ] P10.T03 `docs/ARCHITECTURE.md` with a diagram of the server, Loom, the store and the web app
+- [ ] P10.T04 Statement of the Relate capabilities, third-party tools and AI tools used, AI use in development (from JOURNAL), and the reused-code disclosure (none)
+- [ ] P10.T05 Data licenses and attribution in the README
+- [ ] P10.T06 Devpost draft: title, pitch, description, built with, repo link, video link, images
+- [ ] P10.T07 Make the repo public on Dec 7 and confirm the topics show on github.com/topics/relate
+- [ ] P10.T08 Final pass through COMPLIANCE.md and submit on Dec 9
+- [ ] P10.T09 Keep the repo public and tagged until winners are announced on Dec 17
+
+## Detailed plan
+
+Not planned yet. Run a plan-mode session for this part before starting it.
