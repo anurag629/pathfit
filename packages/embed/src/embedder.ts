@@ -1,10 +1,10 @@
-// P02.T06: local sentence embeddings with MiniLM, loaded only from the pinned files on disk.
+// Local sentence embeddings with MiniLM, loaded only from the pinned files on disk (P02, D-024).
 //
 // The committed store's vectors are built on a Mac (P04) and search queries are embedded inside
 // Docker on Linux, so this file is what both sides will share. It never touches the network:
 // remote loading is off, and the model must already be in place (node tools/models/fetch.mjs).
 import { existsSync, readFileSync } from "node:fs";
-import { join } from "node:path";
+import { dirname, join } from "node:path";
 import {
   AutoModel,
   AutoTokenizer,
@@ -13,8 +13,19 @@ import {
   type PreTrainedModel,
   type PreTrainedTokenizer,
 } from "@huggingface/transformers";
-import { REPO_ROOT } from "../common.ts";
 
+/** The repo root: the nearest directory above this file holding pnpm-workspace.yaml. */
+function findRepoRoot(): string {
+  let dir = import.meta.dirname;
+  while (!existsSync(join(dir, "pnpm-workspace.yaml"))) {
+    const parent = dirname(dir);
+    if (parent === dir) throw new Error("pnpm-workspace.yaml not found above @pathfit/embed");
+    dir = parent;
+  }
+  return dir;
+}
+
+const REPO_ROOT = findRepoRoot();
 const pin = JSON.parse(readFileSync(join(REPO_ROOT, "tools", "models", "pin.json"), "utf8"));
 
 export const MODEL_ID: string = pin.repo;
@@ -87,4 +98,13 @@ export function cosineDistance(a: ArrayLike<number>, b: ArrayLike<number>): numb
     nb += y * y;
   }
   return 1 - dot / Math.sqrt(na * nb);
+}
+
+/**
+ * The form an embedding is stored in: a plain list rounded to 4 decimals. Relate keeps vector
+ * properties at about 17 bytes per dimension; rounding cuts the committed store's vectors by 3.5x
+ * (P04), and moves each value by at most 0.00005, far below anything that changes a ranking.
+ */
+export function forStore(vector: ArrayLike<number>): number[] {
+  return Array.from(vector, (x) => Math.round(x * 1e4) / 1e4);
 }

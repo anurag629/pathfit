@@ -2,8 +2,6 @@
 // 256 tokens, and embeds 3k short texts in under 60 s.
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { beforeAll, describe, expect, test } from "vitest";
-import { percentile, record } from "../common.ts";
 import {
   cosineDistance,
   DIMENSIONS,
@@ -13,7 +11,9 @@ import {
   MAX_TOKENS,
   MODEL_REVISION,
   modelsDir,
-} from "./embedder.ts";
+} from "@pathfit/embed";
+import { beforeAll, describe, expect, test } from "vitest";
+import { percentile, record } from "../common.ts";
 import { corpus, GOLDEN_TEXTS, longText } from "./texts.ts";
 
 const dir = modelsDir();

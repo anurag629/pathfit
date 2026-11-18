@@ -6,8 +6,8 @@
 // Values are rounded to 7 decimals, far below the 1e-3 drift budget, to keep the file small.
 import { writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { DTYPE, loadEmbedder, MODEL_ID, MODEL_REVISION, modelsDir } from "@pathfit/embed";
 import { PLATFORM } from "../common.ts";
-import { DTYPE, loadEmbedder, MODEL_ID, MODEL_REVISION, modelsDir } from "./embedder.ts";
 import { GOLDEN_TEXTS } from "./texts.ts";
 
 const dir = modelsDir();

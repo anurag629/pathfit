@@ -1,0 +1,12 @@
+{
+  "name": "@pathfit/core",
+  "private": true,
+  "type": "module",
+  "description": "Pathfit's domain code: the graph schema, and later the queries and the ranker",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@pathfit/relate-kit": "workspace:*"
+  }
+}

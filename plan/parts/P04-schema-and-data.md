@@ -51,7 +51,34 @@ Versions: v0 on Nov 22 (about 200 builders, enough for G1), v1 on Nov 28 (about 
 
 ## Detailed plan
 
-Not planned yet. Run a plan-mode session for this part before starting it. Start from [plan/design/product.md](../design/product.md), sections on profile depth and matching.
+Planned on 2026-11-18, three days early. The generator is built once and sized by config: v0 (about 200 builders) is committed first for G1, then v1.
+
+What the research changed:
+
+- **O\*NET 31.0's `software_skills.csv`** has 8,753 technologies across 923 occupations. It has PostgreSQL, Kafka, React and Kubernetes, but not ClickHouse, Next.js, Svelte, FastAPI or dbt. So the ontology is curated by hand in `skills.yaml`, and O\*NET adds RELATED_TO weights (occupation co-occurrence) and a popularity signal where names map.
+- **ESCO is dropped.** It adds no matching signal over O\*NET plus the curated ontology, and its downloads go through a portal form.
+- **Embedding storage.** Relate stores a 384-dim embedding at about 17 bytes per dimension (6.6 MB per 1k vectors in the `.rl`), with or without the vector index, and with no `INT8` vector type. Rounding to 4 decimals cuts that to 1.85 MB per 1k. Embeddings are stored rounded, on Builder, Job and Skill only.
+
+Layout:
+
+- `packages/embed`: the P02 embedder as a package.
+- `packages/pathfit`: schema constants and DDL.
+- `tools/datagen`:
+  - `sources/`: fetchers pinned by SHA-256, and the derived `cities.json` and `onet-related.json`.
+  - `ontology.ts`: loads and validates `skills.yaml`.
+  - `generate/`: one seeded PRNG plus faker for names; places, companies, careers, builders, jobs, text.
+  - `build.ts`: a directory store, then `relate clone` to `data/pathfit.rl`.
+  - `golden/`: the golden queries.
+- `data/sources/`: `skills.yaml`, `personas.yaml`, `LICENSES.md`, `sources.json`.
+
+Rules:
+
+- **Provenance:** every node and relationship has a `src` property (`seed:<version>` or, from P05, `exec:<id>`), and a `:Source` node describes each seed.
+- **Fixed dates:** dates are fixed to `asOf` 2026-11-01.
+- **Built-in cases:** a ClickHouse cohort and Postgres-only decoys are built in on purpose, for P07.AC1.
+- **Text:** template-based, with LLM text reconsidered at v1.
+
+Order: embed package and schema, sources and licenses, `skills.yaml` v0, generator, then build and commit v0 (G1). After that, v1 sizes and about 400 skills, then hero personas by Dec 2.
 
 ## Notes
 

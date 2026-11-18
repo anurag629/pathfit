@@ -21,6 +21,18 @@ importers:
         specifier: 5.1.1
         version: 5.1.1(@types/node@24.19.2)(vite@8.3.8(@types/node@24.19.2))
 
+  packages/embed:
+    dependencies:
+      '@huggingface/transformers':
+        specifier: 4.3.2
+        version: 4.3.2(@types/node@24.19.2)
+
+  packages/pathfit:
+    dependencies:
+      '@pathfit/relate-kit':
+        specifier: workspace:*
+        version: link:../relate-kit
+
   packages/relate-kit:
     dependencies:
       '@relate/relate':
@@ -29,9 +41,9 @@ importers:
 
   tools/spike:
     dependencies:
-      '@huggingface/transformers':
-        specifier: 4.3.2
-        version: 4.3.2(@types/node@24.19.2)
+      '@pathfit/embed':
+        specifier: workspace:*
+        version: link:../../packages/embed
       '@relate/relate':
         specifier: 1.1.0
         version: 1.1.0

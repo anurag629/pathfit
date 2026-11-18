@@ -2,9 +2,9 @@
   "name": "@pathfit/spike",
   "private": true,
   "type": "module",
-  "description": "Relate feature spike (P01), kept as a smoke suite for Relate upgrades",
+  "description": "Relate feature spike (P01) and provider and embedding spike (P02), kept as smoke suites",
   "dependencies": {
-    "@huggingface/transformers": "4.3.2",
+    "@pathfit/embed": "workspace:*",
     "@relate/relate": "1.1.0",
     "openai": "7.57.0"
   }

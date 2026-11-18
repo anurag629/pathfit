@@ -1,0 +1,12 @@
+{
+  "name": "@pathfit/embed",
+  "private": true,
+  "type": "module",
+  "description": "Local MiniLM sentence embeddings from the pinned model files, identical across platforms",
+  "exports": {
+    ".": "./src/embedder.ts"
+  },
+  "dependencies": {
+    "@huggingface/transformers": "4.3.2"
+  }
+}
