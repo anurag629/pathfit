@@ -16,14 +16,17 @@ Done:
 - Posted the organizer questions as Devpost forum topic 45915 (the user completed the reCAPTCHA).
 - Recorded the UI direction: designs first in Claude Design, new style, approved before code (D-018).
 - Finished P01, two days early: pinned and signature-checked Relate installer, 25 spike checks passing on macOS, Linux arm64 and amd64 (Docker and CI). Found that Relate's Linux builds need glibc 2.39, so the base image is trixie (D-019). Relate's half of G0 is a go (D-022).
+- Planned P02 and started it a day early. The embedding half is done: MiniLM pinned by revision and hash, fp32 vectors identical across macOS and Linux (drift under 1e-12), 3k texts in 9.5 s in arm64 Docker, loads with no network. The 8-bit model drifts 0.01 across platforms, so it's out. Blocked onnxruntime-node's CUDA download on linux/x64.
+- Built the provider transport (one OpenAI SDK client for all three providers), the normalizer that keeps Gemini's thought signatures and OpenRouter's reasoning details for the next turn, and a replay harness that runs in CI without keys. The live matrix is written and waits for keys.
+- The pre-commit denylist caught an upstream file name that contains a denylisted word. Resolved by not pinning that file, since its model was rejected anyway.
 
 Next:
 
 - Watch the organizer questions thread for replies and record the answers.
-- Plan-mode session for P02 (providers and embeddings). G0 is met when P02 passes.
+- With keys in `.env`: run the live provider matrix (P02 T02 to T04), set the default models, fill the sanitizer rules, write the G0 verdict.
 
-Blocked: nothing.
+Blocked: P02 T02 to T04 need `OPENAI_API_KEY`, `GEMINI_API_KEY` and `OPENROUTER_API_KEY` in `.env`.
 
-AI used: Claude Code (Claude Opus 5.5) for researching the hackathon pages and Relate docs, brainstorming the concept, drafting the requirements docs and this plan, and writing the status generator, its tests, the git hook, the CI workflow, the Relate installer and the spike suite. A Claude Code subagent read the Relate docs and release assets for exact syntax and Linux requirements. Claude Code subagents for read-only exploration and for a second opinion on the plan.
+AI used: Claude Code (Claude Opus 5.5) for researching the hackathon pages and Relate docs, brainstorming the concept, drafting the requirements docs and this plan, and writing the status generator, its tests, the git hook, the CI workflow, the Relate installer, the model fetcher and both spike suites. A Claude Code subagent read the Relate docs and release assets for exact syntax and Linux requirements. Claude Code subagents for read-only exploration and for a second opinion on the plan.
 
 Hours:

@@ -29,8 +29,8 @@ Out: provider-specific SDKs, images and audio, hosted embeddings.
 ## Acceptance
 
 - [ ] P02.AC1 OpenAI and at least one of Gemini or OpenRouter pass the matrix, including tool calls while streaming
-- [ ] P02.AC2 MiniLM embeds 3k short texts in under 60 seconds in arm64 Docker, loading the model from the image with no network
-- [ ] P02.AC3 Embeddings of the same text differ by less than 1e-3 cosine distance across darwin, Linux arm64 and Linux amd64
+- [x] P02.AC2 MiniLM embeds 3k short texts in under 60 seconds in arm64 Docker, loading the model from the image with no network
+- [x] P02.AC3 Embeddings of the same text differ by less than 1e-3 cosine distance across darwin, Linux arm64 and Linux amd64
 
 ## Tasks
 
@@ -39,7 +39,7 @@ Out: provider-specific SDKs, images and audio, hosted embeddings.
 - [ ] P02.T03 Gemini matrix on `https://generativelanguage.googleapis.com/v1beta/openai/`, plus a JSON-schema sanitizer for whatever it rejects. Streamed tool calls aren't documented there, so test them.
 - [ ] P02.T04 OpenRouter matrix with one default model
 - [ ] P02.T05 Normalize responses to the parts Loom will use (text, tool calls, usage, stop reason) and save fixtures
-- [ ] P02.T06 MiniLM (`Xenova/all-MiniLM-L6-v2`) through `@huggingface/transformers` on darwin, Linux arm64 and amd64; bake the model into the image; measure speed and drift
+- [x] P02.T06 MiniLM (`Xenova/all-MiniLM-L6-v2`) through `@huggingface/transformers` on darwin, Linux arm64 and amd64; bake the model into the image; measure speed and drift
 - [ ] P02.T07 Write `plan/spikes/providers.md` and `.env.example`
 
 ## Detailed plan
