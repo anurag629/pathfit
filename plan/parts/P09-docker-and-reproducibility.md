@@ -33,7 +33,7 @@ Out: cloud deploy (D-006), Kubernetes, Windows containers.
 
 ## Tasks
 
-- [ ] P09.T01 Multi-stage Dockerfile on `node:24-bookworm-slim`: workspace install inside the image, the Relate binary per architecture pinned by SHA256, the MiniLM model baked in
+- [ ] P09.T01 Multi-stage Dockerfile on `node:24-trixie-slim` (glibc 2.41; Relate's Linux builds need 2.39, see P01): workspace install inside the image, the Relate binary per architecture pinned by SHA256, the MiniLM model baked in
 - [ ] P09.T02 Entrypoint: clone `data/pathfit.rl` to the volume when the volume is empty
 - [ ] P09.T03 Compose file with a named volume, configurable ports, `.env` support
 - [ ] P09.T04 `inspect` profile: `relate serve --read-only=live` sidecar for Neo4j Browser, Bolt and MCP (cut X2)

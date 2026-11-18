@@ -2,7 +2,20 @@ packages:
   - "apps/*"
   - "packages/*"
   - "tools/*"
+
+# koffi is the FFI library @relate/relate uses to load its native engine. Its install script only
+# checks for (or builds) the prebuilt binary, and @relate/relate itself declares it as allowed.
+allowBuilds:
+  koffi: true
+
+# Added by pnpm 11: these releases are newer than its default minimum release age.
 minimumReleaseAgeExclude:
-  - '@vitest/mocker@5.1.1'
-  - '@vitest/spy@5.1.1'
+  - "@vitest/mocker@5.1.1"
+  - "@vitest/spy@5.1.1"
   - vitest@5.1.1
+  - "@relate/relate-darwin-arm64@1.1.0"
+  - "@relate/relate-darwin-x64@1.1.0"
+  - "@relate/relate-linux-arm64@1.1.0"
+  - "@relate/relate-linux-x64@1.1.0"
+  - "@relate/relate-win32-x64@1.1.0"
+  - "@relate/relate@1.1.0"

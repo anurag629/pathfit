@@ -1,0 +1,9 @@
+{
+  "name": "@pathfit/spike",
+  "private": true,
+  "type": "module",
+  "description": "Relate feature spike (P01), kept as a smoke suite for Relate upgrades",
+  "dependencies": {
+    "@relate/relate": "1.1.0"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "version": "1.1.0",
+  "releaseBase": "https://github.com/relatedb/relate/releases/download/v1.1.0",
+  "signer": "relate-release",
+  "signingKey": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHgv/GHY5mtv/HopH/J/T7KrTT7eOVFEG2ueT4iRKwbK relate-release",
+  "assets": {
+    "darwin-arm64": {
+      "file": "relate-darwin-arm64",
+      "sha256": "49b1b3dc3025e485205586a26103b3b1801403b8a7b53a7e8b8baec4cdb25087"
+    },
+    "darwin-x64": {
+      "file": "relate-darwin-amd64",
+      "sha256": "f4188eb0a680f2ff49b215df5aebd34bbf5ecdb905e2f33d713a463a36f4d54b"
+    },
+    "linux-x64": {
+      "file": "relate-linux-amd64",
+      "sha256": "7c90a2ecbd3c67e6009006332b1dc839a2c70ab00185b604a6b02db45f6600c9"
+    },
+    "linux-arm64": {
+      "file": "relate-linux-arm64",
+      "sha256": "e783e727eb826ba410fd17331c38ab6560c77c701ae2329ea39c1043424205ea"
+    }
+  }
+}

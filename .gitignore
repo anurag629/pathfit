@@ -25,3 +25,7 @@ docs/requirements/08-gallery-snapshot.md
 .idea/
 .vscode/
 *.log
+
+# pinned tool binaries (tools/relate/install.mjs) and spike metrics
+.bin/
+tools/spike/relate/.results/
