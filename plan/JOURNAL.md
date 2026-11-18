@@ -23,10 +23,20 @@ Done:
 - G0 met, two days early (D-026).
 - Planned and finished P03, two days early: `packages/relate-kit` with the store registry, the write queue, boot from the seed, idempotent DDL, named queries, the read-only replay store, health and shutdown. 28 tests. Without the queue 49 of 50 concurrent writes conflict; with it all 50 commit. The seed's bytes never change, and after SIGTERM the store reopens in 57 ms (D-027).
 
+- Planned P04 and committed the v0 store, four days early:
+  - **Sources:** O\*NET 31.0 and GeoNames, pinned by SHA-256.
+  - **Ontology:** 172 curated skills. The validator caught three wrong release years.
+  - **Generator:** seeded careers that respect release years.
+  - **ClickHouse case:** built in on purpose; 8 of the top 20 vector hits for ClickHouse are Postgres-only builders.
+  - **Store:** `data/pathfit.rl` at 1.34 MB, with a determinism check in CI.
+- Two findings:
+  - **O\*NET co-occurrence is too coarse for near misses.** Its raw weights paired Django and Cassandra, so it's limited to substitutes.
+  - **Relate stores vectors at about 17 bytes per dimension.** Rounding to 4 decimals cut that by 3.5x (D-030).
+
 Next:
 
 - Watch the organizer questions thread for replies and record the answers.
-- Plan-mode sessions for P04 (schema and data) and P05 (Loom).
+- P05 (Loom) plan-mode session. P04 v1 (about 400 skills, 2k builders) and the hero personas later in the window.
 - P08's design system in Claude Design (D-018) around Nov 21.
 
 Blocked: nothing.

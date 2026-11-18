@@ -30,24 +30,24 @@ Versions: v0 on Nov 22 (about 200 builders, enough for G1), v1 on Nov 28 (about 
 
 ## Acceptance
 
-- [ ] P04.AC1 Running the generator twice with the same seed produces identical node and relationship counts and identical golden-query results
-- [ ] P04.AC2 `data/pathfit.rl` is under 25 MB
-- [ ] P04.AC3 Every fact node and relationship has provenance (a `:Source` for generated data, a tool execution for chat-written data)
-- [ ] P04.AC4 `data/sources/LICENSES.md` covers every dataset and model with its attribution text
+- [x] P04.AC1 Running the generator twice with the same seed produces identical node and relationship counts and identical golden-query results
+- [x] P04.AC2 `data/pathfit.rl` is under 25 MB
+- [x] P04.AC3 Every fact node and relationship has provenance (a `:Source` for generated data, a tool execution for chat-written data)
+- [x] P04.AC4 `data/sources/LICENSES.md` covers every dataset and model with its attribution text
 - [ ] P04.AC5 The five golden queries pass, including the ClickHouse case and at least one near miss and one IMPLIES path for each hero persona
 
 ## Tasks
 
-- [ ] P04.T01 Schema document and DDL: labels, relationship types, properties, constraints, indexes
+- [x] P04.T01 Schema document and DDL: labels, relationship types, properties, constraints, indexes
 - [ ] P04.T02 Curated `skills.yaml`: about 400 technologies with ALIAS_OF, IMPLIES, PART_OF, RELATED_TO and IN_CATEGORY edges; RELATED_TO weights from O*NET occupation co-occurrence
-- [ ] P04.T03 GeoNames `cities15000` subset with POINT locations, country and IANA timezone
-- [ ] P04.T04 Seeded generator (faker with a fixed seed) for builders, companies and jobs
-- [ ] P04.T05 Career coherence: dated experience and projects, stacks that fit their era, seniority derived from evidence, companies linked to industries
-- [ ] P04.T06 Batch embeddings with the P02 MiniLM module
-- [ ] P04.T07 Build into a directory store, then `relate clone` to the compact `data/pathfit.rl`, and commit it
+- [x] P04.T03 GeoNames `cities15000` subset with POINT locations, country and IANA timezone
+- [x] P04.T04 Seeded generator (faker with a fixed seed) for builders, companies and jobs
+- [x] P04.T05 Career coherence: dated experience and projects, stacks that fit their era, seniority derived from evidence, companies linked to industries
+- [x] P04.T06 Batch embeddings with the P02 MiniLM module
+- [x] P04.T07 Build into a directory store, then `relate clone` to the compact `data/pathfit.rl`, and commit it
 - [ ] P04.T08 Hero personas for the video and the golden queries, including "ClickHouse"
-- [ ] P04.T09 `data/sources/LICENSES.md` and the data policy (no real people, no production data)
-- [ ] P04.T10 CI check for store size and generator determinism
+- [x] P04.T09 `data/sources/LICENSES.md` and the data policy (no real people, no production data)
+- [x] P04.T10 CI check for store size and generator determinism
 
 ## Detailed plan
 
@@ -82,5 +82,10 @@ Order: embed package and schema, sources and licenses, `skills.yaml` v0, generat
 
 ## Notes
 
-- Any LLM-written text (bios, project descriptions) is generated once and cached as JSON in the repo, so the build is deterministic and the AI use is disclosed.
+- v0 committed on 2026-11-18 (four days early):
+  - **Size:** `data/pathfit.rl` is 1.34 MB. It holds 200 builders, 60 companies, 120 jobs, 172 skills with 76 aliases, and 2,028 cities, for 4,041 nodes and 14,213 relationships. It builds in 1.4 s.
+  - **Golden results:** 16 ClickHouse builders with evidence. 8 Postgres-only builders in the vector top 20 for "ClickHouse analytics database". 4 builders who meet a must-have only through IMPLIES. 0 records without provenance.
+  - **Checks:** `pnpm data:check` builds twice with identical results and confirms the committed file is current. It runs in CI.
+- Still open for v1 and the final version: T02 (`skills.yaml` to about 400 skills; v0 has 172) and T08 (hero personas and their golden paths, AC5).
+- Text is template-based. LLM-written text (generated once, cached as JSON, disclosed) is reconsidered at v1 only if results look templated.
 - Attribution texts: O*NET (CC BY 4.0, include the version), ESCO ("This service uses the ESCO classification of the European Commission", and say it's modified), GeoNames (CC BY 4.0).

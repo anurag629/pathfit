@@ -72,6 +72,10 @@ jobs:
       - run: pnpm test
         env:
           DO_NOT_TRACK: "1"
+      - name: Data check (two builds match, the committed store is current and under 25 MB)
+        run: pnpm data:check
+        env:
+          DO_NOT_TRACK: "1"
 
   spike-docker:
     name: Spike suites in Docker (trixie, amd64)
