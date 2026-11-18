@@ -15,7 +15,10 @@
     "test": "vitest run",
     "check": "pnpm lint && pnpm typecheck && pnpm test && pnpm plan:check",
     "plan:status": "node tools/plan/status.mjs",
-    "plan:check": "node tools/plan/status.mjs --check"
+    "plan:check": "node tools/plan/status.mjs --check",
+    "data:sources": "node tools/datagen/src/sources/fetch.ts",
+    "data:build": "node tools/datagen/src/build.ts",
+    "data:check": "node tools/datagen/src/check.ts"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.8",

@@ -15,7 +15,8 @@
       "**/*.json",
       "**/*.jsonc",
       "!tools/spike/embed/golden.json",
-      "!tools/spike/providers/fixtures"
+      "!tools/spike/providers/fixtures",
+      "!data"
     ]
   },
   "formatter": {

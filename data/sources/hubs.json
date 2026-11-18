@@ -1,0 +1,23 @@
+{
+  "note": "Tech hubs builders and companies are drawn from, with a rough weight for how many developers live there. Resolved to GeoNames ids by tools/datagen/src/sources/fetch.ts.",
+  "hubs": [
+    ["San Francisco", "US", 5], ["Seattle", "US", 4], ["Austin", "US", 3], ["New York City", "US", 5],
+    ["Boston", "US", 3], ["Chicago", "US", 3], ["Denver", "US", 2], ["Toronto", "CA", 4],
+    ["Vancouver", "CA", 3], ["Montréal", "CA", 2], ["Mexico City", "MX", 3], ["Guadalajara", "MX", 2],
+    ["Bogotá", "CO", 2], ["Medellín", "CO", 2], ["São Paulo", "BR", 4], ["Florianópolis", "BR", 1],
+    ["Buenos Aires", "AR", 3], ["Santiago", "CL", 2], ["Montevideo", "UY", 1],
+    ["London", "GB", 5], ["Manchester", "GB", 2], ["Dublin", "IE", 3], ["Lisbon", "PT", 3],
+    ["Porto", "PT", 2], ["Madrid", "ES", 3], ["Barcelona", "ES", 3], ["Paris", "FR", 4],
+    ["Amsterdam", "NL", 3], ["Berlin", "DE", 5], ["Munich", "DE", 3], ["Hamburg", "DE", 2],
+    ["Zürich", "CH", 2], ["Stockholm", "SE", 3], ["Copenhagen", "DK", 2], ["Helsinki", "FI", 2],
+    ["Oslo", "NO", 1], ["Tallinn", "EE", 2], ["Warsaw", "PL", 3], ["Kraków", "PL", 3],
+    ["Wrocław", "PL", 2], ["Prague", "CZ", 2], ["Vienna", "AT", 2], ["Budapest", "HU", 2],
+    ["Bucharest", "RO", 2], ["Cluj-Napoca", "RO", 2], ["Kyiv", "UA", 2], ["Belgrade", "RS", 1],
+    ["Athens", "GR", 1], ["Istanbul", "TR", 2], ["Tel Aviv", "IL", 3], ["Dubai", "AE", 2],
+    ["Cairo", "EG", 1], ["Lagos", "NG", 2], ["Nairobi", "KE", 2], ["Cape Town", "ZA", 2],
+    ["Bengaluru", "IN", 5], ["Hyderabad", "IN", 3], ["Pune", "IN", 3], ["Singapore", "SG", 3],
+    ["Ho Chi Minh City", "VN", 2], ["Jakarta", "ID", 2], ["Manila", "PH", 2], ["Tokyo", "JP", 3],
+    ["Seoul", "KR", 2], ["Taipei", "TW", 2], ["Sydney", "AU", 3], ["Melbourne", "AU", 2],
+    ["Auckland", "NZ", 1]
+  ]
+}

@@ -14,6 +14,7 @@ coverage/
 # Relate stores created at runtime or during a build (only the committed seed stores are tracked)
 data/build/
 data/live/
+data/sources/raw/
 *.rl.tmp
 
 # local-only research notes (see plan/DECISIONS.md D-004)

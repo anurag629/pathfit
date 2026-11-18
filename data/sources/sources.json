@@ -1,0 +1,26 @@
+{
+  "note": "Raw downloads behind the derived files in data/sources/. tools/datagen/src/sources/fetch.ts checks each SHA-256 and refuses a changed file unless run with --update.",
+  "files": {
+    "onet-software-skills": {
+      "url": "https://www.onetcenter.org/dl_files/database/db_31_0_csv/software_skills.csv",
+      "dataset": "O*NET 31.0 Database, Software Skills (CC BY 4.0)",
+      "sha256": "6aabb96b464288db849580e6510530efff3f80e25dde2bb23f1fc36bb526b016",
+      "bytes": 3557545,
+      "retrieved": "2026-11-18"
+    },
+    "geonames-cities15000": {
+      "url": "https://download.geonames.org/export/dump/cities15000.zip",
+      "dataset": "GeoNames cities15000 (CC BY 4.0)",
+      "sha256": "8a91bb932bb4561796cdd0b5b97506e821493acae970c7db9d888a4e518d18b1",
+      "bytes": 3368641,
+      "retrieved": "2026-11-18"
+    },
+    "geonames-countryinfo": {
+      "url": "https://download.geonames.org/export/dump/countryInfo.txt",
+      "dataset": "GeoNames countryInfo (CC BY 4.0)",
+      "sha256": "79f8f59ea01cbb40438bf1856dd6c2ff201f03f8fc72d0530b2646aaf603ef04",
+      "bytes": 32112,
+      "retrieved": "2026-11-18"
+    }
+  }
+}

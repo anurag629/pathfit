@@ -1,0 +1,17 @@
+{
+  "name": "@pathfit/datagen",
+  "private": true,
+  "type": "module",
+  "description": "Builds data/pathfit.rl: a curated skill ontology, real cities, fictional people, companies and jobs",
+  "scripts": {
+    "sources": "node src/sources/fetch.ts",
+    "build": "node src/build.ts"
+  },
+  "dependencies": {
+    "@faker-js/faker": "10.6.0",
+    "@pathfit/core": "workspace:*",
+    "@pathfit/embed": "workspace:*",
+    "@pathfit/relate-kit": "workspace:*",
+    "yaml": "2.9.1"
+  }
+}
