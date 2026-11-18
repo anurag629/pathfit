@@ -11,6 +11,7 @@ Done:
 - Researched the store layout, Docker and sharing options in the Relate docs. Checked data licenses (O*NET, ESCO, GeoNames, MiniLM).
 - Wrote the master plan in `plan/`: 12 parts, 6 gates, schedule, cut list, risks, compliance map, design notes. Added the status generator.
 - Trimmed `docs/requirements/` for publishing. Created the private repo with topics and an MIT license.
+- Confirmed Devpost registration for the hackathon.
 
 Next:
 

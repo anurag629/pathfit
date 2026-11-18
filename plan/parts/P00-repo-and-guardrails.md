@@ -45,7 +45,7 @@ Out: any application code.
 - [ ] P00.T06 GitHub Actions: typecheck, tests, `node tools/plan/status.mjs --check`
 - [ ] P00.T07 Draft the organizer questions for the user to post on the Devpost forum: which judging scheme applies, any size limit for the committed store, and whether Docker is fine as the main way to run an entry
 - [x] P00.T08 Seed JOURNAL, DECISIONS and RISKS
-- [ ] P00.T09 User confirms they're registered for the hackathon on Devpost
+- [x] P00.T09 User confirms they're registered for the hackathon on Devpost
 
 ## Detailed plan
 
