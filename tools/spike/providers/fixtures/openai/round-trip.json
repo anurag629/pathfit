@@ -1,0 +1,163 @@
+{
+  "provider": "openai",
+  "case": "round-trip",
+  "source": "recorded",
+  "recordedAt": "2026-11-18T17:02:15.559Z",
+  "model": "gpt-6-luna",
+  "mode": "chat",
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "Find builders who know Rust. Use the search tool."
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "toolCalls": [
+          {
+            "id": "call_vC2Mn67rv9Vxe4Dhifg0PKmu",
+            "name": "search_builders",
+            "argumentsJson": "{\"skill\":\"Rust\"}"
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "toolCallId": "call_vC2Mn67rv9Vxe4Dhifg0PKmu",
+        "content": "[{\"name\":\"Ana Ruiz\",\"skills\":[\"Rust\",\"Go\"],\"city\":\"Lisbon\"}]"
+      }
+    ],
+    "tools": [
+      {
+        "name": "search_builders",
+        "description": "Search builder (developer) profiles by skill. Returns matching builders.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "skill": {
+              "type": "string",
+              "description": "One skill, like Rust or React"
+            },
+            "city": {
+              "type": "string",
+              "description": "Optional city"
+            }
+          },
+          "required": [
+            "skill"
+          ]
+        }
+      }
+    ]
+  },
+  "wireRequest": {
+    "model": "gpt-6-luna",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Find builders who know Rust. Use the search tool."
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "call_vC2Mn67rv9Vxe4Dhifg0PKmu",
+            "type": "function",
+            "function": {
+              "name": "search_builders",
+              "arguments": "{\"skill\":\"Rust\"}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "call_vC2Mn67rv9Vxe4Dhifg0PKmu",
+        "content": "[{\"name\":\"Ana Ruiz\",\"skills\":[\"Rust\",\"Go\"],\"city\":\"Lisbon\"}]"
+      }
+    ],
+    "tools": [
+      {
+        "type": "function",
+        "function": {
+          "name": "search_builders",
+          "description": "Search builder (developer) profiles by skill. Returns matching builders.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "skill": {
+                "type": "string",
+                "description": "One skill, like Rust or React"
+              },
+              "city": {
+                "type": "string",
+                "description": "Optional city"
+              }
+            },
+            "required": [
+              "skill"
+            ]
+          }
+        }
+      }
+    ],
+    "reasoning_effort": "none"
+  },
+  "response": {
+    "status": 200,
+    "contentType": "application/json",
+    "body": {
+      "id": "chatcmpl-EldKwXZQdReqUwNXln01Z28YHF1BF",
+      "object": "chat.completion",
+      "created": 1795021334,
+      "model": "gpt-6-luna",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "Ana Ruiz — Rust and Go; based in Lisbon.",
+            "refusal": null,
+            "annotations": []
+          },
+          "finish_reason": "stop"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 209,
+        "completion_tokens": 14,
+        "total_tokens": 223,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      "service_tier": "default",
+      "system_fingerprint": null
+    }
+  },
+  "expected": {
+    "result": {
+      "text": "Ana Ruiz — Rust and Go; based in Lisbon.",
+      "toolCalls": [],
+      "usage": {
+        "input": 209,
+        "output": 14,
+        "reasoning": 0,
+        "cached": 0
+      },
+      "stop": "end",
+      "finishReason": "stop",
+      "model": "gpt-6-luna"
+    }
+  }
+}

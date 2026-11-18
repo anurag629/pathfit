@@ -1,0 +1,148 @@
+{
+  "provider": "gemini",
+  "case": "strict",
+  "source": "recorded",
+  "recordedAt": "2026-11-18T17:03:36.327Z",
+  "model": "gemini-3.5-flash-lite",
+  "mode": "chat",
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "Find builders who know Rust in Lisbon."
+      }
+    ],
+    "tools": [
+      {
+        "name": "search_builders",
+        "description": "Search builder (developer) profiles by skill. Returns matching builders.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "skill": {
+              "type": "string"
+            },
+            "city": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "skill",
+            "city"
+          ],
+          "additionalProperties": false
+        },
+        "strict": true
+      }
+    ],
+    "toolChoice": "required",
+    "rawSchemas": true
+  },
+  "wireRequest": {
+    "model": "gemini-3.5-flash-lite",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Find builders who know Rust in Lisbon."
+      }
+    ],
+    "tools": [
+      {
+        "type": "function",
+        "function": {
+          "name": "search_builders",
+          "description": "Search builder (developer) profiles by skill. Returns matching builders.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "skill": {
+                "type": "string"
+              },
+              "city": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "skill",
+              "city"
+            ],
+            "additionalProperties": false
+          },
+          "strict": true
+        }
+      }
+    ],
+    "tool_choice": "required"
+  },
+  "response": {
+    "status": 200,
+    "contentType": "application/json",
+    "body": {
+      "choices": [
+        {
+          "finish_reason": "tool_calls",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "tool_calls": [
+              {
+                "extra_content": {
+                  "google": {
+                    "thought_signature": "EogBCoUBAWkUfRNmsEEEfk0xLpJcpOlyKU4ppFZg/IgiZoMEeIPx0CmkcRHCYUS7Te3S04k440J3z7SaACFEsWCwn/5iOjFfHrAZdOqdVPv+C9NpstJtLJPK0UCOzsP3VksJQwCNIJdOLF4Y5kE2ZY9tV7XfZExEGWGLHlZ/wq0DR9Q0qLGY7LByHg=="
+                  }
+                },
+                "function": {
+                  "arguments": "{\"skill\":\"Rust\",\"city\":\"Lisbon\"}",
+                  "name": "search_builders"
+                },
+                "id": "call_10860934512240569550",
+                "type": "function"
+              }
+            ]
+          }
+        }
+      ],
+      "created": 1795021416,
+      "id": "Ydr9aqXYH7uL3LUP06Kr8A4",
+      "model": "gemini-3.5-flash-lite",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 23,
+        "prompt_tokens": 75,
+        "total_tokens": 98
+      }
+    }
+  },
+  "expected": {
+    "result": {
+      "text": "",
+      "toolCalls": [
+        {
+          "id": "call_10860934512240569550",
+          "name": "search_builders",
+          "argumentsJson": "{\"skill\":\"Rust\",\"city\":\"Lisbon\"}",
+          "extra": {
+            "extra_content": {
+              "google": {
+                "thought_signature": "EogBCoUBAWkUfRNmsEEEfk0xLpJcpOlyKU4ppFZg/IgiZoMEeIPx0CmkcRHCYUS7Te3S04k440J3z7SaACFEsWCwn/5iOjFfHrAZdOqdVPv+C9NpstJtLJPK0UCOzsP3VksJQwCNIJdOLF4Y5kE2ZY9tV7XfZExEGWGLHlZ/wq0DR9Q0qLGY7LByHg=="
+              }
+            }
+          }
+        }
+      ],
+      "usage": {
+        "input": 75,
+        "output": 23
+      },
+      "stop": "tool_use",
+      "finishReason": "tool_calls",
+      "model": "gemini-3.5-flash-lite"
+    }
+  }
+}

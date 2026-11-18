@@ -13,7 +13,7 @@ import {
   type StreamEvent,
   toWire,
 } from "./normalize.ts";
-import type { ProviderConfig } from "./providers.ts";
+import { MODEL_QUIRKS, type ProviderConfig } from "./providers.ts";
 import { type JsonSchema, sanitizeSchema } from "./sanitize.ts";
 
 export interface ToolSpec {
@@ -72,6 +72,10 @@ export function createTransport(options: TransportOptions): Transport {
       },
     }));
     const choice = request.toolChoice;
+    const quirks = MODEL_QUIRKS[options.model];
+    const effort =
+      request.reasoningEffort ??
+      (tools && tools.length > 0 ? quirks?.toolsNeedReasoningEffort : undefined);
     return {
       model: options.model,
       messages: toWire(request.messages),
@@ -87,7 +91,7 @@ export function createTransport(options: TransportOptions): Transport {
       ...(request.parallelToolCalls !== undefined
         ? { parallel_tool_calls: request.parallelToolCalls }
         : {}),
-      ...(request.reasoningEffort ? { reasoning_effort: request.reasoningEffort } : {}),
+      ...(effort ? { reasoning_effort: effort } : {}),
       ...(request.maxCompletionTokens
         ? { max_completion_tokens: request.maxCompletionTokens }
         : {}),

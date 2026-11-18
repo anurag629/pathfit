@@ -1,0 +1,211 @@
+{
+  "provider": "openrouter",
+  "case": "round-trip",
+  "source": "recorded",
+  "recordedAt": "2026-11-18T17:05:24.250Z",
+  "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "mode": "chat",
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "Find builders who know Rust. Use the search tool."
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "toolCalls": [
+          {
+            "id": "call-d1575de1-81c0-4bd6-b2cd-9c5b23be551e",
+            "name": "search_builders",
+            "argumentsJson": "{\"skill\":\"Rust\"}"
+          }
+        ],
+        "extra": {
+          "reasoning": "The user wants to find builders who know Rust. I should use the search_builders tool with skill \"Rust\". No city specified, so just skill. Let's do that.",
+          "reasoning_details": [
+            {
+              "type": "reasoning.text",
+              "text": "The user wants to find builders who know Rust. I should use the search_builders tool with skill \"Rust\". No city specified, so just skill. Let's do that.",
+              "format": "unknown",
+              "index": 0
+            }
+          ]
+        }
+      },
+      {
+        "role": "tool",
+        "toolCallId": "call-d1575de1-81c0-4bd6-b2cd-9c5b23be551e",
+        "content": "[{\"name\":\"Ana Ruiz\",\"skills\":[\"Rust\",\"Go\"],\"city\":\"Lisbon\"}]"
+      }
+    ],
+    "tools": [
+      {
+        "name": "search_builders",
+        "description": "Search builder (developer) profiles by skill. Returns matching builders.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "skill": {
+              "type": "string",
+              "description": "One skill, like Rust or React"
+            },
+            "city": {
+              "type": "string",
+              "description": "Optional city"
+            }
+          },
+          "required": [
+            "skill"
+          ]
+        }
+      }
+    ]
+  },
+  "wireRequest": {
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Find builders who know Rust. Use the search tool."
+      },
+      {
+        "reasoning": "The user wants to find builders who know Rust. I should use the search_builders tool with skill \"Rust\". No city specified, so just skill. Let's do that.",
+        "reasoning_details": [
+          {
+            "type": "reasoning.text",
+            "text": "The user wants to find builders who know Rust. I should use the search_builders tool with skill \"Rust\". No city specified, so just skill. Let's do that.",
+            "format": "unknown",
+            "index": 0
+          }
+        ],
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "call-d1575de1-81c0-4bd6-b2cd-9c5b23be551e",
+            "type": "function",
+            "function": {
+              "name": "search_builders",
+              "arguments": "{\"skill\":\"Rust\"}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "call-d1575de1-81c0-4bd6-b2cd-9c5b23be551e",
+        "content": "[{\"name\":\"Ana Ruiz\",\"skills\":[\"Rust\",\"Go\"],\"city\":\"Lisbon\"}]"
+      }
+    ],
+    "tools": [
+      {
+        "type": "function",
+        "function": {
+          "name": "search_builders",
+          "description": "Search builder (developer) profiles by skill. Returns matching builders.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "skill": {
+                "type": "string",
+                "description": "One skill, like Rust or React"
+              },
+              "city": {
+                "type": "string",
+                "description": "Optional city"
+              }
+            },
+            "required": [
+              "skill"
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "response": {
+    "status": 200,
+    "contentType": "application/json",
+    "body": {
+      "id": "gen-1795021521-5a5EYW0lJhnUe5AzcP7m",
+      "object": "chat.completion",
+      "created": 1795021521,
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "provider": "Nvidia",
+      "system_fingerprint": null,
+      "service_tier": null,
+      "choices": [
+        {
+          "index": 0,
+          "logprobs": null,
+          "finish_reason": "stop",
+          "native_finish_reason": "stop",
+          "message": {
+            "role": "assistant",
+            "content": "I found one builder who knows Rust:\n\n**Ana Ruiz**\n- **Skills:** Rust, Go\n- **City:** Lisbon\n\nShe's the only builder currently matching your search for Rust expertise.",
+            "refusal": null,
+            "reasoning": "The tool returned one builder: Ana Ruiz, with skills Rust and Go, based in Lisbon. I should present this information to the user.",
+            "reasoning_details": [
+              {
+                "type": "reasoning.text",
+                "text": "The tool returned one builder: Ana Ruiz, with skills Rust and Go, based in Lisbon. I should present this information to the user.",
+                "format": "unknown",
+                "index": 0
+              }
+            ]
+          }
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 430,
+        "completion_tokens": 69,
+        "total_tokens": 499,
+        "cost": 0,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0,
+          "upstream_inference_prompt_cost": 0,
+          "upstream_inference_completions_cost": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 28,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    }
+  },
+  "expected": {
+    "result": {
+      "text": "I found one builder who knows Rust:\n\n**Ana Ruiz**\n- **Skills:** Rust, Go\n- **City:** Lisbon\n\nShe's the only builder currently matching your search for Rust expertise.",
+      "toolCalls": [],
+      "usage": {
+        "input": 430,
+        "output": 69,
+        "reasoning": 28,
+        "cached": 0
+      },
+      "stop": "end",
+      "finishReason": "stop",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "extra": {
+        "reasoning": "The tool returned one builder: Ana Ruiz, with skills Rust and Go, based in Lisbon. I should present this information to the user.",
+        "reasoning_details": [
+          {
+            "type": "reasoning.text",
+            "text": "The tool returned one builder: Ana Ruiz, with skills Rust and Go, based in Lisbon. I should present this information to the user.",
+            "format": "unknown",
+            "index": 0
+          }
+        ]
+      }
+    }
+  }
+}

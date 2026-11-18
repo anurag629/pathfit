@@ -1,0 +1,77 @@
+{
+  "provider": "gemini",
+  "case": "reasoning-low",
+  "source": "recorded",
+  "recordedAt": "2026-11-18T17:03:50.004Z",
+  "model": "gemini-3.5-flash-lite",
+  "mode": "chat",
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "Reply with ok."
+      }
+    ],
+    "reasoningEffort": "low"
+  },
+  "wireRequest": {
+    "model": "gemini-3.5-flash-lite",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Reply with ok."
+      }
+    ],
+    "reasoning_effort": "low"
+  },
+  "response": {
+    "status": 200,
+    "contentType": "application/json",
+    "body": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "content": "ok",
+            "extra_content": {
+              "google": {
+                "thought_signature": "EogBCoUBAWkUfRP7dkZSn2UzVDpu/JgiLr+w/S+gvl/69L/fHZL7ZBBFoe5ho4D7c6/zJYJXKoyQx2LVSImEjtOlSJN1dbs2Nk6+j2MR0NpOa845CzpTG6Tgw9o/zMEZT51RKkdqQEtqhrCLsn7P6azR8uEBKU6hcRW15c1kFWGAr7OhDgA3aV7M9w=="
+              }
+            },
+            "role": "assistant"
+          }
+        }
+      ],
+      "created": 1795021430,
+      "id": "b9r9aoiRIIqng8UPyq_i6AU",
+      "model": "gemini-3.5-flash-lite",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 1,
+        "prompt_tokens": 5,
+        "total_tokens": 6
+      }
+    }
+  },
+  "expected": {
+    "result": {
+      "text": "ok",
+      "toolCalls": [],
+      "usage": {
+        "input": 5,
+        "output": 1
+      },
+      "stop": "end",
+      "finishReason": "stop",
+      "model": "gemini-3.5-flash-lite",
+      "extra": {
+        "extra_content": {
+          "google": {
+            "thought_signature": "EogBCoUBAWkUfRP7dkZSn2UzVDpu/JgiLr+w/S+gvl/69L/fHZL7ZBBFoe5ho4D7c6/zJYJXKoyQx2LVSImEjtOlSJN1dbs2Nk6+j2MR0NpOa845CzpTG6Tgw9o/zMEZT51RKkdqQEtqhrCLsn7P6azR8uEBKU6hcRW15c1kFWGAr7OhDgA3aV7M9w=="
+          }
+        }
+      }
+    }
+  }
+}

@@ -114,6 +114,9 @@ function runner(provider: ProviderConfig) {
       model,
       fetch: rec.fetch,
       timeoutMs: 120_000,
+      // Free tiers answer 503 "high demand" now and then. The SDK retries 429 and 5xx with
+      // backoff and honors Retry-After; whatever still fails is recorded as the outcome.
+      maxRetries: 2,
     });
     let result: ChatResult | undefined;
     let error: ProviderError | undefined;

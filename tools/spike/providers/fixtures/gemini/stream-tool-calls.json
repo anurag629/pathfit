@@ -1,0 +1,150 @@
+{
+  "provider": "gemini",
+  "case": "stream-tool-calls",
+  "source": "recorded",
+  "recordedAt": "2026-11-18T17:03:29.313Z",
+  "model": "gemini-3.5-flash-lite",
+  "mode": "stream",
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "In one step, search for builders who know Go and also fetch job j-42. Call both tools at once."
+      }
+    ],
+    "tools": [
+      {
+        "name": "search_builders",
+        "description": "Search builder (developer) profiles by skill. Returns matching builders.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "skill": {
+              "type": "string",
+              "description": "One skill, like Rust or React"
+            },
+            "city": {
+              "type": "string",
+              "description": "Optional city"
+            }
+          },
+          "required": [
+            "skill"
+          ]
+        }
+      },
+      {
+        "name": "get_job",
+        "description": "Fetch one job post by its id.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "job_id": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "job_id"
+          ]
+        }
+      }
+    ]
+  },
+  "wireRequest": {
+    "model": "gemini-3.5-flash-lite",
+    "messages": [
+      {
+        "role": "user",
+        "content": "In one step, search for builders who know Go and also fetch job j-42. Call both tools at once."
+      }
+    ],
+    "tools": [
+      {
+        "type": "function",
+        "function": {
+          "name": "search_builders",
+          "description": "Search builder (developer) profiles by skill. Returns matching builders.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "skill": {
+                "type": "string",
+                "description": "One skill, like Rust or React"
+              },
+              "city": {
+                "type": "string",
+                "description": "Optional city"
+              }
+            },
+            "required": [
+              "skill"
+            ]
+          }
+        }
+      },
+      {
+        "type": "function",
+        "function": {
+          "name": "get_job",
+          "description": "Fetch one job post by its id.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "job_id": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "job_id"
+            ]
+          }
+        }
+      }
+    ],
+    "stream": true,
+    "stream_options": {
+      "include_usage": true
+    }
+  },
+  "response": {
+    "status": 200,
+    "contentType": "text/event-stream",
+    "sse": [
+      "{\"choices\":[{\"delta\":{\"role\":\"assistant\",\"tool_calls\":[{\"extra_content\":{\"google\":{\"thought_signature\":\"EogBCoUBAWkUfRO2pYb2DvbJSEiLRCk+mMV34yGYlZxV1vzmUpP3EUSMxLWX9qXscZ81nN0Kkg9P/HchNH4Ha6cFkEt7jSZ9Nhy2/BDWLamDS40c2rlx9YPcU1OiDb2SesKDRAAPvWk53FcN13oFZZSIZV3/ogLMwZVj18xyfnS79IGIYs1Jkhb7kQ==\"}},\"function\":{\"arguments\":\"{\\\"skill\\\":\\\"Go\\\"}\",\"name\":\"search_builders\"},\"id\":\"call_1961182859276228843\",\"type\":\"function\"}]},\"index\":0}],\"created\":1795021409,\"id\":\"Wtr9aoukFoWN3LUPxJu-sAQ\",\"model\":\"gemini-3.5-flash-lite\",\"object\":\"chat.completion.chunk\",\"usage\":{\"completion_tokens\":16,\"prompt_tokens\":152,\"total_tokens\":168}}",
+      "{\"choices\":[{\"delta\":{\"role\":\"assistant\",\"tool_calls\":[{\"function\":{\"arguments\":\"{\\\"job_id\\\":\\\"j-42\\\"}\",\"name\":\"get_job\"},\"id\":\"call_1961182859276227340\",\"type\":\"function\"}]},\"index\":0}],\"created\":1795021409,\"id\":\"Wtr9aoukFoWN3LUPxJu-sAQ\",\"model\":\"gemini-3.5-flash-lite\",\"object\":\"chat.completion.chunk\",\"usage\":{\"completion_tokens\":37,\"prompt_tokens\":152,\"total_tokens\":189}}",
+      "{\"choices\":[{\"delta\":{\"role\":\"assistant\"},\"finish_reason\":\"stop\",\"index\":0}],\"created\":1795021409,\"id\":\"Wtr9aoukFoWN3LUPxJu-sAQ\",\"model\":\"gemini-3.5-flash-lite\",\"object\":\"chat.completion.chunk\",\"usage\":{\"completion_tokens\":37,\"prompt_tokens\":152,\"total_tokens\":189}}",
+      "[DONE]"
+    ]
+  },
+  "expected": {
+    "result": {
+      "text": "",
+      "toolCalls": [
+        {
+          "id": "call_1961182859276228843",
+          "name": "search_builders",
+          "argumentsJson": "{\"skill\":\"Go\"}",
+          "extra": {
+            "extra_content": {
+              "google": {
+                "thought_signature": "EogBCoUBAWkUfRO2pYb2DvbJSEiLRCk+mMV34yGYlZxV1vzmUpP3EUSMxLWX9qXscZ81nN0Kkg9P/HchNH4Ha6cFkEt7jSZ9Nhy2/BDWLamDS40c2rlx9YPcU1OiDb2SesKDRAAPvWk53FcN13oFZZSIZV3/ogLMwZVj18xyfnS79IGIYs1Jkhb7kQ=="
+              }
+            }
+          }
+        },
+        {
+          "id": "call_1961182859276227340",
+          "name": "get_job",
+          "argumentsJson": "{\"job_id\":\"j-42\"}"
+        }
+      ],
+      "usage": {
+        "input": 152,
+        "output": 37
+      },
+      "stop": "tool_use",
+      "finishReason": "stop",
+      "model": "gemini-3.5-flash-lite"
+    }
+  }
+}

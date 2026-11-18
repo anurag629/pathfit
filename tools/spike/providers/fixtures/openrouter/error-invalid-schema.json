@@ -1,0 +1,141 @@
+{
+  "provider": "openrouter",
+  "case": "error-invalid-schema",
+  "source": "recorded",
+  "recordedAt": "2026-11-18T17:06:16.357Z",
+  "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "mode": "chat",
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "Reply with ok."
+      }
+    ],
+    "tools": [
+      {
+        "name": "broken",
+        "description": "x",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "x": {
+              "type": "not-a-type"
+            }
+          }
+        }
+      }
+    ],
+    "rawSchemas": true
+  },
+  "wireRequest": {
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Reply with ok."
+      }
+    ],
+    "tools": [
+      {
+        "type": "function",
+        "function": {
+          "name": "broken",
+          "description": "x",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "x": {
+                "type": "not-a-type"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "response": {
+    "status": 200,
+    "contentType": "application/json",
+    "body": {
+      "id": "gen-1795021572-zXJ32NAy0SXAkhoTccss",
+      "object": "chat.completion",
+      "created": 1795021572,
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "provider": "Nvidia",
+      "system_fingerprint": null,
+      "service_tier": null,
+      "choices": [
+        {
+          "index": 0,
+          "logprobs": null,
+          "finish_reason": "stop",
+          "native_finish_reason": "stop",
+          "message": {
+            "role": "assistant",
+            "content": "ok",
+            "refusal": null,
+            "reasoning": "The user wants me to reply with \"ok\". I should just respond with \"ok\". No need to use any tools.",
+            "reasoning_details": [
+              {
+                "type": "reasoning.text",
+                "text": "The user wants me to reply with \"ok\". I should just respond with \"ok\". No need to use any tools.",
+                "format": "unknown",
+                "index": 0
+              }
+            ]
+          }
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 258,
+        "completion_tokens": 28,
+        "total_tokens": 286,
+        "cost": 0,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0,
+          "upstream_inference_prompt_cost": 0,
+          "upstream_inference_completions_cost": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 25,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    }
+  },
+  "expected": {
+    "result": {
+      "text": "ok",
+      "toolCalls": [],
+      "usage": {
+        "input": 258,
+        "output": 28,
+        "reasoning": 25,
+        "cached": 0
+      },
+      "stop": "end",
+      "finishReason": "stop",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "extra": {
+        "reasoning": "The user wants me to reply with \"ok\". I should just respond with \"ok\". No need to use any tools.",
+        "reasoning_details": [
+          {
+            "type": "reasoning.text",
+            "text": "The user wants me to reply with \"ok\". I should just respond with \"ok\". No need to use any tools.",
+            "format": "unknown",
+            "index": 0
+          }
+        ]
+      }
+    }
+  }
+}

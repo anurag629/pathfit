@@ -288,12 +288,18 @@ export function toProviderError(error: unknown): ProviderError {
   }
   if (error instanceof APIError) {
     const status = error.status;
-    const base = {
-      status,
-      message: error.message,
-      ...(error.code ? { code: String(error.code) } : {}),
-    };
+    // Gemini sends its error wrapped in an array: [{"error": {code, message, status}}].
+    const wrapped = Array.isArray(error.error)
+      ? (error.error[0] as { error?: { message?: string; status?: string } } | undefined)?.error
+      : undefined;
+    const code = error.code ?? wrapped?.status;
+    const message = wrapped?.message ?? error.message;
+    const base = { status, message, ...(code ? { code: String(code) } : {}) };
     if (status === 401 || status === 403) return { ...base, kind: "auth", retryable: false };
+    // Gemini answers a bad key with 400 INVALID_ARGUMENT; only the message says what's wrong.
+    if (status === 400 && /api[ _]?key/i.test(message)) {
+      return { ...base, kind: "auth", retryable: false };
+    }
     if (status === 429) {
       const after = retryAfterMs(error.headers);
       return {

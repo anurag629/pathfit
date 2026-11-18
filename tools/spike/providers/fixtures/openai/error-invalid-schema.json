@@ -1,0 +1,78 @@
+{
+  "provider": "openai",
+  "case": "error-invalid-schema",
+  "source": "recorded",
+  "recordedAt": "2026-11-18T17:02:42.265Z",
+  "model": "gpt-6-luna",
+  "mode": "chat",
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "Reply with ok."
+      }
+    ],
+    "tools": [
+      {
+        "name": "broken",
+        "description": "x",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "x": {
+              "type": "not-a-type"
+            }
+          }
+        }
+      }
+    ],
+    "rawSchemas": true
+  },
+  "wireRequest": {
+    "model": "gpt-6-luna",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Reply with ok."
+      }
+    ],
+    "tools": [
+      {
+        "type": "function",
+        "function": {
+          "name": "broken",
+          "description": "x",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "x": {
+                "type": "not-a-type"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "reasoning_effort": "none"
+  },
+  "response": {
+    "status": 400,
+    "contentType": "application/json",
+    "body": {
+      "error": {
+        "message": "Invalid schema for function 'broken': 'not-a-type' is not valid under any of the given schemas.",
+        "type": "invalid_request_error",
+        "param": "tools[0].function.parameters",
+        "code": "invalid_function_parameters"
+      }
+    }
+  },
+  "expected": {
+    "error": {
+      "status": 400,
+      "code": "invalid_function_parameters",
+      "kind": "bad_request",
+      "retryable": false
+    }
+  }
+}

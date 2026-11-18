@@ -1,0 +1,43 @@
+{
+  "provider": "openrouter",
+  "case": "error-bad-key",
+  "source": "recorded",
+  "recordedAt": "2026-11-18T17:06:11.739Z",
+  "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "mode": "chat",
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "Reply with ok."
+      }
+    ]
+  },
+  "wireRequest": {
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Reply with ok."
+      }
+    ]
+  },
+  "response": {
+    "status": 401,
+    "contentType": "application/json",
+    "body": {
+      "error": {
+        "message": "Missing Authentication header",
+        "code": 401
+      }
+    }
+  },
+  "expected": {
+    "error": {
+      "status": 401,
+      "code": "401",
+      "kind": "auth",
+      "retryable": false
+    }
+  }
+}

@@ -1,0 +1,169 @@
+{
+  "provider": "gemini",
+  "case": "round-trip",
+  "source": "recorded",
+  "recordedAt": "2026-11-18T17:03:12.891Z",
+  "model": "gemini-3.5-flash-lite",
+  "mode": "chat",
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "Find builders who know Rust. Use the search tool."
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "toolCalls": [
+          {
+            "id": "call_8878873618170756082",
+            "name": "search_builders",
+            "argumentsJson": "{\"skill\":\"Rust\"}",
+            "extra": {
+              "extra_content": {
+                "google": {
+                  "thought_signature": "EogBCoUBAWkUfRO5U+nteZDwSF8dfvtaf5SvLpfuE1tS9F1mNzmd7qjVYW/D2+OZJL/bVl/SFMItY6Q3E5s+kBgd/DOoaoZWJQ8JNPAj6i3zt7iN0ki3d0PrcRVVRnkLsPeHEUfx+zhfgHSonAg/SyS5mWaZsaAanuaZbHRm2DM8QBfmhnEnYbVP1g=="
+                }
+              }
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "toolCallId": "call_8878873618170756082",
+        "content": "[{\"name\":\"Ana Ruiz\",\"skills\":[\"Rust\",\"Go\"],\"city\":\"Lisbon\"}]"
+      }
+    ],
+    "tools": [
+      {
+        "name": "search_builders",
+        "description": "Search builder (developer) profiles by skill. Returns matching builders.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "skill": {
+              "type": "string",
+              "description": "One skill, like Rust or React"
+            },
+            "city": {
+              "type": "string",
+              "description": "Optional city"
+            }
+          },
+          "required": [
+            "skill"
+          ]
+        }
+      }
+    ]
+  },
+  "wireRequest": {
+    "model": "gemini-3.5-flash-lite",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Find builders who know Rust. Use the search tool."
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "extra_content": {
+              "google": {
+                "thought_signature": "EogBCoUBAWkUfRO5U+nteZDwSF8dfvtaf5SvLpfuE1tS9F1mNzmd7qjVYW/D2+OZJL/bVl/SFMItY6Q3E5s+kBgd/DOoaoZWJQ8JNPAj6i3zt7iN0ki3d0PrcRVVRnkLsPeHEUfx+zhfgHSonAg/SyS5mWaZsaAanuaZbHRm2DM8QBfmhnEnYbVP1g=="
+              }
+            },
+            "id": "call_8878873618170756082",
+            "type": "function",
+            "function": {
+              "name": "search_builders",
+              "arguments": "{\"skill\":\"Rust\"}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "call_8878873618170756082",
+        "content": "[{\"name\":\"Ana Ruiz\",\"skills\":[\"Rust\",\"Go\"],\"city\":\"Lisbon\"}]"
+      }
+    ],
+    "tools": [
+      {
+        "type": "function",
+        "function": {
+          "name": "search_builders",
+          "description": "Search builder (developer) profiles by skill. Returns matching builders.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "skill": {
+                "type": "string",
+                "description": "One skill, like Rust or React"
+              },
+              "city": {
+                "type": "string",
+                "description": "Optional city"
+              }
+            },
+            "required": [
+              "skill"
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "response": {
+    "status": 200,
+    "contentType": "application/json",
+    "body": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "content": "Found 1 builder with Rust skills:\n- **Ana Ruiz** (Lisbon) — Skills: Rust, Go",
+            "extra_content": {
+              "google": {
+                "thought_signature": "EogBCoUBAWkUfRP7jtcOkpVjRP+sd4Ndpih9zTwmHVN3BbDQrDheJtUt5gyYVJPsRnJ956DFfTqfFAm1CXwDLj7eit/1sztc+zIH+lptQ2do8UWiJbCKiNTAzCigdOtzFWuz3JT8TbPCQqCClnV0WtwmDZE3PooW74G8RKKVfRTRo6cnh7X8ShENOw=="
+              }
+            },
+            "role": "assistant"
+          }
+        }
+      ],
+      "created": 1795021392,
+      "id": "Sdr9aueoOr7B0r4Po-3YCA",
+      "model": "gemini-3.5-flash-lite",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 24,
+        "prompt_tokens": 137,
+        "total_tokens": 161
+      }
+    }
+  },
+  "expected": {
+    "result": {
+      "text": "Found 1 builder with Rust skills:\n- **Ana Ruiz** (Lisbon) — Skills: Rust, Go",
+      "toolCalls": [],
+      "usage": {
+        "input": 137,
+        "output": 24
+      },
+      "stop": "end",
+      "finishReason": "stop",
+      "model": "gemini-3.5-flash-lite",
+      "extra": {
+        "extra_content": {
+          "google": {
+            "thought_signature": "EogBCoUBAWkUfRP7jtcOkpVjRP+sd4Ndpih9zTwmHVN3BbDQrDheJtUt5gyYVJPsRnJ956DFfTqfFAm1CXwDLj7eit/1sztc+zIH+lptQ2do8UWiJbCKiNTAzCigdOtzFWuz3JT8TbPCQqCClnV0WtwmDZE3PooW74G8RKKVfRTRo6cnh7X8ShENOw=="
+          }
+        }
+      }
+    }
+  }
+}

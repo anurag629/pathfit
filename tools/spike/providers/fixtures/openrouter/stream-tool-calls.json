@@ -1,0 +1,251 @@
+{
+  "provider": "openrouter",
+  "case": "stream-tool-calls",
+  "source": "recorded",
+  "recordedAt": "2026-11-18T17:05:36.607Z",
+  "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "mode": "stream",
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "In one step, search for builders who know Go and also fetch job j-42. Call both tools at once."
+      }
+    ],
+    "tools": [
+      {
+        "name": "search_builders",
+        "description": "Search builder (developer) profiles by skill. Returns matching builders.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "skill": {
+              "type": "string",
+              "description": "One skill, like Rust or React"
+            },
+            "city": {
+              "type": "string",
+              "description": "Optional city"
+            }
+          },
+          "required": [
+            "skill"
+          ]
+        }
+      },
+      {
+        "name": "get_job",
+        "description": "Fetch one job post by its id.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "job_id": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "job_id"
+          ]
+        }
+      }
+    ]
+  },
+  "wireRequest": {
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "messages": [
+      {
+        "role": "user",
+        "content": "In one step, search for builders who know Go and also fetch job j-42. Call both tools at once."
+      }
+    ],
+    "tools": [
+      {
+        "type": "function",
+        "function": {
+          "name": "search_builders",
+          "description": "Search builder (developer) profiles by skill. Returns matching builders.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "skill": {
+                "type": "string",
+                "description": "One skill, like Rust or React"
+              },
+              "city": {
+                "type": "string",
+                "description": "Optional city"
+              }
+            },
+            "required": [
+              "skill"
+            ]
+          }
+        }
+      },
+      {
+        "type": "function",
+        "function": {
+          "name": "get_job",
+          "description": "Fetch one job post by its id.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "job_id": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "job_id"
+            ]
+          }
+        }
+      }
+    ],
+    "stream": true,
+    "stream_options": {
+      "include_usage": true
+    }
+  },
+  "response": {
+    "status": 200,
+    "contentType": "text/event-stream",
+    "sse": [
+      "{\"id\":\"gen-1795021529-8uZkZfCvSNMKuELiFHif\",\"object\":\"chat.completion.chunk\",\"created\":1795021529,\"model\":\"nvidia/nemotron-3-ultra-550b-a55b:free\",\"provider\":\"Nvidia\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"\",\"role\":\"assistant\",\"reasoning\":\"The\",\"reasoning_details\":[{\"type\":\"reasoning.text\",\"text\":\"The\",\"format\":\"unknown\",\"index\":0}]},\"finish_reason\":null,\"native_finish_reason\":null}]}",
+      "{\"id\":\"gen-1795021529-8uZkZfCvSNMKuELiFHif\",\"object\":\"chat.completion.chunk\",\"created\":1795021529,\"model\":\"nvidia/nemotron-3-ultra-550b-a55b:free\",\"provider\":\"Nvidia\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"\",\"role\":\"assistant\",\"reasoning\":\" user wants me to do two\",\"reasoning_details\":[{\"type\":\"reasoning.text\",\"text\":\" user wants me to do two\",\"format\":\"unknown\",\"index\":0}]},\"finish_reason\":null,\"native_finish_reason\":null}]}",
+      "{\"id\":\"gen-1795021529-8uZkZfCvSNMKuELiFHif\",\"object\":\"chat.completion.chunk\",\"created\":1795021529,\"model\":\"nvidia/nemotron-3-ultra-550b-a55b:free\",\"provider\":\"Nvidia\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"\",\"role\":\"assistant\",\"reasoning\":\" things in\",\"reasoning_details\":[{\"type\":\"reasoning.text\",\"text\":\" things in\",\"format\":\"unknown\",\"index\":0}]},\"finish_reason\":null,\"native_finish_reason\":null}]}",
+      "{\"id\":\"gen-1795021529-8uZkZfCvSNMKuELiFHif\",\"object\":\"chat.completion.chunk\",\"created\":1795021529,\"model\":\"nvidia/nemotron-3-ultra-550b-a55b:free\",\"provider\":\"Nvidia\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"\",\"role\":\"assistant\",\"reasoning\":\" one step: search for builders\",\"reasoning_details\":[{\"type\":\"reasoning.text\",\"text\":\" one step: search for builders\",\"format\":\"unknown\",\"index\":0}]},\"finish_reason\":null,\"native_finish_reason\":null}]}",
+      "{\"id\":\"gen-1795021529-8uZkZfCvSNMKuELiFHif\",\"object\":\"chat.completion.chunk\",\"created\":1795021529,\"model\":\"nvidia/nemotron-3-ultra-550b-a55b:free\",\"provider\":\"Nvidia\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"\",\"role\":\"assistant\",\"reasoning\":\" who know Go,\",\"reasoning_details\":[{\"type\":\"reasoning.text\",\"text\":\" who know Go,\",\"format\":\"unknown\",\"index\":0}]},\"finish_reason\":null,\"native_finish_reason\":null}]}",
+      "{\"id\":\"gen-1795021529-8uZkZfCvSNMKuELiFHif\",\"object\":\"chat.completion.chunk\",\"created\":1795021529,\"model\":\"nvidia/nemotron-3-ultra-550b-a55b:free\",\"provider\":\"Nvidia\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"\",\"role\":\"assistant\",\"reasoning\":\" and fetch job j-4\",\"reasoning_details\":[{\"type\":\"reasoning.text\",\"text\":\" and fetch job j-4\",\"format\":\"unknown\",\"index\":0}]},\"finish_reason\":null,\"native_finish_reason\":null}]}",
+      "{\"id\":\"gen-1795021529-8uZkZfCvSNMKuELiFHif\",\"object\":\"chat.completion.chunk\",\"created\":1795021529,\"model\":\"nvidia/nemotron-3-ultra-550b-a55b:free\",\"provider\":\"Nvidia\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"\",\"role\":\"assistant\",\"reasoning\":\"2. I need to call\",\"reasoning_details\":[{\"type\":\"reasoning.text\",\"text\":\"2. I need to call\",\"format\":\"unknown\",\"index\":0}]},\"finish_reason\":null,\"native_finish_reason\":null}]}",
+      "{\"id\":\"gen-1795021529-8uZkZfCvSNMKuELiFHif\",\"object\":\"chat.completion.chunk\",\"created\":1795021529,\"model\":\"nvidia/nemotron-3-ultra-550b-a55b:free\",\"provider\":\"Nvidia\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"\",\"role\":\"assistant\",\"reasoning\":\" both tools simultaneously. I'll\",\"reasoning_details\":[{\"type\":\"reasoning.text\",\"text\":\" both tools simultaneously. I'll\",\"format\":\"unknown\",\"index\":0}]},\"finish_reason\":null,\"native_finish_reason\":null}]}",
+      "{\"id\":\"gen-1795021529-8uZkZfCvSNMKuELiFHif\",\"object\":\"chat.completion.chunk\",\"created\":1795021529,\"model\":\"nvidia/nemotron-3-ultra-550b-a55b:free\",\"provider\":\"Nvidia\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"\",\"role\":\"assistant\",\"reasoning\":\" use the search_builders tool\",\"reasoning_details\":[{\"type\":\"reasoning.text\",\"text\":\" use the search_builders tool\",\"format\":\"unknown\",\"index\":0}]},\"finish_reason\":null,\"native_finish_reason\":null}]}",
+      "{\"id\":\"gen-1795021529-8uZkZfCvSNMKuELiFHif\",\"object\":\"chat.completion.chunk\",\"created\":1795021529,\"model\":\"nvidia/nemotron-3-ultra-550b-a55b:free\",\"provider\":\"Nvidia\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"\",\"role\":\"assistant\",\"reasoning\":\" with skill \\\"Go\\\" and\",\"reasoning_details\":[{\"type\":\"reasoning.text\",\"text\":\" with skill \\\"Go\\\" and\",\"format\":\"unknown\",\"index\":0}]},\"finish_reason\":null,\"native_finish_reason\":null}]}",
+      "{\"id\":\"gen-1795021529-8uZkZfCvSNMKuELiFHif\",\"object\":\"chat.completion.chunk\",\"created\":1795021529,\"model\":\"nvidia/nemotron-3-ultra-550b-a55b:free\",\"provider\":\"Nvidia\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"\",\"role\":\"assistant\",\"reasoning\":\" the\",\"reasoning_details\":[{\"type\":\"reasoning.text\",\"text\":\" the\",\"format\":\"unknown\",\"index\":0}]},\"finish_reason\":null,\"native_finish_reason\":null}]}",
+      "{\"id\":\"gen-1795021529-8uZkZfCvSNMKuELiFHif\",\"object\":\"chat.completion.chunk\",\"created\":1795021529,\"model\":\"nvidia/nemotron-3-ultra-550b-a55b:free\",\"provider\":\"Nvidia\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"\",\"role\":\"assistant\",\"reasoning\":\" get_job tool with job_id\",\"reasoning_details\":[{\"type\":\"reasoning.text\",\"text\":\" get_job tool with job_id\",\"format\":\"unknown\",\"index\":0}]},\"finish_reason\":null,\"native_finish_reason\":null}]}",
+      "{\"id\":\"gen-1795021529-8uZkZfCvSNMKuELiFHif\",\"object\":\"chat.completion.chunk\",\"created\":1795021529,\"model\":\"nvidia/nemotron-3-ultra-550b-a55b:free\",\"provider\":\"Nvidia\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"\",\"role\":\"assistant\",\"reasoning\":\" \\\"j-42\\\".\",\"reasoning_details\":[{\"type\":\"reasoning.text\",\"text\":\" \\\"j-42\\\".\",\"format\":\"unknown\",\"index\":0}]},\"finish_reason\":null,\"native_finish_reason\":null}]}",
+      "{\"id\":\"gen-1795021529-8uZkZfCvSNMKuELiFHif\",\"object\":\"chat.completion.chunk\",\"created\":1795021529,\"model\":\"nvidia/nemotron-3-ultra-550b-a55b:free\",\"provider\":\"Nvidia\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"\",\"role\":\"assistant\",\"reasoning\":\" Let me execute both.\",\"reasoning_details\":[{\"type\":\"reasoning.text\",\"text\":\" Let me execute both.\",\"format\":\"unknown\",\"index\":0}]},\"finish_reason\":null,\"native_finish_reason\":null}]}",
+      "{\"id\":\"gen-1795021529-8uZkZfCvSNMKuELiFHif\",\"object\":\"chat.completion.chunk\",\"created\":1795021529,\"model\":\"nvidia/nemotron-3-ultra-550b-a55b:free\",\"provider\":\"Nvidia\",\"choices\":[{\"index\":0,\"delta\":{\"content\":null,\"role\":\"assistant\",\"tool_calls\":[{\"index\":0,\"id\":\"call-ebb763c6-c250-46b0-b03b-bef301acc493\",\"type\":\"function\",\"function\":{\"name\":\"search_builders\",\"arguments\":\"\"}}]},\"finish_reason\":null,\"native_finish_reason\":null}]}",
+      "{\"id\":\"gen-1795021529-8uZkZfCvSNMKuELiFHif\",\"object\":\"chat.completion.chunk\",\"created\":1795021529,\"model\":\"nvidia/nemotron-3-ultra-550b-a55b:free\",\"provider\":\"Nvidia\",\"choices\":[{\"index\":0,\"delta\":{\"content\":null,\"role\":\"assistant\",\"tool_calls\":[{\"index\":0,\"function\":{\"arguments\":\"{\\\"skill\\\":\\\"Go\\\"}\"}}]},\"finish_reason\":null,\"native_finish_reason\":null}]}",
+      "{\"id\":\"gen-1795021529-8uZkZfCvSNMKuELiFHif\",\"object\":\"chat.completion.chunk\",\"created\":1795021529,\"model\":\"nvidia/nemotron-3-ultra-550b-a55b:free\",\"provider\":\"Nvidia\",\"choices\":[{\"index\":0,\"delta\":{\"content\":null,\"role\":\"assistant\",\"tool_calls\":[{\"index\":1,\"id\":\"call-6a6becb1-5a2d-47dd-a94c-2fa1c2b1114e\",\"type\":\"function\",\"function\":{\"name\":\"get_job\",\"arguments\":\"\"}}]},\"finish_reason\":null,\"native_finish_reason\":null}]}",
+      "{\"id\":\"gen-1795021529-8uZkZfCvSNMKuELiFHif\",\"object\":\"chat.completion.chunk\",\"created\":1795021529,\"model\":\"nvidia/nemotron-3-ultra-550b-a55b:free\",\"provider\":\"Nvidia\",\"choices\":[{\"index\":0,\"delta\":{\"content\":null,\"role\":\"assistant\",\"tool_calls\":[{\"index\":1,\"function\":{\"arguments\":\"{\\\"job_id\\\":\\\"j-42\\\"}\"}}]},\"finish_reason\":null,\"native_finish_reason\":null}]}",
+      "{\"id\":\"gen-1795021529-8uZkZfCvSNMKuELiFHif\",\"object\":\"chat.completion.chunk\",\"created\":1795021529,\"model\":\"nvidia/nemotron-3-ultra-550b-a55b:free\",\"provider\":\"Nvidia\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"\",\"role\":\"assistant\",\"reasoning\":null},\"finish_reason\":\"tool_calls\",\"native_finish_reason\":\"tool_calls\"}]}",
+      "{\"id\":\"gen-1795021529-8uZkZfCvSNMKuELiFHif\",\"object\":\"chat.completion.chunk\",\"created\":1795021529,\"model\":\"nvidia/nemotron-3-ultra-550b-a55b:free\",\"provider\":\"Nvidia\",\"service_tier\":null,\"choices\":[{\"index\":0,\"delta\":{\"content\":\"\",\"role\":\"assistant\"},\"finish_reason\":\"tool_calls\",\"native_finish_reason\":\"tool_calls\"}],\"usage\":{\"prompt_tokens\":404,\"completion_tokens\":120,\"total_tokens\":524,\"cost\":0,\"is_byok\":false,\"prompt_tokens_details\":{\"cached_tokens\":0,\"cache_write_tokens\":0,\"audio_tokens\":0,\"video_tokens\":0},\"cost_details\":{\"upstream_inference_cost\":0,\"upstream_inference_prompt_cost\":0,\"upstream_inference_completions_cost\":0},\"completion_tokens_details\":{\"reasoning_tokens\":67,\"image_tokens\":0,\"audio_tokens\":0}}}",
+      "[DONE]"
+    ]
+  },
+  "expected": {
+    "result": {
+      "text": "",
+      "toolCalls": [
+        {
+          "id": "call-ebb763c6-c250-46b0-b03b-bef301acc493",
+          "name": "search_builders",
+          "argumentsJson": "{\"skill\":\"Go\"}"
+        },
+        {
+          "id": "call-6a6becb1-5a2d-47dd-a94c-2fa1c2b1114e",
+          "name": "get_job",
+          "argumentsJson": "{\"job_id\":\"j-42\"}"
+        }
+      ],
+      "usage": {
+        "input": 404,
+        "output": 120,
+        "reasoning": 67,
+        "cached": 0
+      },
+      "stop": "tool_use",
+      "finishReason": "tool_calls",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "extra": {
+        "reasoning": "The user wants me to do two things in one step: search for builders who know Go, and fetch job j-42. I need to call both tools simultaneously. I'll use the search_builders tool with skill \"Go\" and the get_job tool with job_id \"j-42\". Let me execute both.",
+        "reasoning_details": [
+          {
+            "type": "reasoning.text",
+            "text": "The",
+            "format": "unknown",
+            "index": 0
+          },
+          {
+            "type": "reasoning.text",
+            "text": " user wants me to do two",
+            "format": "unknown",
+            "index": 0
+          },
+          {
+            "type": "reasoning.text",
+            "text": " things in",
+            "format": "unknown",
+            "index": 0
+          },
+          {
+            "type": "reasoning.text",
+            "text": " one step: search for builders",
+            "format": "unknown",
+            "index": 0
+          },
+          {
+            "type": "reasoning.text",
+            "text": " who know Go,",
+            "format": "unknown",
+            "index": 0
+          },
+          {
+            "type": "reasoning.text",
+            "text": " and fetch job j-4",
+            "format": "unknown",
+            "index": 0
+          },
+          {
+            "type": "reasoning.text",
+            "text": "2. I need to call",
+            "format": "unknown",
+            "index": 0
+          },
+          {
+            "type": "reasoning.text",
+            "text": " both tools simultaneously. I'll",
+            "format": "unknown",
+            "index": 0
+          },
+          {
+            "type": "reasoning.text",
+            "text": " use the search_builders tool",
+            "format": "unknown",
+            "index": 0
+          },
+          {
+            "type": "reasoning.text",
+            "text": " with skill \"Go\" and",
+            "format": "unknown",
+            "index": 0
+          },
+          {
+            "type": "reasoning.text",
+            "text": " the",
+            "format": "unknown",
+            "index": 0
+          },
+          {
+            "type": "reasoning.text",
+            "text": " get_job tool with job_id",
+            "format": "unknown",
+            "index": 0
+          },
+          {
+            "type": "reasoning.text",
+            "text": " \"j-42\".",
+            "format": "unknown",
+            "index": 0
+          },
+          {
+            "type": "reasoning.text",
+            "text": " Let me execute both.",
+            "format": "unknown",
+            "index": 0
+          }
+        ]
+      }
+    }
+  }
+}

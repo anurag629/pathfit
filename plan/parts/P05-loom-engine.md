@@ -51,3 +51,4 @@ Not planned yet. Run a plan-mode session for this part before starting it. Start
 ## Notes
 
 - Hard due Nov 26 (risk R04). The ranker and the key-free UI don't depend on Loom, so a slip here cuts Loom features, not matching.
+- From P02: lift `tools/spike/providers/` (transport, normalizer, fixtures) into `packages/loom-openai`, and use the 34 recorded fixtures for the fake provider. Rules found there: keep and return opaque provider data (Gemini's thought signatures are mandatory), decide `tool_use` from the calls, send `reasoning_effort` only where the model takes that value (`gpt-6-luna` needs `none` with tools), validate tool schemas locally, retry 429 and 5xx. See the verdict in [plan/spikes/providers.md](../spikes/providers.md).

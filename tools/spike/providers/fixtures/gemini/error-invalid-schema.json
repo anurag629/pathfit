@@ -1,0 +1,78 @@
+{
+  "provider": "gemini",
+  "case": "error-invalid-schema",
+  "source": "recorded",
+  "recordedAt": "2026-11-18T17:07:03.191Z",
+  "model": "gemini-3.5-flash-lite",
+  "mode": "chat",
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "Reply with ok."
+      }
+    ],
+    "tools": [
+      {
+        "name": "broken",
+        "description": "x",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "x": {
+              "type": "not-a-type"
+            }
+          }
+        }
+      }
+    ],
+    "rawSchemas": true
+  },
+  "wireRequest": {
+    "model": "gemini-3.5-flash-lite",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Reply with ok."
+      }
+    ],
+    "tools": [
+      {
+        "type": "function",
+        "function": {
+          "name": "broken",
+          "description": "x",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "x": {
+                "type": "not-a-type"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "response": {
+    "status": 400,
+    "contentType": "application/json; charset=UTF-8",
+    "body": [
+      {
+        "error": {
+          "code": 400,
+          "message": "unrecognized type 'not-a-type' at properties.x",
+          "status": "INVALID_ARGUMENT"
+        }
+      }
+    ]
+  },
+  "expected": {
+    "error": {
+      "status": 400,
+      "code": "INVALID_ARGUMENT",
+      "kind": "bad_request",
+      "retryable": false
+    }
+  }
+}

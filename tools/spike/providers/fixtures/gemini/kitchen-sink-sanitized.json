@@ -1,0 +1,293 @@
+{
+  "provider": "gemini",
+  "case": "kitchen-sink-sanitized",
+  "source": "recorded",
+  "recordedAt": "2026-11-18T17:05:18.585Z",
+  "model": "gemini-3.5-flash-lite",
+  "mode": "chat",
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "Find senior builders who know Rust and Go, based in Lisbon, Portugal (PT). Use the tool."
+      }
+    ],
+    "tools": [
+      {
+        "name": "search_builders",
+        "description": "Search builders with filters.",
+        "parameters": {
+          "type": "object",
+          "$defs": {
+            "Location": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string"
+                },
+                "country": {
+                  "type": "string",
+                  "pattern": "^[A-Z]{2}$"
+                }
+              },
+              "required": [
+                "city"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "properties": {
+            "skills": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "minItems": 1
+            },
+            "seniority": {
+              "type": "string",
+              "enum": [
+                "junior",
+                "mid",
+                "senior",
+                "staff"
+              ]
+            },
+            "min_years": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 40,
+              "default": 2
+            },
+            "location": {
+              "$ref": "#/$defs/Location"
+            },
+            "remote": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "kind": {
+              "const": "builder"
+            },
+            "available_from": {
+              "type": "string",
+              "format": "date"
+            },
+            "salary": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "string"
+                }
+              ]
+            },
+            "filters": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "field": {
+                    "type": "string"
+                  },
+                  "value": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "field",
+                  "value"
+                ]
+              }
+            }
+          },
+          "required": [
+            "skills"
+          ],
+          "additionalProperties": false
+        }
+      }
+    ],
+    "toolChoice": "required"
+  },
+  "wireRequest": {
+    "model": "gemini-3.5-flash-lite",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Find senior builders who know Rust and Go, based in Lisbon, Portugal (PT). Use the tool."
+      }
+    ],
+    "tools": [
+      {
+        "type": "function",
+        "function": {
+          "name": "search_builders",
+          "description": "Search builders with filters.",
+          "parameters": {
+            "type": "object",
+            "$defs": {
+              "Location": {
+                "type": "object",
+                "properties": {
+                  "city": {
+                    "type": "string"
+                  },
+                  "country": {
+                    "type": "string",
+                    "pattern": "^[A-Z]{2}$"
+                  }
+                },
+                "required": [
+                  "city"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "properties": {
+              "skills": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "minItems": 1
+              },
+              "seniority": {
+                "type": "string",
+                "enum": [
+                  "junior",
+                  "mid",
+                  "senior",
+                  "staff"
+                ]
+              },
+              "min_years": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 40,
+                "default": 2
+              },
+              "location": {
+                "$ref": "#/$defs/Location"
+              },
+              "remote": {
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              },
+              "kind": {
+                "const": "builder"
+              },
+              "available_from": {
+                "type": "string",
+                "format": "date"
+              },
+              "salary": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "string"
+                  }
+                ]
+              },
+              "filters": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "field": {
+                      "type": "string"
+                    },
+                    "value": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "field",
+                    "value"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "skills"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    ],
+    "tool_choice": "required"
+  },
+  "response": {
+    "status": 200,
+    "contentType": "application/json",
+    "body": {
+      "choices": [
+        {
+          "finish_reason": "tool_calls",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "tool_calls": [
+              {
+                "extra_content": {
+                  "google": {
+                    "thought_signature": "EogBCoUBAWkUfRPMUQWATGtEKh/NoEiEOWu7RCsn7x9I0JgJ/VCIzN6QUcLEBnkPshjOmWNRscwLDcuheDjBQXb69drNOwM8FILhLaFGxpCswSEBtV096HNsQ9iiHzjSrql+PaYDB7tL2bUFyv98A4uoSWOOzjXmxc5KwBh/88YTZrgsAdAa61D3qg=="
+                  }
+                },
+                "function": {
+                  "arguments": "{\"seniority\":\"senior\",\"location\":{\"city\":\"Lisbon\",\"country\":\"PT\"},\"skills\":[\"Rust\",\"Go\"]}",
+                  "name": "search_builders"
+                },
+                "id": "call_11710660371402932335",
+                "type": "function"
+              }
+            ]
+          }
+        }
+      ],
+      "created": 1795021518,
+      "id": "x9r9au-xILXn694PwLfRwA0",
+      "model": "gemini-3.5-flash-lite",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 42,
+        "prompt_tokens": 271,
+        "total_tokens": 313
+      }
+    }
+  },
+  "expected": {
+    "result": {
+      "text": "",
+      "toolCalls": [
+        {
+          "id": "call_11710660371402932335",
+          "name": "search_builders",
+          "argumentsJson": "{\"seniority\":\"senior\",\"location\":{\"city\":\"Lisbon\",\"country\":\"PT\"},\"skills\":[\"Rust\",\"Go\"]}",
+          "extra": {
+            "extra_content": {
+              "google": {
+                "thought_signature": "EogBCoUBAWkUfRPMUQWATGtEKh/NoEiEOWu7RCsn7x9I0JgJ/VCIzN6QUcLEBnkPshjOmWNRscwLDcuheDjBQXb69drNOwM8FILhLaFGxpCswSEBtV096HNsQ9iiHzjSrql+PaYDB7tL2bUFyv98A4uoSWOOzjXmxc5KwBh/88YTZrgsAdAa61D3qg=="
+              }
+            }
+          }
+        }
+      ],
+      "usage": {
+        "input": 271,
+        "output": 42
+      },
+      "stop": "tool_use",
+      "finishReason": "tool_calls",
+      "model": "gemini-3.5-flash-lite"
+    }
+  }
+}

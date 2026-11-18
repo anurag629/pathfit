@@ -1,0 +1,136 @@
+{
+  "provider": "openrouter",
+  "case": "stream-text",
+  "source": "recorded",
+  "recordedAt": "2026-11-18T17:05:29.614Z",
+  "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "mode": "stream",
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "Reply with exactly the word: ready"
+      }
+    ]
+  },
+  "wireRequest": {
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Reply with exactly the word: ready"
+      }
+    ],
+    "stream": true,
+    "stream_options": {
+      "include_usage": true
+    }
+  },
+  "response": {
+    "status": 200,
+    "contentType": "text/event-stream",
+    "sse": [
+      "{\"id\":\"gen-1795021528-VpLLcjxQrVGJaFUMY2HV\",\"object\":\"chat.completion.chunk\",\"created\":1795021528,\"model\":\"nvidia/nemotron-3-ultra-550b-a55b:free\",\"provider\":\"Nvidia\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"\",\"role\":\"assistant\",\"reasoning\":\"The\",\"reasoning_details\":[{\"type\":\"reasoning.text\",\"text\":\"The\",\"format\":\"unknown\",\"index\":0}]},\"finish_reason\":null,\"native_finish_reason\":null}]}",
+      "{\"id\":\"gen-1795021528-VpLLcjxQrVGJaFUMY2HV\",\"object\":\"chat.completion.chunk\",\"created\":1795021528,\"model\":\"nvidia/nemotron-3-ultra-550b-a55b:free\",\"provider\":\"Nvidia\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"\",\"role\":\"assistant\",\"reasoning\":\" user wants me\",\"reasoning_details\":[{\"type\":\"reasoning.text\",\"text\":\" user wants me\",\"format\":\"unknown\",\"index\":0}]},\"finish_reason\":null,\"native_finish_reason\":null}]}",
+      "{\"id\":\"gen-1795021528-VpLLcjxQrVGJaFUMY2HV\",\"object\":\"chat.completion.chunk\",\"created\":1795021528,\"model\":\"nvidia/nemotron-3-ultra-550b-a55b:free\",\"provider\":\"Nvidia\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"\",\"role\":\"assistant\",\"reasoning\":\" to reply with exactly the word\",\"reasoning_details\":[{\"type\":\"reasoning.text\",\"text\":\" to reply with exactly the word\",\"format\":\"unknown\",\"index\":0}]},\"finish_reason\":null,\"native_finish_reason\":null}]}",
+      "{\"id\":\"gen-1795021528-VpLLcjxQrVGJaFUMY2HV\",\"object\":\"chat.completion.chunk\",\"created\":1795021528,\"model\":\"nvidia/nemotron-3-ultra-550b-a55b:free\",\"provider\":\"Nvidia\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"\",\"role\":\"assistant\",\"reasoning\":\" \\\"ready\\\". This is a\",\"reasoning_details\":[{\"type\":\"reasoning.text\",\"text\":\" \\\"ready\\\". This is a\",\"format\":\"unknown\",\"index\":0}]},\"finish_reason\":null,\"native_finish_reason\":null}]}",
+      "{\"id\":\"gen-1795021528-VpLLcjxQrVGJaFUMY2HV\",\"object\":\"chat.completion.chunk\",\"created\":1795021528,\"model\":\"nvidia/nemotron-3-ultra-550b-a55b:free\",\"provider\":\"Nvidia\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"\",\"role\":\"assistant\",\"reasoning\":\" simple request that doesn\",\"reasoning_details\":[{\"type\":\"reasoning.text\",\"text\":\" simple request that doesn\",\"format\":\"unknown\",\"index\":0}]},\"finish_reason\":null,\"native_finish_reason\":null}]}",
+      "{\"id\":\"gen-1795021528-VpLLcjxQrVGJaFUMY2HV\",\"object\":\"chat.completion.chunk\",\"created\":1795021528,\"model\":\"nvidia/nemotron-3-ultra-550b-a55b:free\",\"provider\":\"Nvidia\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"\",\"role\":\"assistant\",\"reasoning\":\"'t violate\",\"reasoning_details\":[{\"type\":\"reasoning.text\",\"text\":\"'t violate\",\"format\":\"unknown\",\"index\":0}]},\"finish_reason\":null,\"native_finish_reason\":null}]}",
+      "{\"id\":\"gen-1795021528-VpLLcjxQrVGJaFUMY2HV\",\"object\":\"chat.completion.chunk\",\"created\":1795021528,\"model\":\"nvidia/nemotron-3-ultra-550b-a55b:free\",\"provider\":\"Nvidia\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"\",\"role\":\"assistant\",\"reasoning\":\" any policies\",\"reasoning_details\":[{\"type\":\"reasoning.text\",\"text\":\" any policies\",\"format\":\"unknown\",\"index\":0}]},\"finish_reason\":null,\"native_finish_reason\":null}]}",
+      "{\"id\":\"gen-1795021528-VpLLcjxQrVGJaFUMY2HV\",\"object\":\"chat.completion.chunk\",\"created\":1795021528,\"model\":\"nvidia/nemotron-3-ultra-550b-a55b:free\",\"provider\":\"Nvidia\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"\",\"role\":\"assistant\",\"reasoning\":\". I should just output \\\"\",\"reasoning_details\":[{\"type\":\"reasoning.text\",\"text\":\". I should just output \\\"\",\"format\":\"unknown\",\"index\":0}]},\"finish_reason\":null,\"native_finish_reason\":null}]}",
+      "{\"id\":\"gen-1795021528-VpLLcjxQrVGJaFUMY2HV\",\"object\":\"chat.completion.chunk\",\"created\":1795021528,\"model\":\"nvidia/nemotron-3-ultra-550b-a55b:free\",\"provider\":\"Nvidia\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"\",\"role\":\"assistant\",\"reasoning\":\"ready\\\"\",\"reasoning_details\":[{\"type\":\"reasoning.text\",\"text\":\"ready\\\"\",\"format\":\"unknown\",\"index\":0}]},\"finish_reason\":null,\"native_finish_reason\":null}]}",
+      "{\"id\":\"gen-1795021528-VpLLcjxQrVGJaFUMY2HV\",\"object\":\"chat.completion.chunk\",\"created\":1795021528,\"model\":\"nvidia/nemotron-3-ultra-550b-a55b:free\",\"provider\":\"Nvidia\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"\",\"role\":\"assistant\",\"reasoning\":\" and\",\"reasoning_details\":[{\"type\":\"reasoning.text\",\"text\":\" and\",\"format\":\"unknown\",\"index\":0}]},\"finish_reason\":null,\"native_finish_reason\":null}]}",
+      "{\"id\":\"gen-1795021528-VpLLcjxQrVGJaFUMY2HV\",\"object\":\"chat.completion.chunk\",\"created\":1795021528,\"model\":\"nvidia/nemotron-3-ultra-550b-a55b:free\",\"provider\":\"Nvidia\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"\",\"role\":\"assistant\",\"reasoning\":\" nothing else.\",\"reasoning_details\":[{\"type\":\"reasoning.text\",\"text\":\" nothing else.\",\"format\":\"unknown\",\"index\":0}]},\"finish_reason\":null,\"native_finish_reason\":null}]}",
+      "{\"id\":\"gen-1795021528-VpLLcjxQrVGJaFUMY2HV\",\"object\":\"chat.completion.chunk\",\"created\":1795021528,\"model\":\"nvidia/nemotron-3-ultra-550b-a55b:free\",\"provider\":\"Nvidia\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"ready\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}",
+      "{\"id\":\"gen-1795021528-VpLLcjxQrVGJaFUMY2HV\",\"object\":\"chat.completion.chunk\",\"created\":1795021528,\"model\":\"nvidia/nemotron-3-ultra-550b-a55b:free\",\"provider\":\"Nvidia\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"\",\"role\":\"assistant\",\"reasoning\":null},\"finish_reason\":\"stop\",\"native_finish_reason\":\"stop\"}]}",
+      "{\"id\":\"gen-1795021528-VpLLcjxQrVGJaFUMY2HV\",\"object\":\"chat.completion.chunk\",\"created\":1795021528,\"model\":\"nvidia/nemotron-3-ultra-550b-a55b:free\",\"provider\":\"Nvidia\",\"service_tier\":null,\"choices\":[{\"index\":0,\"delta\":{\"content\":\"\",\"role\":\"assistant\"},\"finish_reason\":\"stop\",\"native_finish_reason\":\"stop\"}],\"usage\":{\"prompt_tokens\":23,\"completion_tokens\":39,\"total_tokens\":62,\"cost\":0,\"is_byok\":false,\"prompt_tokens_details\":{\"cached_tokens\":0,\"cache_write_tokens\":0,\"audio_tokens\":0,\"video_tokens\":0},\"cost_details\":{\"upstream_inference_cost\":0,\"upstream_inference_prompt_cost\":0,\"upstream_inference_completions_cost\":0},\"completion_tokens_details\":{\"reasoning_tokens\":36,\"image_tokens\":0,\"audio_tokens\":0}}}",
+      "[DONE]"
+    ]
+  },
+  "expected": {
+    "result": {
+      "text": "ready",
+      "toolCalls": [],
+      "usage": {
+        "input": 23,
+        "output": 39,
+        "reasoning": 36,
+        "cached": 0
+      },
+      "stop": "end",
+      "finishReason": "stop",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "extra": {
+        "reasoning": "The user wants me to reply with exactly the word \"ready\". This is a simple request that doesn't violate any policies. I should just output \"ready\" and nothing else.",
+        "reasoning_details": [
+          {
+            "type": "reasoning.text",
+            "text": "The",
+            "format": "unknown",
+            "index": 0
+          },
+          {
+            "type": "reasoning.text",
+            "text": " user wants me",
+            "format": "unknown",
+            "index": 0
+          },
+          {
+            "type": "reasoning.text",
+            "text": " to reply with exactly the word",
+            "format": "unknown",
+            "index": 0
+          },
+          {
+            "type": "reasoning.text",
+            "text": " \"ready\". This is a",
+            "format": "unknown",
+            "index": 0
+          },
+          {
+            "type": "reasoning.text",
+            "text": " simple request that doesn",
+            "format": "unknown",
+            "index": 0
+          },
+          {
+            "type": "reasoning.text",
+            "text": "'t violate",
+            "format": "unknown",
+            "index": 0
+          },
+          {
+            "type": "reasoning.text",
+            "text": " any policies",
+            "format": "unknown",
+            "index": 0
+          },
+          {
+            "type": "reasoning.text",
+            "text": ". I should just output \"",
+            "format": "unknown",
+            "index": 0
+          },
+          {
+            "type": "reasoning.text",
+            "text": "ready\"",
+            "format": "unknown",
+            "index": 0
+          },
+          {
+            "type": "reasoning.text",
+            "text": " and",
+            "format": "unknown",
+            "index": 0
+          },
+          {
+            "type": "reasoning.text",
+            "text": " nothing else.",
+            "format": "unknown",
+            "index": 0
+          }
+        ]
+      }
+    }
+  }
+}

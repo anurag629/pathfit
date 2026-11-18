@@ -1,0 +1,111 @@
+{
+  "provider": "openrouter",
+  "case": "reasoning-low",
+  "source": "recorded",
+  "recordedAt": "2026-11-18T17:05:45.256Z",
+  "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "mode": "chat",
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "Reply with ok."
+      }
+    ],
+    "reasoningEffort": "low"
+  },
+  "wireRequest": {
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Reply with ok."
+      }
+    ],
+    "reasoning_effort": "low"
+  },
+  "response": {
+    "status": 200,
+    "contentType": "application/json",
+    "body": {
+      "id": "gen-1795021543-lBFo3WJlCTb9tUeKDms4",
+      "object": "chat.completion",
+      "created": 1795021543,
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "provider": "Nvidia",
+      "system_fingerprint": null,
+      "service_tier": null,
+      "choices": [
+        {
+          "index": 0,
+          "logprobs": null,
+          "finish_reason": "stop",
+          "native_finish_reason": "stop",
+          "message": {
+            "role": "assistant",
+            "content": "ok",
+            "refusal": null,
+            "reasoning": "We need to reply with \"ok\". The user wants that exact response. It's trivial.",
+            "reasoning_details": [
+              {
+                "type": "reasoning.text",
+                "text": "We need to reply with \"ok\". The user wants that exact response. It's trivial.",
+                "format": "unknown",
+                "index": 0
+              }
+            ]
+          }
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 20,
+        "completion_tokens": 22,
+        "total_tokens": 42,
+        "cost": 0,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0,
+          "upstream_inference_prompt_cost": 0,
+          "upstream_inference_completions_cost": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 19,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    }
+  },
+  "expected": {
+    "result": {
+      "text": "ok",
+      "toolCalls": [],
+      "usage": {
+        "input": 20,
+        "output": 22,
+        "reasoning": 19,
+        "cached": 0
+      },
+      "stop": "end",
+      "finishReason": "stop",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "extra": {
+        "reasoning": "We need to reply with \"ok\". The user wants that exact response. It's trivial.",
+        "reasoning_details": [
+          {
+            "type": "reasoning.text",
+            "text": "We need to reply with \"ok\". The user wants that exact response. It's trivial.",
+            "format": "unknown",
+            "index": 0
+          }
+        ]
+      }
+    }
+  }
+}

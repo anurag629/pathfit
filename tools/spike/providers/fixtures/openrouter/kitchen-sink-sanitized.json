@@ -1,0 +1,329 @@
+{
+  "provider": "openrouter",
+  "case": "kitchen-sink-sanitized",
+  "source": "recorded",
+  "recordedAt": "2026-11-18T17:06:11.675Z",
+  "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "mode": "chat",
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "Find senior builders who know Rust and Go, based in Lisbon, Portugal (PT). Use the tool."
+      }
+    ],
+    "tools": [
+      {
+        "name": "search_builders",
+        "description": "Search builders with filters.",
+        "parameters": {
+          "type": "object",
+          "$defs": {
+            "Location": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string"
+                },
+                "country": {
+                  "type": "string",
+                  "pattern": "^[A-Z]{2}$"
+                }
+              },
+              "required": [
+                "city"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "properties": {
+            "skills": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "minItems": 1
+            },
+            "seniority": {
+              "type": "string",
+              "enum": [
+                "junior",
+                "mid",
+                "senior",
+                "staff"
+              ]
+            },
+            "min_years": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 40,
+              "default": 2
+            },
+            "location": {
+              "$ref": "#/$defs/Location"
+            },
+            "remote": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "kind": {
+              "const": "builder"
+            },
+            "available_from": {
+              "type": "string",
+              "format": "date"
+            },
+            "salary": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "string"
+                }
+              ]
+            },
+            "filters": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "field": {
+                    "type": "string"
+                  },
+                  "value": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "field",
+                  "value"
+                ]
+              }
+            }
+          },
+          "required": [
+            "skills"
+          ],
+          "additionalProperties": false
+        }
+      }
+    ],
+    "toolChoice": "required"
+  },
+  "wireRequest": {
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Find senior builders who know Rust and Go, based in Lisbon, Portugal (PT). Use the tool."
+      }
+    ],
+    "tools": [
+      {
+        "type": "function",
+        "function": {
+          "name": "search_builders",
+          "description": "Search builders with filters.",
+          "parameters": {
+            "type": "object",
+            "$defs": {
+              "Location": {
+                "type": "object",
+                "properties": {
+                  "city": {
+                    "type": "string"
+                  },
+                  "country": {
+                    "type": "string",
+                    "pattern": "^[A-Z]{2}$"
+                  }
+                },
+                "required": [
+                  "city"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "properties": {
+              "skills": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "minItems": 1
+              },
+              "seniority": {
+                "type": "string",
+                "enum": [
+                  "junior",
+                  "mid",
+                  "senior",
+                  "staff"
+                ]
+              },
+              "min_years": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 40,
+                "default": 2
+              },
+              "location": {
+                "$ref": "#/$defs/Location"
+              },
+              "remote": {
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              },
+              "kind": {
+                "const": "builder"
+              },
+              "available_from": {
+                "type": "string",
+                "format": "date"
+              },
+              "salary": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "string"
+                  }
+                ]
+              },
+              "filters": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "field": {
+                      "type": "string"
+                    },
+                    "value": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "field",
+                    "value"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "skills"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    ],
+    "tool_choice": "required"
+  },
+  "response": {
+    "status": 200,
+    "contentType": "application/json",
+    "body": {
+      "id": "gen-1795021565-BJgNzxr8h3VVRslvbYOU",
+      "object": "chat.completion",
+      "created": 1795021565,
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "provider": "Nvidia",
+      "system_fingerprint": null,
+      "service_tier": null,
+      "choices": [
+        {
+          "index": 0,
+          "logprobs": null,
+          "finish_reason": "tool_calls",
+          "native_finish_reason": "tool_calls",
+          "message": {
+            "role": "assistant",
+            "content": null,
+            "refusal": null,
+            "reasoning": "The user wants to find senior builders who know Rust and Go, based in Lisbon, Portugal (PT). I need to use the search_builders tool with the appropriate filters.\n\nParameters needed:\n- skills: should include \"Rust\" and \"Go\"\n- seniority: \"senior\"\n- location: city \"Lisbon\", country \"PT\"\n- kind: \"builder\" (required)\n- remote: maybe not specified, but could be optional. The tool expects remote as boolean or null. I'll leave it out or set to null.\n- min_years: default is 2, but for senior maybe higher. I'll keep default or maybe set higher? The tool has min_years with default 2. I can leave it.\n- available_from: optional\n- salary: optional\n- filters: optional array of field/value pairs.\n\nI'll call the tool with skills: [\"Rust\", \"Go\"], seniority: \"senior\", location: {city: \"Lisbon\", country: \"PT\"}, kind: \"builder\".",
+            "tool_calls": [
+              {
+                "type": "function",
+                "index": 0,
+                "id": "call-1997ce31-9835-430c-8562-a0713d2aa1b9",
+                "function": {
+                  "name": "search_builders",
+                  "arguments": "{\"skills\": [\"Rust\", \"Go\"], \"seniority\": \"senior\", \"location\": {\"city\": \"Lisbon\", \"country\": \"PT\"}, \"kind\": \"builder\"}"
+                }
+              }
+            ],
+            "reasoning_details": [
+              {
+                "type": "reasoning.text",
+                "text": "The user wants to find senior builders who know Rust and Go, based in Lisbon, Portugal (PT). I need to use the search_builders tool with the appropriate filters.\n\nParameters needed:\n- skills: should include \"Rust\" and \"Go\"\n- seniority: \"senior\"\n- location: city \"Lisbon\", country \"PT\"\n- kind: \"builder\" (required)\n- remote: maybe not specified, but could be optional. The tool expects remote as boolean or null. I'll leave it out or set to null.\n- min_years: default is 2, but for senior maybe higher. I'll keep default or maybe set higher? The tool has min_years with default 2. I can leave it.\n- available_from: optional\n- salary: optional\n- filters: optional array of field/value pairs.\n\nI'll call the tool with skills: [\"Rust\", \"Go\"], seniority: \"senior\", location: {city: \"Lisbon\", country: \"PT\"}, kind: \"builder\".",
+                "format": "unknown",
+                "index": 0
+              }
+            ]
+          }
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 659,
+        "completion_tokens": 274,
+        "total_tokens": 933,
+        "cost": 0,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0,
+          "upstream_inference_prompt_cost": 0,
+          "upstream_inference_completions_cost": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 217,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    }
+  },
+  "expected": {
+    "result": {
+      "text": "",
+      "toolCalls": [
+        {
+          "id": "call-1997ce31-9835-430c-8562-a0713d2aa1b9",
+          "name": "search_builders",
+          "argumentsJson": "{\"skills\": [\"Rust\", \"Go\"], \"seniority\": \"senior\", \"location\": {\"city\": \"Lisbon\", \"country\": \"PT\"}, \"kind\": \"builder\"}"
+        }
+      ],
+      "usage": {
+        "input": 659,
+        "output": 274,
+        "reasoning": 217,
+        "cached": 0
+      },
+      "stop": "tool_use",
+      "finishReason": "tool_calls",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "extra": {
+        "reasoning": "The user wants to find senior builders who know Rust and Go, based in Lisbon, Portugal (PT). I need to use the search_builders tool with the appropriate filters.\n\nParameters needed:\n- skills: should include \"Rust\" and \"Go\"\n- seniority: \"senior\"\n- location: city \"Lisbon\", country \"PT\"\n- kind: \"builder\" (required)\n- remote: maybe not specified, but could be optional. The tool expects remote as boolean or null. I'll leave it out or set to null.\n- min_years: default is 2, but for senior maybe higher. I'll keep default or maybe set higher? The tool has min_years with default 2. I can leave it.\n- available_from: optional\n- salary: optional\n- filters: optional array of field/value pairs.\n\nI'll call the tool with skills: [\"Rust\", \"Go\"], seniority: \"senior\", location: {city: \"Lisbon\", country: \"PT\"}, kind: \"builder\".",
+        "reasoning_details": [
+          {
+            "type": "reasoning.text",
+            "text": "The user wants to find senior builders who know Rust and Go, based in Lisbon, Portugal (PT). I need to use the search_builders tool with the appropriate filters.\n\nParameters needed:\n- skills: should include \"Rust\" and \"Go\"\n- seniority: \"senior\"\n- location: city \"Lisbon\", country \"PT\"\n- kind: \"builder\" (required)\n- remote: maybe not specified, but could be optional. The tool expects remote as boolean or null. I'll leave it out or set to null.\n- min_years: default is 2, but for senior maybe higher. I'll keep default or maybe set higher? The tool has min_years with default 2. I can leave it.\n- available_from: optional\n- salary: optional\n- filters: optional array of field/value pairs.\n\nI'll call the tool with skills: [\"Rust\", \"Go\"], seniority: \"senior\", location: {city: \"Lisbon\", country: \"PT\"}, kind: \"builder\".",
+            "format": "unknown",
+            "index": 0
+          }
+        ]
+      }
+    }
+  }
+}

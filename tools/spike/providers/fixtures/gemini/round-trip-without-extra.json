@@ -1,0 +1,128 @@
+{
+  "provider": "gemini",
+  "case": "round-trip-without-extra",
+  "source": "recorded",
+  "recordedAt": "2026-11-18T17:03:13.318Z",
+  "model": "gemini-3.5-flash-lite",
+  "mode": "chat",
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "Find builders who know Rust. Use the search tool."
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "toolCalls": [
+          {
+            "id": "call_8878873618170756082",
+            "name": "search_builders",
+            "argumentsJson": "{\"skill\":\"Rust\"}"
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "toolCallId": "call_8878873618170756082",
+        "content": "[{\"name\":\"Ana Ruiz\",\"skills\":[\"Rust\",\"Go\"],\"city\":\"Lisbon\"}]"
+      }
+    ],
+    "tools": [
+      {
+        "name": "search_builders",
+        "description": "Search builder (developer) profiles by skill. Returns matching builders.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "skill": {
+              "type": "string",
+              "description": "One skill, like Rust or React"
+            },
+            "city": {
+              "type": "string",
+              "description": "Optional city"
+            }
+          },
+          "required": [
+            "skill"
+          ]
+        }
+      }
+    ]
+  },
+  "wireRequest": {
+    "model": "gemini-3.5-flash-lite",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Find builders who know Rust. Use the search tool."
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "call_8878873618170756082",
+            "type": "function",
+            "function": {
+              "name": "search_builders",
+              "arguments": "{\"skill\":\"Rust\"}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "call_8878873618170756082",
+        "content": "[{\"name\":\"Ana Ruiz\",\"skills\":[\"Rust\",\"Go\"],\"city\":\"Lisbon\"}]"
+      }
+    ],
+    "tools": [
+      {
+        "type": "function",
+        "function": {
+          "name": "search_builders",
+          "description": "Search builder (developer) profiles by skill. Returns matching builders.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "skill": {
+                "type": "string",
+                "description": "One skill, like Rust or React"
+              },
+              "city": {
+                "type": "string",
+                "description": "Optional city"
+              }
+            },
+            "required": [
+              "skill"
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "response": {
+    "status": 400,
+    "contentType": "application/json; charset=UTF-8",
+    "body": [
+      {
+        "error": {
+          "code": 400,
+          "message": "Function call is missing a thought_signature in functionCall parts. This is required for tools to work correctly, and missing thought_signature may lead to degraded model performance. Additional data, function call `default_api:search_builders` , position 2. Please refer to https://aistudio.google.com/docs/thought-signatures for more details.",
+          "status": "INVALID_ARGUMENT"
+        }
+      }
+    ]
+  },
+  "expected": {
+    "error": {
+      "status": 400,
+      "kind": "bad_request",
+      "retryable": false,
+      "code": "INVALID_ARGUMENT"
+    }
+  }
+}

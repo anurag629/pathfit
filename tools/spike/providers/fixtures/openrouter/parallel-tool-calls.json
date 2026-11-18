@@ -1,0 +1,222 @@
+{
+  "provider": "openrouter",
+  "case": "parallel-tool-calls",
+  "source": "recorded",
+  "recordedAt": "2026-11-18T17:05:28.673Z",
+  "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "mode": "chat",
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "In one step, search for builders who know Go and also fetch job j-42. Call both tools at once."
+      }
+    ],
+    "tools": [
+      {
+        "name": "search_builders",
+        "description": "Search builder (developer) profiles by skill. Returns matching builders.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "skill": {
+              "type": "string",
+              "description": "One skill, like Rust or React"
+            },
+            "city": {
+              "type": "string",
+              "description": "Optional city"
+            }
+          },
+          "required": [
+            "skill"
+          ]
+        }
+      },
+      {
+        "name": "get_job",
+        "description": "Fetch one job post by its id.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "job_id": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "job_id"
+          ]
+        }
+      }
+    ],
+    "parallelToolCalls": true
+  },
+  "wireRequest": {
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "messages": [
+      {
+        "role": "user",
+        "content": "In one step, search for builders who know Go and also fetch job j-42. Call both tools at once."
+      }
+    ],
+    "tools": [
+      {
+        "type": "function",
+        "function": {
+          "name": "search_builders",
+          "description": "Search builder (developer) profiles by skill. Returns matching builders.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "skill": {
+                "type": "string",
+                "description": "One skill, like Rust or React"
+              },
+              "city": {
+                "type": "string",
+                "description": "Optional city"
+              }
+            },
+            "required": [
+              "skill"
+            ]
+          }
+        }
+      },
+      {
+        "type": "function",
+        "function": {
+          "name": "get_job",
+          "description": "Fetch one job post by its id.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "job_id": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "job_id"
+            ]
+          }
+        }
+      }
+    ],
+    "parallel_tool_calls": true
+  },
+  "response": {
+    "status": 200,
+    "contentType": "application/json",
+    "body": {
+      "id": "gen-1795021526-UEb7tfm7Qu3B5vw8gS1D",
+      "object": "chat.completion",
+      "created": 1795021526,
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "provider": "Nvidia",
+      "system_fingerprint": null,
+      "service_tier": null,
+      "choices": [
+        {
+          "index": 0,
+          "logprobs": null,
+          "finish_reason": "tool_calls",
+          "native_finish_reason": "tool_calls",
+          "message": {
+            "role": "assistant",
+            "content": null,
+            "refusal": null,
+            "reasoning": "The user wants me to do two things in one step: search for builders who know Go, and fetch job j-42. I need to call both tools simultaneously. Let me do that.",
+            "tool_calls": [
+              {
+                "type": "function",
+                "index": 0,
+                "id": "call-4286cb59-aeed-4a8c-bdf4-217a29602a2f",
+                "function": {
+                  "name": "search_builders",
+                  "arguments": "{\"skill\":\"Go\"}"
+                }
+              },
+              {
+                "type": "function",
+                "index": 1,
+                "id": "call-9c6e975b-89d0-427f-972d-81f4b854f851",
+                "function": {
+                  "name": "get_job",
+                  "arguments": "{\"job_id\":\"j-42\"}"
+                }
+              }
+            ],
+            "reasoning_details": [
+              {
+                "type": "reasoning.text",
+                "text": "The user wants me to do two things in one step: search for builders who know Go, and fetch job j-42. I need to call both tools simultaneously. Let me do that.",
+                "format": "unknown",
+                "index": 0
+              }
+            ]
+          }
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 404,
+        "completion_tokens": 93,
+        "total_tokens": 497,
+        "cost": 0,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0,
+          "upstream_inference_prompt_cost": 0,
+          "upstream_inference_completions_cost": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 40,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    }
+  },
+  "expected": {
+    "result": {
+      "text": "",
+      "toolCalls": [
+        {
+          "id": "call-4286cb59-aeed-4a8c-bdf4-217a29602a2f",
+          "name": "search_builders",
+          "argumentsJson": "{\"skill\":\"Go\"}"
+        },
+        {
+          "id": "call-9c6e975b-89d0-427f-972d-81f4b854f851",
+          "name": "get_job",
+          "argumentsJson": "{\"job_id\":\"j-42\"}"
+        }
+      ],
+      "usage": {
+        "input": 404,
+        "output": 93,
+        "reasoning": 40,
+        "cached": 0
+      },
+      "stop": "tool_use",
+      "finishReason": "tool_calls",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "extra": {
+        "reasoning": "The user wants me to do two things in one step: search for builders who know Go, and fetch job j-42. I need to call both tools simultaneously. Let me do that.",
+        "reasoning_details": [
+          {
+            "type": "reasoning.text",
+            "text": "The user wants me to do two things in one step: search for builders who know Go, and fetch job j-42. I need to call both tools simultaneously. Let me do that.",
+            "format": "unknown",
+            "index": 0
+          }
+        ]
+      }
+    }
+  }
+}
