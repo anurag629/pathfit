@@ -30,14 +30,14 @@ Out: any application code.
 
 ## Acceptance
 
-- [ ] P00.AC1 `gh repo view anurag629/pathfit --json repositoryTopics,licenseInfo` lists `relate`, `relate-neo4j-hackathon`, `relatedb` and MIT
+- [x] P00.AC1 `gh repo view anurag629/pathfit --json repositoryTopics,licenseInfo` lists `relate`, `relate-neo4j-hackathon`, `relatedb` and MIT
 - [ ] P00.AC2 CI fails when STATUS.md is stale and passes after regenerating
 - [ ] P00.AC3 The pre-commit hook blocks a staged file containing a denylisted test string, and blocks a file over 25 MB
-- [ ] P00.AC4 The first commit in `git log --reverse` is dated 2026-11-18
+- [x] P00.AC4 The first commit in `git log --reverse` is dated 2026-11-18
 
 ## Tasks
 
-- [~] P00.T01 Private repo, MIT license, topics `relate`, `relate-neo4j-hackathon`, `relatedb`, description
+- [x] P00.T01 Private repo, MIT license, topics `relate`, `relate-neo4j-hackathon`, `relatedb`, description
 - [ ] P00.T02 pnpm workspace (`pnpm-workspace.yaml`, `packageManager`), `.nvmrc` with Node 24, strict `tsconfig.base.json`, Vitest and lint setup
 - [x] P00.T03 `plan/` skeleton: README, SCHEDULE, JOURNAL, DECISIONS, RISKS, COMPLIANCE, part files, design notes
 - [x] P00.T04 `tools/plan/status.mjs` with `--check` and `--today`
