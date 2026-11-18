@@ -26,6 +26,8 @@ docs/requirements/08-gallery-snapshot.md
 .vscode/
 *.log
 
-# pinned tool binaries (tools/relate/install.mjs) and spike metrics
+# pinned tool binaries (tools/relate/install.mjs), the pinned embedding model
+# (tools/models/fetch.mjs) and spike metrics
 .bin/
-tools/spike/relate/.results/
+.models/
+tools/spike/.results/

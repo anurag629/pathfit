@@ -7,6 +7,12 @@ packages:
 # checks for (or builds) the prebuilt binary, and @relate/relate itself declares it as allowed.
 allowBuilds:
   koffi: true
+  # Blocked on purpose. On linux/x64 its postinstall downloads the CUDA 12 runtime from NuGet;
+  # the CPU binaries we use already ship inside the package (P02).
+  onnxruntime-node: false
+  # Blocked on purpose. Its postinstall only checks versions for the protobufjs CLI, which we
+  # don't use (pulled in by onnxruntime-web through transformers.js).
+  protobufjs: false
 
 # Added by pnpm 11: these releases are newer than its default minimum release age.
 minimumReleaseAgeExclude:

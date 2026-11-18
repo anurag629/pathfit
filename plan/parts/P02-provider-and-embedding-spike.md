@@ -34,7 +34,7 @@ Out: provider-specific SDKs, images and audio, hosted embeddings.
 
 ## Tasks
 
-- [ ] P02.T01 Transport on the `openai` SDK with a configurable base URL, API key and model per provider
+- [x] P02.T01 Transport on the `openai` SDK with a configurable base URL, API key and model per provider
 - [ ] P02.T02 OpenAI matrix: one tool call, parallel tool calls, streamed tool-call deltas, usage numbers, error shapes (bad key, rate limit, invalid schema)
 - [ ] P02.T03 Gemini matrix on `https://generativelanguage.googleapis.com/v1beta/openai/`, plus a JSON-schema sanitizer for whatever it rejects. Streamed tool calls aren't documented there, so test them.
 - [ ] P02.T04 OpenRouter matrix with one default model
@@ -44,7 +44,31 @@ Out: provider-specific SDKs, images and audio, hosted embeddings.
 
 ## Detailed plan
 
-Not planned yet. Run a plan-mode session for this part before starting it.
+Planned on 2026-11-18. What the research changed:
+
+- **onnxruntime-node's postinstall** downloads the CUDA 12 runtime from NuGet on linux/x64 (and nowhere else). The CPU binaries ship in the package, so the script is blocked in `pnpm-workspace.yaml`.
+- **Chat Completions for every provider.** Gemini's compatibility layer documents no Responses API.
+- **Gemini 3 and newer return thought signatures** on tool calls that must be echoed on the next turn. The normalized tool call keeps an opaque `extra` field for that, and for OpenRouter's `reasoning_details`. The matrix tests a full round trip.
+- **Default models are chosen at run time** from each provider's `/models` list (the current small or Flash model with tools), recorded in the matrix, and overridable with `OPENAI_MODEL`, `GEMINI_MODEL`, `OPENROUTER_MODEL`.
+- **MiniLM is pinned** to revision `751bff37182d3f1213fa05d7196b954e230abad9` with a SHA-256 per file, fetched by `tools/models/fetch.mjs` into `.models/` (or `/models` in the image).
+
+Layout:
+
+- `tools/models/`: `pin.json` and `fetch.mjs`.
+- `tools/spike/common.ts`: `record()`, `percentile()`, `seededRandom()`, shared by both spikes.
+- `tools/spike/embed/`: `embedder.ts`, `golden.json` (darwin vectors), `embed.test.ts`.
+- `tools/spike/providers/`: `providers.ts`, `transport.ts`, `normalize.ts`, `sanitize.ts`, `fixtures/`, `live.test.ts` (runs only with `PATHFIT_LIVE=1` and a key), `replay.test.ts` (replays fixtures through the SDK against a local server, runs in CI).
+
+The normalized result is `text`, `toolCalls[] {id, name, argumentsJson, extra}`, `usage {input, output, reasoning?, cached?}` and `stop` (`end`, `tool_use`, `max_tokens`, `filter`, `other`) plus the raw finish reason. `stop` comes from whether tool calls are present, not from the provider's finish reason alone. Errors map to `auth`, `rate_limit`, `bad_request`, `server` or `network`, with `retryable` and `retryAfterMs`.
+
+Order:
+
+1. T06 (no keys needed), on the Mac, in Docker on both architectures, then in CI, including a `--network none` run.
+2. T01 and the offline half of T05.
+3. T02 to T04 once `.env` has keys. Prompts are synthetic hiring text.
+4. T07 and the G0 verdict.
+
+The embedding dtype is fp32 unless q8 also passes AC3 with little quality loss, since q8 saves 67 MB in the image. The 60 s timing assertion is skipped under QEMU emulation, but the number is still recorded.
 
 ## Notes
 

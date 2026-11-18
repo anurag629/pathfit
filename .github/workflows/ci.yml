@@ -60,6 +60,13 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - name: Install the pinned Relate CLI (checks the SHA-256 and the release signature)
         run: node tools/relate/install.mjs
+      - name: Cache the pinned embedding model
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .models
+          key: models-${{ hashFiles('tools/models/pin.json') }}
+      - name: Fetch the pinned embedding model (checks every file's SHA-256)
+        run: node tools/models/fetch.mjs
       - run: pnpm lint
       - run: pnpm typecheck
       - run: pnpm test
@@ -67,9 +74,11 @@ jobs:
           DO_NOT_TRACK: "1"
 
   spike-docker:
-    name: Relate spike in Docker (trixie, amd64)
+    name: Spike suites in Docker (trixie, amd64)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - run: docker build -f tools/spike/docker/Dockerfile -t pathfit-spike .
       - run: docker run --rm pathfit-spike
+      - name: Embeddings with no network (the model must come from the image)
+        run: docker run --rm --network none pathfit-spike pnpm exec vitest run tools/spike/embed

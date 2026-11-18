@@ -1,15 +1,14 @@
 import { type ChildProcess, spawn, spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { appendFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { existsSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterAll } from "vitest";
+import { REPO_ROOT } from "../common.ts";
 
-export const SPIKE_ROOT = join(import.meta.dirname, "..");
-export const REPO_ROOT = join(SPIKE_ROOT, "..", "..");
+export { PLATFORM, percentile, REPO_ROOT, record, SPIKE_ROOT, seededRandom } from "../common.ts";
+
 export const SCRIPTS = join(import.meta.dirname, "scripts");
-export const PLATFORM = `${process.platform}-${process.arch}`;
-const RESULTS_DIR = join(import.meta.dirname, ".results");
 
 /** The Relate CLI: $RELATE_BIN, then the repo's pinned install in .bin/, then PATH. */
 export function relateBin(): string | undefined {
@@ -30,17 +29,6 @@ export function tempDir(): string {
   const dir = mkdtempSync(join(tmpdir(), "relate-spike-"));
   tempDirs.push(dir);
   return dir;
-}
-
-/** Appends one measurement to .results/<platform>.jsonl and prints it, for plan/spikes/relate.md. */
-export function record(check: string, value: unknown): void {
-  mkdirSync(RESULTS_DIR, { recursive: true });
-  const line = JSON.stringify(
-    { at: new Date().toISOString(), platform: PLATFORM, check, value },
-    (_key, v) => (typeof v === "bigint" ? `${v}n` : v),
-  );
-  appendFileSync(join(RESULTS_DIR, `${PLATFORM}.jsonl`), `${line}\n`);
-  console.log(`[spike] ${check}: ${line}`);
 }
 
 export interface CliResult {
@@ -99,24 +87,6 @@ export async function holdStore(store: string): Promise<ChildProcess> {
 
 export function sha256File(path: string): string {
   return createHash("sha256").update(readFileSync(path)).digest("hex");
-}
-
-export function percentile(values: number[], p: number): number {
-  const sorted = [...values].sort((a, b) => a - b);
-  const index = Math.min(sorted.length - 1, Math.max(0, Math.ceil((p / 100) * sorted.length) - 1));
-  return sorted[index] ?? Number.NaN;
-}
-
-/** mulberry32: a small seeded generator so every platform builds the same data. */
-export function seededRandom(seed: number): () => number {
-  let state = seed >>> 0;
-  return () => {
-    state = (state + 0x6d2b79f5) >>> 0;
-    let t = state;
-    t = Math.imul(t ^ (t >>> 15), t | 1);
-    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
 }
 
 export function sleep(ms: number): Promise<void> {

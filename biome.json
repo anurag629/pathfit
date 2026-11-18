@@ -13,7 +13,9 @@
       "**/*.ts",
       "**/*.tsx",
       "**/*.json",
-      "**/*.jsonc"
+      "**/*.jsonc",
+      "!tools/spike/embed/golden.json",
+      "!tools/spike/providers/fixtures"
     ]
   },
   "formatter": {

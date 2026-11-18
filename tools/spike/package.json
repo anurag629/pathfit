@@ -4,6 +4,8 @@
   "type": "module",
   "description": "Relate feature spike (P01), kept as a smoke suite for Relate upgrades",
   "dependencies": {
-    "@relate/relate": "1.1.0"
+    "@huggingface/transformers": "4.3.2",
+    "@relate/relate": "1.1.0",
+    "openai": "7.57.0"
   }
 }

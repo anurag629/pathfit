@@ -4,6 +4,7 @@
 .env.*
 !.env.example
 .bin
+.models
 node_modules
 **/node_modules
 **/.results
