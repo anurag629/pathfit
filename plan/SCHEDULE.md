@@ -26,17 +26,17 @@ Gates G3, G4 and G5 never move. If G0 fails, Relate is reached through `relate s
 | Wed Nov 18 | Requirements, idea, master plan, repo bootstrap (P00 T01, T03, T04, T08). Plan sessions for P00 and P01. | Requirements docs, brainstorm, plan, private repo. P00 finished a day early. | |
 | Thu Nov 19 | P00 T02, T05, T06, T07. P01 T01 to T07. P02 T01 to T04. | | |
 | Fri Nov 20 | P01 T08 to T10. P02 T05 to T07. G0 review. | | G0 |
-| Sat Nov 21 | P03 T01 to T05. P04 T01, T02. P05 planning session. | | |
-| Sun Nov 22 | P03 done. P04 v0 committed (about 200 builders). P05 T01. P09 T01. | | |
+| Sat Nov 21 | P03 T01 to T05. P04 T01, T02. P05 planning session. P08 T01 design system in Claude Design. | | |
+| Sun Nov 22 | P03 done. P04 v0 committed (about 200 builders). P05 T01. P09 T01. P08 T02 screen designs, user review. | | |
 | Mon Nov 23 | P05 T02 to T04, T06. P06 T01. P09 T02, T03. | | |
-| Tue Nov 24 | P07 T01 to T03. P08 T01, T02, T04 stub. Compose boots. G1 review. | | G1 |
+| Tue Nov 24 | P07 T01 to T03. P08 T03, T04, T06 stub. Compose boots. G1 review. | | G1 |
 | Wed Nov 25 | P05 T05, T07. P06 T02 to T04. | | |
 | Thu Nov 26 | P05 T08 to T10 (P05 hard due). P06 T05, T08. | | |
 | Fri Nov 27 | P07 T04 to T07. Golden tests. | | |
 | Sat Nov 28 | P06 T06, T07. P04 v1 (about 400 skills, 2k builders). | | |
-| Sun Nov 29 | P08 T03, T04. Both lanes end to end in Docker with a real key. G2 review. | | G2 |
-| Mon Nov 30 | P08 T05, T06. P10 T01 (README v1). P06 T11 if G2 met. | | |
-| Tue Dec 1 | P08 T07. P07 T08. P09 T04. | | |
+| Sun Nov 29 | P08 T05, T06. Both lanes end to end in Docker with a real key. G2 review. | | G2 |
+| Mon Nov 30 | P08 T07, T08. P10 T01 (README v1). P06 T11 if G2 met. | | |
+| Tue Dec 1 | P08 T09. P07 T08. P09 T04. | | |
 | Wed Dec 2 | P04 final data and hero personas. Performance pass. P10 T02. | | |
 | Thu Dec 3 | Feature freeze. Clone test #1 (Linux x64 and a second Mac). Bug bash. G3 review. | | G3 |
 | Fri Dec 4 | P11 T01 to T03. P10 T03 to T05. | | |
