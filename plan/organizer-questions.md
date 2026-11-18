@@ -1,8 +1,8 @@
 # Questions for the organizer
 
-Drafted for P00.T07. The user posts them, either on the Devpost forum (<https://relate.devpost.com/forum_topics>), where answers help every team, or by email to hackathons@neo4j.com. The forum is public, so the questions avoid saying what we're building.
+Drafted for P00.T07 and posted on 2026-11-18 as a public forum topic: <https://relate.devpost.com/forum_topics/45915-a-few-clarifications-on-judging-stores-and-running-entries>. The forum is public, so the questions avoid saying what we're building. Replies are checked on a schedule and recorded below.
 
-## Ready to paste
+## What was posted
 
 Title: A few clarifications on judging, stores and running entries
 

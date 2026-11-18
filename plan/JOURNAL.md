@@ -13,10 +13,11 @@ Done:
 - Trimmed `docs/requirements/` for publishing. Created the private repo with topics and an MIT license.
 - Confirmed Devpost registration for the hackathon.
 - Finished P00: pnpm workspace, TypeScript 7 strict base, Biome, Vitest with 9 tests for the status generator, the pre-commit hook (denylist, size guard, status), CI with three jobs, and the organizer questions draft.
+- Posted the organizer questions as Devpost forum topic 45915 (the user completed the reCAPTCHA).
 
 Next:
 
-- User posts the organizer questions from `plan/organizer-questions.md`.
+- Watch the organizer questions thread for replies and record the answers.
 - Plan-mode session for P01 (Relate spike).
 
 Blocked: nothing.
