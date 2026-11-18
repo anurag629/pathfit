@@ -46,9 +46,13 @@ The generator derives everything else:
 ## Commands
 
 ```bash
-node tools/plan/status.mjs           # regenerate STATUS.md for today
-node tools/plan/status.mjs --check   # fail if STATUS.md is stale or the plan has errors
+pnpm install                         # installs dependencies and the git hooks (tools/plan/hooks)
+pnpm check                           # lint, typecheck, tests and the plan check, the same as CI
+node tools/plan/status.mjs           # regenerate STATUS.md for today (pnpm plan:status)
+node tools/plan/status.mjs --check   # fail if STATUS.md is stale or the plan has errors (pnpm plan:check)
 ```
+
+The pre-commit hook regenerates and stages STATUS.md on every commit, so it's normally current without running anything. It also blocks staged files over 25 MB and any staged content matching the local clean-room denylist. In a real emergency, `git commit --no-verify` skips it, and CI will still catch a stale STATUS.md.
 
 `--check` regenerates with the "As of" date already in STATUS.md, so it only fails when a source file changed without a regenerate, or when the plan has an error (unknown dependency, duplicate ID, compliance row pointing at a missing task, overdue pending gate). The pre-commit hook and CI from P00 run it.
 

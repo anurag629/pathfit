@@ -1,0 +1,63 @@
+name: CI
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  plan:
+    name: Plan status is current
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+      - run: node tools/plan/status.mjs --check
+
+  cleanroom:
+    name: Clean-room denylist
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Check tracked files against the denylist
+        env:
+          CLEANROOM_DENYLIST: ${{ secrets.CLEANROOM_DENYLIST }}
+        run: |
+          if [ -z "$CLEANROOM_DENYLIST" ]; then
+            echo "::warning::CLEANROOM_DENYLIST secret is not set, so the check was skipped."
+            exit 0
+          fi
+          printf '%s\n' "$CLEANROOM_DENYLIST" > "$RUNNER_TEMP/denylist.txt"
+          # File names only: never print the matched text, because these logs become public.
+          # Collect the output rather than trusting the exit code: xargs may split the file list
+          # across several grep calls, and one "no match" would hide another call's match.
+          matches=$(git ls-files -z | xargs -0 grep -IliE -f "$RUNNER_TEMP/denylist.txt" -- || true)
+          if [ -n "$matches" ]; then
+            printf '%s\n' "$matches"
+            echo "::error::The files listed above contain a denylisted term."
+            exit 1
+          fi
+          echo "No denylisted terms in $(git ls-files | wc -l) tracked files."
+
+  build:
+    name: Lint, typecheck, test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm lint
+      - run: pnpm typecheck
+      - run: pnpm test

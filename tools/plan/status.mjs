@@ -4,6 +4,7 @@
 //   node tools/plan/status.mjs                    regenerate STATUS.md for today (local date)
 //   node tools/plan/status.mjs --today 2026-11-20 regenerate as if it were that date
 //   node tools/plan/status.mjs --check            fail if STATUS.md doesn't match the source files
+//   node tools/plan/status.mjs --root <dir>       use <dir>/plan instead of this repo's plan (tests)
 //
 // --check regenerates using the "As of" date already in STATUS.md, so it is deterministic: it
 // fails only when someone edited a source file without regenerating, or edited STATUS.md by hand.
@@ -12,15 +13,9 @@
 //
 // No dependencies on purpose: it has to run before `pnpm install`.
 
-import { readFileSync, writeFileSync, readdirSync, existsSync } from "node:fs";
-import { join, dirname } from "node:path";
+import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-
-const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
-const PLAN = join(ROOT, "plan");
-const STATUS_FILE = join(PLAN, "STATUS.md");
-const DEADLINE = "2026-12-11";
-const DEADLINE_LABEL = "Fri Dec 11, 2026, 6:00 PM PST";
 
 const args = process.argv.slice(2);
 const checkMode = args.includes("--check");
@@ -30,6 +25,15 @@ function flagValue(flag) {
   const i = args.indexOf(flag);
   return i >= 0 ? args[i + 1] : undefined;
 }
+
+const rootFlag = flagValue("--root");
+const ROOT = rootFlag
+  ? resolve(rootFlag)
+  : join(dirname(fileURLToPath(import.meta.url)), "..", "..");
+const PLAN = join(ROOT, "plan");
+const STATUS_FILE = join(PLAN, "STATUS.md");
+const DEADLINE = "2026-12-11";
+const DEADLINE_LABEL = "Fri Dec 11, 2026, 6:00 PM PST";
 
 // Dates are handled as whole UTC day numbers so the output never depends on the time of day.
 function dayNumber(iso, where) {
@@ -153,19 +157,36 @@ function derive(part, today) {
 
 // ---------- the other plan files ----------
 
-const GATE_RE = /^\|\s*(G\d)\s*\|\s*(\d{4}-\d{2}-\d{2})\s*\|\s*(pending|met|missed|waived)\s*\|\s*(.+?)\s*\|\s*$/;
+const GATE_RE =
+  /^\|\s*(G\d)\s*\|\s*(\d{4}-\d{2}-\d{2})\s*\|\s*(pending|met|missed|waived)\s*\|\s*(.+?)\s*\|\s*$/;
 const CUT_RE = /^\|\s*(X\d+)\s*\|\s*(kept|cut)\s*\|\s*([^|]*?)\s*\|\s*(.+?)\s*\|\s*$/;
 const RISK_RE = /^\|\s*(R\d\d)\s*\|\s*(watch|fired|closed)\s*\|\s*([^|]+?)\s*\|/;
 const COMPLIANCE_RE = /^\|\s*(C\d\d)\s*\|\s*([^|]+?)\s*\|\s*([^|]+?)\s*\|\s*([^|]+?)\s*\|/;
 
 function loadPlan(today) {
-  const partFiles = readdirSync(join(PLAN, "parts")).filter((f) => /^P\d\d-.*\.md$/.test(f)).sort();
+  const partFiles = readdirSync(join(PLAN, "parts"))
+    .filter((f) => /^P\d\d-.*\.md$/.test(f))
+    .sort();
   const parts = partFiles.map(parsePart).filter(Boolean);
 
   const schedule = read(join(PLAN, "SCHEDULE.md"));
-  const gates = tableRows(schedule, GATE_RE).map((m) => ({ id: m[1], date: m[2], state: m[3], meaning: m[4] }));
-  const cuts = tableRows(schedule, CUT_RE).map((m) => ({ id: m[1], state: m[2], date: m[3], item: m[4] }));
-  const risks = tableRows(read(join(PLAN, "RISKS.md")), RISK_RE).map((m) => ({ id: m[1], state: m[2], risk: m[3] }));
+  const gates = tableRows(schedule, GATE_RE).map((m) => ({
+    id: m[1],
+    date: m[2],
+    state: m[3],
+    meaning: m[4],
+  }));
+  const cuts = tableRows(schedule, CUT_RE).map((m) => ({
+    id: m[1],
+    state: m[2],
+    date: m[3],
+    item: m[4],
+  }));
+  const risks = tableRows(read(join(PLAN, "RISKS.md")), RISK_RE).map((m) => ({
+    id: m[1],
+    state: m[2],
+    risk: m[3],
+  }));
   const compliance = tableRows(read(join(PLAN, "COMPLIANCE.md")), COMPLIANCE_RE).map((m) => ({
     id: m[1],
     requirement: m[2],
@@ -189,21 +210,26 @@ function loadPlan(today) {
   }
   const gateIds = new Set(gates.map((g) => g.id));
   for (const p of parts) {
-    for (const dep of p.depends) if (!seenParts.has(dep)) errors.push(`${p.id} depends on unknown part ${dep}`);
+    for (const dep of p.depends)
+      if (!seenParts.has(dep)) errors.push(`${p.id} depends on unknown part ${dep}`);
     for (const g of p.gates) if (!gateIds.has(g)) errors.push(`${p.id} names unknown gate ${g}`);
   }
   if (gates.length === 0) errors.push("SCHEDULE.md: no gate rows found");
   const t = dayNumber(today, "today");
   for (const g of gates) {
     if (g.state === "pending" && dayNumber(g.date, `gate ${g.id}`) < t) {
-      errors.push(`gate ${g.id} was due ${g.date} and is still pending: mark it met, missed or waived in SCHEDULE.md`);
+      errors.push(
+        `gate ${g.id} was due ${g.date} and is still pending: mark it met, missed or waived in SCHEDULE.md`,
+      );
     }
   }
   for (const c of compliance) {
     if (c.refs.length === 0) errors.push(`COMPLIANCE.md ${c.id}: no task reference`);
     for (const ref of c.refs) {
-      if (!/^P\d\d\.(T\d\d|AC\d+)$/.test(ref)) errors.push(`COMPLIANCE.md ${c.id}: "${ref}" is not a task id`);
-      else if (!items.has(ref)) errors.push(`COMPLIANCE.md ${c.id}: ${ref} doesn't exist in any part file`);
+      if (!/^P\d\d\.(T\d\d|AC\d+)$/.test(ref))
+        errors.push(`COMPLIANCE.md ${c.id}: "${ref}" is not a task id`);
+      else if (!items.has(ref))
+        errors.push(`COMPLIANCE.md ${c.id}: ${ref} doesn't exist in any part file`);
     }
   }
   if (compliance.length === 0) errors.push("COMPLIANCE.md: no requirement rows found");
@@ -282,7 +308,8 @@ function render(today) {
   }
   push("");
 
-  const listItems = (mark) => allTasks.filter((x) => x.mark === mark).map((x) => `- ${x.id} ${x.text}`);
+  const listItems = (mark) =>
+    allTasks.filter((x) => x.mark === mark).map((x) => `- ${x.id} ${x.text}`);
   push("## In progress", "");
   const doing = listItems("~");
   push(...(doing.length ? doing : ["Nothing is marked in progress."]), "");
@@ -293,7 +320,8 @@ function render(today) {
   const attention = derived.filter(({ d }) => d.health === "late" || d.health === "at-risk");
   push("## Needs attention", "");
   if (attention.length) {
-    for (const { p, d } of attention) push(`- ${p.id} ${p.name} is ${d.health} (due ${p.due}, ${d.done}/${d.total} tasks done).`);
+    for (const { p, d } of attention)
+      push(`- ${p.id} ${p.name} is ${d.health} (due ${p.due}, ${d.done}/${d.total} tasks done).`);
   } else push("No part is late or at risk.");
   push("");
 
@@ -313,15 +341,19 @@ function render(today) {
   const openRequired = required.filter((c) => state(c) !== "done");
   if (openRequired.length) {
     push("Open required items:", "", "| ID | Requirement | Tasks | State |", "|---|---|---|---|");
-    for (const c of openRequired) push(`| ${c.id} | ${c.requirement} | ${c.refs.join(", ")} | ${state(c)} |`);
+    for (const c of openRequired)
+      push(`| ${c.id} | ${c.requirement} | ${c.refs.join(", ")} | ${state(c)} |`);
     push("");
   }
   const cutRequired = required.filter((c) => state(c) === "cut");
-  if (cutRequired.length) push(`Warning: ${cutRequired.length} required item(s) depend on a cut task.`, "");
+  if (cutRequired.length)
+    push(`Warning: ${cutRequired.length} required item(s) depend on a cut task.`, "");
 
   push("## Risks", "");
   const riskCount = (s) => plan.risks.filter((r) => r.state === s).length;
-  push(`${riskCount("watch")} watched, ${riskCount("fired")} fired, ${riskCount("closed")} closed.`);
+  push(
+    `${riskCount("watch")} watched, ${riskCount("fired")} fired, ${riskCount("closed")} closed.`,
+  );
   for (const r of plan.risks.filter((x) => x.state === "fired")) push(`- Fired: ${r.id} ${r.risk}`);
   push("");
 
@@ -362,7 +394,9 @@ if (errors.length) {
 
 if (checkMode) {
   if (read(STATUS_FILE) !== output) {
-    console.error("plan/STATUS.md is out of date with the plan files. Run: node tools/plan/status.mjs");
+    console.error(
+      "plan/STATUS.md is out of date with the plan files. Run: node tools/plan/status.mjs",
+    );
     process.exit(1);
   }
   console.log(`plan/STATUS.md is current (as of ${today}).`);

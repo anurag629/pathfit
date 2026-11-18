@@ -1,0 +1,54 @@
+#!/bin/sh
+# Pre-commit checks for Pathfit, installed by `pnpm install` (tools/plan/install-hooks.mjs).
+#
+#   1. Clean room: no staged file contains a term from the local denylist.
+#   2. Size: no staged file is over 25 MB (GitHub warns at 50 MB; our stores must stay small).
+#   3. Status: plan/STATUS.md is regenerated and staged. A plan error blocks the commit.
+#
+# In an emergency: git commit --no-verify
+set -eu
+
+root=$(git rev-parse --show-toplevel)
+cd "$root"
+
+fail() {
+  printf 'pre-commit: %s\n' "$1" >&2
+  exit 1
+}
+
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT
+
+git diff --cached --name-only --diff-filter=ACMR > "$tmp/staged"
+
+# 1. Clean room
+deny="${PATHFIT_CLEANROOM:-$HOME/.config/pathfit/cleanroom.txt}"
+[ -f "$deny" ] || fail "clean-room denylist not found at $deny. Create it (one extended regex per line) or set PATHFIT_CLEANROOM."
+
+if grep -iqE -f "$deny" "$tmp/staged"; then
+  fail "a staged file path matches the clean-room denylist."
+fi
+while IFS= read -r f; do
+  git show ":$f" 2>/dev/null | grep -IinE -f "$deny" | cut -d: -f1 | awk -v f="$f" '{ print "  " f ":" $0 }' >> "$tmp/hits" || true
+done < "$tmp/staged"
+if [ -s "$tmp/hits" ]; then
+  cat "$tmp/hits" >&2
+  fail "staged content matches the clean-room denylist at the lines above."
+fi
+
+# 2. Size
+limit=26214400
+while IFS= read -r f; do
+  size=$(git cat-file -s ":$f" 2>/dev/null || echo 0)
+  if [ "$size" -gt "$limit" ]; then
+    printf '  %s (%s bytes)\n' "$f" "$size" >> "$tmp/big"
+  fi
+done < "$tmp/staged"
+if [ -s "$tmp/big" ]; then
+  cat "$tmp/big" >&2
+  fail "staged files over 25 MB (listed above). Compact the store with relate clone, or keep the file out of git."
+fi
+
+# 3. Status
+node tools/plan/status.mjs > /dev/null || fail "the plan has errors (listed above). Fix them, or commit with --no-verify."
+git add plan/STATUS.md

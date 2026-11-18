@@ -12,13 +12,15 @@ Done:
 - Wrote the master plan in `plan/`: 12 parts, 6 gates, schedule, cut list, risks, compliance map, design notes. Added the status generator.
 - Trimmed `docs/requirements/` for publishing. Created the private repo with topics and an MIT license.
 - Confirmed Devpost registration for the hackathon.
+- Finished P00: pnpm workspace, TypeScript 7 strict base, Biome, Vitest with 9 tests for the status generator, the pre-commit hook (denylist, size guard, status), CI with three jobs, and the organizer questions draft.
 
 Next:
 
-- Plan-mode session for the rest of P00 (pnpm workspace, git hooks, CI, organizer questions), then P01 (Relate spike).
+- User posts the organizer questions from `plan/organizer-questions.md`.
+- Plan-mode session for P01 (Relate spike).
 
 Blocked: nothing.
 
-AI used: Claude Code (Claude Opus 5.5) for researching the hackathon pages and Relate docs, brainstorming the concept, drafting the requirements docs and this plan, and writing the status generator. Claude Code subagents for read-only exploration and for a second opinion on the plan.
+AI used: Claude Code (Claude Opus 5.5) for researching the hackathon pages and Relate docs, brainstorming the concept, drafting the requirements docs and this plan, and writing the status generator, its tests, the git hook and the CI workflow. Claude Code subagents for read-only exploration and for a second opinion on the plan.
 
 Hours:
