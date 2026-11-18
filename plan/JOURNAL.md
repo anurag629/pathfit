@@ -21,15 +21,16 @@ Done:
 - The pre-commit denylist caught an upstream file name that contains a denylisted word. Resolved by not pinning that file, since its model was rejected anyway.
 - Finished P02 with the user's keys. Chose free or cheap models from price pages and one probe each: `gpt-6-luna`, `gemini-3.5-flash-lite` (free) and `nemotron-3-ultra` on OpenRouter (free). `gemini-3.8-flash` answered 503 "high demand", so it's an override. All three pass the full matrix, streaming tool calls included. Found that Gemini refuses a turn without its thought signature, streams `stop` with tool calls and answers a bad key with a 400, and that `gpt-6-luna` takes tools in Chat Completions only with reasoning off. 34 fixtures recorded and replayed in CI.
 - G0 met, two days early (D-026).
+- Planned and finished P03, two days early: `packages/relate-kit` with the store registry, the write queue, boot from the seed, idempotent DDL, named queries, the read-only replay store, health and shutdown. 28 tests. Without the queue 49 of 50 concurrent writes conflict; with it all 50 commit. The seed's bytes never change, and after SIGTERM the store reopens in 57 ms (D-027).
 
 Next:
 
 - Watch the organizer questions thread for replies and record the answers.
-- Plan-mode sessions for P03 (relate-kit) and P04 (schema and data), both starting Nov 20.
+- Plan-mode sessions for P04 (schema and data) and P05 (Loom).
 - P08's design system in Claude Design (D-018) around Nov 21.
 
 Blocked: nothing.
 
-AI used: Claude Code (Claude Opus 5.5) for researching the hackathon pages and Relate docs, brainstorming the concept, drafting the requirements docs and this plan, and writing the status generator, its tests, the git hook, the CI workflow, the Relate installer, the model fetcher, both spike suites and the provider transport. Model choices were made with the user's keys from each provider's model list and price page. A Claude Code subagent read the Relate docs and release assets for exact syntax and Linux requirements. Claude Code subagents for read-only exploration and for a second opinion on the plan.
+AI used: Claude Code (Claude Opus 5.5) for researching the hackathon pages and Relate docs, brainstorming the concept, drafting the requirements docs and this plan, and writing the status generator, its tests, the git hook, the CI workflow, the Relate installer, the model fetcher, both spike suites, the provider transport and relate-kit. Model choices were made with the user's keys from each provider's model list and price page. A Claude Code subagent read the Relate docs and release assets for exact syntax and Linux requirements. Claude Code subagents for read-only exploration and for a second opinion on the plan.
 
 Hours:

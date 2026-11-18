@@ -26,21 +26,21 @@ Out: an ORM or query builder. Domain queries (they live in `packages/pathfit`).
 
 ## Acceptance
 
-- [ ] P03.AC1 First boot clones `data/pathfit.rl` into a directory store, and a test proves the committed file's hash is unchanged afterwards
-- [ ] P03.AC2 50 concurrent writes through the queue all commit with no lock error
-- [ ] P03.AC3 After SIGTERM the lock is released within 1 second and the store reopens cleanly
+- [x] P03.AC1 First boot clones `data/pathfit.rl` into a directory store, and a test proves the committed file's hash is unchanged afterwards
+- [x] P03.AC2 50 concurrent writes through the queue all commit with no lock error
+- [x] P03.AC3 After SIGTERM the lock is released within 1 second and the store reopens cleanly
 
 ## Tasks
 
-- [ ] P03.T01 Store interface (`read`, `write`, `run`) with the embedded adapter. No HTTP adapter: G0 needed no fallback (D-026).
-- [ ] P03.T02 A single write queue with retry on retryable errors
-- [ ] P03.T03 Bootstrap: clone the seed if the runtime store is empty; a `:Meta` node holding the schema version and Relate version
-- [ ] P03.T04 Idempotent DDL: constraints, range, vector, full-text and point indexes
-- [ ] P03.T05 Loader for named `.cypher` files with parameters
-- [ ] P03.T06 Read-only store for `data/demo-session.rl` (replay)
-- [ ] P03.T07 Health stats: counts by label, store size, Relate version
-- [ ] P03.T08 Shutdown hooks for SIGTERM and SIGINT
-- [ ] P03.T09 Tests, including the committed-file hash check and the concurrency test
+- [x] P03.T01 Store interface (`read`, `write`, `run`) with the embedded adapter. No HTTP adapter: G0 needed no fallback (D-026).
+- [x] P03.T02 A single write queue with retry on retryable errors
+- [x] P03.T03 Bootstrap: clone the seed if the runtime store is empty; a `:Meta` node holding the schema version and Relate version
+- [x] P03.T04 Idempotent DDL: constraints, range, vector, full-text and point indexes
+- [x] P03.T05 Loader for named `.cypher` files with parameters
+- [x] P03.T06 Read-only store for `data/demo-session.rl` (replay)
+- [x] P03.T07 Health stats: counts by label, store size, Relate version
+- [x] P03.T08 Shutdown hooks for SIGTERM and SIGINT
+- [x] P03.T09 Tests, including the committed-file hash check and the concurrency test
 
 ## Detailed plan
 
@@ -68,6 +68,13 @@ A probe that fails changes the design and gets a DECISIONS row: a child process 
 
 ## Notes
 
+- Results on 2026-11-18 (macOS):
+  - Probes: two stores in one process work; `queryAsync` works inside a transaction; `connect()` costs about 1 µs; Node 24 runs the package's TypeScript through a pnpm symlink, so there's no build step. Index and constraint DDL works inside a transaction and is a no-op the second time.
+  - AC1: boot clones a seed and writes to the copy in 81 ms; the seed's SHA-256 is unchanged.
+  - AC2: 50 concurrent writes through the queue commit in 120 ms. The same 50 on separate connections without the queue: 49 fail with a write conflict.
+  - AC3: after SIGTERM the process exits in 53 ms and the store reopens at 57 ms, with every acknowledged write present.
+  - A store locked by another process shows up only as `Neo.DatabaseError.General.UnknownError` (`42000`) on open, so relate-kit maps an internal error during open to `locked`.
+  - `read()` runs inside a transaction that's always rolled back and refuses a statement that writes, so nothing can bypass the queue.
 - P01 answered the open questions (see [plan/spikes/relate.md](../spikes/relate.md)):
   - Open exactly one Database per store per process. A second open fails with a bare `internal error`.
   - Use `queryAsync()` for anything heavier than a lookup, because `query()` blocks the event loop for the whole query.
