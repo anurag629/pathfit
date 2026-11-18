@@ -31,7 +31,7 @@ Out: any application code.
 ## Acceptance
 
 - [x] P00.AC1 `gh repo view anurag629/pathfit --json repositoryTopics,licenseInfo` lists `relate`, `relate-neo4j-hackathon`, `relatedb` and MIT
-- [ ] P00.AC2 CI fails when STATUS.md is stale and passes after regenerating
+- [x] P00.AC2 CI fails when STATUS.md is stale and passes after regenerating
 - [x] P00.AC3 The pre-commit hook blocks a staged file containing a denylisted test string, and blocks a file over 25 MB
 - [x] P00.AC4 The first commit in `git log --reverse` is dated 2026-11-18
 
