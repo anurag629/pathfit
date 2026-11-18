@@ -1,0 +1,12 @@
+# Keep build contexts small and free of host-specific or secret files.
+.git
+.env
+.env.*
+!.env.example
+.bin
+node_modules
+**/node_modules
+**/.results
+data/build
+data/live
+docs/requirements/sources

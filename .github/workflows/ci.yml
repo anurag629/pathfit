@@ -58,6 +58,18 @@ jobs:
           node-version-file: .nvmrc
           cache: pnpm
       - run: pnpm install --frozen-lockfile
+      - name: Install the pinned Relate CLI (checks the SHA-256 and the release signature)
+        run: node tools/relate/install.mjs
       - run: pnpm lint
       - run: pnpm typecheck
       - run: pnpm test
+        env:
+          DO_NOT_TRACK: "1"
+
+  spike-docker:
+    name: Relate spike in Docker (trixie, amd64)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: docker build -f tools/spike/docker/Dockerfile -t pathfit-spike .
+      - run: docker run --rm pathfit-spike

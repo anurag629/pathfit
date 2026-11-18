@@ -39,7 +39,7 @@ Out: product code. Performance tuning beyond the rough latency numbers below.
 - [x] P01.T05 Full-text index and `SEARCH`; the hybrid chain vector search, then full-text, then traversal, through `WITH`
 - [x] P01.T06 POINT index and `point.distance` over 1k cities; quantified path patterns `{1,3}`; `SHORTEST`; `GROUP BY`
 - [x] P01.T07 `relate clone` from `.rl` to directory and back, and compacted size; `relate --load` from a GitHub blob URL of a throwaway public repo; confirm a read-only open never migrates; lock released after SIGTERM and after SIGKILL
-- [ ] P01.T08 Docker: the Node binding and the release binary on `node:24-trixie-slim` for arm64 and amd64 (buildx, plus natively on CI's amd64 runner); confirm that bookworm (glibc 2.36) and Alpine (musl) fail as the ELF headers predict
+- [x] P01.T08 Docker: the Node binding and the release binary on `node:24-trixie-slim` for arm64 and amd64 (buildx, plus natively on CI's amd64 runner); confirm that bookworm (glibc 2.36) and Alpine (musl) fail as the ELF headers predict
 - [ ] P01.T09 `relate serve --read-only=live` as a sidecar on a shared volume: bind address, auth token, Neo4j Browser connects over HTTP, MCP tool list, sees the writer's commits
 - [ ] P01.T10 Verdict, fallback table and G0 write-up
 
