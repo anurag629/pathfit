@@ -21,8 +21,8 @@ import {
   replayServer,
   saveFixture,
 } from "@pathfit/loom-openai/testing";
-import { bootStore, repoRoot } from "@pathfit/relate-kit";
-import { afterAll, describe, expect, test } from "vitest";
+import { bootStore, repoRoot, runRelate } from "@pathfit/relate-kit";
+import { afterAll, beforeAll, describe, expect, test } from "vitest";
 import { createApp } from "./app.ts";
 import { createLog } from "./log.ts";
 import { ProviderSettings } from "./settings.ts";
@@ -59,11 +59,29 @@ afterAll(async () => {
   for (const s of servers) await s.close();
 });
 
+/**
+ * A fresh clone of the committed store for each conversation, all made before this worker opens
+ * any store: once a worker holds a few open stores (each reserves about 200 MB of address space,
+ * P05), CI's runner refuses to spawn `relate clone`. One shared store won't do either: the second
+ * conversation would find the first one's new company.
+ */
+const clones: string[] = [];
+beforeAll(() => {
+  for (let i = 0; i < Object.keys(PROVIDERS).length; i++) {
+    const dir = join(mkdtempSync(join(tmpdir(), "pathfit-ac1-")), "store");
+    const result = runRelate(["clone", join(ROOT, "data", "pathfit.rl"), dir]);
+    if (result.code !== 0)
+      throw new Error(`relate clone failed (${result.code}): ${result.stderr}`);
+    clones.push(dir);
+  }
+}, 120_000);
+
 /** Plays the four messages, confirming every card, then looks the builder up in job A's matches. */
 async function conversation(provider: Provider, key: string) {
+  const dir = clones.shift();
+  if (!dir) throw new Error("no store clone left for this conversation");
   const { store } = await bootStore({
-    seed: join(ROOT, "data", "pathfit.rl"),
-    store: join(mkdtempSync(join(tmpdir(), "pathfit-ac1-")), "store"),
+    store: dir,
     ddl: [...DDL, ...LOOM_DDL, ...RUNTIME_DDL],
     log: quietLog,
   });
