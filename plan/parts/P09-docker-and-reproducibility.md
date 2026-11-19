@@ -37,7 +37,7 @@ Out: cloud deploy (D-006), Kubernetes, Windows containers.
 - [x] P09.T02 Entrypoint: clone `data/pathfit.rl` to the volume when the volume is empty
 - [x] P09.T03 Compose file with a named volume, configurable ports, `.env` support
 - [x] P09.T04 `inspect` profile: `relate serve --read-only=live` sidecar for Neo4j Browser, Bolt and MCP (cut X2)
-- [ ] P09.T05 Native run path without Docker, documented
+- [x] P09.T05 Native run path without Docker, documented
 - [x] P09.T06 CI: amd64 image build and smoke test
 - [ ] P09.T07 Clone test #1 on Dec 3 (Linux x64 and a second Mac), following the README word for word
 - [ ] P09.T08 Clone test #2 on Dec 7 from the public URL, plus `relate --load` of the committed store from its GitHub blob URL
