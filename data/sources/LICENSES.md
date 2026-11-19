@@ -34,6 +34,10 @@ Source: <https://download.geonames.org/export/dump/>. License: <https://creative
 
 Written for Pathfit: technology names, categories, release years, and ALIAS_OF, IMPLIES, PART_OF and RELATED_TO links. Technology names are used only to identify the technologies. Released with the rest of the repository under the MIT license.
 
+### Hero personas (`personas.yaml`)
+
+Written by hand for Pathfit: invented people, companies and jobs for the demo and the golden queries. No real person or company is described. Company names were checked with a web search, and none belongs to a real company. Cities come from GeoNames (above). Released with the rest of the repository under the MIT license.
+
 ## Model
 
 ### all-MiniLM-L6-v2 (ONNX export `Xenova/all-MiniLM-L6-v2`)

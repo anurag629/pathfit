@@ -156,6 +156,8 @@ export interface ProjectRec {
   skills: string[];
   /** Index into the project templates, filled in by text.ts. */
   kind: number;
+  /** Hand-written title and description (hero personas); templates are used when missing. */
+  text?: { title: string; description: string };
 }
 
 export interface Claim {
@@ -196,6 +198,41 @@ export interface CareerContext {
 }
 
 const levelFor = (years: number) => (years < 1 ? 1 : years < 3 ? 2 : years < 6 ? 3 : 4);
+
+/**
+ * Skill claims from dated evidence: for each skill, the union of months roles and projects used
+ * it, giving years, the year last used and a level. Shared by the generator and the hand-written
+ * hero personas, so both are scored the same way.
+ */
+export function claimsFrom(
+  roles: { from: string; to: string | null; skills: string[] }[],
+  projects: { from: string; to: string | null; skills: string[] }[],
+  end: number,
+): Claim[] {
+  const used = new Map<string, Set<number>>();
+  const add = (skill: string, from: string, to: string | null) => {
+    const months = used.get(skill) ?? new Set<number>();
+    for (let m = toMonths(from); m < (to === null ? end : toMonths(to)); m++) months.add(m);
+    used.set(skill, months);
+  };
+  for (const r of roles) for (const s of r.skills) add(s, r.from, r.to);
+  for (const p of projects) for (const s of p.skills) add(s, p.from, p.to);
+
+  const claims: Claim[] = [];
+  for (const [skill, months] of used) {
+    if (months.size === 0) continue;
+    const yearsUsed = Math.round((months.size / 12) * 10) / 10;
+    claims.push({
+      skill,
+      months: months.size,
+      years: yearsUsed,
+      lastUsed: Math.floor(Math.max(...months) / 12),
+      level: levelFor(yearsUsed),
+      basis: "evidence",
+    });
+  }
+  return claims;
+}
 
 export function generateCareer(
   ctx: CareerContext,
@@ -289,30 +326,7 @@ export function generateCareer(
     });
   }
 
-  // Claims from evidence: the union of months each skill was used in.
-  const used = new Map<string, Set<number>>();
-  const add = (skill: string, from: string, to: string | null) => {
-    const months = used.get(skill) ?? new Set<number>();
-    for (let m = toMonths(from); m < (to === null ? end : toMonths(to)); m++) months.add(m);
-    used.set(skill, months);
-  };
-  for (const r of roles) for (const s of r.skills) add(s, r.from, r.to);
-  for (const p of projects) for (const s of p.skills) add(s, p.from, p.to);
-
-  const claims: Claim[] = [];
-  for (const [skill, months] of used) {
-    if (months.size === 0) continue;
-    const yearsUsed = Math.round((months.size / 12) * 10) / 10;
-    const last = Math.max(...months);
-    claims.push({
-      skill,
-      months: months.size,
-      years: yearsUsed,
-      lastUsed: Math.floor(last / 12),
-      level: levelFor(yearsUsed),
-      basis: "evidence",
-    });
-  }
+  const claims = claimsFrom(roles, projects, end);
   // Some builders also list the skill their tools imply (Express -> Node.js); some don't, which
   // is exactly when the ranker's IMPLIES paths matter.
   const claimed = new Set(claims.map((c) => c.skill));

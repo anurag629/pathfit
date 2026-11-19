@@ -24,9 +24,18 @@ describe("generator", () => {
     expect(JSON.stringify(other)).not.toBe(JSON.stringify(data));
   });
 
-  test("AC3: every node and relationship has provenance", () => {
-    expect(data.nodes.filter((n) => n.props.src !== "seed:test")).toEqual([]);
-    expect(data.rels.filter((r) => r.props.src !== "seed:test")).toEqual([]);
+  test("AC3: every node and relationship has provenance: the seed, or the hero personas", () => {
+    const sources = new Set(["seed:test", "seed:personas"]);
+    expect(data.nodes.filter((n) => !sources.has(String(n.props.src)))).toEqual([]);
+    expect(data.rels.filter((r) => !sources.has(String(r.props.src)))).toEqual([]);
+    // Hero records, and everything that hangs off them, are marked as hand-written.
+    const hero = (key: string | number) => String(key).startsWith("h-");
+    expect(data.nodes.filter((n) => hero(n.key) && n.props.src !== "seed:personas")).toEqual([]);
+    expect(
+      data.rels.filter(
+        (r) => (hero(r.from.key) || hero(r.to.key)) && r.props.src !== "seed:personas",
+      ),
+    ).toEqual([]);
   });
 
   test("every relationship points at nodes that exist, and keys are unique per label", () => {

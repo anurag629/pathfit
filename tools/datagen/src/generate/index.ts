@@ -2,6 +2,7 @@
 import { allFakers } from "@faker-js/faker";
 import { skillKey } from "@pathfit/core";
 import { loadOnet, loadOntology, type Ontology, onetPopularity, onetRelated } from "../ontology.ts";
+import { loadPersonas, PERSONAS_SRC, type Personas } from "../personas.ts";
 import { type Career, generateCareer, pickStack } from "./careers.ts";
 import type { Dataset, NodeRec, Props, RelRec } from "./model.ts";
 import { type City, loadPlaces, localeFor, type Places, rateFactor } from "./places.ts";
@@ -87,7 +88,8 @@ class Collector {
   readonly rels: RelRec[] = [];
   readonly embed: Dataset["embed"] = [];
   private readonly seen = new Set<string>();
-  private readonly src: string;
+  /** The provenance written on every record from here on (`seed:<version>`, then heroes). */
+  src: string;
   constructor(src: string) {
     this.src = src;
   }
@@ -365,6 +367,9 @@ export function generate(config: GenerateConfig): Dataset {
     }
   }
 
+  // ---------- Hero personas (D-034), hand-written, with their own source ----------
+  writePersonas(out, ontology, loadPersonas(ontology, places, config.asOf), config, usedNames);
+
   return {
     version: config.version,
     seed: config.seed,
@@ -455,8 +460,9 @@ function writeCareer(out: Collector, o: Ontology, builderId: string, career: Car
     const named = project.skills.filter(
       (s) => !(o.byName.get(s)?.slots ?? []).some((slot) => GENERIC_SLOTS.has(slot)),
     );
-    let text = projectText(career.track, kind, project.role, project.to === null, named);
-    for (let tries = 0; titles.has(text.title) && tries < things; tries++) {
+    let text =
+      project.text ?? projectText(career.track, kind, project.role, project.to === null, named);
+    for (let tries = 0; !project.text && titles.has(text.title) && tries < things; tries++) {
       kind += 1;
       text = projectText(career.track, kind, project.role, project.to === null, named);
     }
@@ -567,4 +573,97 @@ function topSkills(o: Ontology, career: Career): string[] {
   for (const c of evidence) if (!out.includes(c.skill) && !generic(c.skill)) out.push(c.skill);
   for (const c of evidence) if (!out.includes(c.skill)) out.push(c.skill);
   return out;
+}
+
+function writePersonas(
+  out: Collector,
+  o: Ontology,
+  personas: Personas,
+  config: GenerateConfig,
+  generatedNames: Set<string>,
+): void {
+  out.src = PERSONAS_SRC;
+  out.node("Source", PERSONAS_SRC, {
+    id: PERSONAS_SRC,
+    generator: "data/sources/personas.yaml, written by hand",
+    version: config.version,
+    as_of: config.asOf,
+    datasets: ["data/sources/personas.yaml", "GeoNames cities15000 (CC BY 4.0)"],
+  });
+  const companyCity = new Map<string, City>();
+  for (const c of personas.companies) {
+    if (generatedNames.has(c.name))
+      throw new Error(`hero company ${c.name} clashes with a generated one`);
+    companyCity.set(c.id, c.city);
+    out.node("Industry", c.industry, { name: c.industry });
+    out.node("Company", c.id, {
+      id: c.id,
+      name: c.name,
+      size: c.size,
+      founded: c.founded,
+      summary: c.summary,
+    });
+    out.rel("IN_INDUSTRY", ["Company", c.id], ["Industry", c.industry]);
+    out.rel("BASED_IN", ["Company", c.id], ["City", c.city.id]);
+  }
+  for (const b of personas.builders) {
+    out.node("Builder", b.id, {
+      id: b.id,
+      name: b.name,
+      headline: b.headline,
+      summary: b.summary,
+      track: b.track,
+      seniority: b.career.seniority,
+      years: b.career.years,
+      availability: b.availability,
+      weekly_hours: b.weeklyHours,
+      notice_weeks: b.noticeWeeks,
+      work_modes: b.workModes,
+      engagements: b.engagements,
+      rate: b.rate,
+      currency: "USD",
+      relocate: b.relocate,
+    });
+    out.embed.push({ label: "Builder", key: b.id, text: `${b.headline}. ${b.summary}` });
+    out.rel("LIVES_IN", ["Builder", b.id], ["City", b.city.id]);
+    writeCareer(out, o, b.id, b.career);
+    for (const [code, fluency] of Object.entries(b.languages)) {
+      out.node("Language", code, { code, name: languageNames.of(code) ?? code });
+      out.rel("SPEAKS", ["Builder", b.id], ["Language", code], { fluency });
+    }
+    if (b.education) {
+      const schoolId = `s-${b.city.id}`;
+      out.node("School", schoolId, { id: schoolId, name: `University of ${b.city.name}` });
+      out.rel("STUDIED", ["Builder", b.id], ["School", schoolId], { ...b.education });
+    }
+  }
+  for (const j of personas.jobs) {
+    const city = companyCity.get(j.company) as City;
+    out.node("Job", j.id, {
+      id: j.id,
+      title: j.title,
+      summary: j.summary,
+      track: j.track,
+      seniority: j.seniority,
+      engagement: j.engagement,
+      remote: j.remote,
+      tz: city.tz,
+      tz_window: j.tzWindow,
+      min_overlap_hours: j.minOverlapHours,
+      budget_min: j.budget.min,
+      budget_max: j.budget.max,
+      budget_unit: j.budget.unit,
+      currency: "USD",
+    });
+    out.embed.push({ label: "Job", key: j.id, text: `${j.title}. ${j.summary}` });
+    out.rel("POSTED", ["Company", j.company], ["Job", j.id]);
+    out.rel("LOCATED_IN", ["Job", j.id], ["City", city.id]);
+    for (const r of j.requires) {
+      out.rel("REQUIRES", ["Job", j.id], ["Skill", skillKey(r.skill)], {
+        weight: r.weight,
+        must_have: r.must,
+        min_level: r.minLevel,
+      });
+    }
+  }
 }
