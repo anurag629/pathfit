@@ -27,9 +27,9 @@ Out: learning to rank, LLM re-ranking, personalisation from interaction history 
 
 ## Acceptance
 
-- [ ] P07.AC1 ClickHouse golden test: vector-only top 10 includes Postgres-only builders, and the graph ranker's top 10 doesn't
-- [ ] P07.AC2 Every matched requirement in a result returns at least one path; every near miss names the missing skill and the neighbouring skill the candidate has
-- [ ] P07.AC3 p95 latency under 300 ms for a search over the v1 data on a laptop
+- [x] P07.AC1 ClickHouse golden test: vector-only top 10 includes Postgres-only builders, and the graph ranker's top 10 doesn't
+- [x] P07.AC2 Every matched requirement in a result returns at least one path; every near miss names the missing skill and the neighbouring skill the candidate has
+- [x] P07.AC3 p95 latency under 300 ms for a search over the v1 data on a laptop
 
 ## Tasks
 
@@ -41,7 +41,7 @@ Out: learning to rank, LLM re-ranking, personalisation from interaction history 
 - [x] P07.T06 Scoring and labels
 - [x] P07.T07 Near-miss suggestions ("has RabbitMQ, learn Kafka")
 - [x] P07.T08 Reverse match: one builder to many jobs
-- [ ] P07.T09 Golden tests and the p95 latency check
+- [x] P07.T09 Golden tests and the p95 latency check
 
 ## Detailed plan
 

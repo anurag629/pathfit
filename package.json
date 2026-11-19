@@ -18,7 +18,8 @@
     "plan:check": "node tools/plan/status.mjs --check",
     "data:sources": "node tools/datagen/src/sources/fetch.ts",
     "data:build": "node tools/datagen/src/build.ts",
-    "data:check": "node tools/datagen/src/check.ts"
+    "data:check": "node tools/datagen/src/check.ts",
+    "match": "node packages/pathfit/src/match/cli.ts"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.8",

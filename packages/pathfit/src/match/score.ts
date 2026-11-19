@@ -7,7 +7,6 @@ import { overlapHours, WORKDAY } from "./time.ts";
 import type {
   BuilderFacts,
   Claim,
-  EvidenceItem,
   Flag,
   Label,
   MatchResult,
