@@ -276,7 +276,14 @@ describe("reload recovery", () => {
       [join(import.meta.dirname, "testing", "crash-child.ts"), dir, marker],
       { encoding: "utf8", timeout: 60_000 },
     );
-    expect(child.signal, child.stderr).toBe("SIGKILL");
+    const report = {
+      status: child.status,
+      signal: child.signal,
+      error: child.error?.message,
+      stdout: child.stdout?.slice(-1500),
+      stderr: child.stderr?.slice(-1500),
+    };
+    expect(child.signal, JSON.stringify(report)).toBe("SIGKILL");
     expect(readFileSync(marker, "utf8")).toBe("started\n");
 
     // A new process (here, this one) opens the store and runs the session again.
