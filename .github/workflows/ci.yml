@@ -86,3 +86,28 @@ jobs:
       - run: docker run --rm pathfit-spike
       - name: Embeddings with no network (the model must come from the image)
         run: docker run --rm --network none pathfit-spike pnpm exec vitest run tools/spike/embed
+
+  docker:
+    name: Docker image and smoke test (amd64)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Build the image the judge builds (docker compose build)
+        run: docker compose build
+      - name: Image size
+        run: docker image ls pathfit:local
+      - name: Boot with no key and smoke-test it
+        run: |
+          docker compose up -d --wait --wait-timeout 180
+          node tools/docker/smoke.mjs --no-key --write
+      - name: down -v resets to the committed store (P09.AC3)
+        run: |
+          docker compose down -v
+          docker compose up -d --wait --wait-timeout 180
+          node tools/docker/smoke.mjs --no-key --expect-fresh
+      - name: Server logs
+        if: failure()
+        run: docker compose logs
+      - name: Clean up
+        if: always()
+        run: docker compose down -v
