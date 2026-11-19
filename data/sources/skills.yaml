@@ -1,4 +1,4 @@
-# Pathfit skill ontology (v0). Written for Pathfit; see LICENSES.md.
+# Pathfit skill ontology (v1). Written for Pathfit; see LICENSES.md.
 #
 # Each skill:
 #   name         canonical name (its lowercase form is the unique key)
@@ -29,6 +29,7 @@ categories:
   - ML
   - Testing
   - Tooling
+  - Security
 
 skills:
   # ---------- Languages ----------
@@ -50,10 +51,20 @@ skills:
   - { name: C, category: Language, since: 1972, weight: 1, slots: [], onet: C, description: "Low-level systems programming language." }
   - { name: SQL, category: Language, since: 1974, weight: 5, slots: [lang-data], onet_related: false, onet: Structured query language SQL, description: "The language for querying and changing relational data." }
   - { name: Bash, category: Language, since: 1989, weight: 3, slots: [lang-devops], aliases: [Shell scripting], onet: Bash, description: "Unix shell and scripting language for automation." }
-  - { name: Dart, category: Language, since: 2011, weight: 2, slots: [lang-mobile], description: "Google's language behind the Flutter UI toolkit." }
+  - { name: Dart, category: Language, since: 2011, weight: 2, slots: [lang-mobile], related: { Kotlin: 0.4 }, description: "Google's language behind the Flutter UI toolkit." }
   - { name: R, category: Language, since: 1993, weight: 1, slots: [lang-data], onet: R, description: "Language for statistics and data analysis." }
   - { name: HTML, category: Frontend, since: 1993, weight: 4, slots: [], aliases: [HTML5], onet: Hypertext markup language HTML, description: "Markup language for the structure of web pages." }
   - { name: CSS, category: Frontend, since: 1996, weight: 4, slots: [styling], aliases: [CSS3], onet: Cascading style sheets CSS, description: "Style sheet language for the look and layout of web pages." }
+  - { name: Lua, category: Language, since: 1993, weight: 1, slots: [], onet: Lua, description: "Small embeddable scripting language, common in games and in Nginx and Redis scripts." }
+  - { name: Haskell, category: Language, since: 1990, weight: 1, slots: [], onet: Haskell, description: "Purely functional language with a strong static type system." }
+  - { name: Clojure, category: Language, since: 2007, weight: 1, slots: [], related: { Scala: 0.4 }, description: "Lisp dialect on the JVM built around immutable data." }
+  - { name: F#, category: Language, since: 2005, weight: 1, slots: [], aliases: [FSharp], related: { C#: 0.5 }, description: "Functional-first language on .NET." }
+  - { name: Erlang, category: Language, since: 1986, weight: 1, slots: [], related: { Elixir: 0.7 }, description: "Language and runtime for fault-tolerant, highly concurrent systems." }
+  - { name: Julia, category: Language, since: 2012, weight: 1, slots: [lang-ml], onet: Julia, related: { Python: 0.4 }, description: "High-performance language for numerical and scientific computing." }
+  - { name: Perl, category: Language, since: 1987, weight: 1, slots: [lang-devops], onet: Perl, description: "Text-processing and scripting language, still found in older system tooling." }
+  - { name: Groovy, category: Language, since: 2003, weight: 1, slots: [], aliases: [Apache Groovy], onet: Apache Groovy, description: "Dynamic JVM language used in Gradle builds and Jenkins pipelines." }
+  - { name: PowerShell, category: Language, since: 2006, weight: 2, slots: [lang-devops], aliases: [Windows PowerShell], onet: Microsoft PowerShell, related: { Bash: 0.6 }, description: "Microsoft's shell and scripting language for automating Windows and Azure." }
+  - { name: WebAssembly, category: Language, since: 2017, weight: 1, slots: [], aliases: [Wasm], description: "Portable binary format that runs compiled code in browsers and on servers." }
 
   # ---------- Frontend ----------
   - { name: React, category: Frontend, since: 2013, weight: 5, slots: [ui], aliases: [React.js, ReactJS], implies: [JavaScript], onet: React, related: { Vue.js: 0.6, Svelte: 0.5, Angular: 0.5 }, description: "Component-based JavaScript library for building user interfaces." }
@@ -67,13 +78,43 @@ skills:
   - { name: Astro, category: Frontend, since: 2022, weight: 1, slots: [meta], implies: [JavaScript], description: "Framework for content-heavy websites that ships little JavaScript." }
   - { name: Redux, category: Frontend, since: 2015, weight: 3, slots: [state], implies: [JavaScript], onet: React Redux, description: "Predictable state container for JavaScript applications." }
   - { name: Tailwind CSS, category: Frontend, since: 2017, weight: 4, slots: [styling], aliases: [Tailwind], implies: [CSS], description: "Utility-first CSS framework." }
-  - { name: Sass, category: Frontend, since: 2006, weight: 2, slots: [styling], aliases: [SCSS], implies: [CSS], description: "CSS preprocessor with variables, nesting and mixins." }
-  - { name: jQuery, category: Frontend, since: 2006, weight: 1, slots: [ui-legacy], implies: [JavaScript], onet: jQuery, description: "JavaScript library for DOM manipulation, common in older web apps." }
+  - { name: Sass, category: Frontend, since: 2006, weight: 2, slots: [styling], aliases: [SCSS], implies: [CSS], related: { Tailwind CSS: 0.5 }, description: "CSS preprocessor with variables, nesting and mixins." }
+  - { name: jQuery, category: Frontend, since: 2006, weight: 1, slots: [ui-legacy], implies: [JavaScript], onet: jQuery, related: { Alpine.js: 0.4 }, description: "JavaScript library for DOM manipulation, common in older web apps." }
   - { name: Webpack, category: Tooling, since: 2012, weight: 2, slots: [bundler], related: { Vite: 0.7 }, description: "Module bundler for JavaScript applications." }
   - { name: Vite, category: Tooling, since: 2020, weight: 3, slots: [bundler], description: "Fast frontend build tool and development server." }
   - { name: Storybook, category: Frontend, since: 2016, weight: 2, slots: [fe-test], description: "Workshop for building and documenting UI components in isolation." }
-  - { name: D3.js, category: Frontend, since: 2011, weight: 1, slots: [viz], aliases: [D3], implies: [JavaScript], description: "JavaScript library for data-driven visualizations." }
+  - { name: D3.js, category: Frontend, since: 2011, weight: 1, slots: [viz], aliases: [D3], implies: [JavaScript], related: { Matplotlib: 0.3 }, description: "JavaScript library for data-driven visualizations." }
   - { name: Accessibility, category: Frontend, since: 1999, weight: 2, slots: [practice-fe], aliases: [WCAG, a11y], description: "Building web interfaces usable by people with disabilities, following WCAG." }
+  - { name: SolidJS, category: Frontend, since: 2021, weight: 1, slots: [ui], aliases: [Solid], implies: [JavaScript], related: { React: 0.6, Svelte: 0.6 }, description: "UI library with fine-grained reactivity and no virtual DOM." }
+  - { name: Preact, category: Frontend, since: 2015, weight: 1, slots: [ui], implies: [JavaScript], related: { React: 0.85 }, description: "Small, fast alternative to React with the same API." }
+  - { name: AngularJS, category: Frontend, since: 2010, weight: 1, slots: [ui-legacy], aliases: [Angular.js, Angular 1], implies: [JavaScript], related: { Angular: 0.6 }, description: "The first version of Angular, still found in older single-page apps." }
+  - { name: Ember.js, category: Frontend, since: 2011, weight: 1, slots: [ui-legacy], aliases: [Ember], implies: [JavaScript], related: { AngularJS: 0.6 }, description: "Convention-heavy JavaScript framework for ambitious web apps." }
+  - { name: Alpine.js, category: Frontend, since: 2019, weight: 1, slots: [], implies: [JavaScript], related: { htmx: 0.5 }, description: "Lightweight framework for adding behaviour straight in HTML markup." }
+  - { name: htmx, category: Frontend, since: 2020, weight: 1, slots: [], description: "Library that adds AJAX and partial page updates through HTML attributes." }
+  - { name: Gatsby, category: Frontend, since: 2015, weight: 1, slots: [meta], aliases: [GatsbyJS], implies: [React], related: { Next.js: 0.6, Astro: 0.5 }, description: "React-based static site generator with a GraphQL data layer." }
+  - { name: Zustand, category: Frontend, since: 2019, weight: 2, slots: [state], implies: [React], related: { Redux: 0.7 }, description: "Small hook-based state management library for React." }
+  - { name: Pinia, category: Frontend, since: 2021, weight: 2, slots: [state], implies: [Vue.js], related: { Vuex: 0.9 }, description: "The official state management library for Vue." }
+  - { name: Vuex, category: Frontend, since: 2016, weight: 1, slots: [state], implies: [Vue.js], description: "Vue's original centralized state store." }
+  - { name: TanStack Query, category: Frontend, since: 2019, weight: 2, slots: [state], aliases: [React Query], implies: [JavaScript], related: { Redux: 0.5 }, description: "Data fetching and server-state caching for frontend apps." }
+  - { name: RxJS, category: Frontend, since: 2015, weight: 2, slots: [state], implies: [JavaScript], description: "Reactive programming with observable streams, used heavily in Angular." }
+  - { name: Bootstrap, category: Frontend, since: 2011, weight: 3, slots: [styling], implies: [CSS], onet: Bootstrap, related: { Tailwind CSS: 0.5 }, description: "CSS framework with a grid and ready-made components." }
+  - { name: Material UI, category: Frontend, since: 2014, weight: 2, slots: [styling], aliases: [MUI], implies: [React], related: { Chakra UI: 0.7 }, description: "React component library implementing Google's Material Design." }
+  - { name: Chakra UI, category: Frontend, since: 2019, weight: 1, slots: [styling], implies: [React], description: "Accessible component library for React." }
+  - { name: shadcn/ui, category: Frontend, since: 2023, weight: 2, slots: [styling], aliases: [shadcn], implies: [React, Tailwind CSS], related: { Material UI: 0.5 }, description: "Copy-in React components built on Radix and Tailwind CSS." }
+  - { name: styled-components, category: Frontend, since: 2016, weight: 2, slots: [styling], implies: [React], related: { Tailwind CSS: 0.5 }, description: "CSS-in-JS library for styling React components." }
+  - { name: esbuild, category: Tooling, since: 2020, weight: 2, slots: [bundler], related: { Vite: 0.6 }, description: "Very fast JavaScript bundler and minifier written in Go." }
+  - { name: Rollup, category: Tooling, since: 2015, weight: 1, slots: [bundler], aliases: [rollup.js], related: { Webpack: 0.6 }, description: "Module bundler often used for libraries." }
+  - { name: Turborepo, category: Tooling, since: 2021, weight: 1, slots: [monorepo], related: { Nx: 0.8 }, description: "Build system for JavaScript and TypeScript monorepos." }
+  - { name: Nx, category: Tooling, since: 2017, weight: 1, slots: [monorepo], description: "Monorepo build system with task caching and code generators." }
+  - { name: Three.js, category: Frontend, since: 2010, weight: 1, slots: [viz], implies: [JavaScript], description: "3D graphics in the browser on top of WebGL." }
+  - { name: Electron, category: Frontend, since: 2013, weight: 2, slots: [desktop], implies: [JavaScript], related: { Tauri: 0.7 }, description: "Builds desktop apps with web technologies and Node.js." }
+  - { name: Tauri, category: Frontend, since: 2022, weight: 1, slots: [desktop], description: "Builds small desktop apps with a web frontend and a Rust core." }
+  - { name: Progressive web apps, category: Frontend, since: 2015, weight: 1, slots: [practice-fe], aliases: [PWA], description: "Web apps that install, work offline and send notifications like native apps." }
+  - { name: Web performance, category: Frontend, since: 2010, weight: 2, slots: [practice-fe], aliases: [Core Web Vitals], description: "Making pages load and respond fast, measured with Core Web Vitals." }
+  - { name: Figma, category: Tooling, since: 2016, weight: 3, slots: [practice-fe], onet: Figma, description: "Collaborative interface design tool." }
+  - { name: ESLint, category: Tooling, since: 2013, weight: 3, slots: [lint-js], related: { Biome: 0.6 }, description: "Linter for JavaScript and TypeScript." }
+  - { name: Prettier, category: Tooling, since: 2017, weight: 3, slots: [lint-js], description: "Opinionated code formatter for web languages." }
+  - { name: Biome, category: Tooling, since: 2023, weight: 1, slots: [lint-js], related: { Prettier: 0.6 }, description: "Fast formatter and linter for JavaScript and TypeScript." }
 
   # ---------- Backend ----------
   - { name: Node.js, category: Backend, since: 2009, weight: 5, slots: [], aliases: [Node, NodeJS], implies: [JavaScript], onet: Node.js, description: "JavaScript runtime for servers and tooling." }
@@ -89,16 +130,46 @@ skills:
   - { name: Laravel, category: Backend, since: 2011, weight: 2, slots: [be-framework], implies: [PHP], description: "Expressive PHP web framework." }
   - { name: .NET, category: Backend, since: 2002, weight: 3, slots: [], aliases: [dotnet, .NET Core], implies: [C#], onet: Microsoft .NET Framework, description: "Microsoft's platform for building applications in C# and other languages." }
   - { name: ASP.NET Core, category: Backend, since: 2016, weight: 3, slots: [be-framework], implies: [.NET], onet: Microsoft ASP.NET, description: "Cross-platform web framework on .NET." }
-  - { name: Phoenix, category: Backend, since: 2014, weight: 1, slots: [be-framework], implies: [Elixir], description: "Elixir web framework with real-time channels." }
+  - { name: Phoenix, category: Backend, since: 2014, weight: 1, slots: [be-framework], implies: [Elixir], related: { Ruby on Rails: 0.5 }, description: "Elixir web framework with real-time channels." }
   - { name: Actix, category: Backend, since: 2018, weight: 1, slots: [be-framework], aliases: [Actix Web], implies: [Rust], description: "High-performance web framework for Rust." }
   - { name: Gin, category: Backend, since: 2014, weight: 2, slots: [be-framework], implies: [Go], description: "HTTP web framework for Go." }
-  - { name: Ktor, category: Backend, since: 2018, weight: 1, slots: [be-framework], implies: [Kotlin], description: "Asynchronous web framework for Kotlin." }
+  - { name: Ktor, category: Backend, since: 2018, weight: 1, slots: [be-framework], implies: [Kotlin], related: { Spring Boot: 0.5 }, description: "Asynchronous web framework for Kotlin." }
   - { name: Deno, category: Backend, since: 2020, weight: 1, slots: [], implies: [TypeScript], related: { Node.js: 0.7 }, description: "Secure JavaScript and TypeScript runtime." }
   - { name: Prisma, category: Backend, since: 2019, weight: 2, slots: [orm], implies: [Node.js], description: "Type-safe database toolkit and ORM for Node.js." }
-  - { name: SQLAlchemy, category: Backend, since: 2006, weight: 2, slots: [orm], implies: [Python, SQL], description: "SQL toolkit and ORM for Python." }
-  - { name: Hibernate, category: Backend, since: 2001, weight: 2, slots: [orm], implies: [Java, SQL], onet: Hibernate ORM, description: "Object-relational mapping for Java." }
+  - { name: SQLAlchemy, category: Backend, since: 2006, weight: 2, slots: [orm], implies: [Python, SQL], related: { Hibernate: 0.4 }, description: "SQL toolkit and ORM for Python." }
+  - { name: Hibernate, category: Backend, since: 2001, weight: 2, slots: [orm], implies: [Java, SQL], onet: Hibernate ORM, related: { Entity Framework: 0.5 }, description: "Object-relational mapping for Java." }
   - { name: Celery, category: Backend, since: 2009, weight: 2, slots: [jobs], implies: [Python], related: { RabbitMQ: 0.4 }, description: "Distributed task queue for Python." }
   - { name: Microservices, category: Backend, since: 2011, weight: 3, slots: [practice-be], description: "Building a system as small independently deployed services." }
+  - { name: Koa, category: Backend, since: 2013, weight: 1, slots: [be-framework], aliases: [Koa.js], implies: [Node.js], related: { Express: 0.8 }, description: "Small middleware-based web framework for Node.js from the Express team." }
+  - { name: Hono, category: Backend, since: 2022, weight: 1, slots: [be-framework], implies: [JavaScript], related: { Express: 0.6, Fastify: 0.6 }, description: "Small web framework that runs on Node.js, Bun, Deno and edge runtimes." }
+  - { name: Bun, category: Backend, since: 2023, weight: 1, slots: [], implies: [JavaScript], related: { Node.js: 0.7, Deno: 0.6 }, description: "Fast JavaScript runtime, bundler and package manager in one tool." }
+  - { name: Quarkus, category: Backend, since: 2019, weight: 1, slots: [be-framework], implies: [Java], related: { Spring Boot: 0.6, Micronaut: 0.7 }, description: "Kubernetes-native Java framework with fast startup." }
+  - { name: Micronaut, category: Backend, since: 2018, weight: 1, slots: [be-framework], implies: [Java], related: { Spring Boot: 0.6 }, description: "JVM framework for microservices with compile-time dependency injection." }
+  - { name: Echo, category: Backend, since: 2015, weight: 1, slots: [be-framework], implies: [Go], related: { Gin: 0.8 }, description: "Minimal, fast web framework for Go." }
+  - { name: Fiber, category: Backend, since: 2020, weight: 1, slots: [be-framework], implies: [Go], related: { Gin: 0.7, Echo: 0.7 }, description: "Express-style web framework for Go." }
+  - { name: Axum, category: Backend, since: 2021, weight: 1, slots: [be-framework], implies: [Rust], related: { Actix: 0.8 }, description: "Web framework for Rust built on Tokio." }
+  - { name: Symfony, category: Backend, since: 2005, weight: 2, slots: [be-framework], implies: [PHP], related: { Laravel: 0.8 }, description: "PHP framework and set of reusable components." }
+  - { name: Django REST Framework, category: API, since: 2011, weight: 2, slots: [api], aliases: [DRF], implies: [Django], related: { FastAPI: 0.6 }, description: "Toolkit for building web APIs with Django." }
+  - { name: tRPC, category: API, since: 2021, weight: 1, slots: [api], implies: [TypeScript], related: { GraphQL: 0.4 }, description: "End-to-end typed APIs for TypeScript without a schema language." }
+  - { name: Protocol Buffers, category: API, since: 2008, weight: 2, slots: [api], aliases: [protobuf], related: { OpenAPI: 0.4 }, description: "Google's language-neutral format for serializing structured data." }
+  - { name: Server-Sent Events, category: API, since: 2009, weight: 1, slots: [api], aliases: [SSE], related: { WebSockets: 0.6 }, description: "One-way streaming of events from server to browser over HTTP." }
+  - { name: Pydantic, category: Backend, since: 2017, weight: 2, slots: [], implies: [Python], description: "Data validation with Python type hints." }
+  - { name: Drizzle, category: Backend, since: 2022, weight: 1, slots: [orm], aliases: [Drizzle ORM], implies: [TypeScript], related: { Prisma: 0.8 }, description: "Lightweight TypeScript ORM that stays close to SQL." }
+  - { name: TypeORM, category: Backend, since: 2016, weight: 2, slots: [orm], implies: [TypeScript], related: { Prisma: 0.7 }, description: "ORM for TypeScript and JavaScript on Node.js." }
+  - { name: Sequelize, category: Backend, since: 2011, weight: 1, slots: [orm], implies: [Node.js], related: { TypeORM: 0.7 }, description: "Promise-based ORM for Node.js." }
+  - { name: Mongoose, category: Backend, since: 2010, weight: 2, slots: [orm], implies: [MongoDB, Node.js], related: { Prisma: 0.5 }, description: "Object modelling for MongoDB in Node.js." }
+  - { name: Entity Framework, category: Backend, since: 2008, weight: 2, slots: [orm], aliases: [EF Core, Entity Framework Core], implies: [.NET], description: "Microsoft's ORM for .NET." }
+  - { name: GORM, category: Backend, since: 2013, weight: 1, slots: [orm], implies: [Go], description: "ORM library for Go." }
+  - { name: Sidekiq, category: Backend, since: 2012, weight: 1, slots: [jobs], implies: [Ruby], related: { Celery: 0.6 }, description: "Background job processing for Ruby on Redis." }
+  - { name: BullMQ, category: Backend, since: 2019, weight: 1, slots: [jobs], aliases: [Bull], implies: [Node.js], related: { Sidekiq: 0.6 }, description: "Redis-backed job queue for Node.js." }
+  - { name: Temporal, category: Backend, since: 2020, weight: 1, slots: [jobs], description: "Durable workflow engine that retries and resumes long-running processes." }
+  - { name: Socket.IO, category: Backend, since: 2010, weight: 2, slots: [realtime], implies: [Node.js], related: { WebSockets: 0.7 }, description: "Real-time, event-based communication between browser and Node.js." }
+  - { name: Stripe API, category: API, since: 2011, weight: 2, slots: [integrations], aliases: [Stripe], description: "Integrating card payments and subscriptions with Stripe." }
+  - { name: PayPal API, category: API, since: 2004, weight: 1, slots: [integrations], aliases: [PayPal], related: { Stripe API: 0.7 }, description: "Integrating PayPal checkout and payouts." }
+  - { name: Event-driven architecture, category: Backend, since: 2003, weight: 2, slots: [practice-be], aliases: [EDA], description: "Designing systems around events that services publish and react to." }
+  - { name: Domain-driven design, category: Backend, since: 2003, weight: 2, slots: [practice-be], aliases: [DDD], description: "Modelling software around the business domain and its language." }
+  - { name: Test-driven development, category: Testing, since: 2002, weight: 2, slots: [practice-be], aliases: [TDD], description: "Writing the test before the code that makes it pass." }
+  - { name: Agile, category: Tooling, since: 2001, weight: 3, slots: [practice-fe, practice-be], aliases: [Scrum, Agile development], description: "Working in short iterations with frequent feedback." }
 
   # ---------- APIs ----------
   - { name: REST APIs, category: API, since: 2000, weight: 5, slots: [api], aliases: [REST, RESTful APIs], onet: RESTful API, related: { GraphQL: 0.5, gRPC: 0.5 }, description: "Designing and building HTTP APIs around resources." }
@@ -112,7 +183,7 @@ skills:
   - { name: PostgreSQL, category: Database, since: 1996, weight: 5, slots: [sql-db], aliases: [Postgres, psql], implies: [SQL], onet: PostgreSQL, related: { MySQL: 0.8, SQL Server: 0.6 }, description: "Open-source relational database known for correctness and extensions." }
   - { name: MySQL, category: Database, since: 1995, weight: 4, slots: [sql-db], implies: [SQL], onet: MySQL, related: { MariaDB: 0.9 }, description: "Widely used open-source relational database." }
   - { name: MariaDB, category: Database, since: 2009, weight: 1, slots: [sql-db], implies: [SQL], description: "Community fork of MySQL." }
-  - { name: SQLite, category: Database, since: 2000, weight: 2, slots: [sql-db], implies: [SQL], description: "Embedded relational database in a single file." }
+  - { name: SQLite, category: Database, since: 2000, weight: 2, slots: [sql-db], implies: [SQL], related: { DuckDB: 0.5 }, description: "Embedded relational database in a single file." }
   - { name: SQL Server, category: Database, since: 1989, weight: 3, slots: [sql-db], aliases: [Microsoft SQL Server, MSSQL], implies: [SQL], onet: Microsoft SQL Server, description: "Microsoft's relational database." }
   - { name: Oracle Database, category: Database, since: 1979, weight: 2, slots: [sql-db], aliases: [Oracle DB], implies: [SQL], onet: Oracle Database, description: "Commercial relational database common in large enterprises." }
   - { name: CockroachDB, category: Database, since: 2017, weight: 1, slots: [sql-db], implies: [SQL], related: { PostgreSQL: 0.6 }, description: "Distributed SQL database compatible with PostgreSQL." }
@@ -127,7 +198,31 @@ skills:
   - { name: OpenSearch, category: Database, since: 2021, weight: 1, slots: [search], description: "Open-source search engine forked from Elasticsearch." }
   - { name: Neo4j, category: Database, since: 2011, weight: 1, slots: [graph-db], implies: [Cypher], onet: Neo4j, description: "Graph database queried with Cypher." }
   - { name: Cypher, category: Language, since: 2011, weight: 1, slots: [], description: "Declarative query language for property graphs." }
-  - { name: pgvector, category: Database, since: 2021, weight: 1, slots: [llm], implies: [PostgreSQL], description: "PostgreSQL extension for vector similarity search." }
+  - { name: pgvector, category: Database, since: 2021, weight: 1, slots: [vector-db], implies: [PostgreSQL], description: "PostgreSQL extension for vector similarity search." }
+  - { name: Amazon Aurora, category: Database, since: 2014, weight: 2, slots: [sql-db], aliases: [Aurora], implies: [SQL], part_of: [AWS], description: "AWS's managed relational database compatible with MySQL and PostgreSQL." }
+  - { name: Amazon RDS, category: Database, since: 2009, weight: 3, slots: [sql-db], aliases: [RDS], implies: [SQL], part_of: [AWS], related: { Amazon Aurora: 0.8 }, description: "AWS's managed service for running relational databases." }
+  - { name: Google Cloud SQL, category: Database, since: 2011, weight: 1, slots: [sql-db], aliases: [Cloud SQL], implies: [SQL], part_of: [Google Cloud], related: { Amazon RDS: 0.8 }, description: "Google Cloud's managed MySQL, PostgreSQL and SQL Server." }
+  - { name: Azure SQL Database, category: Database, since: 2010, weight: 2, slots: [sql-db], aliases: [Azure SQL], implies: [SQL], part_of: [Microsoft Azure], related: { SQL Server: 0.9 }, description: "Azure's managed SQL Server database." }
+  - { name: Google Cloud Spanner, category: Database, since: 2017, weight: 1, slots: [sql-db], aliases: [Spanner, Cloud Spanner], implies: [SQL], part_of: [Google Cloud], related: { CockroachDB: 0.7 }, description: "Google's globally distributed relational database." }
+  - { name: YugabyteDB, category: Database, since: 2019, weight: 1, slots: [sql-db], implies: [SQL], related: { CockroachDB: 0.8, PostgreSQL: 0.6 }, description: "Distributed SQL database compatible with PostgreSQL." }
+  - { name: TiDB, category: Database, since: 2017, weight: 1, slots: [sql-db], implies: [SQL], related: { MySQL: 0.6 }, description: "Distributed SQL database compatible with MySQL." }
+  - { name: ScyllaDB, category: Database, since: 2015, weight: 1, slots: [nosql-db], aliases: [Scylla], related: { Cassandra: 0.9 }, description: "Cassandra-compatible wide-column database written in C++." }
+  - { name: Couchbase, category: Database, since: 2011, weight: 1, slots: [nosql-db], aliases: [Couchbase Server], onet: Couchbase Server, related: { MongoDB: 0.6 }, description: "Distributed document database with a built-in cache." }
+  - { name: Azure Cosmos DB, category: Database, since: 2017, weight: 2, slots: [nosql-db], aliases: [Cosmos DB], part_of: [Microsoft Azure], related: { DynamoDB: 0.6, MongoDB: 0.5 }, description: "Azure's globally distributed multi-model database." }
+  - { name: Apache HBase, category: Database, since: 2008, weight: 1, slots: [nosql-db], aliases: [HBase], onet: Apache HBase, related: { Cassandra: 0.6 }, description: "Wide-column store on top of Hadoop." }
+  - { name: Memcached, category: Database, since: 2003, weight: 2, slots: [cache], related: { Redis: 0.7 }, description: "Simple distributed in-memory cache." }
+  - { name: Valkey, category: Database, since: 2024, weight: 1, slots: [cache], related: { Redis: 0.95 }, description: "Open-source fork of Redis run by the Linux Foundation." }
+  - { name: Amazon ElastiCache, category: Database, since: 2011, weight: 2, slots: [cache], aliases: [ElastiCache], part_of: [AWS], related: { Redis: 0.8 }, description: "AWS's managed Redis and Memcached." }
+  - { name: Apache Solr, category: Database, since: 2006, weight: 1, slots: [search], aliases: [Solr], onet: Apache Solr, related: { Elasticsearch: 0.8 }, description: "Search platform built on Apache Lucene." }
+  - { name: Meilisearch, category: Database, since: 2018, weight: 1, slots: [search], related: { Typesense: 0.8, Elasticsearch: 0.5 }, description: "Fast open-source search engine for apps and websites." }
+  - { name: Typesense, category: Database, since: 2017, weight: 1, slots: [search], related: { Elasticsearch: 0.5 }, description: "Typo-tolerant open-source search engine." }
+  - { name: InfluxDB, category: Database, since: 2013, weight: 1, slots: [tsdb], related: { TimescaleDB: 0.7 }, description: "Database for time-series data such as metrics and sensor readings." }
+  - { name: Memgraph, category: Database, since: 2017, weight: 1, slots: [graph-db], implies: [Cypher], related: { Neo4j: 0.8 }, description: "In-memory graph database queried with Cypher." }
+  - { name: Amazon Neptune, category: Database, since: 2017, weight: 1, slots: [graph-db], aliases: [Neptune], part_of: [AWS], related: { Neo4j: 0.6 }, description: "AWS's managed graph database." }
+  - { name: Pinecone, category: Database, since: 2021, weight: 2, slots: [vector-db], related: { Weaviate: 0.8, pgvector: 0.6 }, description: "Managed vector database for similarity search." }
+  - { name: Weaviate, category: Database, since: 2019, weight: 1, slots: [vector-db], related: { Qdrant: 0.8 }, description: "Open-source vector database with hybrid search." }
+  - { name: Qdrant, category: Database, since: 2021, weight: 1, slots: [vector-db], related: { Milvus: 0.8 }, description: "Vector database written in Rust." }
+  - { name: Milvus, category: Database, since: 2019, weight: 1, slots: [vector-db], related: { Pinecone: 0.7 }, description: "Open-source vector database for large embedding collections." }
 
   # ---------- Analytics and data ----------
   - { name: ClickHouse, category: Data, since: 2016, weight: 2, slots: [warehouse], implies: [SQL], related: { Snowflake: 0.6, BigQuery: 0.6, Redshift: 0.6, DuckDB: 0.6 }, description: "Open-source columnar database for real-time analytical queries over large event data." }
@@ -143,22 +238,54 @@ skills:
   - { name: Apache Flink, category: Data, since: 2014, weight: 1, slots: [pipeline, streaming], aliases: [Flink], description: "Engine for stateful stream processing." }
   - { name: pandas, category: Data, since: 2008, weight: 4, slots: [df], implies: [Python], onet: pandas, related: { Polars: 0.8 }, description: "Python library for tabular data analysis." }
   - { name: Polars, category: Data, since: 2020, weight: 1, slots: [df], implies: [Python], description: "Fast DataFrame library with a Rust core." }
-  - { name: NumPy, category: Data, since: 2006, weight: 3, slots: [df], implies: [Python], onet: NumPy, description: "Python library for numerical arrays." }
+  - { name: NumPy, category: Data, since: 2006, weight: 3, slots: [df], implies: [Python], onet: NumPy, related: { JAX: 0.6 }, description: "Python library for numerical arrays." }
   - { name: Apache Parquet, category: Data, since: 2013, weight: 2, slots: [lake], aliases: [Parquet], description: "Columnar file format for analytics." }
-  - { name: Apache Iceberg, category: Data, since: 2017, weight: 1, slots: [lake], aliases: [Iceberg], description: "Open table format for large analytic datasets." }
+  - { name: Apache Iceberg, category: Data, since: 2017, weight: 1, slots: [lake], aliases: [Iceberg], related: { Delta Lake: 0.8 }, description: "Open table format for large analytic datasets." }
   - { name: Delta Lake, category: Data, since: 2019, weight: 1, slots: [lake], implies: [Apache Spark], description: "Storage layer adding transactions to data lakes." }
   - { name: Looker, category: Data, since: 2012, weight: 2, slots: [bi], onet: Google Looker Analytics, related: { Tableau: 0.6, Metabase: 0.6 }, description: "Business intelligence platform with a modeling layer." }
   - { name: Tableau, category: Data, since: 2003, weight: 3, slots: [bi], onet: Tableau, related: { Power BI: 0.8 }, description: "Visual analytics and dashboard tool." }
   - { name: Power BI, category: Data, since: 2015, weight: 3, slots: [bi], aliases: [Microsoft Power BI], onet: Microsoft Power BI, description: "Microsoft's business intelligence and reporting tool." }
   - { name: Metabase, category: Data, since: 2015, weight: 1, slots: [bi], description: "Open-source tool for dashboards and questions over a database." }
+  - { name: Apache Druid, category: Data, since: 2012, weight: 1, slots: [warehouse], aliases: [Druid], related: { ClickHouse: 0.7, Apache Pinot: 0.8 }, description: "Real-time analytics database for fast queries over event data." }
+  - { name: Apache Pinot, category: Data, since: 2015, weight: 1, slots: [warehouse], aliases: [Pinot], related: { ClickHouse: 0.7 }, description: "Real-time OLAP datastore for user-facing analytics." }
+  - { name: StarRocks, category: Data, since: 2020, weight: 1, slots: [warehouse], implies: [SQL], related: { ClickHouse: 0.8 }, description: "Columnar OLAP database for fast analytical queries." }
+  - { name: Azure Synapse Analytics, category: Data, since: 2019, weight: 1, slots: [warehouse], aliases: [Azure Synapse, Synapse], implies: [SQL], part_of: [Microsoft Azure], related: { Snowflake: 0.6 }, description: "Azure's analytics service combining a data warehouse and Spark." }
+  - { name: Teradata, category: Data, since: 1984, weight: 1, slots: [warehouse], implies: [SQL], onet: Teradata Database, related: { Snowflake: 0.5 }, description: "Enterprise data warehouse, common in banks and telecoms." }
+  - { name: Trino, category: Data, since: 2020, weight: 2, slots: [query-engine], aliases: [PrestoSQL], implies: [SQL], related: { Presto: 0.95 }, description: "Distributed SQL engine for querying data where it lives." }
+  - { name: Presto, category: Data, since: 2013, weight: 1, slots: [query-engine], aliases: [PrestoDB], implies: [SQL], description: "Distributed SQL query engine from Facebook." }
+  - { name: Apache Hive, category: Data, since: 2010, weight: 1, slots: [query-engine], aliases: [Hive, HiveQL], onet: Apache Hive, related: { Trino: 0.5 }, description: "SQL over data stored in Hadoop." }
+  - { name: Amazon Athena, category: Data, since: 2016, weight: 2, slots: [query-engine], aliases: [Athena], implies: [SQL], part_of: [AWS], related: { Trino: 0.7 }, description: "AWS's serverless SQL over files in S3." }
+  - { name: Apache Hadoop, category: Data, since: 2006, weight: 1, slots: [lake], aliases: [Hadoop, HDFS], onet: Apache Hadoop, related: { Apache Spark: 0.5 }, description: "Distributed storage and batch processing for large datasets." }
+  - { name: Apache Beam, category: Data, since: 2016, weight: 1, slots: [pipeline], aliases: [Beam], related: { Apache Spark: 0.6, Apache Flink: 0.6 }, description: "One programming model for batch and streaming pipelines." }
+  - { name: Google Dataflow, category: Data, since: 2015, weight: 1, slots: [pipeline], aliases: [Dataflow, Cloud Dataflow], part_of: [Google Cloud], related: { Apache Beam: 0.8 }, description: "Google Cloud's managed runner for Apache Beam pipelines." }
+  - { name: AWS Glue, category: Data, since: 2017, weight: 2, slots: [pipeline], aliases: [Glue], part_of: [AWS], related: { Apache Spark: 0.5 }, description: "AWS's serverless ETL and data catalog." }
+  - { name: Azure Data Factory, category: Data, since: 2015, weight: 2, slots: [orchestration], aliases: [ADF], part_of: [Microsoft Azure], onet: Microsoft Azure Data Factory, related: { Apache Airflow: 0.5 }, description: "Azure's service for building and scheduling data pipelines." }
+  - { name: Fivetran, category: Data, since: 2013, weight: 2, slots: [ingestion], related: { Airbyte: 0.8 }, description: "Managed connectors that load SaaS and database data into a warehouse." }
+  - { name: Airbyte, category: Data, since: 2020, weight: 1, slots: [ingestion], description: "Open-source data integration with hundreds of connectors." }
+  - { name: Kafka Connect, category: Messaging, since: 2015, weight: 2, slots: [ingestion], part_of: [Apache Kafka], implies: [Apache Kafka], related: { Airbyte: 0.5 }, description: "Framework for streaming data between Kafka and other systems." }
+  - { name: Debezium, category: Data, since: 2016, weight: 1, slots: [ingestion], implies: [Kafka Connect], related: { Fivetran: 0.5 }, description: "Change data capture from databases into Kafka." }
+  - { name: Prefect, category: Data, since: 2018, weight: 1, slots: [orchestration], implies: [Python], related: { Apache Airflow: 0.8, Dagster: 0.8 }, description: "Python workflow orchestration with retries and observability." }
+  - { name: Argo Workflows, category: Data, since: 2017, weight: 1, slots: [orchestration], implies: [Kubernetes], related: { Apache Airflow: 0.5 }, description: "Workflow engine that runs each step as a Kubernetes pod." }
+  - { name: Dask, category: Data, since: 2015, weight: 1, slots: [df], implies: [Python], related: { Apache Spark: 0.5, pandas: 0.5 }, description: "Parallel computing in Python that scales pandas and NumPy." }
+  - { name: Apache Arrow, category: Data, since: 2016, weight: 1, slots: [df], aliases: [Arrow], description: "Columnar in-memory format shared across data tools." }
+  - { name: Apache Superset, category: Data, since: 2017, weight: 1, slots: [bi], aliases: [Superset], related: { Metabase: 0.8 }, description: "Open-source data exploration and dashboard platform." }
+  - { name: Qlik Sense, category: Data, since: 2014, weight: 1, slots: [bi], aliases: [Qlik, QlikView], onet: Qlik software, related: { Tableau: 0.7 }, description: "Business intelligence and visual analytics." }
+  - { name: Great Expectations, category: Data, since: 2018, weight: 1, slots: [dq], implies: [Python], related: { dbt: 0.4 }, description: "Tests and documents data quality in pipelines." }
 
   # ---------- Messaging and streaming ----------
   - { name: Apache Kafka, category: Messaging, since: 2011, weight: 4, slots: [queue, streaming], aliases: [Kafka], onet: Apache Kafka, related: { RabbitMQ: 0.7, Apache Pulsar: 0.8, NATS: 0.6, Amazon SQS: 0.5 }, description: "Distributed event streaming platform for high-throughput logs of events." }
-  - { name: Kafka Streams, category: Messaging, since: 2016, weight: 1, slots: [streaming], part_of: [Apache Kafka], implies: [Apache Kafka, Java], description: "Library for stream processing on top of Kafka." }
+  - { name: Kafka Streams, category: Messaging, since: 2016, weight: 1, slots: [streaming], part_of: [Apache Kafka], implies: [Apache Kafka, Java], related: { Apache Flink: 0.7 }, description: "Library for stream processing on top of Kafka." }
   - { name: RabbitMQ, category: Messaging, since: 2007, weight: 3, slots: [queue], onet: RabbitMQ, related: { Amazon SQS: 0.6 }, description: "Message broker implementing AMQP queues and routing." }
   - { name: Amazon SQS, category: Messaging, since: 2006, weight: 2, slots: [queue], aliases: [SQS], part_of: [AWS], description: "AWS managed message queue." }
   - { name: NATS, category: Messaging, since: 2011, weight: 1, slots: [queue], description: "Lightweight messaging system for cloud-native services." }
   - { name: Apache Pulsar, category: Messaging, since: 2016, weight: 1, slots: [queue, streaming], aliases: [Pulsar], description: "Distributed messaging and streaming platform." }
+  - { name: Redpanda, category: Messaging, since: 2020, weight: 1, slots: [queue, streaming], related: { Apache Kafka: 0.85 }, description: "Kafka-compatible streaming platform written in C++." }
+  - { name: ksqlDB, category: Messaging, since: 2017, weight: 1, slots: [streaming], aliases: [KSQL], implies: [Apache Kafka, SQL], related: { Kafka Streams: 0.7 }, description: "Streaming SQL over Kafka topics." }
+  - { name: Amazon Kinesis, category: Messaging, since: 2013, weight: 2, slots: [streaming], aliases: [Kinesis], part_of: [AWS], onet: Amazon Kinesis, related: { Apache Kafka: 0.6 }, description: "AWS's managed service for real-time data streams." }
+  - { name: Google Pub/Sub, category: Messaging, since: 2015, weight: 1, slots: [queue], aliases: [Pub/Sub, Cloud Pub/Sub], part_of: [Google Cloud], related: { Apache Kafka: 0.5, Amazon SQS: 0.6 }, description: "Google Cloud's managed messaging service." }
+  - { name: Azure Event Hubs, category: Messaging, since: 2014, weight: 1, slots: [streaming], aliases: [Event Hubs], part_of: [Microsoft Azure], related: { Apache Kafka: 0.6 }, description: "Azure's event ingestion service with a Kafka-compatible endpoint." }
+  - { name: Amazon SNS, category: Messaging, since: 2010, weight: 2, slots: [queue], aliases: [SNS], part_of: [AWS], related: { Amazon SQS: 0.6 }, description: "AWS's publish and subscribe notification service." }
+  - { name: ActiveMQ, category: Messaging, since: 2004, weight: 1, slots: [queue], aliases: [Apache ActiveMQ], related: { RabbitMQ: 0.75 }, description: "Java message broker supporting JMS and AMQP." }
 
   # ---------- Cloud ----------
   - { name: AWS, category: Cloud, since: 2006, weight: 5, slots: [cloud], aliases: [Amazon Web Services], onet: Amazon Web Services AWS software, related: { Google Cloud: 0.7, Microsoft Azure: 0.7 }, description: "Amazon's cloud platform." }
@@ -166,11 +293,34 @@ skills:
   - { name: Microsoft Azure, category: Cloud, since: 2010, weight: 4, slots: [cloud], aliases: [Azure], onet: Microsoft Azure software, description: "Microsoft's cloud platform." }
   - { name: AWS Lambda, category: Cloud, since: 2014, weight: 3, slots: [cloud-svc], aliases: [Lambda], part_of: [AWS], related: { Cloudflare Workers: 0.6 }, description: "AWS service that runs functions without managing servers." }
   - { name: Amazon S3, category: Cloud, since: 2006, weight: 4, slots: [cloud-svc], aliases: [S3], part_of: [AWS], description: "AWS object storage." }
-  - { name: Amazon EC2, category: Cloud, since: 2006, weight: 3, slots: [cloud-svc], aliases: [EC2], part_of: [AWS], description: "AWS virtual machines." }
+  - { name: Amazon EC2, category: Cloud, since: 2006, weight: 3, slots: [cloud-svc], aliases: [EC2], part_of: [AWS], related: { DigitalOcean: 0.5 }, description: "AWS virtual machines." }
   - { name: Google Kubernetes Engine, category: Cloud, since: 2015, weight: 1, slots: [cloud-svc], aliases: [GKE], part_of: [Google Cloud], implies: [Kubernetes], description: "Google Cloud's managed Kubernetes." }
   - { name: Cloudflare Workers, category: Cloud, since: 2017, weight: 1, slots: [cloud-svc], description: "Serverless functions running at Cloudflare's edge." }
   - { name: Vercel, category: Cloud, since: 2015, weight: 2, slots: [cloud-svc], description: "Hosting platform for frontend frameworks, made by the creators of Next.js." }
-  - { name: Heroku, category: Cloud, since: 2007, weight: 1, slots: [cloud-svc], description: "Platform as a service for deploying web apps." }
+  - { name: Heroku, category: Cloud, since: 2007, weight: 1, slots: [cloud-svc], related: { Azure App Service: 0.6 }, description: "Platform as a service for deploying web apps." }
+  - { name: Amazon ECS, category: Cloud, since: 2014, weight: 2, slots: [cloud-svc], aliases: [ECS, Elastic Container Service], part_of: [AWS], onet: Amazon Elastic Container Service ECS, related: { Amazon EKS: 0.6 }, description: "AWS's container orchestration service." }
+  - { name: Amazon EKS, category: Cloud, since: 2018, weight: 2, slots: [cloud-svc], aliases: [EKS, Elastic Kubernetes Service], part_of: [AWS], implies: [Kubernetes], related: { Google Kubernetes Engine: 0.8 }, description: "AWS's managed Kubernetes." }
+  - { name: AWS Fargate, category: Cloud, since: 2017, weight: 1, slots: [cloud-svc], aliases: [Fargate], part_of: [AWS], description: "Serverless compute for containers on ECS and EKS." }
+  - { name: AWS CloudFormation, category: DevOps, since: 2011, weight: 2, slots: [iac], aliases: [CloudFormation], part_of: [AWS], onet: Amazon Web Services AWS CloudFormation, related: { Terraform: 0.6 }, description: "AWS's infrastructure as code in JSON or YAML templates." }
+  - { name: AWS CDK, category: DevOps, since: 2019, weight: 1, slots: [iac], aliases: [CDK, Cloud Development Kit], part_of: [AWS], implies: [AWS CloudFormation], related: { Pulumi: 0.7 }, description: "Defines AWS infrastructure in TypeScript or Python and deploys it through CloudFormation." }
+  - { name: Amazon API Gateway, category: Cloud, since: 2015, weight: 2, slots: [cloud-svc], aliases: [API Gateway], part_of: [AWS], description: "AWS's managed service for publishing HTTP and WebSocket APIs." }
+  - { name: AWS Step Functions, category: Cloud, since: 2016, weight: 1, slots: [cloud-svc], aliases: [Step Functions], part_of: [AWS], related: { Temporal: 0.5 }, description: "AWS's serverless workflow orchestration." }
+  - { name: AWS Secrets Manager, category: Cloud, since: 2018, weight: 1, slots: [cloud-svc], aliases: [Secrets Manager], part_of: [AWS], related: { HashiCorp Vault: 0.6 }, description: "AWS service that stores and rotates secrets." }
+  - { name: Amazon CloudWatch, category: DevOps, since: 2009, weight: 2, slots: [observability], aliases: [CloudWatch], part_of: [AWS], related: { Datadog: 0.5 }, description: "AWS's metrics, logs and alarms." }
+  - { name: Amazon SageMaker, category: ML, since: 2017, weight: 2, slots: [ml-tool], aliases: [SageMaker], part_of: [AWS], onet: Amazon Web Services AWS SageMaker, related: { Vertex AI: 0.8 }, description: "AWS's platform for training and deploying machine learning models." }
+  - { name: Amazon Bedrock, category: ML, since: 2023, weight: 1, slots: [llm], aliases: [Bedrock], part_of: [AWS], related: { Azure OpenAI Service: 0.7 }, description: "AWS's managed access to foundation models." }
+  - { name: Google Cloud Run, category: Cloud, since: 2019, weight: 2, slots: [cloud-svc], aliases: [Cloud Run], part_of: [Google Cloud], related: { AWS Fargate: 0.7 }, description: "Google Cloud's serverless container platform." }
+  - { name: Google Cloud Functions, category: Cloud, since: 2017, weight: 1, slots: [cloud-svc], aliases: [Cloud Functions], part_of: [Google Cloud], related: { AWS Lambda: 0.8 }, description: "Google Cloud's serverless functions." }
+  - { name: Google Cloud Storage, category: Cloud, since: 2010, weight: 2, slots: [cloud-svc], aliases: [GCS], part_of: [Google Cloud], related: { Amazon S3: 0.8 }, description: "Google Cloud's object storage." }
+  - { name: Vertex AI, category: ML, since: 2021, weight: 1, slots: [ml-tool], part_of: [Google Cloud], related: { Azure Machine Learning: 0.7 }, description: "Google Cloud's machine learning platform." }
+  - { name: Azure Kubernetes Service, category: Cloud, since: 2018, weight: 2, slots: [cloud-svc], aliases: [AKS], part_of: [Microsoft Azure], implies: [Kubernetes], related: { Amazon EKS: 0.8 }, description: "Azure's managed Kubernetes." }
+  - { name: Azure Functions, category: Cloud, since: 2016, weight: 2, slots: [cloud-svc], part_of: [Microsoft Azure], related: { AWS Lambda: 0.8 }, description: "Azure's serverless functions." }
+  - { name: Azure App Service, category: Cloud, since: 2015, weight: 2, slots: [cloud-svc], aliases: [App Service], part_of: [Microsoft Azure], description: "Azure's platform for hosting web apps and APIs." }
+  - { name: Azure DevOps, category: DevOps, since: 2018, weight: 2, slots: [ci], aliases: [Azure Pipelines], onet: Microsoft Azure DevOps Services, related: { GitHub Actions: 0.7 }, description: "Microsoft's CI/CD pipelines, boards and repos." }
+  - { name: Azure Machine Learning, category: ML, since: 2015, weight: 1, slots: [ml-tool], aliases: [Azure ML], part_of: [Microsoft Azure], related: { Amazon SageMaker: 0.7 }, description: "Azure's platform for training and deploying models." }
+  - { name: Azure OpenAI Service, category: ML, since: 2023, weight: 1, slots: [llm], aliases: [Azure OpenAI], part_of: [Microsoft Azure], related: { OpenAI API: 0.9 }, description: "OpenAI models hosted on Azure." }
+  - { name: Netlify, category: Cloud, since: 2014, weight: 2, slots: [cloud-svc], related: { Vercel: 0.8 }, description: "Hosting and serverless functions for frontend sites." }
+  - { name: DigitalOcean, category: Cloud, since: 2012, weight: 2, slots: [cloud], description: "Developer-focused cloud provider with simple virtual machines and managed services." }
 
   # ---------- DevOps ----------
   - { name: Linux, category: DevOps, since: 1991, weight: 4, slots: [infra], onet: Linux, description: "Open-source operating system running most servers." }
@@ -192,16 +342,73 @@ skills:
   - { name: Nginx, category: DevOps, since: 2004, weight: 3, slots: [infra], description: "Web server and reverse proxy." }
   - { name: HashiCorp Vault, category: DevOps, since: 2015, weight: 1, slots: [infra], aliases: [Vault], description: "Secrets management and encryption service." }
   - { name: Istio, category: DevOps, since: 2017, weight: 1, slots: [infra], implies: [Kubernetes], description: "Service mesh for Kubernetes." }
+  - { name: Podman, category: DevOps, since: 2018, weight: 1, slots: [container], related: { Docker: 0.85 }, description: "Daemonless container engine compatible with Docker." }
+  - { name: Docker Compose, category: DevOps, since: 2014, weight: 3, slots: [container], aliases: [Compose], implies: [Docker], description: "Defines and runs multi-container applications from one file." }
+  - { name: Kustomize, category: DevOps, since: 2018, weight: 1, slots: [container], implies: [Kubernetes], related: { Helm: 0.7 }, description: "Template-free customization of Kubernetes manifests." }
+  - { name: OpenShift, category: DevOps, since: 2015, weight: 1, slots: [container], aliases: [Red Hat OpenShift], implies: [Kubernetes], onet: Red Hat OpenShift, description: "Red Hat's enterprise Kubernetes platform." }
+  - { name: Chef, category: DevOps, since: 2009, weight: 1, slots: [iac], onet: Chef, related: { Puppet: 0.8, Ansible: 0.7 }, description: "Configuration management with Ruby-based recipes." }
+  - { name: Puppet, category: DevOps, since: 2005, weight: 1, slots: [iac], onet: Puppet, related: { Ansible: 0.7 }, description: "Declarative configuration management for server fleets." }
+  - { name: Crossplane, category: DevOps, since: 2018, weight: 1, slots: [iac], implies: [Kubernetes], related: { Terraform: 0.5 }, description: "Manages cloud infrastructure through the Kubernetes API." }
+  - { name: OpenTofu, category: DevOps, since: 2023, weight: 1, slots: [iac], related: { Terraform: 0.95 }, description: "Open-source fork of Terraform." }
+  - { name: CircleCI, category: DevOps, since: 2011, weight: 2, slots: [ci], related: { GitHub Actions: 0.8 }, description: "Hosted continuous integration and delivery." }
+  - { name: Buildkite, category: DevOps, since: 2013, weight: 1, slots: [ci], related: { CircleCI: 0.7 }, description: "CI/CD that runs pipelines on your own agents." }
+  - { name: Flux, category: DevOps, since: 2017, weight: 1, slots: [ci], aliases: [Flux CD], implies: [Kubernetes], related: { Argo CD: 0.85 }, description: "GitOps toolkit that keeps Kubernetes in sync with a Git repo." }
+  - { name: Tekton, category: DevOps, since: 2019, weight: 1, slots: [ci], implies: [Kubernetes], related: { GitHub Actions: 0.5 }, description: "Kubernetes-native framework for CI/CD pipelines." }
+  - { name: Sentry, category: DevOps, since: 2012, weight: 3, slots: [observability], related: { New Relic: 0.5 }, description: "Error tracking and performance monitoring for apps." }
+  - { name: New Relic, category: DevOps, since: 2008, weight: 2, slots: [observability], related: { Datadog: 0.8 }, description: "Hosted application performance monitoring." }
+  - { name: Splunk, category: DevOps, since: 2004, weight: 2, slots: [observability], onet: Splunk Enterprise, related: { Elastic Stack: 0.6 }, description: "Platform for searching and analyzing machine logs." }
+  - { name: Elastic Stack, category: DevOps, since: 2012, weight: 2, slots: [observability], aliases: [ELK, ELK Stack, Kibana, Logstash], implies: [Elasticsearch], description: "Elasticsearch, Logstash and Kibana for collecting and searching logs." }
+  - { name: Grafana Loki, category: DevOps, since: 2018, weight: 1, slots: [observability], aliases: [Loki], related: { Elastic Stack: 0.6 }, description: "Log aggregation from Grafana Labs, indexed by labels." }
+  - { name: Jaeger, category: DevOps, since: 2017, weight: 1, slots: [observability], related: { OpenTelemetry: 0.5 }, description: "Distributed tracing system." }
+  - { name: PagerDuty, category: DevOps, since: 2009, weight: 1, slots: [observability], description: "On-call scheduling and incident alerting." }
+  - { name: Traefik, category: DevOps, since: 2015, weight: 1, slots: [infra], related: { Nginx: 0.7 }, description: "Reverse proxy and load balancer that configures itself from containers." }
+  - { name: Envoy, category: DevOps, since: 2016, weight: 1, slots: [infra], related: { Nginx: 0.5 }, description: "High-performance proxy used as the data plane of service meshes." }
+  - { name: Kong, category: DevOps, since: 2015, weight: 1, slots: [infra], aliases: [Kong Gateway], related: { Amazon API Gateway: 0.6, Envoy: 0.5 }, description: "Open-source API gateway built on Nginx." }
+  - { name: Linkerd, category: DevOps, since: 2016, weight: 1, slots: [infra], implies: [Kubernetes], related: { Istio: 0.85 }, description: "Lightweight service mesh for Kubernetes." }
+  - { name: Red Hat Enterprise Linux, category: DevOps, since: 2002, weight: 1, slots: [infra], aliases: [RHEL], implies: [Linux], onet: Red Hat Enterprise Linux, description: "Red Hat's commercial Linux distribution." }
+  - { name: Ubuntu, category: DevOps, since: 2004, weight: 2, slots: [infra], implies: [Linux], onet: Ubuntu, description: "Popular Linux distribution for servers and desktops." }
+  - { name: Site reliability engineering, category: DevOps, since: 2003, weight: 2, slots: [practice-ops], aliases: [SRE], description: "Running production systems with error budgets, SLOs and automation." }
+  - { name: GitOps, category: DevOps, since: 2017, weight: 1, slots: [practice-ops], description: "Using Git as the source of truth for infrastructure and deployments." }
+
+  # ---------- Security ----------
+  - { name: OWASP, category: Security, since: 2001, weight: 2, slots: [security], aliases: [OWASP Top 10], related: { Threat modeling: 0.4 }, description: "The OWASP list of common web application security risks and how to avoid them." }
+  - { name: Snyk, category: Security, since: 2015, weight: 1, slots: [security], related: { Trivy: 0.6 }, description: "Scans code, dependencies and containers for vulnerabilities." }
+  - { name: SonarQube, category: Security, since: 2007, weight: 2, slots: [security], onet: SonarQube, related: { Snyk: 0.5 }, description: "Static analysis for code quality and security issues." }
+  - { name: Trivy, category: Security, since: 2019, weight: 1, slots: [security], description: "Vulnerability scanner for containers and infrastructure code." }
+  - { name: Burp Suite, category: Security, since: 2003, weight: 1, slots: [security], description: "Toolkit for testing the security of web applications." }
+  - { name: Wireshark, category: Security, since: 1998, weight: 1, slots: [security], onet: Wireshark, description: "Network protocol analyzer." }
+  - { name: Penetration testing, category: Security, since: 1990, weight: 1, slots: [security], aliases: [Pentesting, Pen testing], related: { Burp Suite: 0.5 }, description: "Attacking a system with permission to find weaknesses before others do." }
+  - { name: Threat modeling, category: Security, since: 1999, weight: 1, slots: [security], related: { Penetration testing: 0.4 }, description: "Finding and ranking what could go wrong in a system's design." }
+  - { name: SOC 2, category: Security, since: 2010, weight: 1, slots: [security], aliases: [SOC 2 compliance], description: "Audit framework for how a service provider protects customer data." }
+  - { name: OAuth 2.0, category: Security, since: 2012, weight: 3, slots: [auth], aliases: [OAuth, OAuth2], description: "Standard for delegated authorization between apps." }
+  - { name: OpenID Connect, category: Security, since: 2014, weight: 2, slots: [auth], aliases: [OIDC], implies: [OAuth 2.0], description: "Identity layer on top of OAuth 2.0 for sign-in." }
+  - { name: JSON Web Tokens, category: Security, since: 2015, weight: 3, slots: [auth], aliases: [JWT], description: "Signed tokens for passing claims between services." }
+  - { name: Keycloak, category: Security, since: 2014, weight: 1, slots: [auth], implies: [OpenID Connect], related: { Auth0: 0.6 }, description: "Open-source identity and access management server." }
+  - { name: Auth0, category: Security, since: 2013, weight: 2, slots: [auth], related: { Okta: 0.8 }, description: "Hosted authentication and user management." }
+  - { name: Okta, category: Security, since: 2009, weight: 1, slots: [auth], description: "Identity platform for single sign-on and user management." }
+  - { name: Passport.js, category: Security, since: 2011, weight: 1, slots: [auth], aliases: [Passport], implies: [Node.js], related: { Auth0: 0.5 }, description: "Authentication middleware for Node.js." }
 
   # ---------- Mobile ----------
   - { name: iOS, category: Mobile, since: 2007, weight: 3, slots: [mobile-platform], related: { Android: 0.4 }, description: "Building apps for Apple's iPhone and iPad." }
   - { name: Android, category: Mobile, since: 2008, weight: 3, slots: [mobile-platform], onet: Google Android, description: "Building apps for Android phones and tablets." }
   - { name: SwiftUI, category: Mobile, since: 2019, weight: 2, slots: [mobile-ui], implies: [Swift, iOS], related: { Jetpack Compose: 0.5 }, description: "Apple's declarative UI framework." }
-  - { name: UIKit, category: Mobile, since: 2008, weight: 2, slots: [mobile-ui], implies: [iOS], description: "Apple's imperative UI framework for iOS." }
+  - { name: UIKit, category: Mobile, since: 2008, weight: 2, slots: [mobile-ui], implies: [iOS], related: { SwiftUI: 0.7 }, description: "Apple's imperative UI framework for iOS." }
   - { name: Jetpack Compose, category: Mobile, since: 2021, weight: 2, slots: [mobile-ui], implies: [Kotlin, Android], description: "Android's declarative UI toolkit." }
   - { name: React Native, category: Mobile, since: 2015, weight: 3, slots: [mobile-ui], implies: [React], related: { Flutter: 0.7 }, description: "Builds native mobile apps with React." }
   - { name: Expo, category: Mobile, since: 2016, weight: 1, slots: [mobile-ui], implies: [React Native], description: "Tooling and services for React Native apps." }
   - { name: Flutter, category: Mobile, since: 2018, weight: 3, slots: [mobile-ui], implies: [Dart], description: "Google's UI toolkit for mobile, web and desktop from one codebase." }
+  - { name: Kotlin Multiplatform, category: Mobile, since: 2017, weight: 1, slots: [mobile-ui], aliases: [KMP, Kotlin Multiplatform Mobile], implies: [Kotlin], related: { Flutter: 0.5 }, description: "Shares Kotlin code between Android, iOS and other platforms." }
+  - { name: Xamarin, category: Mobile, since: 2011, weight: 1, slots: [], implies: [C#], related: { .NET MAUI: 0.85 }, description: "Microsoft's older framework for mobile apps in C#." }
+  - { name: .NET MAUI, category: Mobile, since: 2022, weight: 1, slots: [], aliases: [MAUI], implies: [.NET], description: "Microsoft's cross-platform UI framework for mobile and desktop in .NET." }
+  - { name: Ionic, category: Mobile, since: 2013, weight: 1, slots: [mobile-ui], implies: [JavaScript], related: { React Native: 0.5 }, description: "Builds mobile apps from web technologies." }
+  - { name: Capacitor, category: Mobile, since: 2019, weight: 1, slots: [mobile-ui], implies: [JavaScript], related: { Apache Cordova: 0.85 }, description: "Runs web apps natively on iOS and Android with access to device APIs." }
+  - { name: Apache Cordova, category: Mobile, since: 2009, weight: 1, slots: [mobile-ui], aliases: [Cordova, PhoneGap], implies: [JavaScript], description: "Wraps web apps as native mobile apps, common in older hybrid apps." }
+  - { name: Room, category: Mobile, since: 2017, weight: 2, slots: [mobile-lib], aliases: [Android Room], implies: [Android], related: { Realm: 0.5 }, description: "Android's SQLite persistence library." }
+  - { name: Core Data, category: Mobile, since: 2009, weight: 2, slots: [mobile-lib], implies: [iOS], related: { Realm: 0.5 }, description: "Apple's object graph and persistence framework." }
+  - { name: Combine, category: Mobile, since: 2019, weight: 1, slots: [mobile-lib], implies: [Swift], related: { RxJS: 0.4 }, description: "Apple's framework for handling values over time." }
+  - { name: Realm, category: Mobile, since: 2014, weight: 1, slots: [mobile-lib], description: "Mobile database for offline-first apps." }
+  - { name: Fastlane, category: Mobile, since: 2014, weight: 2, slots: [mobile-tool], description: "Automates building and releasing iOS and Android apps." }
+  - { name: CocoaPods, category: Mobile, since: 2011, weight: 1, slots: [mobile-tool], implies: [iOS], description: "Dependency manager for iOS projects." }
 
   # ---------- Machine learning ----------
   - { name: PyTorch, category: ML, since: 2016, weight: 4, slots: [ml-framework], implies: [Python], onet: PyTorch, related: { TensorFlow: 0.8 }, description: "Deep learning framework with dynamic computation graphs." }
@@ -211,12 +418,36 @@ skills:
   - { name: XGBoost, category: ML, since: 2014, weight: 2, slots: [ml-framework], implies: [Python], description: "Gradient boosting library for tabular data." }
   - { name: Jupyter, category: ML, since: 2014, weight: 3, slots: [ml-tool], aliases: [Jupyter Notebook], implies: [Python], onet: Jupyter Notebook, description: "Interactive notebooks for code, data and charts." }
   - { name: MLflow, category: ML, since: 2018, weight: 2, slots: [ml-tool], implies: [Python], description: "Tracks experiments and manages machine learning models." }
-  - { name: Hugging Face Transformers, category: ML, since: 2018, weight: 3, slots: [ml-tool], aliases: [Hugging Face, Transformers], implies: [Python], description: "Library of pretrained transformer models." }
+  - { name: Hugging Face Transformers, category: ML, since: 2018, weight: 3, slots: [ml-tool], aliases: [Hugging Face, Transformers], implies: [Python], related: { spaCy: 0.4 }, description: "Library of pretrained transformer models." }
   - { name: LangChain, category: ML, since: 2022, weight: 2, slots: [llm], implies: [Python], description: "Framework for building applications on large language models." }
   - { name: OpenAI API, category: ML, since: 2020, weight: 3, slots: [llm], description: "Building features on OpenAI's language models." }
   - { name: Retrieval-augmented generation, category: ML, since: 2020, weight: 2, slots: [llm], aliases: [RAG], related: { LangChain: 0.6 }, description: "Answering with a language model grounded in retrieved documents." }
   - { name: Computer vision, category: ML, since: 1990, weight: 2, slots: [ml-domain], description: "Models that understand images and video." }
   - { name: Natural language processing, category: ML, since: 1990, weight: 2, slots: [ml-domain], aliases: [NLP], description: "Models that understand and generate text." }
+  - { name: JAX, category: ML, since: 2018, weight: 1, slots: [ml-framework], implies: [Python], related: { PyTorch: 0.6 }, description: "NumPy-like library with automatic differentiation and XLA compilation." }
+  - { name: LightGBM, category: ML, since: 2016, weight: 2, slots: [ml-framework], implies: [Python], related: { XGBoost: 0.85 }, description: "Fast gradient boosting library from Microsoft." }
+  - { name: CatBoost, category: ML, since: 2017, weight: 1, slots: [ml-framework], implies: [Python], related: { XGBoost: 0.8, LightGBM: 0.8 }, description: "Gradient boosting that handles categorical features natively." }
+  - { name: spaCy, category: ML, since: 2015, weight: 2, slots: [ml-lib], implies: [Python], onet: spaCy, related: { NLTK: 0.7 }, description: "Industrial-strength natural language processing in Python." }
+  - { name: NLTK, category: ML, since: 2001, weight: 1, slots: [ml-lib], aliases: [Natural Language Toolkit], implies: [Python], description: "Classic Python toolkit for working with human language data." }
+  - { name: OpenCV, category: ML, since: 2000, weight: 2, slots: [ml-lib], aliases: [cv2], description: "Library for computer vision and image processing." }
+  - { name: SciPy, category: ML, since: 2001, weight: 2, slots: [ml-lib], implies: [Python], onet: SciPy, description: "Scientific computing routines for Python." }
+  - { name: Matplotlib, category: ML, since: 2003, weight: 3, slots: [ml-lib], implies: [Python], description: "Plotting library for Python." }
+  - { name: Kubeflow, category: ML, since: 2018, weight: 1, slots: [ml-tool], implies: [Kubernetes], onet: Kubeflow, related: { MLflow: 0.5 }, description: "Machine learning pipelines on Kubernetes." }
+  - { name: Weights & Biases, category: ML, since: 2018, weight: 1, slots: [ml-tool], aliases: [W&B, wandb], related: { MLflow: 0.8 }, description: "Experiment tracking and model management." }
+  - { name: Ray, category: ML, since: 2017, weight: 1, slots: [ml-tool], implies: [Python], related: { Dask: 0.6 }, description: "Distributed computing framework for scaling Python and machine learning." }
+  - { name: Streamlit, category: ML, since: 2019, weight: 2, slots: [ml-app], implies: [Python], description: "Turns Python scripts into shareable data apps." }
+  - { name: MLOps, category: ML, since: 2018, weight: 2, slots: [ml-tool], description: "Practices for deploying, monitoring and retraining models in production." }
+  - { name: LlamaIndex, category: ML, since: 2022, weight: 1, slots: [llm], implies: [Python], related: { LangChain: 0.8 }, description: "Framework for connecting language models to your data." }
+  - { name: vLLM, category: ML, since: 2023, weight: 1, slots: [llm], implies: [Python], related: { Ollama: 0.6 }, description: "High-throughput serving engine for language models." }
+  - { name: Ollama, category: ML, since: 2023, weight: 1, slots: [llm], description: "Runs open language models locally." }
+  - { name: Anthropic API, category: ML, since: 2023, weight: 2, slots: [llm], aliases: [Claude API], related: { OpenAI API: 0.85 }, description: "Building features on Anthropic's Claude models." }
+  - { name: Prompt engineering, category: ML, since: 2020, weight: 2, slots: [llm], related: { LLM fine-tuning: 0.4 }, description: "Designing and testing prompts and evaluations for language models." }
+  - { name: LLM fine-tuning, category: ML, since: 2019, weight: 1, slots: [llm], aliases: [Fine-tuning LLMs, LoRA fine-tuning], description: "Adapting a pretrained language model to a task with extra training." }
+  - { name: Model Context Protocol, category: ML, since: 2024, weight: 1, slots: [llm], aliases: [MCP], description: "Open protocol for connecting AI assistants to tools and data." }
+  - { name: Large language models, category: ML, since: 2018, weight: 2, slots: [ml-domain], aliases: [LLMs, LLM], related: { Natural language processing: 0.6 }, description: "Building with and around large pretrained language models." }
+  - { name: Recommender systems, category: ML, since: 1995, weight: 1, slots: [ml-domain], aliases: [Recommendation systems], description: "Models that suggest items people are likely to want." }
+  - { name: Time series forecasting, category: ML, since: 1970, weight: 1, slots: [ml-domain], aliases: [Forecasting], description: "Predicting future values from data ordered in time." }
+  - { name: Reinforcement learning, category: ML, since: 1990, weight: 1, slots: [ml-domain], aliases: [RL], description: "Training agents by reward rather than labelled examples." }
 
   # ---------- Testing ----------
   - { name: Jest, category: Testing, since: 2014, weight: 4, slots: [fe-test, be-test-js], implies: [JavaScript], related: { Vitest: 0.8 }, description: "JavaScript testing framework." }
@@ -226,3 +457,31 @@ skills:
   - { name: Selenium, category: Testing, since: 2004, weight: 2, slots: [fe-test], onet: Selenium, description: "Browser automation, common in older test suites." }
   - { name: pytest, category: Testing, since: 2004, weight: 3, slots: [be-test-py], implies: [Python], description: "Python testing framework." }
   - { name: JUnit, category: Testing, since: 1997, weight: 3, slots: [be-test-jvm], implies: [Java], onet: JUnit, description: "Unit testing framework for Java." }
+  - { name: Mocha, category: Testing, since: 2011, weight: 2, slots: [fe-test, be-test-js], implies: [JavaScript], related: { Jest: 0.7 }, description: "Flexible JavaScript test framework for Node.js and browsers." }
+  - { name: Testing Library, category: Testing, since: 2018, weight: 3, slots: [fe-test], aliases: [React Testing Library], implies: [JavaScript], description: "Tests UI components the way users interact with them." }
+  - { name: Puppeteer, category: Testing, since: 2017, weight: 2, slots: [fe-test], implies: [Node.js], related: { Playwright: 0.8 }, description: "Controls headless Chrome from Node.js." }
+  - { name: TestNG, category: Testing, since: 2004, weight: 1, slots: [be-test-jvm], implies: [Java], onet: TestNG, related: { JUnit: 0.85 }, description: "Testing framework for Java inspired by JUnit." }
+  - { name: Mockito, category: Testing, since: 2008, weight: 2, slots: [be-test-jvm], implies: [Java], description: "Mocking framework for Java unit tests." }
+  - { name: RSpec, category: Testing, since: 2007, weight: 2, slots: [be-test-ruby], implies: [Ruby], description: "Behaviour-driven testing for Ruby." }
+  - { name: PHPUnit, category: Testing, since: 2004, weight: 2, slots: [be-test-php], implies: [PHP], description: "Unit testing framework for PHP." }
+  - { name: Testify, category: Testing, since: 2012, weight: 1, slots: [be-test-go], implies: [Go], description: "Assertions and mocks for Go tests." }
+  - { name: xUnit.net, category: Testing, since: 2007, weight: 2, slots: [be-test-dotnet], aliases: [xUnit], implies: [C#], description: "Unit testing tool for .NET." }
+  - { name: Pact, category: Testing, since: 2013, weight: 1, slots: [api-test], aliases: [Contract testing], related: { Postman: 0.4 }, description: "Consumer-driven contract testing between services." }
+  - { name: k6, category: Testing, since: 2017, weight: 1, slots: [api-test], aliases: [Grafana k6], related: { Apache JMeter: 0.7, Locust: 0.7 }, description: "Load testing with scripts in JavaScript." }
+  - { name: Apache JMeter, category: Testing, since: 1998, weight: 1, slots: [api-test], aliases: [JMeter], onet: Apache JMeter, description: "Load and performance testing tool." }
+  - { name: Locust, category: Testing, since: 2011, weight: 1, slots: [api-test], implies: [Python], description: "Load testing with user behaviour written in Python." }
+  - { name: Postman, category: Testing, since: 2012, weight: 3, slots: [api-test], onet: Postman, description: "Tool for exploring, testing and documenting APIs." }
+  - { name: Appium, category: Testing, since: 2012, weight: 1, slots: [mobile-test], onet: Appium, related: { Detox: 0.6 }, description: "Automated UI testing for native and hybrid mobile apps." }
+  - { name: XCTest, category: Testing, since: 2013, weight: 2, slots: [mobile-test], implies: [iOS], related: { Espresso: 0.4 }, description: "Apple's framework for unit and UI tests." }
+  - { name: Espresso, category: Testing, since: 2013, weight: 2, slots: [mobile-test], implies: [Android], description: "Android's UI testing framework." }
+  - { name: Detox, category: Testing, since: 2016, weight: 1, slots: [mobile-test], implies: [React Native], description: "End-to-end testing for React Native apps." }
+
+  # ---------- Tooling ----------
+  - { name: npm, category: Tooling, since: 2010, weight: 3, slots: [], implies: [Node.js], related: { pnpm: 0.8, Yarn: 0.8 }, description: "The default package manager for Node.js." }
+  - { name: pnpm, category: Tooling, since: 2017, weight: 1, slots: [], implies: [Node.js], description: "Fast, disk-efficient package manager for Node.js." }
+  - { name: Yarn, category: Tooling, since: 2016, weight: 2, slots: [], implies: [Node.js], description: "Package manager for JavaScript projects." }
+  - { name: Gradle, category: Tooling, since: 2008, weight: 2, slots: [], onet: Gradle, related: { Apache Maven: 0.8 }, description: "Build tool for JVM and Android projects." }
+  - { name: Apache Maven, category: Tooling, since: 2004, weight: 2, slots: [], aliases: [Maven], onet: Apache Maven, description: "Build and dependency tool for Java projects." }
+  - { name: GitHub, category: Tooling, since: 2008, weight: 4, slots: [], onet: GitHub, related: { GitLab: 0.7 }, description: "Code hosting, pull requests and collaboration around Git." }
+  - { name: GitLab, category: Tooling, since: 2011, weight: 2, slots: [], onet: GitLab, description: "Git hosting with built-in CI/CD." }
+  - { name: Jira, category: Tooling, since: 2002, weight: 3, slots: [], aliases: [Atlassian Jira], onet: Atlassian JIRA, description: "Issue and project tracking." }

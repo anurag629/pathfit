@@ -3,7 +3,15 @@ import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterAll, describe, expect, test } from "vitest";
+import { GENERIC_SLOTS, TRACKS } from "./generate/tracks.ts";
 import { loadOnet, loadOntology, onetRelated, unmatchedOnet } from "./ontology.ts";
+
+const TRACK_SLOTS = new Set(
+  Object.values(TRACKS).flatMap((t) => [
+    ...t.slots.map((s) => s.slot),
+    ...t.languages.map((l) => l.slot),
+  ]),
+);
 
 const dir = mkdtempSync(join(tmpdir(), "ontology-"));
 afterAll(() => rmSync(dir, { recursive: true, force: true }));
@@ -17,8 +25,28 @@ function yamlWith(skills: string): string {
 describe("skills.yaml", () => {
   const ontology = loadOntology();
 
-  test("loads at v0 size", () => {
-    expect(ontology.skills.length).toBeGreaterThanOrEqual(150);
+  test("loads at v1 size: about 400 skills", () => {
+    expect(ontology.skills.length).toBeGreaterThanOrEqual(380);
+  });
+
+  test("every skill with a slot can be placed by some track", () => {
+    const unreachable = ontology.skills
+      .filter((s) => s.slots.length > 0 && !s.slots.some((slot) => TRACK_SLOTS.has(slot)))
+      .map((s) => s.name);
+    expect(unreachable).toEqual([]);
+  });
+
+  test("at least 90% of the skills a job can require have a near miss (P04 open question 1)", () => {
+    const neighbours = new Set<string>();
+    for (const s of ontology.skills) {
+      for (const r of Object.keys(s.related)) neighbours.add(s.name).add(r);
+    }
+    for (const p of onetRelated(ontology, loadOnet())) neighbours.add(p.a).add(p.b);
+    const requirable = ontology.skills.filter((s) =>
+      s.slots.some((slot) => TRACK_SLOTS.has(slot) && !GENERIC_SLOTS.has(slot)),
+    );
+    const covered = requirable.filter((s) => neighbours.has(s.name)).length;
+    expect(covered / requirable.length).toBeGreaterThanOrEqual(0.9);
   });
 
   test("resolves names and aliases without caring about case", () => {
@@ -59,6 +87,13 @@ describe("skills.yaml", () => {
       expect(p.weight).toBeLessThanOrEqual(0.6);
     }
     expect(pairs.some((p) => [p.a, p.b].includes("SQL"))).toBe(false);
+    // A skill and one it implies aren't alternatives (Ubuntu implies Linux).
+    for (const p of pairs) {
+      expect(
+        ontology.impliedBy(p.a).has(p.b) || ontology.impliedBy(p.b).has(p.a),
+        `${p.a}~${p.b}`,
+      ).toBe(false);
+    }
   });
 });
 

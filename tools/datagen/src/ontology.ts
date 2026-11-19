@@ -201,7 +201,13 @@ export function onetRelated(
       const shared = ob.filter((o) => oa.has(o)).length;
       const union = oa.size + ob.length - shared;
       const weight = union === 0 ? 0 : shared / union;
-      const substitutes = a.slots.some((slot) => b.slots.includes(slot));
+      // A skill and one it implies (Ubuntu and Linux) aren't alternatives, so not a near miss.
+      const nested =
+        ontology.impliedBy(a.name).has(b.name) ||
+        ontology.impliedBy(b.name).has(a.name) ||
+        a.partOf.includes(b.name) ||
+        b.partOf.includes(a.name);
+      const substitutes = !nested && a.slots.some((slot) => b.slots.includes(slot));
       const pair = [a.name, b.name].sort().join("|");
       if (substitutes && !curated.has(pair) && shared >= minShared && weight >= minWeight) {
         out.push({ a: a.name, b: b.name, weight: Math.round(weight * scale * 100) / 100 });

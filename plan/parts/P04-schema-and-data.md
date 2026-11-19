@@ -80,6 +80,37 @@ Rules:
 
 Order: embed package and schema, sources and licenses, `skills.yaml` v0, generator, then build and commit v0 (G1). After that, v1 sizes and about 400 skills, then hero personas by Dec 2.
 
+### Finishing P04 (planned on 2026-11-19)
+
+The user chose to finish parts one at a time, so v1 and the hero personas are done now instead of on Nov 28 and Dec 2. Two choices were made in the plan session:
+- **Text.** Template text stays, with rewritten templates. Hero personas get hand-written text (D-035).
+- **Connected hero story.** The builder who chats in the video is seeded as a near miss for the hero job. Her chat turns her into a match, with a path back to her sentence (D-034).
+
+Work, one commit each:
+
+1. **Skill catalogue (T02).** `skills.yaml` grows from 172 to about 420 skills, with a new `Security` category and new optional slots (`auth`, `security`, `realtime`, `vector-db`, `ingestion`, `query-engine` and others). Changes that go with it:
+   - The cloud slot moves first in each track, so services that are part of a cloud can be picked.
+   - A skill now brings along an implied skill from the slot being filled (Debezium brings Kafka Connect).
+   - O*NET pairs skip a skill and one it implies.
+   - Tests check the size, that every slotted skill is reachable, and that at least 90% of requirable skills have a near miss.
+2. **Templates.** Natural company sizes, no generic skills in project text, one skill per signature slot in headlines, more summary and job shapes. A text test checks the result.
+3. **Hero personas (T08).** `data/sources/personas.yaml` holds hand-written companies, builders and jobs, with ids prefixed `h-` and `src: seed:personas`. `personas.ts` validates them, and claims come from a shared `claimsFrom()`. The cast:
+   - H, the chat builder. Seeded with Go, PostgreSQL, RabbitMQ in two projects and Helm, but no Kafka and no ClickHouse.
+   - Job A, the ClickHouse role.
+   - Job B, a platform role.
+   - Job C, a frontend role.
+   - Job D, a role H fits.
+   - About 12 supporting builders who give each job a direct match, an IMPLIES match, a near miss and a time zone outlier.
+4. **Golden queries (AC5) and the v1 build.** There are five queries:
+   - `hero_clickhouse`
+   - `hero_platform`
+   - `hero_frontend`
+   - `hero_reverse`
+   - the vector trap, tightened to the top 10
+
+   They're checked against an `expect` list in `personas.yaml`. Then v1 is built and committed. The store is committed once at the end of P04, because every committed rebuild adds its size to git history.
+5. **Plan files.**
+
 ## Notes
 
 - v0 committed on 2026-11-18 (four days early):

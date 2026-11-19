@@ -47,52 +47,75 @@ export function pickStack(
   }
   if (track === "data" && !languages.includes("SQL")) languages = [...languages, "SQL"];
 
-  const chosen = new Set<string>(languages);
-  const langClosure = new Set<string>(languages);
-  for (const l of languages) for (const implied of o.impliedBy(l)) langClosure.add(implied);
+  const chosen = new Set<string>();
+  // What the stack already knows: chosen skills and everything they imply (PostgreSQL brings SQL).
+  const known = new Set<string>();
+  const choose = (name: string) => {
+    chosen.add(name);
+    known.add(name);
+    for (const implied of o.impliedBy(name)) known.add(implied);
+  };
+  for (const l of languages) choose(l);
 
-  const fits = (s: SkillDef): boolean => {
+  /**
+   * Whether `s` fits the stack so far. Returns the unchosen skills it brings along, or null.
+   * A skill it implies (or is part of) that the track places elsewhere must already be chosen
+   * (Next.js needs React from the ui slot). One in the slot being filled comes along with it
+   * (Debezium brings Kafka Connect, Helm brings Kubernetes). A main language it implies must be
+   * known; a minor one with no slot of its own (Cypher) comes with the skill.
+   */
+  const fits = (s: SkillDef, slot?: string): string[] | null => {
+    const pull: string[] = [];
+    const need = (other: SkillDef | undefined): boolean => {
+      if (!other || chosen.has(other.name)) return true;
+      if (!other.slots.some((x) => trackSlots.has(x))) return true;
+      if (slot && other.slots.includes(slot) && available(other)) {
+        pull.push(other.name);
+        return true;
+      }
+      return false;
+    };
     for (const name of o.impliedBy(s.name)) {
       const implied = o.byName.get(name);
       if (isLanguage(implied)) {
-        if (!langClosure.has(name)) return false;
-      } else if (implied?.slots.some((slot) => trackSlots.has(slot)) && !chosen.has(name)) {
-        return false;
-      }
+        if ((implied?.slots.length ?? 0) > 0 && !known.has(name)) return null;
+      } else if (!need(implied)) return null;
     }
-    for (const name of s.partOf) {
-      const parent = o.byName.get(name);
-      if (parent?.slots.some((slot) => trackSlots.has(slot)) && !chosen.has(name)) return false;
-    }
-    return true;
+    for (const name of s.partOf) if (!need(o.byName.get(name))) return null;
+    return pull;
   };
 
   for (const name of options.force ?? []) {
     const s = o.byName.get(name);
-    if (s && s.since <= year) chosen.add(name);
+    if (s && s.since <= year) choose(name);
   }
   for (const name of options.keep ?? []) {
     const s = o.byName.get(name);
-    if (s && available(s) && !isLanguage(s) && fits(s) && rng.chance(0.75)) chosen.add(name);
+    if (s && available(s) && !isLanguage(s) && fits(s)?.length === 0 && rng.chance(0.75)) {
+      choose(name);
+    }
   }
 
   for (const slot of spec.slots) {
     const already = [...chosen].filter((n) => o.byName.get(n)?.slots.includes(slot.slot)).length;
     if (already >= slot.min && already > 0) continue;
     if (slot.p !== undefined && !rng.chance(slot.p)) continue;
-    let wanted = rng.int(slot.min, slot.max) - already;
+    const wanted = rng.int(slot.min, slot.max) - already;
     if (slot.slot === "mobile-platform") {
       const platforms = mobilePlatforms(languages, rng);
-      for (const p of platforms) chosen.add(p);
+      for (const p of platforms) choose(p);
       continue;
     }
     if (wanted <= 0) continue;
-    const candidates = o.skills.filter(
-      (s) => s.slots.includes(slot.slot) && available(s) && !chosen.has(s.name) && fits(s),
-    );
-    for (const s of rng.sampleWeighted(candidates, wanted, (c) => c.weight)) {
-      chosen.add(s.name);
-      wanted--;
+    const candidates: { skill: SkillDef; pull: string[] }[] = [];
+    for (const s of o.skills) {
+      if (!s.slots.includes(slot.slot) || !available(s) || chosen.has(s.name)) continue;
+      const pull = fits(s, slot.slot);
+      if (pull) candidates.push({ skill: s, pull });
+    }
+    for (const c of rng.sampleWeighted(candidates, wanted, (x) => x.skill.weight)) {
+      for (const name of c.pull) choose(name);
+      choose(c.skill.name);
     }
   }
   const skills = [...languages, ...[...chosen].filter((n) => !languages.includes(n))];
