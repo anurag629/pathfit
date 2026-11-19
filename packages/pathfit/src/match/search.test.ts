@@ -4,6 +4,7 @@ import type { Store } from "@pathfit/relate-kit";
 import { beforeAll, describe, expect, test } from "vitest";
 import { type Brief, briefFromJob } from "./brief.ts";
 import { fixtureStore } from "./fixture.ts";
+import { reverse } from "./reverse.ts";
 import { explain, search, textQuery } from "./search.ts";
 
 let store: Store;
@@ -80,5 +81,33 @@ describe("search on the fixture", () => {
 
   test("the full-text leg searches the requirement names and title", () => {
     expect(textQuery(job)).toBe("Apache Kafka ClickHouse Streaming Engineer");
+  });
+});
+
+describe("reverse match on the fixture", () => {
+  test("a builder sees the job as a near miss, and the skill that would open it", async () => {
+    const result = await reverse(store, "b-near");
+    expect(result?.results.map((r) => [r.job.id, r.job.company, r.label, r.score])).toEqual([
+      ["j1", "Ledgerline", "near miss", 44],
+    ]);
+    expect(result?.results[0]?.nearMisses[0]?.text).toBe(
+      "No Apache Kafka, but RabbitMQ in 1 project. One skill away.",
+    );
+    expect(result?.openers).toEqual([
+      expect.objectContaining({
+        skill: { key: "apache kafka", name: "Apache Kafka" },
+        jobs: ["j1"],
+        text: "Learning Apache Kafka would make you a match for 1 more job. You have RabbitMQ.",
+      }),
+    ]);
+  });
+
+  test("the same score from either side", async () => {
+    const forward = await search(store, job);
+    const back = await reverse(store, "b-direct");
+    const there = forward.results.find((r) => r.builder.id === "b-direct");
+    expect(back?.results[0]).toMatchObject({ label: there?.label, score: there?.score });
+    expect(back?.openers).toEqual([]);
+    expect(await reverse(store, "nobody")).toBeUndefined();
   });
 });

@@ -76,7 +76,9 @@ export interface BuilderFacts {
   /** Km to the brief's city, when the brief has one. */
   distanceKm: number | null;
   claims: Map<string, Claim>;
-  /** Skill key to the projects and roles that used it. */
+  /** Skill key to how many projects and roles used it. Scores read these. */
+  counts: Map<string, { projects: number; roles: number }>;
+  /** Skill key to the projects and roles themselves; read only for results that are shown. */
   evidence: Map<string, EvidenceItem[]>;
   domain: DomainRole[];
 }
@@ -101,6 +103,11 @@ export interface RequirementMatch {
   /** Steps from the builder to the requirement; empty when missing. */
   path: PathStep[];
   claim: Claim | null;
+  /**
+   * The skill whose projects and roles back the claim: the skill held, or for a listed skill
+   * with no evidence of its own, the skill that implies it (React backed by Next.js projects).
+   */
+  evidenceFrom: SkillRef | null;
   /** Projects and roles behind the claim, newest first (at most `evidenceLimit`). */
   evidence: EvidenceItem[];
   evidenceCount: number;

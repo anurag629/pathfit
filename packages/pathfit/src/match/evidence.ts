@@ -79,8 +79,10 @@ export function skillNames(reach: Reach): Map<string, string> {
 }
 
 /**
- * Claims, evidence, place and domain roles for each builder, over the given skill keys.
- * Builders without a home city are left out (every stored builder has one, P04).
+ * Claims, evidence counts, place and domain roles for each builder, over the given skill keys.
+ * `details` also reads each project and role (titles, dates, sources); a search asks for those
+ * only for the page it returns. Builders without a home city are left out (every stored
+ * builder has one, P04).
  */
 export async function factsFor(
   store: Store,
@@ -88,13 +90,15 @@ export async function factsFor(
   keys: string[],
   brief: Pick<Brief, "domains" | "location">,
   names: Map<string, string>,
+  options: { details?: boolean } = {},
 ): Promise<Map<string, BuilderFacts>> {
   const out = new Map<string, BuilderFacts>();
   if (ids.length === 0) return out;
   const point = brief.location ?? null;
-  const [claims, evidence, places, domain] = await Promise.all([
+  const [claims, counts, details, places, domain] = await Promise.all([
     keys.length > 0 ? store.run(Q.claims, { ids, keys }) : undefined,
-    keys.length > 0 ? store.run(Q.evidence, { ids, keys }) : undefined,
+    keys.length > 0 ? store.run(Q.evidence_counts, { ids, keys }) : undefined,
+    keys.length > 0 && options.details ? evidenceFor(store, ids, keys, names) : undefined,
     store.run(Q.places, { ids, lat: point?.lat ?? null, lon: point?.lon ?? null }),
     brief.domains.length > 0 ? store.run(Q.domain, { ids, industries: brief.domains }) : undefined,
   ]);
@@ -118,7 +122,8 @@ export async function factsFor(
       tz: str(row.tz),
       distanceKm: row.km === null || row.km === undefined ? null : Math.round(num(row.km)),
       claims: new Map(),
-      evidence: new Map(),
+      counts: new Map(),
+      evidence: details?.get(id) ?? new Map(),
       domain: [],
     });
   }
@@ -137,28 +142,14 @@ export async function factsFor(
     facts.claims.set(claim.skill, claim);
   }
 
-  for (const row of evidence?.rows ?? []) {
+  for (const row of counts?.rows ?? []) {
     const facts = out.get(str(row.builder));
     if (!facts) continue;
-    const skill: SkillRef = {
-      key: str(row.skill),
-      name: names.get(str(row.skill)) ?? str(row.skill),
-    };
-    const item: EvidenceItem = {
-      kind: str(row.kind) === "role" ? "role" : "project",
-      id: str(row.id),
-      title: str(row.title),
-      from: str(row.from),
-      to: strOrNull(row.to),
-      src: str(row.src),
-      skill,
-    };
-    const list = facts.evidence.get(skill.key) ?? [];
-    list.push(item);
-    facts.evidence.set(skill.key, list);
-  }
-  for (const facts of out.values()) {
-    for (const list of facts.evidence.values()) list.sort(newestFirst);
+    const skill = str(row.skill);
+    const count = facts.counts.get(skill) ?? { projects: 0, roles: 0 };
+    if (str(row.kind) === "role") count.roles += numOrNull(row.n) ?? 0;
+    else count.projects += numOrNull(row.n) ?? 0;
+    facts.counts.set(skill, count);
   }
 
   for (const row of domain?.rows ?? []) {
@@ -175,6 +166,39 @@ export async function factsFor(
     facts.domain.push(role);
   }
   for (const facts of out.values()) facts.domain.sort(newestFirst);
+  return out;
+}
+
+/** The projects and roles behind each builder's skills, newest first. */
+export async function evidenceFor(
+  store: Store,
+  ids: string[],
+  keys: string[],
+  names: Map<string, string>,
+): Promise<Map<string, Map<string, EvidenceItem[]>>> {
+  const out = new Map<string, Map<string, EvidenceItem[]>>();
+  if (ids.length === 0 || keys.length === 0) return out;
+  for (const row of (await store.run(Q.evidence, { ids, keys })).rows) {
+    const builder = str(row.builder);
+    const skill: SkillRef = {
+      key: str(row.skill),
+      name: names.get(str(row.skill)) ?? str(row.skill),
+    };
+    const bySkill = out.get(builder) ?? new Map<string, EvidenceItem[]>();
+    const list = bySkill.get(skill.key) ?? [];
+    list.push({
+      kind: str(row.kind) === "role" ? "role" : "project",
+      id: str(row.id),
+      title: str(row.title),
+      from: str(row.from),
+      to: strOrNull(row.to),
+      src: str(row.src),
+      skill,
+    });
+    bySkill.set(skill.key, list);
+    out.set(builder, bySkill);
+  }
+  for (const bySkill of out.values()) for (const list of bySkill.values()) list.sort(newestFirst);
   return out;
 }
 

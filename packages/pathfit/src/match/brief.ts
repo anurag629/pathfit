@@ -152,6 +152,8 @@ export interface Brief {
   vector?: number[];
   /** Set when the brief describes a stored job. */
   job?: string;
+  /** The company that posted the job, for display. */
+  company?: string;
 }
 
 export interface BriefProblem {
@@ -382,6 +384,8 @@ export async function briefsFromJobs(
     };
     const summary = strOrNull(row.summary);
     if (summary) brief.summary = summary;
+    const company = strOrNull(row.company);
+    if (company) brief.company = company;
     const experience = (SENIORITY as readonly string[]).includes(str(row.seniority))
       ? experienceFor([str(row.seniority) as Seniority])
       : undefined;

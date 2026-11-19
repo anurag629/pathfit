@@ -111,9 +111,11 @@ describe("reach and facts", () => {
       heldKeys(reach),
       brief as NonNullable<typeof brief>,
       skillNames(reach),
+      { details: true },
     );
     const direct = facts.get("b-direct");
     expect(direct?.claims.get("apache kafka")).toMatchObject({ level: 3, src: "seed:test" });
+    expect(direct?.counts.get("apache kafka")).toEqual({ projects: 1, roles: 1 });
     expect(direct?.evidence.get("apache kafka")?.map((e) => [e.kind, e.title])).toEqual([
       ["project", "Event pipeline"],
       ["role", "Data Engineer at Ledgerline"],

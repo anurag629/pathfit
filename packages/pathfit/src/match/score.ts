@@ -94,9 +94,10 @@ export function monthsCovered(spans: { from: string; to: string | null }[], asOf
   return months.size;
 }
 
-function uniqueById(items: EvidenceItem[]): EvidenceItem[] {
-  const seen = new Set<string>();
-  return items.filter((item) => !seen.has(item.id) && seen.add(item.id));
+/** Projects plus roles that used a skill. */
+function countOf(facts: BuilderFacts, key: string): number {
+  const count = facts.counts.get(key);
+  return count ? count.projects + count.roles : 0;
 }
 
 function steps(facts: BuilderFacts, path: ReachPath, claim: Claim): PathStep[] {
@@ -136,22 +137,30 @@ export function evaluate(
   ctx: ScoreContext,
 ): RequirementMatch {
   const asOfYear = Number(ctx.asOf.slice(0, 4));
-  // A listed React is backed by the Next.js projects that imply it.
-  const implying = paths.filter((p) => p.tier === "implies").map((p) => p.path[0]?.key ?? "");
-  type Option = { path: ReachPath; claim: Claim; items: EvidenceItem[]; credit: number };
+  // Skills held that imply the requirement. A listed React with no project of its own is
+  // backed by the Next.js projects that imply it.
+  const implying = paths
+    .filter((p) => p.tier === "implies")
+    .map((p) => p.path[0] as SkillRef)
+    .filter((s) => facts.claims.has(s.key));
+  type Option = { path: ReachPath; claim: Claim; from: SkillRef; count: number; credit: number };
   let met: Option | undefined;
   let near: Option | undefined;
   for (const path of paths) {
     const held = path.path[0];
     const claim = held && facts.claims.get(held.key);
     if (!held || !claim) continue;
-    let items = facts.evidence.get(held.key) ?? [];
-    if (path.tier === "direct" || path.tier === "alias") {
-      items = uniqueById([...items, ...implying.flatMap((k) => facts.evidence.get(k) ?? [])]);
+    let from = held;
+    let count = countOf(facts, held.key);
+    if (count === 0 && (path.tier === "direct" || path.tier === "alias")) {
+      for (const s of implying) {
+        const c = countOf(facts, s.key);
+        if (c > count) [from, count] = [s, c];
+      }
     }
     const minLevel = path.tier === "near_miss" ? 1 : req.minLevel;
-    const credit = tierCredit(path) * strength(claim, minLevel, items.length, asOfYear);
-    const option = { path, claim, items, credit };
+    const credit = tierCredit(path) * strength(claim, minLevel, count, asOfYear);
+    const option = { path, claim, from, count, credit };
     if (path.tier === "near_miss") {
       if (!near || credit > near.credit + 1e-9) near = option;
     } else if (!met || credit > met.credit + 1e-9) {
@@ -173,16 +182,13 @@ export function evaluate(
       via: null,
       path: [],
       claim: null,
+      evidenceFrom: null,
       evidence: [],
       evidenceCount: 0,
       credit: 0,
       note: null,
     };
   }
-  const items = [...chosen.items].sort((a, b) => {
-    const end = (x: EvidenceItem) => x.to ?? "9999-99";
-    return end(b).localeCompare(end(a)) || b.from.localeCompare(a.from) || a.id.localeCompare(b.id);
-  });
   const via = chosen.path.path[0] as SkillRef;
   return {
     ...base,
@@ -190,8 +196,9 @@ export function evaluate(
     via,
     path: steps(facts, chosen.path, chosen.claim),
     claim: chosen.claim,
-    evidence: items.slice(0, ctx.evidenceLimit),
-    evidenceCount: items.length,
+    evidenceFrom: chosen.count > 0 ? chosen.from : null,
+    evidence: (facts.evidence.get(chosen.from.key) ?? []).slice(0, ctx.evidenceLimit),
+    evidenceCount: chosen.count,
     credit: Math.round(chosen.credit * 1000) / 1000,
     note:
       met && chosen.claim.level < req.minLevel
@@ -365,9 +372,7 @@ export function scoreCandidate(
     .filter((r) => r.tier === "near_miss" && r.via)
     .map((r) => {
       const have = r.via as SkillRef;
-      const items = facts.evidence.get(have.key) ?? [];
-      const projects = items.filter((e) => e.kind === "project").length;
-      const roles = items.filter((e) => e.kind === "role").length;
+      const { projects, roles } = facts.counts.get(have.key) ?? { projects: 0, roles: 0 };
       const oneAway = r.must && label === "near miss";
       return {
         missing: { key: r.key, name: r.name },

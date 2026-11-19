@@ -3,7 +3,7 @@
 // stages explain one builder, so a tier has one implementation.
 import type { Store } from "@pathfit/relate-kit";
 import { type Brief, dataAsOf, type Requirement } from "./brief.ts";
-import { factsFor, heldKeys, reachOf, skillNames } from "./evidence.ts";
+import { evidenceFor, factsFor, heldKeys, reachOf, skillNames } from "./evidence.ts";
 import { numOrNull, Q, str } from "./queries.ts";
 import {
   compareResults,
@@ -176,7 +176,9 @@ export async function search(
   ]);
   const found = await recall(store, brief, reach, caps, vector);
   const ids = [...found.foundBy.keys()].sort();
-  const facts = await factsFor(store, ids, heldKeys(reach), brief, skillNames(reach));
+  const keys = heldKeys(reach);
+  const names = skillNames(reach);
+  const facts = await factsFor(store, ids, keys, brief, names);
 
   const ranked: MatchResult[] = [];
   let excluded = 0;
@@ -197,7 +199,27 @@ export async function search(
     ranked.push({ ...scored, rank: 0, foundBy: found.foundBy.get(id) ?? [], vectorScore });
   }
   ranked.sort(compareResults);
-  const results = ranked.slice(0, options.limit ?? 20).map((r, i) => ({ ...r, rank: i + 1 }));
+  const page = ranked.slice(0, options.limit ?? 20);
+  // Titles, dates and sources of the evidence, for the page only (D-037).
+  const details = await evidenceFor(
+    store,
+    page.map((r) => r.builder.id),
+    keys,
+    names,
+  );
+  const results = page.map((r, i) => ({
+    ...r,
+    rank: i + 1,
+    requirements: r.requirements.map((q) => ({
+      ...q,
+      evidence: q.evidenceFrom
+        ? (details.get(r.builder.id)?.get(q.evidenceFrom.key) ?? []).slice(
+            0,
+            options.evidenceLimit ?? 3,
+          )
+        : [],
+    })),
+  }));
   return {
     asOf,
     tookMs: Math.round(performance.now() - started),
@@ -224,7 +246,9 @@ export async function explain(
       brief.requirements.map((r) => r.key),
     ),
   ]);
-  const facts = await factsFor(store, [builderId], heldKeys(reach), brief, skillNames(reach));
+  const facts = await factsFor(store, [builderId], heldKeys(reach), brief, skillNames(reach), {
+    details: true,
+  });
   const f = facts.get(builderId);
   if (!f) return undefined;
   const scored = scoreCandidate(brief, reach, f, {

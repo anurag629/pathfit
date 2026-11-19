@@ -2,6 +2,7 @@
 export * from "./brief.ts";
 export * from "./evidence.ts";
 export * from "./explain.ts";
+export * from "./reverse.ts";
 export * from "./score.ts";
 export * from "./search.ts";
 export * from "./time.ts";

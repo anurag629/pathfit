@@ -11,7 +11,7 @@ import {
   strength,
   tierCredit,
 } from "./score.ts";
-import type { BuilderFacts, Claim, EvidenceItem, Reach, ReachPath } from "./types.ts";
+import type { BuilderFacts, Claim, EvidenceItem, MatchResult, Reach, ReachPath } from "./types.ts";
 
 const ctx: ScoreContext = { asOf: "2026-11", evidenceLimit: 3 };
 const skill = (key: string, name = key) => ({ key, name });
@@ -39,8 +39,17 @@ const project = (id: string, s: string, to: string | null = null): EvidenceItem 
   skill: skill(s),
 });
 
+/** Facts with the evidence counts derived from the evidence items, as the queries would give. */
 function facts(over: Partial<BuilderFacts> = {}): BuilderFacts {
+  const counts = new Map<string, { projects: number; roles: number }>();
+  for (const [key, items] of over.evidence ?? []) {
+    counts.set(key, {
+      projects: items.filter((e) => e.kind === "project").length,
+      roles: items.filter((e) => e.kind === "role").length,
+    });
+  }
   return {
+    counts,
     id: "b1",
     name: "B One",
     headline: "",
@@ -253,7 +262,7 @@ describe("labels, flags and order", () => {
     const row = (id: string, label: "match" | "near miss" | "partial", score: number) => ({
       label,
       score,
-      builder: { id } as never,
+      builder: { id } as MatchResult["builder"],
     });
     const rows = [
       row("a", "near miss", 90),

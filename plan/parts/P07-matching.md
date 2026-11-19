@@ -40,7 +40,7 @@ Out: learning to rank, LLM re-ranking, personalisation from interaction history 
 - [x] P07.T05 Domain through Experience to Company to Industry; time zone overlap in hours and distance from city points
 - [x] P07.T06 Scoring and labels
 - [x] P07.T07 Near-miss suggestions ("has RabbitMQ, learn Kafka")
-- [ ] P07.T08 Reverse match: one builder to many jobs
+- [x] P07.T08 Reverse match: one builder to many jobs
 - [ ] P07.T09 Golden tests and the p95 latency check
 
 ## Detailed plan
