@@ -13,18 +13,18 @@ const settings = new ProviderSettings();
 const log = createLog({ secrets: () => settings.secrets(), write: (l) => lines.push(l) });
 const store = openReadOnly(join(repoRoot() ?? process.cwd(), "data", "pathfit.rl"), { log });
 let app: ReturnType<typeof createApp>;
-
 // biome-ignore lint/suspicious/noExplicitAny: JSON bodies in tests
-const get = async (path: string): Promise<{ status: number; body: any }> => {
+type Body = any;
+
+const get = async (path: string): Promise<{ status: number; body: Body }> => {
   const res = await app.request(path);
   return { status: res.status, body: await res.json() };
 };
-// biome-ignore lint/suspicious/noExplicitAny: JSON bodies in tests
 const send = async (
   method: string,
   path: string,
   body?: unknown,
-): Promise<{ status: number; body: any }> => {
+): Promise<{ status: number; body: Body }> => {
   const res = await app.request(path, {
     method,
     headers: { "content-type": "application/json" },

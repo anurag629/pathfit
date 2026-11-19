@@ -201,20 +201,33 @@ export async function suggestSkills(store: Store, name: string, limit = 3): Prom
   return out;
 }
 
-/** Canonical skills for names and aliases; unknown names map to nothing. */
-export async function resolveSkills(store: Store, names: string[]): Promise<Map<string, SkillRef>> {
+/** A canonical skill, with the year it was first released when the ontology knows it. */
+export interface ResolvedSkill extends SkillRef {
+  since: number | null;
+}
+
+/** Canonical skills for names and aliases, keyed by skillKey(name); unknown names map to nothing. */
+export async function resolveSkills(
+  store: Store,
+  names: string[],
+): Promise<Map<string, ResolvedSkill>> {
   const keys = [...new Set(names.map(skillKey))];
-  const out = new Map<string, SkillRef>();
+  const out = new Map<string, ResolvedSkill>();
   if (keys.length === 0) return out;
   for (const row of (await store.run(Q.resolve_skills, { keys })).rows) {
     if (row.canonical !== null) {
-      out.set(str(row.key), { key: str(row.canonical), name: str(row.name) });
+      out.set(str(row.key), {
+        key: str(row.canonical),
+        name: str(row.name),
+        since: numOrNull(row.since),
+      });
     }
   }
   return out;
 }
 
-async function findCity(store: Store, where: string) {
+/** A city by GeoNames id, "Name, CC" or "Name" (the largest of that name), or undefined. */
+export async function findCity(store: Store, where: string) {
   const id = /^\d+$/.test(where) ? Number(where) : null;
   const [name, country] = where.split(",").map((part) => part.trim());
   const rows = (
@@ -265,7 +278,8 @@ export async function resolveBrief(
     }
     const prev = merged.get(ref.key);
     merged.set(ref.key, {
-      ...ref,
+      key: ref.key,
+      name: ref.name,
       weight: Math.max(prev?.weight ?? 0, r.weight),
       must: (prev?.must ?? false) || r.must,
       minLevel: Math.max(prev?.minLevel ?? 0, r.minLevel),

@@ -90,3 +90,52 @@ export interface Neighbourhood {
   /** True when the node had more neighbours than the limit. */
   truncated: boolean;
 }
+
+/** A session as the UI reloads it, and as the replay viewer shows a recorded one. */
+export interface SessionSummary {
+  id: string;
+  lane: string;
+  subject: string | null;
+  title: string | null;
+  created_at: string;
+}
+
+export interface ViewCall {
+  callId: string;
+  name: string;
+  args: unknown;
+  status: string;
+  resultText: string | null;
+  isError: boolean;
+  /** Cards the tool sent (results, explanations, saved profiles). */
+  cards: Card[];
+  /** The confirmation card's state, when the tool asked for one. */
+  confirmation: {
+    id: string;
+    state: string;
+    payloadHash: string;
+    preview: unknown;
+    expiresAt: string;
+  } | null;
+}
+
+export type ViewItem =
+  | { kind: "user"; turn: number; at: string; text: string }
+  | {
+      kind: "assistant";
+      turn: number;
+      at: string;
+      text: string;
+      provider: string | null;
+      model: string | null;
+      usage: { input: number; output: number };
+      calls: ViewCall[];
+    }
+  | { kind: "cancel"; turn: number; at: string }
+  | { kind: "turn_end"; turn: number; at: string; reason: string; error: string | null };
+
+export interface SessionView {
+  session: SessionSummary;
+  status: SessionStatus;
+  items: ViewItem[];
+}

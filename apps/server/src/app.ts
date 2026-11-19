@@ -7,6 +7,7 @@ import {
   briefFromJob,
   type Embed,
   explain,
+  readProfile,
   resolveBrief,
   reverse,
   search,
@@ -18,7 +19,9 @@ import { Hono } from "hono";
 import { HttpError, toApiError } from "./errors.ts";
 import { jobs, type Layer, neighbourhood, personas, provenance } from "./explore.ts";
 import type { AppLog } from "./log.ts";
+import { sessionRoutes } from "./sessions.ts";
 import type { ProviderSettings } from "./settings.ts";
+import { listSessions, sessionView } from "./view.ts";
 
 export interface AppDeps {
   store: Store;
@@ -28,6 +31,8 @@ export interface AppDeps {
   embed?: Embed;
   /** The chat engine; without it the chat routes answer 503. */
   loom?: Loom;
+  /** The recorded demo session (data/demo-session.rl), opened read-only, once P11 records it. */
+  replay?: Store;
 }
 
 /** A brief as the API returns it: its 384-number vector stays on the server. */
@@ -165,6 +170,24 @@ export function createApp(deps: AppDeps): Hono {
       await neighbourhood(store, node, { layers, limit: intParam(c.req.query("limit"), 60, 500) }),
     );
   });
+
+  app.get("/api/builders/:id", async (c) => {
+    const profile = await readProfile(store, c.req.param("id"));
+    if (!profile) throw new HttpError(404, "not_found", `No builder ${c.req.param("id")}.`);
+    return c.json(profile);
+  });
+
+  // The recorded session, read-only, for the key-free replay viewer.
+  const replay = () => {
+    if (!deps.replay) {
+      throw new HttpError(404, "no_recording", "No recorded session yet (data/demo-session.rl).");
+    }
+    return deps.replay;
+  };
+  app.get("/api/replay", async (c) => c.json({ sessions: await listSessions(replay()) }));
+  app.get("/api/replay/:id", async (c) => c.json(await sessionView(replay(), c.req.param("id"))));
+
+  sessionRoutes(app, deps);
 
   app.get("/api/provenance", async (c) => {
     const src = c.req.query("src");

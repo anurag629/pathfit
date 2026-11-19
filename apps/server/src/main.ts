@@ -8,10 +8,10 @@
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { serve } from "@hono/node-server";
-import { DDL, RUNTIME_DDL, SCHEMA_VERSION } from "@pathfit/core";
+import { createRegistry, DDL, RUNTIME_DDL, SCHEMA_VERSION } from "@pathfit/core";
 import { loadEmbedder, modelsDir } from "@pathfit/embed";
-import { LOOM_DDL } from "@pathfit/loom";
-import { bootStore, installShutdown, repoRoot } from "@pathfit/relate-kit";
+import { createLoom, LOOM_DDL } from "@pathfit/loom";
+import { bootStore, installShutdown, openReadOnly, repoRoot } from "@pathfit/relate-kit";
 import { createApp } from "./app.ts";
 import { createLog } from "./log.ts";
 import { ProviderSettings } from "./settings.ts";
@@ -40,7 +40,17 @@ const embed = model
   ? async (text: string) => Array.from((await model.embed([text]))[0] ?? [])
   : undefined;
 
-const app = createApp({ store, settings, log, ...(embed ? { embed } : {}) });
+const loom = createLoom({ store, registry: createRegistry(embed ? { embed } : {}), log });
+const recording = join(root, "data", "demo-session.rl");
+const replay = existsSync(recording) ? openReadOnly(recording, { log }) : undefined;
+const app = createApp({
+  store,
+  settings,
+  log,
+  loom,
+  ...(embed ? { embed } : {}),
+  ...(replay ? { replay } : {}),
+});
 const port = Number(process.env.PATHFIT_PORT ?? 8787);
 const hostname = process.env.PATHFIT_HOST ?? "127.0.0.1";
 const server = serve({ fetch: app.fetch, port, hostname }, (info) => {

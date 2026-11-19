@@ -34,11 +34,11 @@ Out: authentication (one local user per machine), email, payments, the could-tie
 
 ## Tasks
 
-- [ ] P06.T01 Hono server with SSE events: conversation, text_delta, tool_call, card, tool_done, turn_end, error
+- [x] P06.T01 Hono server with SSE events: conversation, text_delta, tool_call, card, tool_done, turn_end, error
 - [ ] P06.T02 Lane registry: builder, hiring, find-work (should tier); each lane names its toolset and prompt
 - [ ] P06.T03 Provenance writers: every write links the tool execution to the nodes and relationships it created or changed
-- [ ] P06.T04 Builder tools: `propose_profile_changes` (one confirmation per turn) and `read_profile`
-- [ ] P06.T05 `import_text`: a pasted resume becomes one `propose_profile_changes` card
+- [x] P06.T04 Builder tools: `propose_profile_changes` (one confirmation per turn) and `read_profile`
+- [x] P06.T05 `import_text`: a pasted resume becomes one `propose_profile_changes` card
 - [ ] P06.T06 Hiring tools: `propose_job` and `update_brief`
 - [ ] P06.T07 `search_candidates` and `explain_candidate`
 - [ ] P06.T08 Lane prompts and the context queries each lane uses

@@ -89,6 +89,9 @@ importers:
 
   packages/pathfit:
     dependencies:
+      '@pathfit/loom':
+        specifier: workspace:*
+        version: link:../loom
       '@pathfit/relate-kit':
         specifier: workspace:*
         version: link:../relate-kit
