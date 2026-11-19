@@ -58,7 +58,9 @@ services:
       - "127.0.0.1:7474:7474"
       - "127.0.0.1:7475:7475"
     volumes:
-      - pathfit-data:/data
+      # Read-only twice over: the mount, and --read-only=live, which follows the server's
+      # commits without ever taking the writer's lease.
+      - pathfit-data:/data:ro
     healthcheck:
       disable: true
 
