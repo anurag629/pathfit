@@ -53,6 +53,7 @@ Not planned yet. Run a plan-mode session for this part before starting it. Desig
 
 ## Notes
 
+- The landing page and the chat flow (D-045): `/` is a landing page with Start chat and Search the graph. Start chat goes to Settings, then a chat picker, then the lane. The UI never labels what works without a key.
 - From the design (2026-11-19, waiting for the user's approval): the screens need four things the server doesn't give yet.
   - A view's query name, row count and time, for the Cypher fold under every result view.
   - Vector rank and route rank for the same job in one response, for the slope chart.
