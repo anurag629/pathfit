@@ -1,0 +1,14 @@
+{
+  "name": "@pathfit/loom-openai",
+  "private": true,
+  "type": "module",
+  "description": "Loom's provider for OpenAI-compatible Chat Completions: OpenAI, Gemini and OpenRouter",
+  "exports": {
+    ".": "./src/index.ts",
+    "./testing": "./src/testing/index.ts"
+  },
+  "dependencies": {
+    "@pathfit/loom": "workspace:*",
+    "openai": "7.57.0"
+  }
+}

@@ -27,6 +27,9 @@ COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 COPY tools/plan/install-hooks.mjs tools/plan/install-hooks.mjs
 COPY tools/spike/package.json tools/spike/package.json
 COPY packages/embed/package.json packages/embed/package.json
+COPY packages/relate-kit/package.json packages/relate-kit/package.json
+COPY packages/loom/package.json packages/loom/package.json
+COPY packages/loom-openai/package.json packages/loom-openai/package.json
 RUN pnpm install --frozen-lockfile --filter @pathfit/spike...
 
 # The pinned Relate CLI. Without ssh-keygen in the image, install.mjs checks the pinned SHA-256.
@@ -40,5 +43,8 @@ RUN node tools/models/fetch.mjs --dest /models
 COPY tsconfig.base.json tsconfig.json vitest.config.ts ./
 COPY tools/spike tools/spike
 COPY packages/embed packages/embed
+COPY packages/relate-kit packages/relate-kit
+COPY packages/loom packages/loom
+COPY packages/loom-openai packages/loom-openai
 
 CMD ["pnpm", "exec", "vitest", "run", "tools/spike"]

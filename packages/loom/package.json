@@ -1,0 +1,14 @@
+{
+  "name": "@pathfit/loom",
+  "private": true,
+  "type": "module",
+  "description": "An agent engine whose whole state is graph data in a Relate store",
+  "exports": {
+    ".": "./src/index.ts",
+    "./testing": "./src/testing/index.ts"
+  },
+  "dependencies": {
+    "@pathfit/relate-kit": "workspace:*",
+    "zod": "4.6.7"
+  }
+}

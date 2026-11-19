@@ -46,7 +46,51 @@ Out: subagents, compaction, tool-spec drift hashing, pause and replay of provide
 
 ## Detailed plan
 
-Not planned yet. Run a plan-mode session for this part before starting it. Start from [plan/design/engine.md](../design/engine.md).
+Planned on 2026-11-19, two days early. [engine.md](../design/engine.md) becomes the build spec at the end of this part.
+
+Already answered before the session:
+
+- **Atomic commits.** relate-kit's `store.write(tx => ...)` runs several statements in one transaction and retries conflicts (P01 T03, D-027), so an assistant response, its tool calls and its usage commit together.
+- **`queryAsync`.** relate-kit uses it for every read and write (D-021), so the runner never blocks the event loop.
+
+Layout:
+
+- `packages/loom` (`@pathfit/loom`):
+  - provider-neutral types and the `Provider` interface
+  - the session DDL and the entry chain
+  - status derivation, the execution transition table and the registry (zod)
+  - confirmations, the pure history projection, the hooks, the runner and the provenance query
+  - `testing/` with the fake provider and `shapeOf()`
+- `packages/loom-openai` (`@pathfit/loom-openai`): the P02 transport, normalizer, sanitizer and fixture tools, lifted from `tools/spike/providers` (the spike tests now import it), plus `openaiProvider()`.
+
+Session graph:
+
+- `(:Session {lane})-[:HEAD]->(:Entry)`, then `(:Entry)-[:NEXT]->(:Entry)` with `seq` and `turn`. The entry kinds are `user`, `assistant`, `cancel_requested` and `turn_finish`.
+- `(:Entry)-[:CALLED]->(:ToolCall)-[:EXECUTED_AS]->(:ToolExecution)-[:AWAITS]->(:Confirmation)`.
+- Entries are append-only. Only executions and confirmations change.
+- Domain writes carry `src = exec:<execution id>`. The session labels have no `src`, because they are the provenance.
+
+Runner rules:
+
+- **One model step at a time.** Tool calls run in order. A pending confirmation stops the run (`blocked`), and `run()` after `answer()` resumes it.
+- **Status is derived** from entries: `idle`, `open`, `blocked`, `cancelling`, plus `running` while a run is in progress.
+- **Settling.** A crash leaves `running` executions, and settling turns them into `interrupted`. They're never re-run.
+- **Cancel.** It's stored as an entry before anything is aborted.
+- **A new message closes an open turn.** If a confirmation is waiting or a crash left a turn open, `send()` closes that turn as `superseded`.
+- **Provider errors end the turn**, after the SDK's own retries.
+- **Confirmations.** A confirm tool stores its normalized payload and a SHA-256 of it. `answer()` must send the same hash back, and the stored payload is what gets applied.
+- **One text for the model and the UI.** `transformToolResult` makes a single text, and that text goes both to the model and into the `tool_done` event.
+
+Checks: the fake-provider suite covers everything in AC1. It also covers lane refusals, limits, provider errors, supersede and expiry. The crash case kills a child process with SIGKILL mid-tool. AC2 has a provenance query test. For AC3, live recordings of one Loom turn per provider are replayed in CI and compared with the fake-provider run by graph shape.
+
+Order:
+
+1. Packages and the provider lift (T06).
+2. Entries, status and the transition table (T01, T03).
+3. Registry and projection (T04, T07).
+4. The runner and hooks with the two-call test (T02, T08). This is what G1 needs.
+5. Confirmations, cancel and recovery (T05, T09).
+6. Provenance, the full suite, live recordings and replay, then the build spec (T10, AC1 to AC3).
 
 ## Notes
 

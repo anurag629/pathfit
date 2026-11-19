@@ -1,9 +1,21 @@
-// P02.T05: one result shape for every provider, which is what Loom will see (P05).
+// P02.T05, lifted in P05.T06: converts the OpenAI wire format to Loom's provider-neutral shapes.
 //
 // Providers add fields the OpenAI types don't know about: Gemini puts a thought signature on each
 // tool call (`extra_content`), OpenRouter adds `reasoning` and `reasoning_details` to the message.
 // Some of these must be sent back on the next turn, so anything unknown is kept in `extra`, as is,
 // and `toWire` puts it back.
+
+import type {
+  ChatResult,
+  Extra,
+  Message,
+  ProviderError,
+  ProviderErrorKind,
+  Stop,
+  StreamEvent,
+  ToolCall,
+  Usage,
+} from "@pathfit/loom";
 import { APIConnectionError, APIConnectionTimeoutError, APIError, APIUserAbortError } from "openai";
 import type {
   ChatCompletion,
@@ -12,48 +24,17 @@ import type {
 } from "openai/resources/chat/completions";
 import type { CompletionUsage } from "openai/resources/completions";
 
-export type Extra = Record<string, unknown>;
-
-export interface ToolCall {
-  id: string;
-  name: string;
-  argumentsJson: string;
-  extra?: Extra;
-}
-
-export type Message =
-  | { role: "system"; content: string }
-  | { role: "user"; content: string }
-  | { role: "assistant"; content: string; toolCalls?: ToolCall[]; extra?: Extra }
-  | { role: "tool"; toolCallId: string; content: string };
-
-export interface Usage {
-  input: number;
-  output: number;
-  reasoning?: number;
-  cached?: number;
-}
-
-export type Stop = "end" | "tool_use" | "max_tokens" | "filter" | "other";
-
-export interface ChatResult {
-  text: string;
-  toolCalls: ToolCall[];
-  usage?: Usage;
-  stop: Stop;
-  finishReason: string | null;
-  model: string;
-  /** Message-level fields beyond the OpenAI shape (OpenRouter's reasoning_details, for example). */
-  extra?: Extra;
-}
-
-export type StreamEvent =
-  | { type: "text"; text: string }
-  | { type: "tool_call_start"; index: number; id: string; name: string }
-  | { type: "tool_call_args"; index: number; delta: string }
-  | { type: "tool_call_end"; index: number; call: ToolCall }
-  | { type: "usage"; usage: Usage }
-  | { type: "finish"; result: ChatResult };
+export type {
+  ChatResult,
+  Extra,
+  Message,
+  ProviderError,
+  Stop,
+  StreamEvent,
+  ToolCall,
+  Usage,
+} from "@pathfit/loom";
+export type ErrorKind = ProviderErrorKind;
 
 const TOOL_CALL_KEYS = new Set(["id", "type", "function", "index"]);
 const MESSAGE_KEYS = new Set([
@@ -253,17 +234,6 @@ export function toWire(messages: Message[]): ChatCompletionMessageParam[] {
       ...(calls && calls.length > 0 ? { tool_calls: calls } : {}),
     } as ChatCompletionMessageParam;
   });
-}
-
-export type ErrorKind = "auth" | "rate_limit" | "bad_request" | "server" | "network" | "aborted";
-
-export interface ProviderError {
-  kind: ErrorKind;
-  status: number | undefined;
-  retryable: boolean;
-  retryAfterMs?: number;
-  code?: string;
-  message: string;
 }
 
 /** Retry-After as seconds or an HTTP date, or OpenAI's retry-after-ms. */

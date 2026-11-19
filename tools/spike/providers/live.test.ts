@@ -8,13 +8,22 @@
 // hiring text. A full run is a few dozen short requests per provider.
 import { existsSync } from "node:fs";
 import { join } from "node:path";
+import type { ChatResult, JsonSchema, Message, ProviderError, ToolSpec } from "@pathfit/loom";
+import {
+  apiKey,
+  type ChatRequest,
+  collect,
+  createTransport,
+  modelFor,
+  PROVIDERS,
+  type ProviderConfig,
+  RULES,
+  sanitizeSchema,
+  toProviderError,
+} from "@pathfit/loom-openai";
+import { type Fixture, recordingFetch, saveFixture } from "@pathfit/loom-openai/testing";
 import { describe, expect, test } from "vitest";
 import { REPO_ROOT, record } from "../common.ts";
-import { type Fixture, recordingFetch, saveFixture } from "./fixtures.ts";
-import { type ChatResult, type Message, type ProviderError, toProviderError } from "./normalize.ts";
-import { apiKey, modelFor, PROVIDERS, type ProviderConfig } from "./providers.ts";
-import { type JsonSchema, RULES, sanitizeSchema } from "./sanitize.ts";
-import { type ChatRequest, collect, createTransport, type ToolSpec } from "./transport.ts";
 
 const LIVE = process.env.PATHFIT_LIVE === "1";
 const envFile = join(REPO_ROOT, ".env");
@@ -149,7 +158,7 @@ function runner(provider: ProviderConfig) {
           ? { error: errorRest as Omit<ProviderError, "message"> }
           : { result: result as ChatResult },
       };
-      saveFixture(fixture);
+      saveFixture(join(import.meta.dirname, "fixtures"), fixture);
     }
     record(`provider ${provider.id} ${caseName}`, {
       model,

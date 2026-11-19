@@ -1,4 +1,7 @@
-// P02.T01: one transport for every provider: the `openai` SDK pointed at a per-provider base URL.
+// P02.T01, lifted in P05.T06: one transport for every provider: the `openai` SDK pointed at a
+// per-provider base URL.
+
+import type { ChatRequest as LoomChatRequest } from "@pathfit/loom";
 import OpenAI from "openai";
 import type {
   ChatCompletionCreateParamsNonStreaming,
@@ -8,29 +11,17 @@ import type {
 import {
   type ChatResult,
   fromCompletion,
-  type Message,
   StreamAccumulator,
   type StreamEvent,
   toWire,
 } from "./normalize.ts";
 import { MODEL_QUIRKS, type ProviderConfig } from "./providers.ts";
-import { type JsonSchema, sanitizeSchema } from "./sanitize.ts";
+import { sanitizeSchema } from "./sanitize.ts";
 
-export interface ToolSpec {
-  name: string;
-  description: string;
-  parameters: JsonSchema;
-  strict?: boolean;
-}
+export type { ToolSpec } from "@pathfit/loom";
 
-export interface ChatRequest {
-  messages: Message[];
-  tools?: ToolSpec[];
-  toolChoice?: "auto" | "required" | "none" | { name: string };
-  parallelToolCalls?: boolean;
-  reasoningEffort?: string;
-  maxCompletionTokens?: number;
-  /** Skip the schema sanitizer, to see what a provider rejects. */
+export interface ChatRequest extends LoomChatRequest {
+  /** Skip the schema sanitizer, to see what a provider rejects (the P02 matrix). */
   rawSchemas?: boolean;
 }
 
@@ -46,8 +37,8 @@ export interface TransportOptions {
 }
 
 export interface Transport {
-  chat(request: ChatRequest): Promise<ChatResult>;
-  stream(request: ChatRequest): AsyncGenerator<StreamEvent, ChatResult>;
+  chat(request: ChatRequest, signal?: AbortSignal): Promise<ChatResult>;
+  stream(request: ChatRequest, signal?: AbortSignal): AsyncGenerator<StreamEvent, ChatResult>;
 }
 
 export function createTransport(options: TransportOptions): Transport {
@@ -99,17 +90,19 @@ export function createTransport(options: TransportOptions): Transport {
   }
 
   return {
-    async chat(request) {
+    async chat(request, signal) {
       const params = body(request) as ChatCompletionCreateParamsNonStreaming;
-      return fromCompletion(await client.chat.completions.create(params));
+      return fromCompletion(
+        await client.chat.completions.create(params, signal ? { signal } : undefined),
+      );
     },
-    async *stream(request) {
+    async *stream(request, signal) {
       const params = {
         ...body(request),
         stream: true,
         stream_options: { include_usage: true },
       } as ChatCompletionCreateParamsStreaming;
-      const stream = await client.chat.completions.create(params);
+      const stream = await client.chat.completions.create(params, signal ? { signal } : undefined);
       const acc = new StreamAccumulator();
       for await (const chunk of stream) {
         yield* acc.push(chunk);

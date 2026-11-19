@@ -5,9 +5,9 @@
 // Reads keys from .env. Prints model ids only; keys are never printed.
 import { existsSync } from "node:fs";
 import { join } from "node:path";
+import { apiKey, PROVIDERS } from "@pathfit/loom-openai";
 import OpenAI from "openai";
 import { REPO_ROOT } from "../common.ts";
-import { apiKey, PROVIDERS } from "./providers.ts";
 
 const envFile = join(REPO_ROOT, ".env");
 if (existsSync(envFile)) process.loadEnvFile(envFile);

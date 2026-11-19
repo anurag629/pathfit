@@ -5,6 +5,8 @@
   "description": "Relate feature spike (P01) and provider and embedding spike (P02), kept as smoke suites",
   "dependencies": {
     "@pathfit/embed": "workspace:*",
+    "@pathfit/loom": "workspace:*",
+    "@pathfit/loom-openai": "workspace:*",
     "@relate/relate": "1.1.0",
     "openai": "7.57.0"
   }

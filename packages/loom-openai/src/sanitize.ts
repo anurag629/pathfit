@@ -3,9 +3,10 @@
 // Each provider gets a rule set. The rules start empty and are filled from what the live matrix
 // shows each provider rejecting (plan/spikes/providers.md), so nothing is stripped on a guess.
 // The rewrites are the usual ones for providers that accept only a subset of JSON Schema.
+import type { JsonSchema } from "@pathfit/loom";
 import type { ProviderId } from "./providers.ts";
 
-export type JsonSchema = { [key: string]: unknown };
+export type { JsonSchema } from "@pathfit/loom";
 
 export interface SanitizeRules {
   /** Inline `$ref`s that point into `$defs` or `definitions`, then drop those blocks. */

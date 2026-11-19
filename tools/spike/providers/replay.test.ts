@@ -2,11 +2,16 @@
 // is checked in CI with no keys. Synthetic cases cover shapes a live run can't force (a 429, an
 // error in the middle of a stream) and the quirks the providers are known for.
 import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import {
+  collect,
+  createTransport,
+  PROVIDERS,
+  type ProviderId,
+  toProviderError,
+} from "@pathfit/loom-openai";
+import { type Fixture, loadFixtures, replayServer } from "@pathfit/loom-openai/testing";
 import { afterAll, beforeAll, describe, expect, test } from "vitest";
-import { type Fixture, loadFixtures, replayServer } from "./fixtures.ts";
-import { toProviderError } from "./normalize.ts";
-import { PROVIDERS, type ProviderId } from "./providers.ts";
-import { collect, createTransport } from "./transport.ts";
 
 const SEARCH_TOOL = {
   name: "search_builders",
@@ -252,7 +257,7 @@ afterAll(async () => {
   await server?.close();
 });
 
-const recorded = loadFixtures();
+const recorded = loadFixtures(join(import.meta.dirname, "fixtures"));
 
 async function replay(fixture: Fixture) {
   server.serve(fixture.response);

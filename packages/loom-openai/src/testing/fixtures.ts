@@ -1,4 +1,4 @@
-// P02.T05: record live provider exchanges and replay them through the real SDK.
+// P02.T05, lifted in P05.T06: record live provider exchanges and replay them through the real SDK.
 //
 // A fixture holds the request body the SDK sent and the response body (or the SSE data lines),
 // plus the status, content type and retry-after. Request and response headers are never kept,
@@ -7,10 +7,11 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 
 import { createServer, type Server } from "node:http";
 import type { AddressInfo } from "node:net";
 import { join } from "node:path";
-import type { ChatResult, ProviderError } from "./normalize.ts";
-import type { ChatRequest } from "./transport.ts";
+import type { ChatResult, ProviderError } from "../normalize.ts";
+import type { ChatRequest } from "../transport.ts";
 
-export const FIXTURES_DIR = join(import.meta.dirname, "fixtures");
+/** This package's own recordings (the Loom turns for P05.AC3). */
+export const LOOM_FIXTURES_DIR = join(import.meta.dirname, "..", "..", "fixtures");
 
 export interface RecordedResponse {
   status: number;
@@ -41,9 +42,13 @@ export interface Exchange {
   response: RecordedResponse;
 }
 
-/** A fetch that passes everything through and keeps the last exchange's bodies (no headers). */
-export function recordingFetch(): { fetch: typeof fetch; last(): Exchange | undefined } {
-  let last: Exchange | undefined;
+/** A fetch that passes everything through and keeps each exchange's bodies (no headers). */
+export function recordingFetch(): {
+  fetch: typeof fetch;
+  last(): Exchange | undefined;
+  all(): Exchange[];
+} {
+  const exchanges: Exchange[] = [];
   const wrapped: typeof fetch = async (input, init) => {
     const response = await fetch(input, init);
     let wireRequest: unknown = null;
@@ -70,10 +75,10 @@ export function recordingFetch(): { fetch: typeof fetch; last(): Exchange | unde
         recorded.body = text;
       }
     }
-    last = { wireRequest, response: recorded };
+    exchanges.push({ wireRequest, response: recorded });
     return response;
   };
-  return { fetch: wrapped, last: () => last };
+  return { fetch: wrapped, last: () => exchanges.at(-1), all: () => [...exchanges] };
 }
 
 export function parseSse(text: string): string[] {
@@ -89,19 +94,22 @@ export function parseSse(text: string): string[] {
   return out;
 }
 
-export function saveFixture(fixture: Fixture): string {
-  const dir = join(FIXTURES_DIR, fixture.provider);
+export function saveFixture(
+  root: string,
+  fixture: object & { provider: string; case: string },
+): string {
+  const dir = join(root, fixture.provider);
   mkdirSync(dir, { recursive: true });
   const path = join(dir, `${fixture.case}.json`);
   writeFileSync(path, `${JSON.stringify(fixture, null, 2)}\n`);
   return path;
 }
 
-export function loadFixtures(): { path: string; fixture: Fixture }[] {
-  if (!existsSync(FIXTURES_DIR)) return [];
-  const out: { path: string; fixture: Fixture }[] = [];
-  for (const provider of readdirSync(FIXTURES_DIR)) {
-    const dir = join(FIXTURES_DIR, provider);
+export function loadFixtures<T = Fixture>(root: string): { path: string; fixture: T }[] {
+  if (!existsSync(root)) return [];
+  const out: { path: string; fixture: T }[] = [];
+  for (const provider of readdirSync(root)) {
+    const dir = join(root, provider);
     for (const file of readdirSync(dir).filter((f) => f.endsWith(".json"))) {
       const path = join(dir, file);
       out.push({ path, fixture: JSON.parse(readFileSync(path, "utf8")) });
@@ -110,26 +118,34 @@ export function loadFixtures(): { path: string; fixture: Fixture }[] {
   return out;
 }
 
-/** A local server that answers every request with the given response and keeps the body sent. */
+/**
+ * A local server that answers with the given response (or each queued response in turn) and
+ * keeps the bodies it received.
+ */
 export async function replayServer(): Promise<{
   url: string;
   serve(response: RecordedResponse): void;
+  serveSequence(responses: RecordedResponse[]): void;
   received(): unknown;
+  receivedAll(): unknown[];
   close(): Promise<void>;
 }> {
   let current: RecordedResponse | undefined;
-  let received: unknown;
+  let queue: RecordedResponse[] = [];
+  const bodies: unknown[] = [];
   const server: Server = createServer((req, res) => {
     const chunks: Buffer[] = [];
     req.on("data", (c: Buffer) => chunks.push(c));
     req.on("end", () => {
       const raw = Buffer.concat(chunks).toString("utf8");
+      let body: unknown;
       try {
-        received = raw ? JSON.parse(raw) : undefined;
+        body = raw ? JSON.parse(raw) : undefined;
       } catch {
-        received = raw;
+        body = raw;
       }
-      const r = current;
+      bodies.push(body);
+      const r = queue.length > 0 ? queue.shift() : current;
       if (!r) {
         res.writeHead(500).end("no response queued");
         return;
@@ -147,8 +163,14 @@ export async function replayServer(): Promise<{
     url: `http://127.0.0.1:${port}/v1`,
     serve(response) {
       current = response;
+      queue = [];
     },
-    received: () => received,
+    serveSequence(responses) {
+      current = undefined;
+      queue = [...responses];
+    },
+    received: () => bodies.at(-1),
+    receivedAll: () => [...bodies],
     close: () => new Promise((resolve) => server.close(() => resolve())),
   };
 }
