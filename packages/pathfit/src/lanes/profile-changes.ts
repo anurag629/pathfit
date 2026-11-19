@@ -302,7 +302,8 @@ export async function prepareProfileChanges(
   const errors: string[] = [];
   const now = deps.month?.() ?? currentMonth();
   const asOf = await dataAsOf(store);
-  const month = now > asOf ? now : asOf;
+  // The later of today and the data's month (YYYY-MM strings sort by date).
+  const month = [now, asOf].sort().at(-1) as string;
 
   if (!existing && (!args.profile?.name || !args.profile?.city)) {
     errors.push(

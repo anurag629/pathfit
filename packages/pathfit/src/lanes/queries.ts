@@ -2,7 +2,15 @@
 import { join } from "node:path";
 import { loadQueries, type NamedQuery } from "@pathfit/relate-kit";
 
-const NAMES = ["dated_use", "find_company", "find_languages", "profile"] as const;
+const NAMES = [
+  "brief",
+  "company",
+  "dated_use",
+  "find_company",
+  "find_languages",
+  "profile",
+  "run_rank",
+] as const;
 
 const loaded = loadQueries(join(import.meta.dirname, "queries"));
 

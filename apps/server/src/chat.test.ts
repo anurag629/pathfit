@@ -40,12 +40,11 @@ function harness(steps: FakeStep[]) {
     log: quietLog,
   });
   const app = createApp({ store, settings, log, loom });
-  // biome-ignore lint/suspicious/noExplicitAny: JSON bodies in tests
   const json = async (
     method: string,
     path: string,
     body?: unknown,
-  ): Promise<{ status: number; body: any }> => {
+  ): Promise<{ status: number; body: Body }> => {
     const res = await app.request(path, {
       method,
       headers: { "content-type": "application/json" },
@@ -87,6 +86,8 @@ function harness(steps: FakeStep[]) {
   return { app, provider, settings, lines, json, events, card };
 }
 
+// biome-ignore lint/suspicious/noExplicitAny: JSON bodies in tests
+type Body = any;
 const PROPOSE = "propose_profile_changes";
 const INES_SAYS =
   "Since March 2025 I've been building an ad events pipeline: Go services push the events through Kafka into ClickHouse.";
@@ -404,5 +405,164 @@ describe("builder lane over SSE", () => {
     const noKey = await h.json("POST", `/api/sessions/${id}/messages`, { text: "hi" });
     expect(noKey).toMatchObject({ status: 409, body: { error: "no_key" } });
     expect(h.lines.join("\n")).not.toContain(KEY.slice(-8));
+  });
+});
+
+describe("hiring lane over SSE", () => {
+  // Runs after the builder tests above: Inês's confirmed Kafka and ClickHouse work is in the store.
+  test("Fernquill searches from job A and sees Inês as a match, explained down to her chat", async () => {
+    const h = harness([
+      callTools([
+        ["update_brief", { fromJob: "h-j-analytics" }],
+        ["search_candidates", { limit: 10 }],
+      ]),
+      reply("Joris leads; Agnieszka meets Kafka through Kafka Connect."),
+      callTools([["explain_candidate", { builder: "h-ines" }]]),
+      reply("Inês has Kafka and ClickHouse since March 2025, from her own chat."),
+    ]);
+    const { id } = (
+      await h.json("POST", "/api/sessions", { lane: "hiring", subject: "h-c-fernquill" })
+    ).body;
+
+    const first = await h.events(`/api/sessions/${id}/messages`, {
+      text: "Let's find people for our Senior Analytics Engineer role.",
+    });
+    const cards = first.list.flatMap((e) => (e.type === "card" ? [e.card] : []));
+    expect(cards.map((c) => c.kind)).toEqual(["brief", "results"]);
+    // biome-ignore lint/suspicious/noExplicitAny: card fields
+    const results = cards[1] as any;
+    expect(results.total).toBeGreaterThan(300);
+    expect(results.results[0]).toMatchObject({
+      rank: 1,
+      builder: { id: "h-joris" },
+      label: "strong match",
+    });
+    const searchText = first.list.find(
+      (e) => e.type === "tool_done" && e.name === "search_candidates",
+    );
+    expect((searchText as { text: string }).text).toContain(
+      "1. Joris van Dijk (h-joris), Amsterdam: strong match",
+    );
+
+    const second = await h.events(`/api/sessions/${id}/messages`, {
+      text: "Why is Inês Duarte a match?",
+    });
+    const explanation = second.list.find((e) => e.type === "card" && e.card.kind === "explanation");
+    // biome-ignore lint/suspicious/noExplicitAny: card fields
+    const result = (explanation as any).card.result;
+    expect(result.label).toBe("match");
+    const clickhouse = result.requirements.find((r: { key: string }) => r.key === "clickhouse");
+    expect(clickhouse.claim.src).toMatch(/^exec:/);
+    expect(clickhouse.evidence[0]).toMatchObject({
+      title: "Ad events pipeline",
+      src: expect.stringMatching(/^exec:/),
+    });
+    const told = second.list.find((e) => e.type === "tool_done" && e.name === "explain_candidate");
+    expect((told as { text: string }).text).toContain("from their chat (exec:");
+
+    // The brief, the stored run and its ranks are graph data too, with the run's tool as source.
+    const view = (await h.json("GET", `/api/sessions/${id}`)).body;
+    const run = view.items[1].calls.find((c: { name: string }) => c.name === "search_candidates");
+    expect(run.cards[0]).toMatchObject({ kind: "results", run: results.run });
+    const graph = await h.json(
+      "GET",
+      `/api/graph?node=SearchRun:${results.run}&layers=domain,provenance&limit=30`,
+    );
+    expect(graph.status).toBe(200);
+    expect(graph.body.edges.filter((e: { type: string }) => e.type === "RANKED")).toHaveLength(20);
+    expect(graph.body.edges).toContainEqual(
+      expect.objectContaining({ type: "SOURCE", to: `ToolExecution:${results.run}` }),
+    );
+    const brief = await h.json("GET", `/api/graph?node=Brief:${id}`);
+    expect(brief.body.edges).toContainEqual(
+      expect.objectContaining({ type: "FOR_JOB", from: `Brief:${id}`, to: "Job:h-j-analytics" }),
+    );
+  });
+
+  test("a new company writes a brief, posts the job, and Inês fits it", async () => {
+    const h = harness([
+      callTools([
+        [
+          "update_brief",
+          {
+            title: "Backend Engineer (Go)",
+            requirements: [
+              { skill: "Go", must: true, minLevel: 2, weight: 3 },
+              { skill: "Postgres", must: true, weight: 3 },
+              { skill: "RabbitMQ", weight: 2 },
+            ],
+            seniority: ["mid", "senior"],
+            remote: "hybrid",
+            location: { city: "Lisbon, PT" },
+          },
+        ],
+      ]),
+      callTools([
+        [
+          "propose_job",
+          {
+            title: "Backend Engineer (Go)",
+            summary:
+              "Build and run the Go services behind our freight bookings, on PostgreSQL and RabbitMQ. Hybrid in Lisbon.",
+            budget: { max: 80, unit: "hour" },
+            company: {
+              name: "Tidewell Freight",
+              industry: "Logistics",
+              city: "Lisbon, PT",
+              size: "11-50",
+            },
+          },
+        ],
+      ]),
+      reply("Posted."),
+    ]);
+    const { id, subject } = (await h.json("POST", "/api/sessions", { lane: "hiring" })).body;
+    expect(subject).toMatch(/^uc-/);
+    const first = await h.events(`/api/sessions/${id}/messages`, {
+      text: "We're Tidewell Freight in Lisbon: we need a Go and Postgres backend engineer, hybrid. Post it.",
+    });
+    const proposal = h.card(first.list);
+    expect(proposal.preview.title).toBe('Post "Backend Engineer (Go)" for Tidewell Freight?');
+    const second = await h.events(`/api/sessions/${id}/confirmations/${proposal.confirmationId}`, {
+      decision: "confirm",
+      payloadHash: proposal.payloadHash,
+    });
+    const posted = second.list.find((e) => e.type === "card" && e.card.kind === "job_posted");
+    // biome-ignore lint/suspicious/noExplicitAny: card fields
+    const jobId = (posted as any).card.job as string;
+    const jobs = (await h.json("GET", `/api/jobs?company=${subject}`)).body.jobs;
+    expect(jobs).toEqual([
+      expect.objectContaining({
+        id: jobId,
+        company: "Tidewell Freight",
+        city: "Lisbon",
+        remote: "hybrid",
+      }),
+    ]);
+    const why = await h.json("GET", `/api/explain?job=${jobId}&builder=h-ines`);
+    expect(why.body.brief).toMatchObject({ remote: "hybrid", domains: ["Logistics"] });
+    expect(why.body.result).toMatchObject({ label: "strong match", place: { distanceKm: 0 } });
+    // The job and its company trace back to the company's message.
+    const job = (await h.json("GET", `/api/graph?node=Job:${jobId}`)).body;
+    const origin = (await h.json("GET", `/api/provenance?src=${job.nodes[0].props.src}`)).body;
+    expect(origin.origin.user_text).toContain("We're Tidewell Freight in Lisbon");
+    expect(origin.nodes.map((n: { id: string }) => n.id).sort()).toEqual([
+      `Company:${subject}`,
+      `Job:${jobId}`,
+    ]);
+  });
+
+  test("a tool from another lane is refused with a reason the model reads (AC3)", async () => {
+    const h = harness([callTools([["search_candidates", {}]]), reply("I can't search from here.")]);
+    const { id } = (await h.json("POST", "/api/sessions", { lane: "builder", subject: "h-ines" }))
+      .body;
+    const run = await h.events(`/api/sessions/${id}/messages`, { text: "Search for jobs for me." });
+    expect(run.list.find((e) => e.type === "tool_done")).toMatchObject({
+      name: "search_candidates",
+      status: "rejected",
+      isError: true,
+      text: "The tool search_candidates isn't available in the builder lane.",
+    });
+    expect(run.list.at(-1)).toMatchObject({ type: "done", status: "idle", reason: "end" });
   });
 });

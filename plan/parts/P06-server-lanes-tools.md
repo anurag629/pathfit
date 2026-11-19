@@ -39,8 +39,8 @@ Out: authentication (one local user per machine), email, payments, the could-tie
 - [ ] P06.T03 Provenance writers: every write links the tool execution to the nodes and relationships it created or changed
 - [x] P06.T04 Builder tools: `propose_profile_changes` (one confirmation per turn) and `read_profile`
 - [x] P06.T05 `import_text`: a pasted resume becomes one `propose_profile_changes` card
-- [ ] P06.T06 Hiring tools: `propose_job` and `update_brief`
-- [ ] P06.T07 `search_candidates` and `explain_candidate`
+- [x] P06.T06 Hiring tools: `propose_job` and `update_brief`
+- [x] P06.T07 `search_candidates` and `explain_candidate`
 - [ ] P06.T08 Lane prompts and the context queries each lane uses
 - [ ] P06.T09 Provider and key settings, held in memory only
 - [ ] P06.T10 REST endpoints for the explorer, structured search and replay
