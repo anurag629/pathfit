@@ -23,9 +23,16 @@ if (existsSync(envFile)) process.loadEnvFile(envFile);
 const settings = ProviderSettings.fromEnv();
 const log = createLog({ secrets: () => settings.secrets() });
 
+const seed = join(root, "data", "pathfit.rl");
+const storePath = process.env.PATHFIT_STORE ?? join(root, ".data", "store");
+if (!existsSync(storePath) && !existsSync(seed)) {
+  // An empty store would serve an empty graph; say what's wrong instead.
+  log.error("no store and no seed to clone it from", { seed, store: storePath });
+  process.exit(1);
+}
 const { store, report } = await bootStore({
-  seed: join(root, "data", "pathfit.rl"),
-  store: process.env.PATHFIT_STORE ?? join(root, ".data", "store"),
+  seed,
+  store: storePath,
   ddl: [...DDL, ...LOOM_DDL, ...RUNTIME_DDL],
   schemaVersion: SCHEMA_VERSION,
   log,

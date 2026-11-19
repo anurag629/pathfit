@@ -1,0 +1,23 @@
+# The build context for docker/Dockerfile (BuildKit reads this instead of the root .dockerignore).
+# Only what the image needs: manifests, the server and workspace sources, the committed store,
+# and the installers with their pins.
+**
+!package.json
+!pnpm-lock.yaml
+!pnpm-workspace.yaml
+!tsconfig.base.json
+!tools/plan/install-hooks.mjs
+!tools/relate/
+!tools/models/
+!apps/server/package.json
+!apps/server/src/
+!packages/*/package.json
+!packages/*/src/
+!data/*.rl
+!data/*.json
+# Never: tests, fixtures, recordings, secrets, local state.
+**/*.test.ts
+**/fixtures
+**/node_modules
+.env
+.env.*

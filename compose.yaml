@@ -1,0 +1,66 @@
+# Pathfit in one command, no API key needed (P09).
+#
+#   docker compose up                      build on first run, boot, serve http://localhost:8787
+#   docker compose down -v                 stop, and reset to the committed store next time
+#   docker compose --profile inspect up    also serve the live graph read-only over Bolt (7687),
+#                                          Relate's HTTP API (7474) and MCP (7475)
+#
+# A model key is optional: put OPENAI_API_KEY (or GEMINI_API_KEY, OPENROUTER_API_KEY) in .env, or
+# paste one in the app's settings. It stays in the server's memory. PATHFIT_PORT in .env changes
+# the host port. Every port binds to this machine only.
+name: pathfit
+
+services:
+  pathfit:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    image: pathfit:local
+    init: true
+    ports:
+      - "127.0.0.1:${PATHFIT_PORT:-8787}:8787"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      # Fixed inside the container, whatever .env says.
+      PATHFIT_HOST: 0.0.0.0
+      PATHFIT_PORT: "8787"
+      PATHFIT_STORE: /data/store
+    volumes:
+      - pathfit-data:/data
+
+  inspect:
+    profiles: [inspect]
+    image: pathfit:local
+    init: true
+    depends_on:
+      pathfit:
+        condition: service_healthy
+    command:
+      - relate
+      - serve
+      - --database
+      - /data/store
+      - --read-only=live
+      - --host
+      - 0.0.0.0
+      - --bolt
+      - "7687"
+      - --http
+      - "7474"
+      - --mcp
+      - "7475"
+      - --auth
+      - ${PATHFIT_INSPECT_AUTH:-pathfit:pathfit-local}
+    ports:
+      - "127.0.0.1:7687:7687"
+      - "127.0.0.1:7474:7474"
+      - "127.0.0.1:7475:7475"
+    volumes:
+      - pathfit-data:/data
+    healthcheck:
+      disable: true
+
+volumes:
+  pathfit-data:
