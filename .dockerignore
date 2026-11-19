@@ -11,3 +11,5 @@ node_modules
 data/build
 data/live
 docs/requirements/sources
+# The runtime store the server clones from data/pathfit.rl (D-007)
+.data/

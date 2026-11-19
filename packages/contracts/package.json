@@ -1,0 +1,14 @@
+{
+  "name": "@pathfit/contracts",
+  "private": true,
+  "type": "module",
+  "description": "The HTTP API's request, response, card and SSE event shapes, shared by the server and the UI",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@pathfit/core": "workspace:*",
+    "@pathfit/loom": "workspace:*",
+    "zod": "4.6.7"
+  }
+}

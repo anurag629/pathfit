@@ -1,0 +1,20 @@
+{
+  "name": "@pathfit/server",
+  "private": true,
+  "type": "module",
+  "description": "Pathfit's HTTP server: the only Relate writer, the chat lanes over SSE and the key-free API",
+  "exports": {
+    ".": "./src/app.ts"
+  },
+  "dependencies": {
+    "@hono/node-server": "2.1.9",
+    "@pathfit/contracts": "workspace:*",
+    "@pathfit/core": "workspace:*",
+    "@pathfit/embed": "workspace:*",
+    "@pathfit/loom": "workspace:*",
+    "@pathfit/loom-openai": "workspace:*",
+    "@pathfit/relate-kit": "workspace:*",
+    "hono": "4.13.19",
+    "zod": "4.6.7"
+  }
+}

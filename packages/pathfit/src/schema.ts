@@ -90,6 +90,8 @@ export const DDL: string[] = [
  * brief, the search runs it made, and builders' applications. Kept apart from DDL so the committed
  * store and its build stay as they are.
  */
+export const RUNTIME_LABELS = ["Brief", "SearchRun", "Application"] as const;
+
 export const RUNTIME_DDL: string[] = [
   "CREATE CONSTRAINT brief_id IF NOT EXISTS FOR (n:Brief) REQUIRE n.id IS UNIQUE",
   "CREATE CONSTRAINT search_run_id IF NOT EXISTS FOR (n:SearchRun) REQUIRE n.id IS UNIQUE",

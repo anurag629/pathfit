@@ -1,0 +1,184 @@
+// P06.T09 and T10: settings and the key-free API, on the committed store opened read-only.
+import { join } from "node:path";
+import { loadEmbedder, modelsDir } from "@pathfit/embed";
+import { openReadOnly, repoRoot } from "@pathfit/relate-kit";
+import { beforeAll, describe, expect, test } from "vitest";
+import { createApp } from "./app.ts";
+import { createLog } from "./log.ts";
+import { ProviderSettings } from "./settings.ts";
+
+const KEY = "sk-test-settings-0123456789";
+const lines: string[] = [];
+const settings = new ProviderSettings();
+const log = createLog({ secrets: () => settings.secrets(), write: (l) => lines.push(l) });
+const store = openReadOnly(join(repoRoot() ?? process.cwd(), "data", "pathfit.rl"), { log });
+let app: ReturnType<typeof createApp>;
+
+// biome-ignore lint/suspicious/noExplicitAny: JSON bodies in tests
+const get = async (path: string): Promise<{ status: number; body: any }> => {
+  const res = await app.request(path);
+  return { status: res.status, body: await res.json() };
+};
+// biome-ignore lint/suspicious/noExplicitAny: JSON bodies in tests
+const send = async (
+  method: string,
+  path: string,
+  body?: unknown,
+): Promise<{ status: number; body: any }> => {
+  const res = await app.request(path, {
+    method,
+    headers: { "content-type": "application/json" },
+    ...(body !== undefined ? { body: JSON.stringify(body) } : {}),
+  });
+  return { status: res.status, body: await res.json() };
+};
+
+beforeAll(async () => {
+  const dir = modelsDir();
+  const model = dir ? await loadEmbedder(dir) : undefined;
+  const embed = model
+    ? async (text: string) => Array.from((await model.embed([text]))[0] ?? [])
+    : undefined;
+  app = createApp({ store, settings, log, ...(embed ? { embed } : {}) });
+}, 60_000);
+
+describe("settings (T09)", () => {
+  test("a key is held in memory and never returned", async () => {
+    expect((await get("/api/settings")).body).toMatchObject({ hasKey: false, provider: null });
+    const set = await send("PUT", "/api/settings/provider", { provider: "openai", apiKey: KEY });
+    expect(set.status).toBe(200);
+    expect(set.body).toMatchObject({
+      provider: "openai",
+      model: "gpt-6-luna",
+      hasKey: true,
+      source: "settings",
+    });
+    expect(JSON.stringify(set.body)).not.toContain(KEY.slice(-8));
+    expect(JSON.stringify((await get("/api/health")).body)).not.toContain(KEY.slice(-8));
+    expect((await send("DELETE", "/api/settings/provider")).body.hasKey).toBe(false);
+    expect(lines.join("\n")).not.toContain(KEY.slice(-8));
+  });
+
+  test("bad settings are a 400 that names the problem", async () => {
+    const bad = await send("PUT", "/api/settings/provider", { provider: "acme", apiKey: KEY });
+    expect(bad.status).toBe(400);
+    expect(bad.body.error).toBe("bad_request");
+    expect(JSON.stringify(bad.body)).not.toContain(KEY);
+  });
+
+  test("keys from the environment seed the settings", () => {
+    const fromEnv = ProviderSettings.fromEnv({
+      GEMINI_API_KEY: "AIza-env-key-0123456789",
+      PATH: "",
+    });
+    expect(fromEnv.view()).toMatchObject({ provider: "gemini", hasKey: true, source: "env" });
+    expect(fromEnv.secrets()).toEqual(["AIza-env-key-0123456789"]);
+    expect(ProviderSettings.fromEnv({}).view().hasKey).toBe(false);
+  });
+});
+
+describe("key-free API (T10)", () => {
+  test("health", async () => {
+    const { status, body } = await get("/api/health");
+    expect(status).toBe(200);
+    expect(body).toMatchObject({ ok: true, chat: false, store: { readOnly: true } });
+  });
+
+  test("personas and jobs", async () => {
+    const { body } = await get("/api/personas");
+    expect(body.builders.map((b: { id: string }) => b.id)).toContain("h-ines");
+    const fernquill = body.companies.find((c: { id: string }) => c.id === "h-c-fernquill");
+    expect(fernquill).toMatchObject({ name: "Fernquill Analytics", city: "Berlin" });
+    expect(fernquill.jobs).toEqual([{ id: "h-j-analytics", title: "Senior Analytics Engineer" }]);
+    const list = await get("/api/jobs?company=h-c-fernquill");
+    expect(list.body.jobs).toEqual([
+      expect.objectContaining({
+        id: "h-j-analytics",
+        must: expect.arrayContaining(["ClickHouse", "Apache Kafka"]),
+      }),
+    ]);
+  });
+
+  test("matches for a stored job, its vector-only comparison, and a 404", async () => {
+    const { status, body } = await get("/api/jobs/h-j-analytics/matches?limit=5");
+    expect(status).toBe(200);
+    expect(body.brief.vector).toBeUndefined();
+    expect(body.result.results).toHaveLength(5);
+    expect(body.result.results[0].builder.id).toBe("h-joris");
+    expect((await get("/api/jobs/h-j-analytics/vector")).body.results[0].id).toBe("h-lena");
+    expect((await get("/api/jobs/nope/matches")).status).toBe(404);
+  });
+
+  test("a typed search resolves names, reports what it can't, and compares with vector search", async () => {
+    const { status, body } = await send("POST", "/api/search", {
+      brief: {
+        title: "Senior Data Engineer",
+        summary: "Streaming analytics on ClickHouse and Kafka.",
+        requirements: [
+          { skill: "ClickHouse", must: true },
+          { skill: "Kafka", must: true },
+          { skill: "Clickhose" },
+        ],
+      },
+      limit: 3,
+      compare: true,
+    });
+    expect(status).toBe(200);
+    expect(body.brief.requirements.map((r: { key: string }) => r.key)).toEqual([
+      "apache kafka",
+      "clickhouse",
+    ]);
+    expect(body.problems[0]).toMatchObject({ value: "Clickhose", suggestions: ["ClickHouse"] });
+    expect(body.result.results).toHaveLength(3);
+    if (modelsDir()) expect(body.vector).toHaveLength(10);
+    const bad = await send("POST", "/api/search", {
+      brief: { requirements: [{ skill: "Go", weight: 9 }] },
+    });
+    expect(bad.status).toBe(400);
+  });
+
+  test("a builder's jobs and one explanation", async () => {
+    const jobs = await get("/api/builders/h-ines/jobs?limit=3");
+    expect(jobs.body.results[0].job.id).toBe("h-j-go-backend");
+    const why = await get("/api/explain?job=h-j-payments&builder=h-ines");
+    expect(why.body.result.label).toBe("near miss");
+    expect((await get("/api/explain?job=h-j-payments")).status).toBe(400);
+    expect((await get("/api/builders/nobody/jobs")).status).toBe(404);
+  });
+
+  test("the explorer: a neighbourhood, its provenance edge, and bad references", async () => {
+    const { body } = await get("/api/graph?node=Builder:h-ines&layers=domain,provenance");
+    expect(body.center).toBe("Builder:h-ines");
+    const ids = body.nodes.map((n: { id: string }) => n.id);
+    expect(ids).toEqual(
+      expect.arrayContaining(["Skill:rabbitmq", "City:2267057", "Source:seed:personas"]),
+    );
+    expect(body.edges).toContainEqual(
+      expect.objectContaining({ type: "LIVES_IN", from: "Builder:h-ines", to: "City:2267057" }),
+    );
+    expect(body.edges).toContainEqual(
+      expect.objectContaining({
+        type: "SOURCE",
+        from: "Builder:h-ines",
+        to: "Source:seed:personas",
+      }),
+    );
+    expect(body.nodes.every((n: { props: object }) => !("embedding" in n.props))).toBe(true);
+    const skill = await get("/api/graph?node=Skill:python&limit=10");
+    expect(skill.body).toMatchObject({ truncated: true });
+    expect(skill.body.edges).toHaveLength(10);
+    expect((await get("/api/graph?node=Nope:x")).status).toBe(400);
+    expect((await get("/api/graph?node=Builder:nobody")).status).toBe(404);
+  });
+
+  test("provenance of seeded facts names no chat turn", async () => {
+    const { body } = await get("/api/provenance?src=seed:personas");
+    expect(body.origin).toBeNull();
+    expect(body.nodes.length).toBeGreaterThan(50);
+    expect(body.relationships.length).toBeGreaterThan(100);
+  });
+
+  test("an unknown route is a JSON 404", async () => {
+    expect(await get("/api/nope")).toMatchObject({ status: 404, body: { error: "not_found" } });
+  });
+});

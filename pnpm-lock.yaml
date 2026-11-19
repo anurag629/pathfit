@@ -21,6 +21,48 @@ importers:
         specifier: 5.1.1
         version: 5.1.1(@types/node@24.19.2)(vite@8.3.8(@types/node@24.19.2)(yaml@2.9.1))
 
+  apps/server:
+    dependencies:
+      '@hono/node-server':
+        specifier: 2.1.9
+        version: 2.1.9(hono@4.13.19)
+      '@pathfit/contracts':
+        specifier: workspace:*
+        version: link:../../packages/contracts
+      '@pathfit/core':
+        specifier: workspace:*
+        version: link:../../packages/pathfit
+      '@pathfit/embed':
+        specifier: workspace:*
+        version: link:../../packages/embed
+      '@pathfit/loom':
+        specifier: workspace:*
+        version: link:../../packages/loom
+      '@pathfit/loom-openai':
+        specifier: workspace:*
+        version: link:../../packages/loom-openai
+      '@pathfit/relate-kit':
+        specifier: workspace:*
+        version: link:../../packages/relate-kit
+      hono:
+        specifier: 4.13.19
+        version: 4.13.19
+      zod:
+        specifier: 4.6.7
+        version: 4.6.7
+
+  packages/contracts:
+    dependencies:
+      '@pathfit/core':
+        specifier: workspace:*
+        version: link:../pathfit
+      '@pathfit/loom':
+        specifier: workspace:*
+        version: link:../loom
+      zod:
+        specifier: 4.6.7
+        version: 4.6.7
+
   packages/embed:
     dependencies:
       '@huggingface/transformers':
@@ -186,6 +228,12 @@ packages:
   '@faker-js/faker@10.6.0':
     resolution: {integrity: sha512-3RQHgEtvL1Frl/d1cSreo7qhJ3Gk1OdNUai/CtZ8G+wYeRQnJih3s9xJ9/kgYekPQRdwgh0HXRPqMlzWGwivIQ==}
     engines: {node: ^20.19.0 || ^22.13.0 || ^23.5.0 || >=24.0.0, npm: '>=10'}
+
+  '@hono/node-server@2.1.9':
+    resolution: {integrity: sha512-Sk4NQd3GFY0WZWCzndwFMPwJhtD0y9qjsQ+pjID0/03nK9pxyBCUoUHCho8QYBLBVhi0ssL8UkNPHqbgSOFPIQ==}
+    engines: {node: '>=20'}
+    peerDependencies:
+      hono: ^4 || ^5.0.0-0
 
   '@huggingface/jinja@0.5.13':
     resolution: {integrity: sha512-jM17MqFily1iyT/1LD3r5w8/CZiyapVB0+7vOw48PfVtzyKsXStmHE4jVTyDAD05Tqv3un1xrS9ILUU1ugQAYQ==}
@@ -869,6 +917,10 @@ packages:
   has-property-descriptors@1.0.2:
     resolution: {integrity: sha512-55JNKuIW+vq4Ke1BjOTjM2YctQIvCT7GFzHwmfZPGo5wnrgkid0YQtnAleFSqumZm4az3n2BS+erby5ipJdgrg==}
 
+  hono@4.13.19:
+    resolution: {integrity: sha512-KmXvQAXwcAHV+muzbIwoJ23niEB5nMoDVr9WcRkU8mvjUECm/1+7v4Jgp7P7a+H6MLFrh+vXrGonGrGS+RQfkA==}
+    engines: {node: '>=16.9.0'}
+
   koffi@3.3.8:
     resolution: {integrity: sha512-CTDlV3BDh8LFyCgv9vamD+5eu49HQ5wBetAJ9wxERAoAy6rfodahgo28tqhz010l2OGcZvrnBC6MOTyQUt4EIQ==}
 
@@ -1248,6 +1300,10 @@ snapshots:
     optional: true
 
   '@faker-js/faker@10.6.0': {}
+
+  '@hono/node-server@2.1.9(hono@4.13.19)':
+    dependencies:
+      hono: 4.13.19
 
   '@huggingface/jinja@0.5.13': {}
 
@@ -1697,6 +1753,8 @@ snapshots:
   has-property-descriptors@1.0.2:
     dependencies:
       es-define-property: 1.0.1
+
+  hono@4.13.19: {}
 
   koffi@3.3.8:
     optionalDependencies:

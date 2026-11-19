@@ -32,3 +32,5 @@ docs/requirements/08-gallery-snapshot.md
 .bin/
 .models/
 tools/spike/.results/
+# The runtime store the server clones from data/pathfit.rl (D-007)
+.data/

@@ -1,0 +1,176 @@
+// P06: the HTTP app. createApp() takes everything it uses as dependencies, so tests drive it with
+// app.request() against any store and a fake provider; main.ts wires the real ones. The server is
+// the only Relate writer (D-008).
+import { type ApiError, ProviderSettingsBody, SearchBody } from "@pathfit/contracts";
+import {
+  type Brief,
+  briefFromJob,
+  type Embed,
+  explain,
+  resolveBrief,
+  reverse,
+  search,
+  vectorOnly,
+} from "@pathfit/core";
+import type { Loom } from "@pathfit/loom";
+import { health, type Store } from "@pathfit/relate-kit";
+import { Hono } from "hono";
+import { HttpError, toApiError } from "./errors.ts";
+import { jobs, type Layer, neighbourhood, personas, provenance } from "./explore.ts";
+import type { AppLog } from "./log.ts";
+import type { ProviderSettings } from "./settings.ts";
+
+export interface AppDeps {
+  store: Store;
+  settings: ProviderSettings;
+  log: AppLog;
+  /** The MiniLM embedder, for typed briefs; without it the vector leg is skipped. */
+  embed?: Embed;
+  /** The chat engine; without it the chat routes answer 503. */
+  loom?: Loom;
+}
+
+/** A brief as the API returns it: its 384-number vector stays on the server. */
+function publicBrief({ vector: _, ...brief }: Brief) {
+  return brief;
+}
+
+function intParam(value: string | undefined, fallback: number, max: number): number {
+  const n = Number(value);
+  return Number.isInteger(n) && n > 0 ? Math.min(n, max) : fallback;
+}
+
+export function createApp(deps: AppDeps): Hono {
+  const { store, settings, log } = deps;
+  const app = new Hono();
+
+  app.use(async (c, next) => {
+    const started = performance.now();
+    await next();
+    log.info("request", {
+      method: c.req.method,
+      path: c.req.path,
+      status: c.res.status,
+      ms: Math.round(performance.now() - started),
+    });
+  });
+
+  app.onError((error, c) => {
+    const { status, body } = toApiError(error, settings.secrets());
+    if (status >= 500) log.warn("request failed", { path: c.req.path, error: body.message });
+    return c.json(body, status);
+  });
+
+  app.notFound((c) =>
+    c.json(
+      { error: "not_found", message: `No route ${c.req.method} ${c.req.path}.` } satisfies ApiError,
+      404,
+    ),
+  );
+
+  // Health and settings ---------------------------------------------------------------------------
+
+  app.get("/api/health", async (c) =>
+    c.json({
+      ok: true,
+      store: await health(store),
+      embedder: deps.embed !== undefined,
+      chat: deps.loom !== undefined,
+      provider: settings.view(),
+    }),
+  );
+
+  app.get("/api/settings", (c) => c.json(settings.view()));
+
+  app.put("/api/settings/provider", async (c) => {
+    const body = ProviderSettingsBody.parse(await c.req.json());
+    settings.set(body);
+    log.info("provider set", { provider: body.provider });
+    return c.json(settings.view());
+  });
+
+  app.delete("/api/settings/provider", (c) => {
+    settings.clear();
+    return c.json(settings.view());
+  });
+
+  // Key-free: personas, jobs, search, explain, the explorer (T10) ---------------------------------
+
+  app.get("/api/personas", async (c) => c.json(await personas(store)));
+
+  app.get("/api/jobs", async (c) => {
+    const company = c.req.query("company");
+    return c.json({
+      jobs: await jobs(store, {
+        ...(company ? { company } : {}),
+        limit: intParam(c.req.query("limit"), 50, 1000),
+      }),
+    });
+  });
+
+  const jobBrief = async (id: string) => {
+    const brief = await briefFromJob(store, id);
+    if (!brief) throw new HttpError(404, "not_found", `No job ${id}.`);
+    return brief;
+  };
+
+  app.post("/api/search", async (c) => {
+    const body = SearchBody.parse(await c.req.json());
+    const { brief, problems } = await resolveBrief(store, body.brief);
+    const embed = deps.embed ? { embed: deps.embed } : {};
+    const [result, vector] = await Promise.all([
+      search(store, brief, { limit: body.limit, ...embed }),
+      body.compare ? vectorOnly(store, brief, 10, deps.embed) : undefined,
+    ]);
+    return c.json({ brief: publicBrief(brief), problems, result, ...(vector ? { vector } : {}) });
+  });
+
+  app.get("/api/jobs/:id/matches", async (c) => {
+    const brief = await jobBrief(c.req.param("id"));
+    const result = await search(store, brief, { limit: intParam(c.req.query("limit"), 20, 200) });
+    return c.json({ brief: publicBrief(brief), result });
+  });
+
+  app.get("/api/jobs/:id/vector", async (c) => {
+    const brief = await jobBrief(c.req.param("id"));
+    return c.json({ results: await vectorOnly(store, brief, intParam(c.req.query("k"), 10, 50)) });
+  });
+
+  app.get("/api/builders/:id/jobs", async (c) => {
+    const id = c.req.param("id");
+    const result = await reverse(store, id, { limit: intParam(c.req.query("limit"), 20, 200) });
+    if (!result) throw new HttpError(404, "not_found", `No builder ${id}.`);
+    return c.json(result);
+  });
+
+  app.get("/api/explain", async (c) => {
+    const job = c.req.query("job");
+    const builder = c.req.query("builder");
+    if (!job || !builder) {
+      throw new HttpError(400, "bad_request", "Give both ?job= and ?builder=.");
+    }
+    const brief = await jobBrief(job);
+    const result = await explain(store, brief, builder);
+    if (!result) throw new HttpError(404, "not_found", `No builder ${builder}.`);
+    return c.json({ brief: publicBrief(brief), result });
+  });
+
+  app.get("/api/graph", async (c) => {
+    const node = c.req.query("node");
+    if (!node) throw new HttpError(400, "bad_request", "Give ?node=Label:key.");
+    const layers = (c.req.query("layers") ?? "domain")
+      .split(",")
+      .filter((l): l is Layer => l === "domain" || l === "session" || l === "provenance");
+    return c.json(
+      await neighbourhood(store, node, { layers, limit: intParam(c.req.query("limit"), 60, 500) }),
+    );
+  });
+
+  app.get("/api/provenance", async (c) => {
+    const src = c.req.query("src");
+    if (!src) throw new HttpError(400, "bad_request", "Give ?src=, for example exec:<id>.");
+    return c.json(await provenance(store, src));
+  });
+
+  return app;
+}

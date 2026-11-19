@@ -19,7 +19,8 @@
     "data:sources": "node tools/datagen/src/sources/fetch.ts",
     "data:build": "node tools/datagen/src/build.ts",
     "data:check": "node tools/datagen/src/check.ts",
-    "match": "node packages/pathfit/src/match/cli.ts"
+    "match": "node packages/pathfit/src/match/cli.ts",
+    "serve": "node apps/server/src/main.ts"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.8",
