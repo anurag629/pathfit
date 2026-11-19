@@ -124,6 +124,10 @@ export class ToolRegistry {
     return [...this.lanes.keys()];
   }
 
+  tool(name: string): Tool | undefined {
+    return this.tools.get(name);
+  }
+
   /** The tool specs a lane sends to the model. */
   specs(laneId: string): ToolSpec[] {
     const lane = this.lane(laneId);
