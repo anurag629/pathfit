@@ -175,11 +175,12 @@ Listeners are passed per run (`onEvent`, for the server's SSE stream) and global
 | `entries.test.ts`, `status.test.ts` | The chain (including 20 concurrent appends), the transition table, derived status |
 | `registry.test.ts`, `project.test.ts` | Lane refusals, zod specs, the projection per shape |
 | `runner.test.ts` | A turn with two tool calls, end to end, with the request and event order checked |
-| `runner-flows.test.ts` | Each confirmation path, cancel, crash recovery, refusals, limits and provider errors (AC1) |
+| `runner-flows.test.ts` | Each confirmation path, cancel, refusals, limits and provider errors (AC1) |
+| `crash.test.ts` | A crash mid-tool reloads as `interrupted`, and the tool never runs again (AC1) |
 | `provenance.test.ts` | From node and relationship facts back to the user's words (AC2) |
 | `loom-openai/replay.test.ts` | Recorded real turns for all three providers replay to the fake provider's graph shape, sending the same requests (AC3) |
 
-The crash case runs a turn in a child process whose tool sends SIGKILL to its own process after `running` is committed. The reopened store still holds the `running` execution, so a committed write survives SIGKILL.
+The crash case runs a turn in a child process whose tool sends SIGKILL to its own process after `running` is committed. The reopened store still holds the `running` execution, so a committed write survives SIGKILL. The crash test has its own file so its worker forks before opening any store. Each open Relate Database reserves address space and can't be closed, and GitHub's runner refused to fork a worker that already held about 15 open stores.
 
 ## Answers to the seed notes' open questions
 

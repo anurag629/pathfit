@@ -19,6 +19,7 @@ Findings:
 
 - **A committed Relate write survives SIGKILL.** The crash test kills the process inside a tool after `running` is committed, and the reopened store still has it. P01 had only checked that the lock is released.
 - **Replays are exact.** Replaying a recorded turn makes Loom send the same request bodies it sent live, byte for byte, with Gemini's thought signatures in the second request.
+- **Each open Relate Database reserves memory, and none can be closed.** It's about 200 MB of address space and 68 MB of private data per store, but only about 0.5 MB resident. CI failed the crash test with `spawnSync ENOMEM`, because the test worker already held about 15 stores. The crash test now has its own file and forks first. The server opens only one or two stores, so it isn't affected. Recorded in `plan/spikes/relate.md`.
 - **The live run cost almost nothing.** The OpenAI turn used about 380 input and 35 output tokens on `gpt-6-luna`, under a cent. The Gemini and OpenRouter models are free.
 
 Next:
