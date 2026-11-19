@@ -164,6 +164,10 @@ Because facts are re-read from the graph, old turns don't need to stay in the co
 
 Listeners are passed per run (`onEvent`, for the server's SSE stream) and globally (the `onEvent` hook).
 
+Added in P06 (D-042):
+- The cards a tool sends with `ctx.card()` are stored as `cards_json` on its execution, in the transaction that completes it. `cardsOf(execution)` reads them back, so a reloaded or replayed session shows them. A confirmation card is still its `Confirmation` node.
+- `loom-openai` removes the API key, and anything shaped like a key, from provider error text before it becomes a `LoomError`. So the key reaches neither `Entry.error` nor the `error` event.
+
 ## Provenance
 
 `provenance.cypher` starts from the execution named in a fact's `src`. It goes through `EXECUTED_AS` and `CALLED` to the assistant entry, then walks `NEXT` back to the turn's `user` entry, and returns the user's words, the tool and its arguments. `provenanceOf(store, src)` wraps it.

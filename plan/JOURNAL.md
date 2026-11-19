@@ -23,6 +23,12 @@ Done:
   - Cypher returns the graph facts and paths, and a pure TypeScript scorer ranks them (D-037).
   - Search and reverse match share one scorer, and `pnpm match` prints results with their paths.
   - All three acceptance checks pass on v1. For job A, vector search alone puts 3 Postgres-only builders in the top 10 and the ranker puts none. Every hero persona lands where the video needs it, and p95 latency is 157 ms over 60 runs.
+- Planned and finished P06 right after, now that the ranker existed. [lanes-and-tools.md](design/lanes-and-tools.md) is its build spec.
+  - `apps/server`: a Hono server with the key-free API and three chat lanes over SSE: builder, hiring (one brief per session, D-041) and find work.
+  - Chat-written claims come from dated evidence, like the seed (D-040). Every chat fact traces back to its sentence through one query (AC2).
+  - Keys are held in memory and redacted from errors, logs, SSE events and responses (AC4).
+  - `pnpm chat` is a terminal client for rehearsing the video before the UI.
+  - AC1 passed live on all three providers: a new builder's four messages made him a strong match for job A.
 
 Findings:
 
@@ -34,18 +40,23 @@ Findings:
 - Speed in Relate depends on where a query starts. The same facts took 234 ms to 1.3 s starting from the builders, and 2 to 19 ms starting from skills or industries. Reach over a hundred keys was ten times faster with `IN $keys` than with `UNWIND`. Reading evidence rows for every candidate cost 120 ms, counts cost 19 ms, so scores read counts and rows are read only for the page shown.
 - Comparing an hourly rate with a salary was wrong. Converting yearly budgets at 1,800 hours flagged every hero persona as over budget (Joris charges $95/h against $58/h). Rates now compare only with hourly budgets (D-038). Generated builders still run about 15% over their own seniority's hourly budgets, which is a calibration gap in the data.
 - The starting score weights held: the golden tests passed with them, so nothing was tuned by hand.
+- A provider's 401 quotes the API key back, and before P06 that text went straight into the graph (`Entry.error`) and the event stream. The key is now scrubbed in `loom-openai` before it becomes an error, and again in every server log line, SSE event and error response (D-042).
+- Only confirmation cards were being stored, so a reloaded session lost its search results and explanations. Loom now stores every card on its execution.
+- Even the free models handle the full profile schema. Gemini's free `gemini-3.5-flash-lite` and OpenRouter's free Nemotron each turned four plain messages into four correct cards, though they took 70 s and 52 s against OpenAI's 17 s.
+- The lanes feed each other through the graph. A job posted in one test's hiring chat became Inês's best fit in a later find-work chat, ahead of the seeded job D, with no code connecting the two.
+- Recorded provider replies are mostly streaming chunks. Dropping the recorded requests (each repeats the whole prompt and history) cut the AC1 fixtures from 1.06 MB to about 330 KB.
 - **The live run cost almost nothing.** The OpenAI turn used about 380 input and 35 output tokens on `gpt-6-luna`, under a cent. The Gemini and OpenRouter models are free.
 
 Next:
 
-- G1 (Nov 24) still needs P06 T01 (the server and SSE) and an endpoint for the structured search that P07 now returns with paths, plus P09 T01 to T03 (compose).
+- G1 (Nov 24) now needs only P09 T01 to T03 (compose): the server, a structured search with paths and a provenance-tracked chat turn all work.
 - P08's design system in Claude Design, for the user's review (D-018).
 - Watch the organizer questions thread (still 0 replies).
-- Next part, one at a time: P06, now that the ranker it calls exists.
+- Next part, one at a time: P08 (the UI), which starts in Claude Design and needs the user's approval of the designs before any UI code (D-018).
 
 Blocked: nothing.
 
-AI used: Claude Code (Claude Opus 5.5) planned P05 with the user. It wrote both Loom packages, the test suites and the build spec. It ran the live provider turns with the user's keys. It also planned the rest of P04 with the user. It curated the 250 new skills, wrote the hero personas and their text, fixed the generator and wrote the golden queries. It planned P07 with the user, measured the query shapes on v1, and wrote the ranker, its tests and matching.md.
+AI used: Claude Code (Claude Opus 5.5) planned P05 with the user. It wrote both Loom packages, the test suites and the build spec. It ran the live provider turns with the user's keys. It also planned the rest of P04 with the user. It curated the 250 new skills, wrote the hero personas and their text, fixed the generator and wrote the golden queries. It planned P07 with the user, measured the query shapes on v1, and wrote the ranker, its tests and matching.md. It planned P06 with the user, wrote the server, the three lanes and their prompts, the tests and lanes-and-tools.md, and ran AC1 live with the user's keys.
 
 Hours:
 

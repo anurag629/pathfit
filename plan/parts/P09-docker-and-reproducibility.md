@@ -51,3 +51,4 @@ Not planned yet. Run a plan-mode session for this part before starting it.
 
 - Relate publishes no Docker image, and its container guide compiles from source. The v1.1.0 release ships `relate-linux-amd64` and `relate-linux-arm64` binaries; download those instead.
 - From P02: `onnxruntime-node` is about 300 MB unpacked because it bundles every platform's binaries. Prune the other platforms in the final image. Fetch the model with `tools/models/fetch.mjs --dest /models`, and keep its postinstall blocked so linux/x64 doesn't download CUDA.
+- From P06: `pnpm serve` (`node apps/server/src/main.ts`) is the process to run. `PATHFIT_STORE` (default `.data/store`), `PATHFIT_PORT` (8787) and `PATHFIT_HOST` (127.0.0.1; set 0.0.0.0 in the container). First boot clones `data/pathfit.rl` with the Relate CLI, so the image needs it. The embedding model is loaded at boot when it's present.

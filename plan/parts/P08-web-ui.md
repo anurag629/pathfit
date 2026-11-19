@@ -50,3 +50,10 @@ Out: authentication, mobile layouts beyond basic responsiveness, the could-tier 
 ## Detailed plan
 
 Not planned yet. Run a plan-mode session for this part before starting it. Design comes first (D-018): T01 and T02 happen in Claude Design and get the user's approval before T03 starts.
+
+## Notes
+
+- From P06 ([lanes-and-tools.md](../design/lanes-and-tools.md)): the UI talks only to the HTTP API, typed by `packages/contracts`. Chat is SSE from `POST /api/sessions/:id/messages` and `.../confirmations/:cid`; a `done` with status `blocked` means a confirmation card is waiting. `GET /api/sessions/:id` reloads a session with its cards. A 409 `no_key` means the settings form should ask for a key.
+- Every card kind is listed in lanes-and-tools.md. `results` and `jobs` are compact; the full paths for the ribbon come from `explanation` cards, `GET /api/explain` or `GET /api/jobs/:id/matches`.
+- The explorer reads `GET /api/graph?node=Label:key&layers=…`, and a fact's provenance comes from `GET /api/provenance?src=`.
+- `pnpm chat` already exercises every lane, so the UI can be built against a working server.

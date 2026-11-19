@@ -24,7 +24,7 @@ Gates G3, G4 and G5 never move. If G0 fails, Relate is reached through `relate s
 | Date | Planned | Actual | Gate |
 |---|---|---|---|
 | Wed Nov 18 | Requirements, idea, master plan, repo bootstrap (P00 T01, T03, T04, T08). Plan sessions for P00 and P01. | Requirements docs, brainstorm, plan, private repo. P00 finished a day early, P01 two days early. | |
-| Thu Nov 19 | P00 T02, T05, T06, T07. P01 T01 to T07. P02 T01 to T04. | P05 planned and finished, a week before its hard date. All three providers run a real Loom turn. P04 finished: v1 data with 426 skills, the hero personas and all five golden checks, instead of Nov 28 and Dec 2. P07 planned and finished ahead of P06, which needs its ranker: search p95 157 ms on v1. | |
+| Thu Nov 19 | P00 T02, T05, T06, T07. P01 T01 to T07. P02 T01 to T04. | P05 planned and finished, a week before its hard date. All three providers run a real Loom turn. P04 finished: v1 data with 426 skills, the hero personas and all five golden checks, instead of Nov 28 and Dec 2. P07 planned and finished ahead of P06, which needs its ranker: search p95 157 ms on v1. P06 planned and finished: the server, three chat lanes over SSE, and AC1 passing live on all three providers. | |
 | Fri Nov 20 | P01 T08 to T10. P02 T05 to T07. G0 review. | | G0 |
 | Sat Nov 21 | P03 T01 to T05. P04 T01, T02. P05 planning session. P08 T01 design system in Claude Design. | | |
 | Sun Nov 22 | P03 done. P04 v0 committed (about 200 builders). P05 T01. P09 T01. P08 T02 screen designs, user review. | | |

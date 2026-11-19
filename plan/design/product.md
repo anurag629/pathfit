@@ -1,6 +1,6 @@
 # Pathfit product: design notes
 
-Seed notes, 2026-11-18. The plan sessions for P04, P06, P07 and P08 refine these into `graph-schema.md`, `lanes-and-tools.md` and [matching.md](matching.md).
+Seed notes, 2026-11-18. The plan sessions for P04, P06, P07 and P08 refine these into `graph-schema.md`, [lanes-and-tools.md](lanes-and-tools.md) and [matching.md](matching.md).
 
 ## The problem
 
@@ -107,4 +107,4 @@ Every write made by a tool links back to the tool execution, and the execution l
 1. How many skills does the curated ontology need before the near misses look convincing? (P04) Answered: about 420 skills, with at least 90% of the skills a job can require linked to a near miss. v1 has 426 and 90.3%, and a test holds the line.
 2. Score formula: weights per dimension, and how a near miss counts. Decide with golden tests, not by guessing. (P07) Answered in [matching.md](matching.md): skills 60%, experience 15%, place 15%, domain 5%, logistics 5%. A near miss earns 0.4 times its RELATED_TO weight and never counts as met. The golden tests passed with these starting weights.
 3. Time zone overlap: model a job's working window as hours in its own zone, and compute overlap with the builder's typical hours. (P07) Answered: a builder's day is 9 to 17 local, offsets come from the data's as-of month, and the overlap also checks across midnight UTC (D-038).
-4. How the hiring lane turns a role conversation into both a job post and a brief without asking the same questions twice. (P06)
+4. How the hiring lane turns a role conversation into both a job post and a brief without asking the same questions twice. (P06) Answered in [lanes-and-tools.md](lanes-and-tools.md): one draft brief per hiring session collects everything; search and the job post both read it (D-041).
