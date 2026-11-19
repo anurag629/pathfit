@@ -34,12 +34,12 @@ Out: learning to rank, LLM re-ranking, personalisation from interaction history 
 ## Tasks
 
 - [x] P07.T01 Brief schema: summary, requirements (weight, must-have), experience range, seniority, domains, location, time zone, remote only, engagement, rate, deal-breakers
-- [ ] P07.T02 Recall: skill-anchored MATCH, union vector SEARCH, union full-text
-- [ ] P07.T03 Skill tiers with paths: direct, then ALIAS_OF, then IMPLIES (quantified path, up to 2 hops), then RELATED_TO as a near miss
-- [ ] P07.T04 Experience and seniority from dated evidence (projects and roles with dates)
-- [ ] P07.T05 Domain through Experience to Company to Industry; time zone overlap in hours and distance from city points
-- [ ] P07.T06 Scoring and labels
-- [ ] P07.T07 Near-miss suggestions ("has RabbitMQ, learn Kafka")
+- [x] P07.T02 Recall: skill-anchored MATCH, union vector SEARCH, union full-text
+- [x] P07.T03 Skill tiers with paths: direct, then ALIAS_OF, then IMPLIES (quantified path, up to 2 hops), then RELATED_TO as a near miss
+- [x] P07.T04 Experience and seniority from dated evidence (projects and roles with dates)
+- [x] P07.T05 Domain through Experience to Company to Industry; time zone overlap in hours and distance from city points
+- [x] P07.T06 Scoring and labels
+- [x] P07.T07 Near-miss suggestions ("has RabbitMQ, learn Kafka")
 - [ ] P07.T08 Reverse match: one builder to many jobs
 - [ ] P07.T09 Golden tests and the p95 latency check
 

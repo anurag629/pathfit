@@ -36,9 +36,6 @@ export const SENIORITY_YEARS: Record<Seniority, readonly [number, number | undef
   principal: [13, undefined],
 };
 
-/** Working hours in a year, to compare yearly budgets with hourly rates (as the generator does). */
-export const HOURS_PER_YEAR = 1800;
-
 /** How far from the city still counts as local, when the brief doesn't say. */
 export const RADIUS_KM: Record<Exclude<Remote, "remote">, number> = { onsite: 50, hybrid: 100 };
 
