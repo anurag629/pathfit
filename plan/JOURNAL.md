@@ -34,7 +34,7 @@ Done:
   - It passed the smoke checks natively on arm64 and under emulation on amd64. CI builds and checks it on every push, including a `down -v` reset.
   - A fresh-clone rehearsal with no cache reached a match in 170 s. The README says how to run it, with and without Docker.
   - G1 is met, five days early (D-044).
-- P08 design, ahead of its Nov 21 start: the transit-map design system and 12 screens are in Claude Design for the user's review (T01, T02). No UI code until they're approved (D-018).
+- P08 design, ahead of its Nov 21 start: the transit-map design system and 14 screens in Claude Design, approved by the user (T01, T02, D-047). After review the user asked for a proper landing page and a chat flow through Settings, with no "no key" labels (D-045), and for two videos (D-046).
   - The system has 15 components. The user took all ten design suggestions, so it adds a Cypher fold under every result view, a slope chart of vector rank against route rank, stations that open the explorer, "from chat" links into the replay, and one draw-in animation when a confirmed card changes a route.
   - Every name, rank, score, near-miss sentence and query time on the screens comes from the v1 store. The reach query returns 82 rows in 3.8 ms, and the builder lane's context query takes 9.8 ms.
 
@@ -63,7 +63,7 @@ Findings:
 Next:
 
 - G1 is met (D-044). G2 (Nov 29) needs both lanes end to end in Docker with a real key: the lanes run with the key in `.env`, so that's a check, not new work.
-- The user reviews the P08 design system and screens. After their approval (recorded in DECISIONS), build `apps/web` to match. P09's clone tests stay on Dec 3 and Dec 7.
+- Build `apps/web` to the approved screens, step by step (P08's detailed plan). P09's clone tests stay on Dec 3 and Dec 7.
 - Watch the organizer questions thread (still 0 replies).
 
 Blocked: nothing.

@@ -35,8 +35,8 @@ Out: authentication, mobile layouts beyond basic responsiveness, the could-tier 
 
 ## Tasks
 
-- [~] P08.T01 Design system in Claude Design: a new visual style for Pathfit (not a stock dashboard look), with color tokens for both themes, type scale and fonts, spacing, radius and the core components
-- [~] P08.T02 Screen designs on the Claude Design canvas: start page with key-free search, results with the path ribbon, graph explorer, chat lanes with confirmation cards, replay. The user reviews and approves them before any UI code.
+- [x] P08.T01 Design system in Claude Design: a new visual style for Pathfit (not a stock dashboard look), with color tokens for both themes, type scale and fonts, spacing, radius and the core components
+- [x] P08.T02 Screen designs on the Claude Design canvas: start page with key-free search, results with the path ribbon, graph explorer, chat lanes with confirmation cards, replay. The user reviews and approves them before any UI code.
 - [ ] P08.T03 App shell, routing, layout and theme, built from the design system tokens
 - [ ] P08.T04 SSE chat view for the lanes
 - [ ] P08.T05 Confirmation and success cards
@@ -49,7 +49,26 @@ Out: authentication, mobile layouts beyond basic responsiveness, the could-tier 
 
 ## Detailed plan
 
-Not planned yet. Run a plan-mode session for this part before starting it. Design comes first (D-018): T01 and T02 happen in Claude Design and get the user's approval before T03 starts.
+Planned in a plan-mode session on 2026-11-19. The user approved the design system and the 14 screens in Claude Design the same day (D-047); they are the reference for AC4.
+
+`apps/web` (`@pathfit/web`) is Vite, React and TypeScript, with versions pinned exactly. The CSS is plain CSS ported from the design system's `tokens.css` and `bundle.css`, with no CSS framework. The three font families are self-hosted from pinned `@fontsource` packages, so the app makes no request outside the machine. The UI talks only to the HTTP API, typed by `packages/contracts`, and the server serves `apps/web/dist` with an SPA fallback.
+
+Build order, one commit per step:
+
+1. **Shell (T03):** the Vite app, tokens and component CSS, fonts, a small history router, the header with "Start chat", the light and dark themes, and the landing page.
+2. **Search and results (T08, T06):** the search page, results with label filters, the route map with near misses dashed, the score breakdown, the Cypher fold and the vector comparison.
+3. **The chat flow (T10, T04, T05):** Settings with the key form, the chat picker, then the chat over SSE with tool lines, the confirmation card with its station diff, results and explanation cards, and the docked routes that draw in after Confirm.
+4. **Explorer and replay (T07, T09):** cytoscape.js with the route layout for matches and a force layout for free neighbourhoods, the three layers, and the context Cypher. The replay steps through `data/demo-session.rl` with the facts each step wrote.
+5. **States (T11):** every server error code mapped to a message, plus the empty and loading states.
+6. **Docker and tests:** a web stage in `docker/Dockerfile`, `tools/docker/smoke.mjs` fetching `/`, component tests (vitest, jsdom, Testing Library) for the route tiers (AC2) and the error messages (AC3), and a Playwright check of AC1's clicks with screenshots beside the artboards (AC4).
+
+Server additions the screens need, each built with the step that first uses it:
+
+- The named queries a view ran, with row counts and times, in the search, explain and session-context responses, plus `GET /api/queries/:name` for the Cypher text.
+- `GET /api/jobs/:id/compare`: vector search's top 10 with each builder's route rank and label.
+- A node lookup by name, so a station opens the explorer.
+- The replay position of an `exec:` source, so "from chat" opens the replay at that turn.
+- `GET /api/sessions/:id/context`: the lane's context Cypher and what it returns now.
 
 ## Notes
 
