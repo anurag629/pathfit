@@ -2,6 +2,7 @@
 // (data/sources/personas.yaml) produce every path the video and P07 depend on.
 import { existsSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
+import { overlapHours } from "@pathfit/core";
 import { openReadOnly, sha256File } from "@pathfit/relate-kit";
 import { beforeAll, describe, expect, test } from "vitest";
 import { countStore, MAX_BYTES } from "../build.ts";
@@ -22,36 +23,6 @@ interface TierRow {
   tier: Tier;
   via: string;
   projects: number;
-}
-
-/** Hours from UTC in a time zone in the middle of the data's month (`asOf`). */
-function utcOffset(tz: string, asOf: string): number {
-  const at = new Date(`${asOf}-15T12:00:00Z`);
-  const parts = new Intl.DateTimeFormat("en-US", {
-    timeZone: tz,
-    hourCycle: "h23",
-    year: "numeric",
-    month: "2-digit",
-    day: "2-digit",
-    hour: "2-digit",
-    minute: "2-digit",
-  }).formatToParts(at);
-  const part = (type: string) => Number(parts.find((p) => p.type === type)?.value);
-  const local = Date.UTC(
-    part("year"),
-    part("month") - 1,
-    part("day"),
-    part("hour"),
-    part("minute"),
-  );
-  return (local - at.getTime()) / 3_600_000;
-}
-
-/** Hours two 9-to-5 days overlap, in UTC. P07 models working windows the same way. */
-function overlapHours(a: string, b: string, asOf: string, [start, end] = [9, 17]): number {
-  const [a0, a1] = [start - utcOffset(a, asOf), end - utcOffset(a, asOf)];
-  const [b0, b1] = [start - utcOffset(b, asOf), end - utcOffset(b, asOf)];
-  return Math.max(0, Math.min(a1, b1) - Math.max(a0, b0));
 }
 
 describe.skipIf(!present)("committed store data/pathfit.rl", () => {

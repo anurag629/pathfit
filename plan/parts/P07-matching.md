@@ -33,7 +33,7 @@ Out: learning to rank, LLM re-ranking, personalisation from interaction history 
 
 ## Tasks
 
-- [ ] P07.T01 Brief schema: summary, requirements (weight, must-have), experience range, seniority, domains, location, time zone, remote only, engagement, rate, deal-breakers
+- [x] P07.T01 Brief schema: summary, requirements (weight, must-have), experience range, seniority, domains, location, time zone, remote only, engagement, rate, deal-breakers
 - [ ] P07.T02 Recall: skill-anchored MATCH, union vector SEARCH, union full-text
 - [ ] P07.T03 Skill tiers with paths: direct, then ALIAS_OF, then IMPLIES (quantified path, up to 2 hops), then RELATED_TO as a near miss
 - [ ] P07.T04 Experience and seniority from dated evidence (projects and roles with dates)
