@@ -85,6 +85,18 @@ export const DDL: string[] = [
   "CREATE POINT INDEX city_location IF NOT EXISTS FOR (n:City) ON (n.location)",
 ];
 
+/**
+ * Labels only the running app writes, never the committed store (P06): a hiring session's draft
+ * brief, the search runs it made, and builders' applications. Kept apart from DDL so the committed
+ * store and its build stay as they are.
+ */
+export const RUNTIME_DDL: string[] = [
+  "CREATE CONSTRAINT brief_id IF NOT EXISTS FOR (n:Brief) REQUIRE n.id IS UNIQUE",
+  "CREATE CONSTRAINT search_run_id IF NOT EXISTS FOR (n:SearchRun) REQUIRE n.id IS UNIQUE",
+  "CREATE CONSTRAINT application_id IF NOT EXISTS FOR (n:Application) REQUIRE n.id IS UNIQUE",
+  "CREATE INDEX search_run_session IF NOT EXISTS FOR (n:SearchRun) ON (n.session)",
+];
+
 /** A skill's lookup key: case and spacing don't matter ("Next.JS", "next.js" -> "next.js"). */
 export function skillKey(name: string): string {
   return name.trim().toLowerCase().replace(/\s+/g, " ");

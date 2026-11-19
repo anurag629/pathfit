@@ -2,7 +2,7 @@
 // all through the fake provider and a real store. The crash case is in crash.test.ts.
 import { describe, expect, test } from "vitest";
 import { payloadHash } from "./confirm.ts";
-import { entriesFrom, type StoredEntry } from "./entries.ts";
+import { cardsOf, entriesFrom, type StoredEntry } from "./entries.ts";
 import type { ConfirmationCard, LoomEvent } from "./events.ts";
 import { provenanceOf } from "./provenance.ts";
 import { createLoom, type LoomOptions, RESULT_TEXT } from "./runner.ts";
@@ -81,6 +81,24 @@ describe("confirmations", () => {
     // Running again changes nothing while the user hasn't answered.
     expect(await t.loom.run(t.id)).toEqual({ status: "blocked" });
     expect(t.provider.requests).toHaveLength(1);
+  });
+
+  test("the cards a tool sends are stored on its execution", async () => {
+    const t = await setup([SAVE, reply("Saved.")]);
+    await t.loom.send(t.id, "Save a note: buy milk");
+    const card = t.card()?.card as ConfirmationCard;
+    await t.loom.answer(t.id, card.confirmationId, {
+      decision: "confirm",
+      payloadHash: card.payloadHash,
+    });
+    await t.loom.run(t.id);
+    const [call] = await t.calls();
+    expect(call?.execution.status).toBe("completed");
+    expect(cardsOf(call?.execution ?? {})).toEqual([{ kind: "saved", note: call?.execution.id }]);
+    expect(t.events.filter((e) => e.type === "card").map((e) => e.card.kind)).toEqual([
+      "confirmation",
+      "saved",
+    ]);
   });
 
   test("a rejected confirmation writes nothing and tells the model", async () => {

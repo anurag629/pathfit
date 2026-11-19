@@ -1,6 +1,7 @@
 // P07.T03 to T07: the scorer. Pure functions from graph facts to a score, a label, flags and the
 // paths behind them; no store, no model, no clock. plan/design/matching.md has the formula and
 // the golden tests that fixed its numbers.
+import { toMonths } from "../profile/claims.ts";
 import type { Brief, DealBreaker, Requirement } from "./brief.ts";
 import { hours, km, nearMissText } from "./explain.ts";
 import { overlapHours, WORKDAY } from "./time.ts";
@@ -78,8 +79,6 @@ export function strength(claim: Claim, minLevel: number, evidence: number, asOfY
     0.1 * recency
   );
 }
-
-const toMonths = (ym: string) => Number(ym.slice(0, 4)) * 12 + Number(ym.slice(5, 7)) - 1;
 
 /** Distinct months covered by spans, open-ended ones running to `asOf`. */
 export function monthsCovered(spans: { from: string; to: string | null }[], asOf: string): number {

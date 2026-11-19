@@ -3,11 +3,14 @@
 import { isLoomError, LoomError, type Provider } from "@pathfit/loom";
 import { toProviderError } from "./normalize.ts";
 import { apiKey, modelFor, PROVIDERS, type ProviderId } from "./providers.ts";
+import { redact } from "./redact.ts";
 import { createTransport, type TransportOptions } from "./transport.ts";
 
-function asLoomError(error: unknown): LoomError {
+/** A provider error as a LoomError, with the key scrubbed from its text (P06.AC4). */
+function asLoomError(error: unknown, apiKey: string): LoomError {
   if (isLoomError(error)) return error;
-  const provider = toProviderError(error);
+  const raw = toProviderError(error);
+  const provider = { ...raw, message: redact(raw.message, [apiKey]) };
   return new LoomError("provider", `${provider.kind}: ${provider.message}`, provider);
 }
 
@@ -21,14 +24,14 @@ export function openaiProvider(options: TransportOptions): Provider {
       try {
         return await transport.chat(request, signal);
       } catch (error) {
-        throw asLoomError(error);
+        throw asLoomError(error, options.apiKey);
       }
     },
     async *stream(request, signal) {
       try {
         return yield* transport.stream(request, signal);
       } catch (error) {
-        throw asLoomError(error);
+        throw asLoomError(error, options.apiKey);
       }
     },
   };
@@ -64,6 +67,7 @@ export {
   type ProviderConfig,
   type ProviderId,
 } from "./providers.ts";
+export { REDACTED, redact } from "./redact.ts";
 export { RULES, type SanitizeRules, sanitizeSchema } from "./sanitize.ts";
 export {
   type ChatRequest,

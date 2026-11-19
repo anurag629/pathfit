@@ -6,6 +6,7 @@ export {
 } from "./confirm.ts";
 export { LOOM_DDL, LOOM_SCHEMA_VERSION, SESSION_LABELS } from "./ddl.ts";
 export {
+  cardsOf,
   type EntryKind,
   entriesFrom,
   type FinishReason,

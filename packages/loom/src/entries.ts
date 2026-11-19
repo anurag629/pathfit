@@ -11,6 +11,7 @@ import {
 } from "@pathfit/relate-kit";
 import type { ConfirmationState } from "./confirm.ts";
 import { LoomError } from "./errors.ts";
+import type { Card } from "./events.ts";
 import type { ExecutionStatus } from "./executions.ts";
 
 export const QUERIES = loadQueries(`${import.meta.dirname}/queries`);
@@ -49,6 +50,13 @@ export interface StoredExecution {
   error?: string;
   started_at?: string;
   finished_at?: string;
+  /** Cards the tool sent (not the confirmation card, which is its Confirmation node). */
+  cards_json?: string;
+}
+
+/** The cards a finished execution sent, in order. */
+export function cardsOf(execution: Pick<StoredExecution, "cards_json">): Card[] {
+  return execution.cards_json ? (JSON.parse(execution.cards_json) as Card[]) : [];
 }
 
 export interface StoredConfirmation {

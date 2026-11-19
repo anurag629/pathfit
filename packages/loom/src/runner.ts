@@ -598,6 +598,7 @@ export class Loom {
         result_text: text,
         is_error: isError,
         finished_at: this.iso(),
+        ...(cards.length > 0 ? { cards_json: JSON.stringify(cards) } : {}),
       }),
     );
     for (const card of cards)
@@ -652,6 +653,7 @@ export class Loom {
           result_text: text,
           is_error: isError,
           finished_at: this.iso(),
+          ...(cards.length > 0 ? { cards_json: JSON.stringify(cards) } : {}),
         });
         return { text, isError };
       });

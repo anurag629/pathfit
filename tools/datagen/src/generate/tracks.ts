@@ -193,17 +193,10 @@ export const TRACKS: Record<Track, TrackSpec> = {
   },
 };
 
-export const SENIORITY = ["junior", "mid", "senior", "staff", "principal"] as const;
-export type Seniority = (typeof SENIORITY)[number];
+// Seniority cut points live in @pathfit/core, shared with the ranker and the builder lane.
+export { SENIORITY, type Seniority, seniorityFor } from "@pathfit/core";
 
-/** Seniority from years of experience. */
-export function seniorityFor(years: number): Seniority {
-  if (years < 2) return "junior";
-  if (years < 5) return "mid";
-  if (years < 9) return "senior";
-  if (years < 13) return "staff";
-  return "principal";
-}
+import type { Seniority } from "@pathfit/core";
 
 export function titleFor(track: Track, seniority: Seniority): string {
   const base = TRACKS[track].label;

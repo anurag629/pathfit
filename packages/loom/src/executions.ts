@@ -52,6 +52,8 @@ export interface ExecutionUpdate {
   error?: string;
   started_at?: string;
   finished_at?: string;
+  /** The cards the tool sent, as JSON, so a reloaded session can show them again. */
+  cards_json?: string;
 }
 
 /** Moves one execution to `to` inside a write transaction, or throws bad_state. */

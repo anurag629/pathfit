@@ -48,14 +48,5 @@ export const KEY_PROP: Record<string, string> = {
   Source: "id",
 };
 
-/** Months since year 0, for date arithmetic on "YYYY-MM" strings. */
-export function toMonths(ym: string): number {
-  const [y, m] = ym.split("-").map(Number);
-  return (y as number) * 12 + ((m as number) - 1);
-}
-
-export function fromMonths(months: number): string {
-  const y = Math.floor(months / 12);
-  const m = (months % 12) + 1;
-  return `${y}-${String(m).padStart(2, "0")}`;
-}
+// Month arithmetic lives in @pathfit/core, shared with the builder lane (D-040).
+export { fromMonths, toMonths } from "@pathfit/core";
