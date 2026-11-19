@@ -29,6 +29,11 @@ Done:
   - Keys are held in memory and redacted from errors, logs, SSE events and responses (AC4).
   - `pnpm chat` is a terminal client for rehearsing the video before the UI.
   - AC1 passed live on all three providers: a new builder's four messages made him a strong match for job A.
+- P09, before P08 as the user asked: T01 to T06 done, with T07 to T09 left for the clone tests.
+  - `docker compose up` builds a 224 MB image, clones the committed store into a volume, and serves with no key.
+  - It passed the smoke checks natively on arm64 and under emulation on amd64. CI builds and checks it on every push, including a `down -v` reset.
+  - A fresh-clone rehearsal with no cache reached a match in 170 s. The README says how to run it, with and without Docker.
+  - G1 is met, five days early (D-044).
 
 Findings:
 
@@ -44,19 +49,22 @@ Findings:
 - Only confirmation cards were being stored, so a reloaded session lost its search results and explanations. Loom now stores every card on its execution.
 - Even the free models handle the full profile schema. Gemini's free `gemini-3.5-flash-lite` and OpenRouter's free Nemotron each turned four plain messages into four correct cards, though they took 70 s and 52 s against OpenAI's 17 s.
 - The lanes feed each other through the graph. A job posted in one test's hiring chat became Inês's best fit in a later find-work chat, ahead of the seeded job D, with no code connecting the two.
+- The committed `data/pathfit.rl` is mode 0600 in this working copy, because `relate clone` writes it that way; git stores 0644. The image couldn't read it as the `node` user until the Dockerfile set the mode. `COPY --chmod` set the directory to 0644 too and broke it, so a plain `chmod` does it.
+- Two containers can share one Relate directory store: the server writes, and `relate serve --read-only=live` on a read-only mount of the same volume followed its commits within 2 s.
+- `onnxruntime-web` (140 MB) comes with the transformers library but isn't needed under Node; the embeddings are identical without it.
 - Recorded provider replies are mostly streaming chunks. Dropping the recorded requests (each repeats the whole prompt and history) cut the AC1 fixtures from 1.06 MB to about 330 KB.
 - **The live run cost almost nothing.** The OpenAI turn used about 380 input and 35 output tokens on `gpt-6-luna`, under a cent. The Gemini and OpenRouter models are free.
 
 Next:
 
-- G1 (Nov 24) now needs only P09 T01 to T03 (compose): the server, a structured search with paths and a provenance-tracked chat turn all work.
+- G1 is met (D-044). G2 (Nov 29) needs both lanes end to end in Docker with a real key: the lanes run with the key in `.env`, so that's a check, not new work.
 - P08's design system in Claude Design, for the user's review (D-018).
 - Watch the organizer questions thread (still 0 replies).
-- Next part, one at a time: P08 (the UI), which starts in Claude Design and needs the user's approval of the designs before any UI code (D-018).
+- Next part, one at a time: P08 (the UI), which starts in Claude Design and needs the user's approval of the designs before any UI code (D-018). P09's clone tests stay on Dec 3 and Dec 7.
 
 Blocked: nothing.
 
-AI used: Claude Code (Claude Opus 5.5) planned P05 with the user. It wrote both Loom packages, the test suites and the build spec. It ran the live provider turns with the user's keys. It also planned the rest of P04 with the user. It curated the 250 new skills, wrote the hero personas and their text, fixed the generator and wrote the golden queries. It planned P07 with the user, measured the query shapes on v1, and wrote the ranker, its tests and matching.md. It planned P06 with the user, wrote the server, the three lanes and their prompts, the tests and lanes-and-tools.md, and ran AC1 live with the user's keys.
+AI used: Claude Code (Claude Opus 5.5) planned P05 with the user. It wrote both Loom packages, the test suites and the build spec. It ran the live provider turns with the user's keys. It also planned the rest of P04 with the user. It curated the 250 new skills, wrote the hero personas and their text, fixed the generator and wrote the golden queries. It planned P07 with the user, measured the query shapes on v1, and wrote the ranker, its tests and matching.md. It planned P06 with the user, wrote the server, the three lanes and their prompts, the tests and lanes-and-tools.md, and ran AC1 live with the user's keys. It planned P09 with the user and wrote the Dockerfile, compose file, smoke test, CI job and README section, then built and checked both architectures.
 
 Hours:
 

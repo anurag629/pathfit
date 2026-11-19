@@ -57,3 +57,4 @@ Not planned yet. Run a plan-mode session for this part before starting it. Desig
 - Every card kind is listed in lanes-and-tools.md. `results` and `jobs` are compact; the full paths for the ribbon come from `explanation` cards, `GET /api/explain` or `GET /api/jobs/:id/matches`.
 - The explorer reads `GET /api/graph?node=Label:key&layers=…`, and a fact's provenance comes from `GET /api/provenance?src=`.
 - `pnpm chat` already exercises every lane, so the UI can be built against a working server.
+- From P09: the image has no web stage yet. Add one to `docker/Dockerfile` (build `apps/web`, copy its output into the runtime stage) and serve the files from the server, then extend `tools/docker/smoke.mjs` to fetch `/`.

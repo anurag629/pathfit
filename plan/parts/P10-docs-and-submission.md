@@ -46,3 +46,7 @@ Out: marketing pages.
 ## Detailed plan
 
 Not planned yet. Run a plan-mode session for this part before starting it.
+
+## Notes
+
+- From P09: the README's "Setup and run" and "Where the data lives" sections are written: Docker and native paths, keys, ports, reset and the inspect profile. Update the line that says the web UI comes with P08 once it does.

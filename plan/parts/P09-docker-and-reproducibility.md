@@ -21,15 +21,15 @@ Out: cloud deploy (D-006), Kubernetes, Windows containers.
 
 ## Deliverables
 
-- `docker/Dockerfile`, `docker/compose.yaml`, `docker/entrypoint.sh`, version and SHA256 pins
+- `docker/Dockerfile` with its own `Dockerfile.dockerignore`, `compose.yaml` at the repo root (so the command is just `docker compose up`), and the existing version and SHA256 pins. No `entrypoint.sh`: `bootStore` clones the seed into an empty volume, and compose's `init: true` handles signals (D-043)
 - CI job that builds the amd64 image and runs the smoke suite
 - Clone-test notes in the JOURNAL
 
 ## Acceptance
 
 - [ ] P09.AC1 On a clean machine, `git clone` then `docker compose up` reaches a match result in under 10 minutes with no key
-- [ ] P09.AC2 The image works on arm64 and amd64
-- [ ] P09.AC3 `docker compose down -v` then `up` resets to the committed store
+- [x] P09.AC2 The image works on arm64 and amd64
+- [x] P09.AC3 `docker compose down -v` then `up` resets to the committed store
 
 ## Tasks
 
@@ -45,10 +45,28 @@ Out: cloud deploy (D-006), Kubernetes, Windows containers.
 
 ## Detailed plan
 
-Not planned yet. Run a plan-mode session for this part before starting it.
+Planned on 2026-11-19, after P06 and before P08 (the user's order), and T01 to T06 were done the same day. T07 to T09 are the clone tests on their dates.
+
+- Image: three stages on `node:24-trixie-slim`.
+  - `tools`: the Relate CLI and the model, checked against their pins, with `openssh-client` so the release signature is checked too.
+  - `deps`: production dependencies for `@pathfit/server` only, with `onnxruntime-node` pruned to the platform and `onnxruntime-web` dropped.
+  - `runtime`: runs as `node`, with a healthcheck.
+- Compose at the root: loopback-only port, optional `.env` (the container's own host, port and store settings can't be overridden from it), a named volume, and `init: true`. The `inspect` profile runs `relate serve --read-only=live` on the same volume, mounted read-only.
+- `tools/docker/smoke.mjs`: a dependency-free check of a running server, with no key. The CI job builds with compose, smoke-tests, then checks `down -v` resets.
+- README: how to run it, with and without Docker.
 
 ## Notes
 
 - Relate publishes no Docker image, and its container guide compiles from source. The v1.1.0 release ships `relate-linux-amd64` and `relate-linux-arm64` binaries; download those instead.
 - From P02: `onnxruntime-node` is about 300 MB unpacked because it bundles every platform's binaries. Prune the other platforms in the final image. Fetch the model with `tools/models/fetch.mjs --dest /models`, and keep its postinstall blocked so linux/x64 doesn't download CUDA.
+- Measured on 2026-11-19:
+  - arm64 natively on this Mac: build about 3 min, boot in 6 s, 6/6 smoke checks.
+  - amd64 under emulation: build 164 s, then boot and 6/6 checks with no key in 6 s.
+  - AC1 rehearsal from a fresh `git clone` of HEAD with no `.env` and `--no-cache --pull`: build 163 s, up 6 s, 6/6 checks with no key, 170 s in total. The base image was already on the machine, so a clean one adds its download.
+  - Image: 224 MB compressed, about 780 MB unpacked: node_modules 141 MB after pruning, model 87 MB, Relate binary 32 MB, store 8 MB.
+  - The inspect sidecar counted the 2,012 builders, refused a write, and saw a session the app created within 2 s.
+- Found while building:
+  - `relate clone` writes `data/pathfit.rl` as mode 0600 in the working copy (git stores 0644), so the image couldn't read it as `node`. The Dockerfile now `chmod`s the data files. `COPY --chmod` didn't work: it applied 0644 to the directory too.
+  - The server used to start on an empty store when the seed was missing. It now exits with an error instead.
+  - `onnxruntime-web` (140 MB) isn't needed under Node: embeddings are identical without it.
 - From P06: `pnpm serve` (`node apps/server/src/main.ts`) is the process to run. `PATHFIT_STORE` (default `.data/store`), `PATHFIT_PORT` (8787) and `PATHFIT_HOST` (127.0.0.1; set 0.0.0.0 in the container). First boot clones `data/pathfit.rl` with the Relate CLI, so the image needs it. The embedding model is loaded at boot when it's present.
