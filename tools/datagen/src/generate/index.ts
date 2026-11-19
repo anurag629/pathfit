@@ -182,7 +182,7 @@ export function generate(config: GenerateConfig): Dataset {
 
   // ---------- Builders ----------
   const cohorts: Dataset["cohorts"] = { clickhouse: [], decoys: [], clickhouseJobs: [] };
-  const clickhouseCount = Math.max(8, Math.round(config.builders * 0.05));
+  const clickhouseCount = Math.max(8, Math.round(config.builders * 0.025));
   const decoyCount = Math.max(12, Math.round(config.builders * 0.075));
   for (let i = 0; i < config.builders; i++) {
     const rng = root.fork(`builder:${i}`);

@@ -148,8 +148,8 @@ builders:
     name: Lena Hoffmann
     city: "Munich, DE"
     track: data
-    headline: "Analytics Engineer · PostgreSQL, Python, Metabase"
-    summary: "Analytics engineer in Munich. I build fast analytical databases and real-time dashboards over billions of events: columnar-style rollups, materialized views and OLAP-style aggregations, all on PostgreSQL."
+    headline: "Senior Analytics Engineer · PostgreSQL, Apache Kafka, dbt"
+    summary: "Senior analytics engineer in Munich. I build fast analytical databases and real-time dashboards over billions of events from Kafka: columnar-style rollups, materialized views and OLAP-style aggregations, modelled in dbt, all on PostgreSQL."
     availability: now
     weekly_hours: 40
     notice_weeks: 4
@@ -159,9 +159,10 @@ builders:
     relocate: false
     languages: { en: professional, de: native }
     roles:
-      - { title: Analytics Engineer, company: h-c-halcwick, type: full-time, from: 2019-09, to: null, skills: [PostgreSQL, SQL, Python, Metabase, Apache Airflow] }
+      - { title: Analytics Engineer, company: h-c-halcwick, type: full-time, from: 2019-09, to: 2022-10, skills: [PostgreSQL, SQL, Python, Metabase, Apache Airflow] }
+      - { title: Senior Analytics Engineer, company: h-c-halcwick, type: full-time, from: 2022-10, to: null, skills: [PostgreSQL, SQL, Apache Kafka, dbt, Python, Apache Airflow] }
     projects:
-      - { title: Fleet analytics database, role: author, from: 2020-02, to: 2022-12, skills: [PostgreSQL, SQL], description: "Built the analytics database behind our fleet dashboards: partitioned PostgreSQL event tables, rollup tables and materialized views for sub-second aggregations over billions of trip events." }
+      - { title: Fleet analytics database, role: author, from: 2020-02, to: 2022-12, skills: [PostgreSQL, SQL, Apache Kafka], description: "Built the analytics database behind our fleet dashboards: trip events from Kafka into partitioned PostgreSQL tables, with rollups and materialized views for sub-second aggregations over billions of rows." }
       - { title: Self-serve metrics, role: lead, from: 2023-03, to: null, skills: [Metabase, PostgreSQL, Python], description: "Leading self-serve metrics for operations teams, with Metabase dashboards on the PostgreSQL rollups." }
 
   # ---------- Around job B: the platform role ----------
@@ -320,10 +321,10 @@ jobs:
       - { builder: h-tomasz, skill: ClickHouse, tier: near_miss, via: Apache Druid, projects: 2 }
       - { builder: h-maya, skill: ClickHouse, tier: direct }
       - { builder: h-ines, skill: Apache Kafka, tier: near_miss, via: RabbitMQ, projects: 2 }
+      - { builder: h-lena, skill: Apache Kafka, tier: direct }
     absent:
       - { builder: h-ines, skill: ClickHouse }
       - { builder: h-lena, skill: ClickHouse }
-      - { builder: h-lena, skill: Apache Kafka }
     outliers: [h-maya]
 
   - id: h-j-payments

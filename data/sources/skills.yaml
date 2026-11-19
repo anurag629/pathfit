@@ -225,7 +225,7 @@ skills:
   - { name: Milvus, category: Database, since: 2019, weight: 1, slots: [vector-db], related: { Pinecone: 0.7 }, description: "Open-source vector database for large embedding collections." }
 
   # ---------- Analytics and data ----------
-  - { name: ClickHouse, category: Data, since: 2016, weight: 2, slots: [warehouse], implies: [SQL], related: { Snowflake: 0.6, BigQuery: 0.6, Redshift: 0.6, DuckDB: 0.6 }, description: "Open-source columnar database for real-time analytical queries over large event data." }
+  - { name: ClickHouse, category: Data, since: 2016, weight: 1, slots: [warehouse], implies: [SQL], related: { Snowflake: 0.6, BigQuery: 0.6, Redshift: 0.6, DuckDB: 0.6 }, description: "Open-source columnar database for real-time analytical queries over large event data." }
   - { name: Snowflake, category: Data, since: 2014, weight: 3, slots: [warehouse], implies: [SQL], onet: Snowflake, related: { BigQuery: 0.8, Databricks: 0.6, Redshift: 0.7 }, description: "Cloud data warehouse that separates storage and compute." }
   - { name: BigQuery, category: Data, since: 2011, weight: 3, slots: [warehouse], aliases: [Google BigQuery], implies: [SQL], part_of: [Google Cloud], onet: BigQuery, description: "Google Cloud's serverless data warehouse." }
   - { name: Redshift, category: Data, since: 2013, weight: 2, slots: [warehouse], aliases: [Amazon Redshift], implies: [SQL], part_of: [AWS], onet: Amazon Redshift, description: "AWS's data warehouse." }
