@@ -1,10 +1,30 @@
 // P06: the HTTP API's shapes, shared by apps/server and the P08 UI. Request bodies are zod
 // schemas, so the server validates exactly what the UI is typed against. plan/design/
 // lanes-and-tools.md describes each endpoint.
-import { BriefInputSchema } from "@pathfit/core";
+import {
+  type Brief,
+  BriefInputSchema,
+  type Label,
+  type MatchResult,
+  type SearchResult,
+  type VectorHit,
+} from "@pathfit/core";
 import type { Card, FinishReason, LoomEvent, SessionStatus } from "@pathfit/loom";
 import { z } from "zod";
 
+export type {
+  Brief,
+  EvidenceItem,
+  Flag,
+  Label,
+  MatchResult,
+  NearMiss,
+  Position,
+  RequirementMatch,
+  SearchResult,
+  Tier,
+  VectorHit,
+} from "@pathfit/core";
 export type { Card, FinishReason, LoomEvent, SessionStatus };
 
 /** The chat lanes. An unknown lane is an error, never a fallback (P06.AC3). */
@@ -50,6 +70,62 @@ export interface ApiError {
   error: string;
   message: string;
   details?: unknown;
+}
+
+/** A named query a response ran (P08's Cypher fold). */
+export interface QueryTrace {
+  name: string;
+  rows: number;
+  ms: number;
+}
+
+/** `GET /api/queries/:name`: a query file's comment and the Cypher the store runs. */
+export interface QueryText {
+  name: string;
+  comment: string;
+  cypher: string;
+  params: string[];
+}
+
+/** A brief as the API returns it: its embedding stays on the server. */
+export type PublicBrief = Omit<Brief, "vector">;
+
+/** `GET /api/jobs/:id/matches` */
+export interface MatchesView {
+  brief: PublicBrief;
+  result: SearchResult;
+  queries: QueryTrace[];
+}
+
+/** `GET /api/explain?job=&builder=` */
+export interface ExplainView {
+  brief: PublicBrief;
+  result: MatchResult;
+  queries: QueryTrace[];
+}
+
+/** `GET /api/jobs/:id/compare`: vector search's top 10, each with its rank by route. */
+export interface CompareView {
+  brief: PublicBrief;
+  /** Builders ranked by route. */
+  total: number;
+  vector: (VectorHit & { routeRank: number | null; label: Label | null; why: string | null })[];
+  top: { rank: number; id: string; name: string; label: Label; score: number }[];
+  queries: QueryTrace[];
+}
+
+/** `GET /api/health`, the parts the UI reads. */
+export interface HealthView {
+  ok: boolean;
+  store: {
+    labels: Record<string, number>;
+    relationships: Record<string, number>;
+    bytesOnDisk: number;
+    meta: Record<string, unknown> | null;
+  };
+  embedder: boolean;
+  chat: boolean;
+  provider: ProviderSettingsView;
 }
 
 export interface ProviderSettingsView {

@@ -1,0 +1,72 @@
+/* Pathfit design tokens, compiled from the approved design system's tokens.json (D-047). */
+:root, [data-theme="light"] {
+  --ground: #f6f7f4;
+  --surface: #ffffff;
+  --surface-sunken: #ecefea;
+  --rule: #d3d9d4;
+  --control-line: #7d8781;
+  --ink: #141d18;
+  --ink-muted: #525e57;
+  --ink-faint: #8b958f;
+  --line-direct: #0a7653;
+  --line-direct-soft: #e0f1e8;
+  --line-implies: #2353c2;
+  --line-implies-soft: #e4ebfa;
+  --line-near: #a85304;
+  --line-near-soft: #fbecdd;
+  --line-missing: #848e88;
+  --line-session: #8b3aa3;
+  --on-line: #ffffff;
+  --action: #141d18;
+  --on-action: #ffffff;
+  --focus: var(--line-implies);
+  --danger: #b42318;
+  --danger-soft: #fde9e6;
+  --shadow-card: 0 1px 0 #141d1814, 0 6px 16px -8px #141d1824;
+}
+[data-theme="dark"] {
+  --ground: #101412;
+  --surface: #171d1a;
+  --surface-sunken: #0b0e0c;
+  --rule: #2b332f;
+  --control-line: #68736d;
+  --ink: #e6ebe7;
+  --ink-muted: #9ba79f;
+  --ink-faint: #66726b;
+  --line-direct: #3cc48f;
+  --line-direct-soft: #12301f;
+  --line-implies: #7ca3ff;
+  --line-implies-soft: #16233f;
+  --line-near: #f0a35e;
+  --line-near-soft: #36230f;
+  --line-missing: #646f69;
+  --line-session: #d68ae8;
+  --on-line: #08110c;
+  --action: #e6ebe7;
+  --on-action: #101412;
+  --focus: var(--line-implies);
+  --danger: #ff8b7c;
+  --danger-soft: #3a1512;
+  --shadow-card: 0 1px 0 #000000a6, 0 6px 16px -8px #00000099;
+}
+:root {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --radius-none: 0px;
+  --radius-sm: 3px;
+  --radius-full: 9999px;
+  --route-width: 6px;
+  --route-width-thin: 3px;
+  --station-size: 14px;
+  --interchange-size: 20px;
+  --terminus-size: 16px;
+  --route-dash: 10px;
+  --font-display: "Barlow Semi Condensed", "Arial Narrow", system-ui, sans-serif;
+  --font-body: "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}

@@ -37,7 +37,7 @@ Out: authentication, mobile layouts beyond basic responsiveness, the could-tier 
 
 - [x] P08.T01 Design system in Claude Design: a new visual style for Pathfit (not a stock dashboard look), with color tokens for both themes, type scale and fonts, spacing, radius and the core components
 - [x] P08.T02 Screen designs on the Claude Design canvas: start page with key-free search, results with the path ribbon, graph explorer, chat lanes with confirmation cards, replay. The user reviews and approves them before any UI code.
-- [ ] P08.T03 App shell, routing, layout and theme, built from the design system tokens
+- [x] P08.T03 App shell, routing, layout and theme, built from the design system tokens
 - [ ] P08.T04 SSE chat view for the lanes
 - [ ] P08.T05 Confirmation and success cards
 - [ ] P08.T06 Path ribbon: requirement to skill to evidence, near misses drawn dashed

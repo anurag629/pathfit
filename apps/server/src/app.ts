@@ -1,7 +1,13 @@
 // P06: the HTTP app. createApp() takes everything it uses as dependencies, so tests drive it with
 // app.request() against any store and a fake provider; main.ts wires the real ones. The server is
 // the only Relate writer (D-008).
-import { type ApiError, ProviderSettingsBody, SearchBody } from "@pathfit/contracts";
+import {
+  type ApiError,
+  type CompareView,
+  ProviderSettingsBody,
+  type QueryText,
+  SearchBody,
+} from "@pathfit/contracts";
 import {
   type Brief,
   briefFromJob,
@@ -14,7 +20,7 @@ import {
   vectorOnly,
 } from "@pathfit/core";
 import type { Loom } from "@pathfit/loom";
-import { health, type Store } from "@pathfit/relate-kit";
+import { health, namedQuery, type Store, traced } from "@pathfit/relate-kit";
 import { Hono } from "hono";
 import { HttpError, toApiError } from "./errors.ts";
 import { jobs, type Layer, neighbourhood, personas, provenance } from "./explore.ts";
@@ -22,6 +28,7 @@ import type { AppLog } from "./log.ts";
 import { sessionRoutes } from "./sessions.ts";
 import type { ProviderSettings } from "./settings.ts";
 import { listSessions, sessionView } from "./view.ts";
+import { webHandler } from "./web.ts";
 
 export interface AppDeps {
   store: Store;
@@ -33,11 +40,29 @@ export interface AppDeps {
   loom?: Loom;
   /** The recorded demo session (data/demo-session.rl), opened read-only, once P11 records it. */
   replay?: Store;
+  /** The built UI (apps/web/dist); without it only the API is served. */
+  webDir?: string;
 }
 
 /** A brief as the API returns it: its 384-number vector stays on the server. */
 function publicBrief({ vector: _, ...brief }: Brief) {
   return brief;
+}
+
+/** A query file's leading `//` lines are its comment; the rest is the Cypher the store ran. */
+export function splitComment(text: string): { comment: string; cypher: string } {
+  const lines = text.split("\n");
+  let i = 0;
+  const comment: string[] = [];
+  while (i < lines.length && /^\s*\/\//.test(lines[i] as string)) {
+    const line = (lines[i] as string).replace(/^\s*\/\/\s?/, "");
+    if (!/^mode:/.test(line)) comment.push(line);
+    i++;
+  }
+  return {
+    comment: comment.join(" ").replace(/\s+/g, " ").trim(),
+    cypher: lines.slice(i).join("\n").trim(),
+  };
 }
 
 function intParam(value: string | undefined, fallback: number, max: number): number {
@@ -123,22 +148,75 @@ export function createApp(deps: AppDeps): Hono {
     const body = SearchBody.parse(await c.req.json());
     const { brief, problems } = await resolveBrief(store, body.brief);
     const embed = deps.embed ? { embed: deps.embed } : {};
-    const [result, vector] = await Promise.all([
-      search(store, brief, { limit: body.limit, ...embed }),
-      body.compare ? vectorOnly(store, brief, 10, deps.embed) : undefined,
-    ]);
-    return c.json({ brief: publicBrief(brief), problems, result, ...(vector ? { vector } : {}) });
+    const { value, queries } = await traced(() =>
+      Promise.all([
+        search(store, brief, { limit: body.limit, ...embed }),
+        body.compare ? vectorOnly(store, brief, 10, deps.embed) : undefined,
+      ]),
+    );
+    const [result, vector] = value;
+    return c.json({
+      brief: publicBrief(brief),
+      problems,
+      result,
+      ...(vector ? { vector } : {}),
+      queries,
+    });
   });
 
   app.get("/api/jobs/:id/matches", async (c) => {
     const brief = await jobBrief(c.req.param("id"));
-    const result = await search(store, brief, { limit: intParam(c.req.query("limit"), 20, 200) });
-    return c.json({ brief: publicBrief(brief), result });
+    const limit = intParam(c.req.query("limit"), 20, 200);
+    const { value: result, queries } = await traced(() => search(store, brief, { limit }));
+    return c.json({ brief: publicBrief(brief), result, queries });
   });
 
   app.get("/api/jobs/:id/vector", async (c) => {
     const brief = await jobBrief(c.req.param("id"));
-    return c.json({ results: await vectorOnly(store, brief, intParam(c.req.query("k"), 10, 50)) });
+    const k = intParam(c.req.query("k"), 10, 50);
+    const { value: results, queries } = await traced(() => vectorOnly(store, brief, k));
+    return c.json({ results, queries });
+  });
+
+  // Vector search's top 10 beside the ranking by route, for the comparison chart (P08).
+  app.get("/api/jobs/:id/compare", async (c) => {
+    const brief = await jobBrief(c.req.param("id"));
+    const { value, queries } = await traced(async () => {
+      const vector = await vectorOnly(store, brief, 10);
+      const result = await search(store, brief, { limit: 10, ranksFor: vector.map((v) => v.id) });
+      return { vector, result };
+    });
+    const { vector, result } = value;
+    const view: CompareView = {
+      brief: publicBrief(brief),
+      total: result.total,
+      vector: vector.map((v) => {
+        const at = result.positions?.[v.id];
+        return {
+          ...v,
+          routeRank: at?.rank ?? null,
+          label: at?.label ?? null,
+          why: at?.why ?? null,
+        };
+      }),
+      top: result.results.map((r) => ({
+        rank: r.rank,
+        id: r.builder.id,
+        name: r.builder.name,
+        label: r.label,
+        score: r.score,
+      })),
+      queries,
+    };
+    return c.json(view);
+  });
+
+  app.get("/api/queries/:name", (c) => {
+    const query = namedQuery(c.req.param("name"));
+    if (!query) throw new HttpError(404, "not_found", `No query named ${c.req.param("name")}.`);
+    const { comment, cypher } = splitComment(query.text);
+    const view: QueryText = { name: query.name, comment, cypher, params: query.params };
+    return c.json(view);
   });
 
   app.get("/api/builders/:id/jobs", async (c) => {
@@ -155,9 +233,9 @@ export function createApp(deps: AppDeps): Hono {
       throw new HttpError(400, "bad_request", "Give both ?job= and ?builder=.");
     }
     const brief = await jobBrief(job);
-    const result = await explain(store, brief, builder);
+    const { value: result, queries } = await traced(() => explain(store, brief, builder));
     if (!result) throw new HttpError(404, "not_found", `No builder ${builder}.`);
-    return c.json({ brief: publicBrief(brief), result });
+    return c.json({ brief: publicBrief(brief), result, queries });
   });
 
   app.get("/api/graph", async (c) => {
@@ -194,6 +272,12 @@ export function createApp(deps: AppDeps): Hono {
     if (!src) throw new HttpError(400, "bad_request", "Give ?src=, for example exec:<id>.");
     return c.json(await provenance(store, src));
   });
+
+  // The UI, last, so it never shadows an API route. Unknown /api paths stay JSON 404s.
+  if (deps.webDir) {
+    const web = webHandler(deps.webDir);
+    app.get("*", (c, next) => (c.req.path.startsWith("/api/") ? next() : web(c)));
+  }
 
   return app;
 }

@@ -54,6 +54,20 @@ export function parseQuery(name: string, text: string): NamedQuery {
   return { name, text, mode, params: [...params].sort() };
 }
 
+/** Every loaded query by name; null marks a name two different files used. */
+const registry = new Map<string, NamedQuery | null>();
+
+function register(query: NamedQuery): void {
+  const seen = registry.get(query.name);
+  if (seen === undefined) registry.set(query.name, query);
+  else if (seen !== null && seen.text !== query.text) registry.set(query.name, null);
+}
+
+/** A query loaded anywhere in this process, by name, so the UI can show its Cypher (P08). */
+export function namedQuery(name: string): NamedQuery | undefined {
+  return registry.get(name) ?? undefined;
+}
+
 /** Every `*.cypher` file in `dir`, keyed by file name without the extension. */
 export function loadQueries(dir: string): Record<string, NamedQuery> {
   const out: Record<string, NamedQuery> = {};
@@ -61,7 +75,9 @@ export function loadQueries(dir: string): Record<string, NamedQuery> {
     .filter((f) => f.endsWith(".cypher"))
     .sort()) {
     const name = basename(file, ".cypher");
-    out[name] = parseQuery(name, readFileSync(join(dir, file), "utf8"));
+    const query = parseQuery(name, readFileSync(join(dir, file), "utf8"));
+    register(query);
+    out[name] = query;
   }
   return out;
 }

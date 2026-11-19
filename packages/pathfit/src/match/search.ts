@@ -13,7 +13,7 @@ import {
   scoreCandidate,
   tierCredit,
 } from "./score.ts";
-import type { Leg, MatchResult, Reach } from "./types.ts";
+import type { FlagKind, Label, Leg, MatchResult, Reach } from "./types.ts";
 
 /** Embeds a text with the pinned MiniLM model (the server passes @pathfit/embed's). */
 export type Embed = (text: string) => Promise<number[]>;
@@ -34,6 +34,16 @@ export interface SearchOptions {
   caps?: Partial<RecallCaps>;
   /** Evidence items per requirement (default 3). */
   evidenceLimit?: number;
+  /** Builders whose rank, label and score to report even when they fall past `limit` (P08). */
+  ranksFor?: string[];
+}
+
+export interface Position {
+  rank: number;
+  label: Label;
+  score: number;
+  /** A few words on what holds the builder back: a missing must-have, a near miss or the first flag. */
+  why: string | null;
 }
 
 export interface SearchResult {
@@ -45,6 +55,8 @@ export interface SearchResult {
   /** Candidates dropped by the brief's deal-breakers. */
   excluded: number;
   results: MatchResult[];
+  /** For `ranksFor`: each builder that was ranked, by id. A builder not recalled is absent. */
+  positions?: Record<string, Position>;
 }
 
 const asOfCache = new WeakMap<Store, Promise<string>>();
@@ -158,6 +170,41 @@ async function recall(
   };
 }
 
+/** A few words per flag, for places too small for the flag's sentence (P08's comparison chart). */
+const FLAG_WORDS: Record<FlagKind, string> = {
+  below_level: "below the level asked",
+  underqualified: "fewer years than asked",
+  overqualified: "more years than asked",
+  short_overlap: "short on time-zone overlap",
+  far: "too far from the office",
+  would_relocate: "would need to move",
+  over_budget: "over the budget",
+  engagement: "wants a different engagement",
+  work_mode: "wants a different work mode",
+  not_looking: "not looking right now",
+};
+
+/** Where each of `ids` landed in the full ranking (1-based), and what holds them back. */
+function positionsOf(ranked: MatchResult[], ids: string[]): Record<string, Position> {
+  const wanted = new Set(ids);
+  const out: Record<string, Position> = {};
+  ranked.forEach((r, i) => {
+    if (!wanted.has(r.builder.id)) return;
+    const near = r.nearMisses.find((n) => n.must);
+    const flag = r.flags[0];
+    const why =
+      r.missing.length > 0
+        ? `no ${r.missing.map((m) => m.name).join(", no ")}`
+        : near
+          ? `one skill from ${near.missing.name}`
+          : flag
+            ? FLAG_WORDS[flag.kind]
+            : null;
+    out[r.builder.id] = { rank: i + 1, label: r.label, score: r.score, why };
+  });
+  return out;
+}
+
 /** Ranks builders for a brief. Every result carries the paths behind its score. */
 export async function search(
   store: Store,
@@ -200,6 +247,7 @@ export async function search(
   }
   ranked.sort(compareResults);
   const page = ranked.slice(0, options.limit ?? 20);
+  const positions = options.ranksFor ? positionsOf(ranked, options.ranksFor) : undefined;
   // Titles, dates and sources of the evidence, for the page only (D-037).
   const details = await evidenceFor(
     store,
@@ -227,6 +275,7 @@ export async function search(
     total: ranked.length,
     excluded,
     results,
+    ...(positions ? { positions } : {}),
   };
 }
 

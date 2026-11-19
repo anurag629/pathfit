@@ -7,6 +7,7 @@ import { StoreError, toStoreError } from "./errors.ts";
 import { defaultLogger, type Logger } from "./log.ts";
 import { checkParams, type NamedQuery } from "./queries.ts";
 import { type Params, type QueueOptions, type QueueStats, type Tx, WriteQueue } from "./queue.ts";
+import { recordQuery } from "./trace.ts";
 
 export interface StoreOptions {
   readOnly?: boolean;
@@ -75,9 +76,19 @@ export class Store {
     } catch (error) {
       return Promise.reject(error);
     }
-    return query.mode === "write"
-      ? this.write((tx) => tx.run(query.text, params))
-      : this.read(query.text, params);
+    const started = performance.now();
+    const pending =
+      query.mode === "write"
+        ? this.write((tx) => tx.run(query.text, params))
+        : this.read(query.text, params);
+    return pending.then((result) => {
+      recordQuery({
+        name: query.name,
+        rows: result.rows.length,
+        ms: Math.round((performance.now() - started) * 10) / 10,
+      });
+      return result;
+    });
   }
 
   get queueStats(): QueueStats | undefined {

@@ -1,4 +1,6 @@
 // P06.T09 and T10: settings and the key-free API, on the committed store opened read-only.
+import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { loadEmbedder, modelsDir } from "@pathfit/embed";
 import { openReadOnly, repoRoot } from "@pathfit/relate-kit";
@@ -109,6 +111,46 @@ describe("key-free API (T10)", () => {
     expect((await get("/api/jobs/nope/matches")).status).toBe(404);
   });
 
+  test("each search names the queries it ran, with rows and time (P08)", async () => {
+    const { body } = await get("/api/jobs/h-j-analytics/matches?limit=5");
+    const names = body.queries.map((q: { name: string }) => q.name);
+    expect(names).toEqual(expect.arrayContaining(["reach", "recall_skills", "recall_vector"]));
+    const reach = body.queries.find((q: { name: string }) => q.name === "reach");
+    expect(reach.rows).toBeGreaterThan(0);
+    expect(reach.ms).toBeGreaterThanOrEqual(0);
+
+    const text = await get("/api/queries/reach");
+    expect(text.status).toBe(200);
+    expect(text.body.cypher).toMatch(/^MATCH \(req:Skill\)/);
+    expect(text.body.cypher).not.toContain("//");
+    expect(text.body.comment).toMatch(/near miss/);
+    expect(text.body.params).toEqual(["keys"]);
+    expect((await get("/api/queries/profile")).body.params).toEqual(["id"]);
+    expect((await get("/api/queries/nope")).status).toBe(404);
+  });
+
+  test("the comparison: vector search's top 10, each with its rank by route (P08)", async () => {
+    const { status, body } = await get("/api/jobs/h-j-analytics/compare");
+    expect(status).toBe(200);
+    expect(body.vector).toHaveLength(10);
+    expect(body.vector[0]).toMatchObject({
+      id: "h-lena",
+      rank: 1,
+      label: "partial",
+      why: "no ClickHouse",
+    });
+    expect(body.vector[0].routeRank).toBeGreaterThan(10);
+    const joris = body.vector.find((v: { id: string }) => v.id === "h-joris");
+    expect(joris.routeRank).toBe(1);
+    expect(body.top).toHaveLength(10);
+    expect(body.top[0]).toMatchObject({ rank: 1, id: "h-joris", label: "strong match" });
+    expect(body.total).toBeGreaterThan(body.top.length);
+    const inBoth = body.vector.filter(
+      (v: { routeRank: number | null }) => (v.routeRank ?? 99) <= 10,
+    );
+    expect(inBoth.length).toBeLessThanOrEqual(5);
+  });
+
   test("a typed search resolves names, reports what it can't, and compares with vector search", async () => {
     const { status, body } = await send("POST", "/api/search", {
       brief: {
@@ -176,6 +218,29 @@ describe("key-free API (T10)", () => {
     expect(body.origin).toBeNull();
     expect(body.nodes.length).toBeGreaterThan(50);
     expect(body.relationships.length).toBeGreaterThan(100);
+  });
+
+  test("the built UI: screens get index.html, assets their type, /api stays JSON (P08)", async () => {
+    const dir = mkdtempSync(join(tmpdir(), "pathfit-web-"));
+    mkdirSync(join(dir, "assets"));
+    writeFileSync(join(dir, "index.html"), "<!doctype html><title>Pathfit</title>");
+    writeFileSync(join(dir, "assets", "app-1.js"), "console.log(1)");
+    const web = createApp({ store, settings, log, webDir: dir });
+    for (const path of ["/", "/search", "/chat/abc"]) {
+      const res = await web.request(path);
+      expect(res.status).toBe(200);
+      expect(res.headers.get("content-type")).toMatch(/text\/html/);
+      expect(await res.text()).toContain("<title>Pathfit</title>");
+    }
+    const js = await web.request("/assets/app-1.js");
+    expect(js.headers.get("content-type")).toMatch(/javascript/);
+    expect(js.headers.get("cache-control")).toMatch(/immutable/);
+    expect((await web.request("/assets/missing.js")).status).toBe(404);
+    expect((await web.request("/..%2f..%2fetc%2fpasswd.txt")).status).toBe(404);
+    const api = await web.request("/api/nope");
+    expect(api.status).toBe(404);
+    expect(((await api.json()) as Body).error).toBe("not_found");
+    expect((await web.request("/api/health")).status).toBe(200);
   });
 
   test("an unknown route is a JSON 404", async () => {

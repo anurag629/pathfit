@@ -34,3 +34,6 @@ docs/requirements/08-gallery-snapshot.md
 tools/spike/.results/
 # The runtime store the server clones from data/pathfit.rl (D-007)
 .data/
+
+# Browser checks during the UI build (screenshots, page snapshots)
+.playwright-mcp/

@@ -5,6 +5,7 @@
 //   PATHFIT_STORE  the runtime store (default .data/store)
 //   PATHFIT_PORT   port (default 8787)
 //   PATHFIT_HOST   interface (default 127.0.0.1; Docker sets 0.0.0.0)
+//   PATHFIT_WEB    the built UI (default apps/web/dist; served when it exists)
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { serve } from "@hono/node-server";
@@ -50,6 +51,9 @@ const embed = model
 const loom = createLoom({ store, registry: createRegistry(embed ? { embed } : {}), log });
 const recording = join(root, "data", "demo-session.rl");
 const replay = existsSync(recording) ? openReadOnly(recording, { log }) : undefined;
+const webDir = process.env.PATHFIT_WEB ?? join(root, "apps", "web", "dist");
+const hasWeb = existsSync(join(webDir, "index.html"));
+if (!hasWeb) log.warn("no built UI: serving the API only (run pnpm web:build)", { webDir });
 const app = createApp({
   store,
   settings,
@@ -57,6 +61,7 @@ const app = createApp({
   loom,
   ...(embed ? { embed } : {}),
   ...(replay ? { replay } : {}),
+  ...(hasWeb ? { webDir } : {}),
 });
 const port = Number(process.env.PATHFIT_PORT ?? 8787);
 const hostname = process.env.PATHFIT_HOST ?? "127.0.0.1";

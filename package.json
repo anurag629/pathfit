@@ -11,7 +11,7 @@
     "prepare": "node tools/plan/install-hooks.mjs",
     "lint": "biome check .",
     "format": "biome check --write .",
-    "typecheck": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json && tsc -p apps/web/tsconfig.json",
     "test": "vitest run",
     "check": "pnpm lint && pnpm typecheck && pnpm test && pnpm plan:check",
     "plan:status": "node tools/plan/status.mjs",
@@ -21,7 +21,9 @@
     "data:check": "node tools/datagen/src/check.ts",
     "match": "node packages/pathfit/src/match/cli.ts",
     "serve": "node apps/server/src/main.ts",
-    "chat": "node apps/server/src/chat-cli.ts"
+    "chat": "node apps/server/src/chat-cli.ts",
+    "web": "pnpm --filter @pathfit/web dev",
+    "web:build": "pnpm --filter @pathfit/web build"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.8",

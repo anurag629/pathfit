@@ -2,9 +2,10 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, test } from "vitest";
-import { loadQueries, parseQuery } from "./queries.ts";
+import { loadQueries, namedQuery, parseQuery } from "./queries.ts";
 import { openStore } from "./store.ts";
 import { tempDir } from "./testing/helpers.ts";
+import { traced } from "./trace.ts";
 import { num } from "./values.ts";
 
 describe("named queries", () => {
@@ -45,5 +46,35 @@ describe("named queries", () => {
     const typo = await store.run(add, { name: "Go", nmae: "Go" }).catch((e) => e);
     expect(typo.message).toMatch(/not used by the query: nmae/);
     expect(num((await store.run(count)).single().n)).toBe(1);
+  });
+
+  test("traced() lists the named queries a call ran, and the registry finds them by name", async () => {
+    const dir = join(tempDir(), "queries");
+    mkdirSync(dir);
+    writeFileSync(join(dir, "trace_add.cypher"), "// mode: write\nCREATE (:Skill {name: $name})\n");
+    writeFileSync(join(dir, "trace_list.cypher"), "MATCH (s:Skill) RETURN s.name AS name\n");
+    const queries = loadQueries(dir);
+    const add = queries.trace_add as NonNullable<typeof queries.trace_add>;
+    const list = queries.trace_list as NonNullable<typeof queries.trace_list>;
+    const store = openStore(join(tempDir(), "s"));
+
+    await store.run(add, { name: "Go" });
+    const { value, queries: ran } = await traced(async () => {
+      await store.run(add, { name: "Rust" });
+      return (await store.run(list)).rows.length;
+    });
+    expect(value).toBe(2);
+    expect(ran.map((q) => [q.name, q.rows])).toEqual([
+      ["trace_add", 0],
+      ["trace_list", 2],
+    ]);
+    expect(ran.every((q) => q.ms >= 0)).toBe(true);
+
+    // Outside traced() nothing is recorded, and a second trace starts empty.
+    await store.run(list);
+    expect((await traced(async () => 1)).queries).toEqual([]);
+
+    expect(namedQuery("trace_list")?.text).toContain("MATCH (s:Skill)");
+    expect(namedQuery("no_such_query")).toBeUndefined();
   });
 });
