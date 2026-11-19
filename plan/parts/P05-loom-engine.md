@@ -34,14 +34,14 @@ Out: subagents, compaction, tool-spec drift hashing, pause and replay of provide
 ## Tasks
 
 - [x] P05.T01 Entries as graph nodes: `(:Session)-[:HEAD]->(:Entry)-[:NEXT]->(:Entry)` with `seq`, turn brackets, appended inside transactions
-- [ ] P05.T02 Runner loop, one model step at a time, status derived from stored entries
+- [x] P05.T02 Runner loop, one model step at a time, status derived from stored entries
 - [x] P05.T03 Tool execution state machine: pending, running, completed, failed, rejected, interrupted, cancelled
 - [x] P05.T04 Tool registry with zod schemas and lane-scoped toolsets that refuse unknown lanes and out-of-lane calls
-- [ ] P05.T05 Approval and confirmation gate: allow, deny, or pending stored in the graph; resume by calling `run()` again; confirmation id plus payload hash
+- [x] P05.T05 Approval and confirmation gate: allow, deny, or pending stored in the graph; resume by calling `run()` again; confirmation id plus payload hash
 - [x] P05.T06 Provider interface (`complete`, `stream`, normalized parts, usage) and a scripted fake provider using the P02 fixtures
 - [x] P05.T07 Pure history projection from entries to provider messages
-- [ ] P05.T08 Three hooks: `assembleContext` (Cypher), `transformToolResult`, `onEvent`
-- [ ] P05.T09 Reload recovery (`running` becomes `interrupted`, never re-run) and a durable `cancel_requested` entry
+- [x] P05.T08 Three hooks: `assembleContext` (Cypher), `transformToolResult`, `onEvent`
+- [x] P05.T09 Reload recovery (`running` becomes `interrupted`, never re-run) and a durable `cancel_requested` entry
 - [ ] P05.T10 Fake-provider test suite and the provenance query
 
 ## Detailed plan

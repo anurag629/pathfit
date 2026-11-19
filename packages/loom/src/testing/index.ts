@@ -13,4 +13,5 @@ export {
   notesTools,
   seedNotes,
 } from "./notes.ts";
-export { quietLog, tempDir, tempStore, testClock } from "./store.ts";
+export { tempDir, tempStore } from "./store.ts";
+export { quietLog, testClock } from "./support.ts";
