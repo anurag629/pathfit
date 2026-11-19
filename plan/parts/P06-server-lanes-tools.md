@@ -41,9 +41,9 @@ Out: authentication (one local user per machine), email, payments, the could-tie
 - [x] P06.T05 `import_text`: a pasted resume becomes one `propose_profile_changes` card
 - [x] P06.T06 Hiring tools: `propose_job` and `update_brief`
 - [x] P06.T07 `search_candidates` and `explain_candidate`
-- [ ] P06.T08 Lane prompts and the context queries each lane uses
-- [ ] P06.T09 Provider and key settings, held in memory only
-- [ ] P06.T10 REST endpoints for the explorer, structured search and replay
+- [x] P06.T08 Lane prompts and the context queries each lane uses
+- [x] P06.T09 Provider and key settings, held in memory only
+- [x] P06.T10 REST endpoints for the explorer, structured search and replay
 - [x] P06.T11 Find-work lane: `find_jobs` and `apply_to_job` with fit frozen at apply time (should tier, cut X1 and X3)
 
 ## Detailed plan
