@@ -15,6 +15,8 @@ export interface StackOptions {
 }
 
 const isLanguage = (s: SkillDef | undefined) => s?.category === "Language";
+/** Languages that come with the database that uses them, whatever the main language is. */
+const QUERY_LANGUAGES = new Set(["SQL", "Cypher"]);
 
 /** Picks a coherent stack for a track in a given year. Returns languages first. */
 export function pickStack(
@@ -78,7 +80,8 @@ export function pickStack(
     for (const name of o.impliedBy(s.name)) {
       const implied = o.byName.get(name);
       if (isLanguage(implied)) {
-        if ((implied?.slots.length ?? 0) > 0 && !known.has(name)) return null;
+        const minor = QUERY_LANGUAGES.has(name) || (implied?.slots.length ?? 0) === 0;
+        if (!minor && !known.has(name)) return null;
       } else if (!need(implied)) return null;
     }
     for (const name of s.partOf) if (!need(o.byName.get(name))) return null;

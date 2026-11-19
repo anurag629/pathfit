@@ -5,7 +5,7 @@ import { describe, expect, test } from "vitest";
 import { loadOntology } from "../ontology.ts";
 import { generate, SIZES } from "./index.ts";
 import { type Dataset, KEY_PROP, toMonths } from "./model.ts";
-import { seniorityFor } from "./tracks.ts";
+import { GENERIC_SLOTS, seniorityFor } from "./tracks.ts";
 
 const config = { version: "test", ...SIZES.v0 } as Parameters<typeof generate>[0];
 const data = generate(config);
@@ -129,14 +129,9 @@ describe("generator", () => {
         id,
       ).toBe(true);
     }
-    const warehouses = new Set([
-      "clickhouse",
-      "snowflake",
-      "bigquery",
-      "redshift",
-      "databricks",
-      "duckdb",
-    ]);
+    const warehouses = new Set(
+      ontology.skills.filter((s) => s.slots.includes("warehouse")).map((s) => s.key),
+    );
     expect(data.cohorts.decoys.length).toBeGreaterThanOrEqual(12);
     for (const id of data.cohorts.decoys) {
       const skills = claims(id).map((r) => String(r.to.key));
@@ -156,6 +151,33 @@ describe("generator", () => {
       ).toBe(true);
     }
     expect(data.cohorts.clickhouseJobs.length).toBeGreaterThanOrEqual(3);
+  });
+
+  test("text reads naturally: articles, generic skills, variety (D-035)", () => {
+    const texts = [
+      ...nodes("Builder").map((n) => n.props.summary),
+      ...nodes("Project").map((n) => n.props.description),
+      ...nodes("Company").map((n) => n.props.summary),
+      ...nodes("Job").map((n) => n.props.summary),
+    ].map(String);
+    expect(texts.filter((t) => /\ba (?:[aeio]|AI\b|11-)/.test(t))).toEqual([]);
+    expect(texts.filter((t) => /\d-\d+-person|,,|\s,|\s\.|\s{2}/.test(t))).toEqual([]);
+    // Git and practices are never the skills a project is described by.
+    const generic = ontology.skills
+      .filter((s) => s.slots.some((slot) => GENERIC_SLOTS.has(slot)))
+      .map((s) => s.name);
+    const onlyGeneric = new RegExp(`(using|on) (${generic.join("|")})(,| and|\\.)`);
+    expect(nodes("Project").filter((p) => onlyGeneric.test(String(p.props.description)))).toEqual(
+      [],
+    );
+    const summaries = nodes("Builder").map((b) => b.props.summary);
+    expect(new Set(summaries).size / summaries.length).toBeGreaterThanOrEqual(0.95);
+    // One UI framework per frontend headline.
+    const ui = ontology.skills.filter((s) => s.slots.includes("ui")).map((s) => s.name);
+    for (const b of nodes("Builder")) {
+      const named = String(b.props.headline).split(" · ")[1]?.split(", ") ?? [];
+      expect(named.filter((n) => ui.includes(n)).length, String(b.props.headline)).toBeLessThan(2);
+    }
   });
 
   test("embedding texts are short enough for the model", () => {

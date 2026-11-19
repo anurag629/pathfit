@@ -77,25 +77,19 @@ const THINGS: Record<Track, string[]> = {
   ],
 };
 
-const VERBS = [
-  "Built",
-  "Shipped",
-  "Led",
-  "Designed",
-  "Rebuilt",
-  "Scaled",
-  "Maintained",
-  "Launched",
-];
+const VERBS = ["Built", "Shipped", "Designed", "Rebuilt", "Scaled", "Launched"];
+/** Each reads after a noun or a clause: "a payments API, shipped in under six months". */
 const OUTCOMES = [
   "used by thousands of customers",
-  "cutting costs by a third",
-  "with a small team",
-  "from zero to production",
-  "that halved response times",
+  "which cut infrastructure costs by a third",
+  "built with a team of four",
+  "taken from the first commit to production",
+  "which halved response times",
   "serving millions of requests a day",
-  "that the whole company relies on",
-  "in under six months",
+  "which the whole company relies on",
+  "shipped in under six months",
+  "replacing a fragile legacy system",
+  "moved over with zero downtime",
 ];
 
 const SENIORITY_WORD: Record<Seniority, string> = {
@@ -106,8 +100,28 @@ const SENIORITY_WORD: Record<Seniority, string> = {
   principal: "Principal",
 };
 
+/** "A", "A and B", "A, B and C". */
+export function list(items: string[]): string {
+  if (items.length <= 1) return items.join("");
+  return `${items.slice(0, -1).join(", ")} and ${items.at(-1)}`;
+}
+
+/** "a" or "an" for the word that follows (by its first letter, which is enough for our text). */
+export function article(word: string): string {
+  return /^[aeiou]/i.test(word) ? "an" : "a";
+}
+
+/** Industry names read in lower case, except acronyms ("AI"). */
+export function industryWord(name: string): string {
+  return name === name.toUpperCase() ? name : name.toLowerCase();
+}
+
+const label = (track: Track) => TRACKS[track].label;
+const lower = (track: Track) => label(track).toLowerCase().replace("devops", "DevOps");
+const noArticle = (thing: string) => thing.replace(/^(a|an) /, "");
+
 export function headline(track: Track, seniority: Seniority, top: string[]): string {
-  const title = `${SENIORITY_WORD[seniority]} ${TRACKS[track].label}`.trim();
+  const title = `${SENIORITY_WORD[seniority]} ${label(track)}`.trim();
   return `${title} · ${top.slice(0, 3).join(", ")}`;
 }
 
@@ -119,24 +133,40 @@ export function summary(
   industries: string[],
 ): string {
   const thing = rng.pick(THINGS[track]);
-  const yearsText = yearsPhrase(years);
-  const where =
-    industries.length > 0 ? ` in ${industries.slice(0, 2).join(" and ").toLowerCase()}` : "";
-  return `${yearsText} of ${TRACKS[track].label.toLowerCase()} work${where}. ${rng.pick(VERBS)} ${thing} with ${top.slice(0, 3).join(", ")}, ${rng.pick(OUTCOMES)}.`;
+  const span = yearsPhrase(years);
+  const inds = list(industries.slice(0, 2).map(industryWord));
+  const where = inds ? ` in ${inds}` : "";
+  const skills = list(top.slice(0, 3));
+  const outcome = rng.pick(OUTCOMES);
+  switch (rng.int(0, 3)) {
+    case 0:
+      return `${span} of ${lower(track)} work${where}. ${rng.pick(VERBS)} ${thing} with ${skills}, ${outcome}.`;
+    case 1:
+      return `I'm a ${lower(track)} with ${span.toLowerCase()} of experience${where}. Lately I've been working on ${thing} with ${skills}.`;
+    case 2:
+      return `${label(track)} focused on ${list(top.slice(0, 2))}. ${rng.pick(VERBS)} ${thing}${inds ? ` for ${article(industryWord(industries[0] ?? ""))} ${industryWord(industries[0] ?? "")} company` : ""}, ${outcome}.`;
+    default:
+      return `I've spent ${span.toLowerCase()} building software${inds ? ` for ${inds}` : ""}, mostly with ${skills}. The work I'm proudest of: ${thing}, ${outcome}.`;
+  }
 }
 
 const DECOY_LINES = [
-  "Built real-time analytics dashboards over billions of events on PostgreSQL",
+  "Built real-time analytics dashboards over billions of events",
   "Designed an analytical SQL layer with columnar-style rollup tables for fast aggregations",
   "Ran OLAP-style reporting queries for product analytics on large event tables",
   "Tuned analytical queries and materialized views for a high-volume metrics warehouse",
   "Owned the event analytics database behind the company's usage dashboards",
+  "Scaled an analytics database for sub-second aggregations over product events",
+  "Built the reporting backend for customer-facing analytics, from ingestion to fast dashboards",
 ];
 
 /** A summary that reads like analytical database work, for builders who only have PostgreSQL. */
 export function decoySummary(rng: Rng, years: number, top: string[]): string {
-  const skills = ["PostgreSQL", ...top.filter((s) => s !== "PostgreSQL")].slice(0, 3);
-  return `${yearsPhrase(Math.max(1, years))} in data and analytics. ${rng.pick(DECOY_LINES)}, using ${skills.join(", ")}.`;
+  const skills = list(["PostgreSQL", ...top.filter((s) => s !== "PostgreSQL")].slice(0, 3));
+  const span = yearsPhrase(Math.max(1, years));
+  return rng.chance(0.5)
+    ? `${span} in data and analytics. ${rng.pick(DECOY_LINES)}, using ${skills}.`
+    : `Analytics engineer with ${span.toLowerCase()} of experience. ${rng.pick(DECOY_LINES)}. Day to day I work with ${skills}.`;
 }
 
 function yearsPhrase(years: number): string {
@@ -145,18 +175,40 @@ function yearsPhrase(years: number): string {
   return n === 1 ? "1 year" : `${n} years`;
 }
 
+const ROLE_VERB: Record<string, [ongoing: string, done: string]> = {
+  author: ["Building", "Built"],
+  lead: ["Leading the work on", "Led the work on"],
+  maintainer: ["Maintains", "Maintained"],
+  contributor: ["Contributes to", "Contributed to"],
+};
+
+/**
+ * A project's title and description. `kind` picks the thing built and the sentence shape; the
+ * caller passes only the skills worth naming (no Git or practices).
+ */
 export function projectText(
   track: Track,
   kind: number,
+  role: string,
+  ongoing: boolean,
   skills: string[],
 ): { title: string; description: string } {
   const things = THINGS[track];
   const thing = things[kind % things.length] as string;
-  const title = thing.replace(/^(a|an) /, "").replace(/^\w/, (c) => c.toUpperCase());
-  return {
-    title,
-    description: `${VERBS[kind % VERBS.length]} ${thing} using ${skills.join(", ")}.`,
-  };
+  const title = noArticle(thing).replace(/^\w/, (c) => c.toUpperCase());
+  const verbs = ROLE_VERB[role] ?? ROLE_VERB.author;
+  const verb = (verbs as [string, string])[ongoing ? 0 : 1];
+  const outcome = OUTCOMES[Math.floor(kind / things.length) % OUTCOMES.length] as string;
+  const named = list(skills);
+  if (!named) return { title, description: `${verb} ${thing}, ${outcome}.` };
+  switch (Math.floor(kind / 7) % 3) {
+    case 0:
+      return { title, description: `${verb} ${thing} using ${named}.` };
+    case 1:
+      return { title, description: `${verb} ${thing} on ${named}, ${outcome}.` };
+    default:
+      return { title, description: `${verb} ${thing}, ${outcome}. Stack: ${skills.join(", ")}.` };
+  }
 }
 
 export const INDUSTRIES: { name: string; suffix: string[]; product: string[] }[] = [
@@ -284,6 +336,13 @@ export function companyName(rng: Rng, industry: (typeof INDUSTRIES)[number]): st
   return `${rng.pick(NAME_HEADS)}${rng.pick(NAME_TAILS)} ${rng.pick(industry.suffix)}`;
 }
 
+const SIZE_WORDS: Record<string, string[]> = {
+  "11-50": ["a small", "an early-stage", "a 30-person"],
+  "51-200": ["a mid-sized", "a 120-person", "a fast-growing"],
+  "201-1000": ["a growing", "a 400-person", "a well-funded"],
+  "1000+": ["a large", "a well-established", "an international"],
+};
+
 export function companySummary(
   name: string,
   industry: (typeof INDUSTRIES)[number],
@@ -291,10 +350,45 @@ export function companySummary(
   city: string,
   rng: Rng,
 ): string {
-  return `${name} is a ${size}-person ${industry.name.toLowerCase()} company in ${city} building ${rng.pick(industry.product)}.`;
+  const kind = `${rng.pick(SIZE_WORDS[size] ?? ["a"])} ${industryWord(industry.name)} company`;
+  const product = rng.pick(industry.product);
+  switch (rng.int(0, 2)) {
+    case 0:
+      return `${name} is ${kind} in ${city} building ${product}.`;
+    case 1:
+      return `${name} builds ${product}. It's ${kind} based in ${city}.`;
+    default:
+      return `Based in ${city}, ${name} is ${kind} working on ${product}.`;
+  }
 }
 
-export function jobSummary(rng: Rng, track: Track, company: string, skills: string[]): string {
+export interface JobText {
+  company: string;
+  title: string;
+  must: string[];
+  extra: string[];
+  remote: "remote" | "hybrid" | "onsite";
+  city: string;
+  overlap: number;
+}
+
+export function jobSummary(rng: Rng, track: Track, job: JobText): string {
   const thing = rng.pick(THINGS[track]);
-  return `${company} is hiring to build and run ${thing}. You'll work mostly with ${skills.slice(0, 4).join(", ")}.`;
+  const opener = [
+    `${job.company} is hiring to build and run ${thing}.`,
+    `Join ${job.company} to work on ${thing}.`,
+    `${job.company} needs a ${job.title.toLowerCase().replace("devops", "DevOps")} for its ${noArticle(thing)}.`,
+  ][rng.int(0, 2)];
+  const need = ` You'll need ${list(job.must)}.`;
+  const plus =
+    job.extra.length === 0
+      ? ""
+      : ` ${list(job.extra)} ${job.extra.length === 1 ? "is" : "are"} a plus.`;
+  const where =
+    job.remote === "remote"
+      ? ` Remote, with at least ${job.overlap} hours of overlap with ${job.city} working hours.`
+      : job.remote === "hybrid"
+        ? ` Hybrid, from our ${job.city} office.`
+        : ` On site in ${job.city}.`;
+  return `${opener}${need}${plus}${where}`;
 }

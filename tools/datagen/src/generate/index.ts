@@ -40,16 +40,6 @@ export const SIZES: Record<string, Omit<GenerateConfig, "version">> = {
   v1: { seed: 20261118, asOf: "2026-11", builders: 2000, companies: 300, jobs: 600 },
 };
 
-/** Analytical warehouses a decoy must not have, so only its text sounds like ClickHouse. */
-const WAREHOUSES = new Set([
-  "ClickHouse",
-  "Snowflake",
-  "BigQuery",
-  "Redshift",
-  "Databricks",
-  "DuckDB",
-]);
-
 const CREDENTIALS = [
   {
     title: "AWS Certified Solutions Architect - Associate",
@@ -133,6 +123,10 @@ export function generate(config: GenerateConfig): Dataset {
   const ontology = loadOntology();
   const onet = loadOnet();
   const places = loadPlaces();
+  // Analytical warehouses a decoy must not have, so only its text sounds like ClickHouse.
+  const warehouses = new Set(
+    ontology.skills.filter((s) => s.slots.includes("warehouse")).map((s) => s.name),
+  );
 
   out.node("Source", src, {
     id: src,
@@ -227,7 +221,7 @@ export function generate(config: GenerateConfig): Dataset {
               track: rng.chance(0.6) ? "data" : "backend",
               force: ["PostgreSQL"],
               forceFrom: 0,
-              exclude: WAREHOUSES,
+              exclude: warehouses,
               years: 2 + rng.next() * 10,
             }
           : {},
@@ -275,7 +269,7 @@ export function generate(config: GenerateConfig): Dataset {
     });
     out.embed.push({ label: "Builder", key: id, text: `${head}. ${text}` });
     out.rel("LIVES_IN", ["Builder", id], ["City", city.id]);
-    writeCareer(out, id, career);
+    writeCareer(out, ontology, id, career);
     writeBuilderExtras(out, rng, id, city, places, career);
   }
 
@@ -325,7 +319,16 @@ export function generate(config: GenerateConfig): Dataset {
       (0.9 + rng.next() * 0.25);
     const hourly = engagement === "contract";
     const mid = hourly ? annual / 1800 : annual;
-    const text = jobSummary(rng, track, company.name, [...must, ...extra]);
+    const overlap = remote === "remote" ? rng.pick([3, 4, 4, 5]) : 6;
+    const text = jobSummary(rng, track, {
+      company: company.name,
+      title,
+      must: [...must],
+      extra,
+      remote,
+      city: company.city.name,
+      overlap,
+    });
     out.node("Job", id, {
       id,
       title,
@@ -336,7 +339,7 @@ export function generate(config: GenerateConfig): Dataset {
       remote,
       tz: company.city.tz,
       tz_window: [9, 17],
-      min_overlap_hours: remote === "remote" ? rng.pick([3, 4, 4, 5]) : 6,
+      min_overlap_hours: overlap,
       budget_min: Math.round(mid * 0.88),
       budget_max: Math.round(mid * 1.12),
       budget_unit: hourly ? "hour" : "year",
@@ -431,7 +434,7 @@ function writePlaces(out: Collector, places: Places): void {
   }
 }
 
-function writeCareer(out: Collector, builderId: string, career: Career): void {
+function writeCareer(out: Collector, o: Ontology, builderId: string, career: Career): void {
   for (const role of career.roles) {
     out.node("Role", role.id, {
       id: role.id,
@@ -444,8 +447,20 @@ function writeCareer(out: Collector, builderId: string, career: Career): void {
     out.rel("AT", ["Role", role.id], ["Company", role.companyId]);
     for (const skill of role.skills) out.rel("USED", ["Role", role.id], ["Skill", skillKey(skill)]);
   }
+  // Titles are unique per builder; Git and practices aren't worth naming in a description.
+  const titles = new Set<string>();
+  const things = 8;
   for (const project of career.projects) {
-    const text = projectText(career.track, project.kind, project.skills);
+    let kind = project.kind;
+    const named = project.skills.filter(
+      (s) => !(o.byName.get(s)?.slots ?? []).some((slot) => GENERIC_SLOTS.has(slot)),
+    );
+    let text = projectText(career.track, kind, project.role, project.to === null, named);
+    for (let tries = 0; titles.has(text.title) && tries < things; tries++) {
+      kind += 1;
+      text = projectText(career.track, kind, project.role, project.to === null, named);
+    }
+    titles.add(text.title);
     out.node("Project", project.id, {
       id: project.id,
       title: text.title,
@@ -524,20 +539,32 @@ function personName(rng: Rng, country: string): string {
 }
 
 /** The skills that say what this builder does: the track's signature slots first, then by time. */
+/**
+ * The skills that say most about a builder, for the headline and summary: the most recent
+ * skill from each signature slot in order (so a frontend headline names one UI framework), then
+ * the rest by recency and time used. Generic skills (Git, practices) come last.
+ */
 function topSkills(o: Ontology, career: Career): string[] {
   const signature = SIGNATURE[career.track];
-  const rank = (name: string) => {
-    const slots = o.byName.get(name)?.slots ?? [];
-    const i = Math.min(...slots.map((slot) => signature.indexOf(slot)).filter((x) => x >= 0));
-    return Number.isFinite(i)
-      ? i
-      : signature.length + (slots.some((s) => GENERIC_SLOTS.has(s)) ? 2 : 1);
-  };
-  return career.claims
+  const slotIndex = (name: string) =>
+    Math.min(
+      ...(o.byName.get(name)?.slots ?? [])
+        .map((slot) => signature.indexOf(slot))
+        .filter((x) => x >= 0),
+    );
+  const generic = (name: string) =>
+    (o.byName.get(name)?.slots ?? []).some((slot) => GENERIC_SLOTS.has(slot));
+  const evidence = career.claims
     .filter((c) => c.basis === "evidence")
     .sort(
-      (a, b) =>
-        rank(a.skill) - rank(b.skill) || b.months - a.months || a.skill.localeCompare(b.skill),
-    )
-    .map((c) => c.skill);
+      (a, b) => b.lastUsed - a.lastUsed || b.months - a.months || a.skill.localeCompare(b.skill),
+    );
+  const out: string[] = [];
+  for (let i = 0; i < signature.length; i++) {
+    const pick = evidence.find((c) => slotIndex(c.skill) === i && !out.includes(c.skill));
+    if (pick) out.push(pick.skill);
+  }
+  for (const c of evidence) if (!out.includes(c.skill) && !generic(c.skill)) out.push(c.skill);
+  for (const c of evidence) if (!out.includes(c.skill)) out.push(c.skill);
+  return out;
 }
