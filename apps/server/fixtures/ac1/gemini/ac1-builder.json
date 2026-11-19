@@ -1,0 +1,128 @@
+{
+  "provider": "gemini",
+  "case": "ac1-builder",
+  "source": "recorded",
+  "recordedAt": "2026-11-19T13:10:31.072Z",
+  "model": "gemini-3.5-flash-lite",
+  "messages": [
+    "Hi! I'm Rui Costa, a data engineer living in Porto, Portugal.",
+    "Since April 2019 I've been a data engineer at Lumen Ads, an ad-tech company: I build our ad analytics on ClickHouse, fed by Kafka, with dbt models and Python jobs.",
+    "Before that, from June 2016 to March 2019, I was a backend developer at Parcelpoint, mostly Python and PostgreSQL. I also built an open-source Kafka to ClickHouse connector, from January 2022 to August 2023.",
+    "I'm available now, I want remote full-time work, and my rate is 70 dollars an hour."
+  ],
+  "exchanges": [
+    {
+      "response": {
+        "status": 200,
+        "contentType": "text/event-stream",
+        "sse": [
+          "{\"choices\":[{\"delta\":{\"role\":\"assistant\",\"tool_calls\":[{\"extra_content\":{\"google\":{\"thought_signature\":\"EnkKdwFpFH0TobQ9uG42e0oc+L22C9gEJmxZWpVrF9qnQK/4ccPv5/0OLEpGeRWptVaWeFR5swus1w4l2e40+vA4i5wmVGQHEQvGvwQ9b1vkTL+o7YPDrEk7GjQg/42+4wVCmVmigSEDu4nUWOjQk4aEM4D6s8tza+R7\"}},\"function\":{\"arguments\":\"{\\\"profile\\\":{\\\"headline\\\":\\\"Data Engineer\\\",\\\"city\\\":\\\"Porto, PT\\\",\\\"summary\\\":\\\"Data engineer living in Porto, Portugal.\\\",\\\"name\\\":\\\"Rui Costa\\\"}}\",\"name\":\"propose_profile_changes\"},\"id\":\"call_5043966282788726959\",\"type\":\"function\"}]},\"index\":0}],\"created\":1795093770,\"id\":\"A_X-ap2GJbyF694PvMeF2AM\",\"model\":\"gemini-3.5-flash-lite\",\"object\":\"chat.completion.chunk\",\"usage\":{\"completion_tokens\":52,\"prompt_tokens\":1930,\"total_tokens\":1982}}",
+          "{\"choices\":[{\"delta\":{\"role\":\"assistant\"},\"finish_reason\":\"stop\",\"index\":0}],\"created\":1795093770,\"id\":\"A_X-ap2GJbyF694PvMeF2AM\",\"model\":\"gemini-3.5-flash-lite\",\"object\":\"chat.completion.chunk\",\"usage\":{\"completion_tokens\":52,\"prompt_tokens\":1930,\"total_tokens\":1982}}",
+          "[DONE]"
+        ]
+      }
+    },
+    {
+      "response": {
+        "status": 200,
+        "contentType": "text/event-stream",
+        "sse": [
+          "{\"choices\":[{\"delta\":{\"content\":\"Nice\",\"role\":\"assistant\"},\"index\":0}],\"created\":1795093775,\"id\":\"C_X-asqfBfGw694P_4mo2Ak\",\"model\":\"gemini-3.5-flash-lite\",\"object\":\"chat.completion.chunk\",\"usage\":{\"completion_tokens\":1,\"prompt_tokens\":2061,\"total_tokens\":2062}}",
+          "{\"choices\":[{\"delta\":{\"content\":\" to meet you, Rui. \\n\\nCould you tell me a bit about your professional\",\"role\":\"assistant\"},\"index\":0}],\"created\":1795093775,\"id\":\"C_X-asqfBfGw694P_4mo2Ak\",\"model\":\"gemini-3.5-flash-lite\",\"object\":\"chat.completion.chunk\",\"usage\":{\"completion_tokens\":18,\"prompt_tokens\":2061,\"total_tokens\":2079}}",
+          "{\"choices\":[{\"delta\":{\"content\":\" experience? What companies have you worked at, or what projects have you built, and when (month and year)?\",\"role\":\"assistant\"},\"index\":0}],\"created\":1795093775,\"id\":\"C_X-asqfBfGw694P_4mo2Ak\",\"model\":\"gemini-3.5-flash-lite\",\"object\":\"chat.completion.chunk\",\"usage\":{\"completion_tokens\":41,\"prompt_tokens\":2061,\"total_tokens\":2102}}",
+          "{\"choices\":[{\"delta\":{\"extra_content\":{\"google\":{\"thought_signature\":\"EnkKdwFpFH0TdxPSjCwD32iQbPU9b/j7SadbgF+ST49trnE22knMDR1fvWoNo4rTWvkLpnC/HUvzOZwbPmlFIuPY4UbUOD/l0suhY04/dcI6br01DOdr3D6rMFU2RZC80CLkVffkRSxu6cSCar5qRKsRAnM9XOR1GG2l\"}},\"role\":\"assistant\"},\"finish_reason\":\"stop\",\"index\":0}],\"created\":1795093775,\"id\":\"C_X-asqfBfGw694P_4mo2Ak\",\"model\":\"gemini-3.5-flash-lite\",\"object\":\"chat.completion.chunk\",\"usage\":{\"completion_tokens\":41,\"prompt_tokens\":2061,\"total_tokens\":2102}}",
+          "[DONE]"
+        ]
+      }
+    },
+    {
+      "response": {
+        "status": 200,
+        "contentType": "text/event-stream",
+        "sse": [
+          "{\"choices\":[{\"delta\":{\"role\":\"assistant\",\"tool_calls\":[{\"extra_content\":{\"google\":{\"thought_signature\":\"EnkKdwFpFH0T2ZegfGIeVsgz3UtG3eJIEX7Lx3+LJSng5fACFmjSnwoAuwI3KTxUGPR0yNYkWm8TtL0JdxUjsLUWiGpcbpcFmZagAbGz3TLL86NtTsG0X83tRxQmT9qf5ZOfDsWoI6QGbo55jyYgDGELiqaftiFdWUNX\"}},\"function\":{\"arguments\":\"{\\\"roles\\\":[{\\\"skills\\\":[\\\"ClickHouse\\\",\\\"Kafka\\\",\\\"dbt\\\",\\\"Python\\\"],\\\"type\\\":\\\"full-time\\\",\\\"company\\\":\\\"Lumen Ads\\\",\\\"industry\\\":\\\"Ad-tech\\\",\\\"title\\\":\\\"Data Engineer\\\",\\\"to\\\":null,\\\"from\\\":\\\"2019-04\\\"}]}\",\"name\":\"propose_profile_changes\"},\"id\":\"call_10856514294956512136\",\"type\":\"function\"}]},\"index\":0}],\"created\":1795093783,\"id\":\"EPX-ao3AF_SjqfkP7NLxqQU\",\"model\":\"gemini-3.5-flash-lite\",\"object\":\"chat.completion.chunk\",\"usage\":{\"completion_tokens\":83,\"prompt_tokens\":2149,\"total_tokens\":2232}}",
+          "{\"choices\":[{\"delta\":{\"role\":\"assistant\"},\"finish_reason\":\"stop\",\"index\":0}],\"created\":1795093783,\"id\":\"EPX-ao3AF_SjqfkP7NLxqQU\",\"model\":\"gemini-3.5-flash-lite\",\"object\":\"chat.completion.chunk\",\"usage\":{\"completion_tokens\":83,\"prompt_tokens\":2149,\"total_tokens\":2232}}",
+          "[DONE]"
+        ]
+      }
+    },
+    {
+      "response": {
+        "status": 200,
+        "contentType": "text/event-stream",
+        "sse": [
+          "{\"choices\":[{\"delta\":{\"role\":\"assistant\",\"tool_calls\":[{\"extra_content\":{\"google\":{\"thought_signature\":\"EnkKdwFpFH0TwYp4RXyQgsqUcvnY6t+jK5Jk/jgRtE/BrZUhTh5IrdKoDQE//qFyMk2bTZmdvOka7qGDzYt8p12B1mzZS/SAQuPKRyHHwWIFhuQTFDHd8M06DuTL0wFigFnPDrxXZO53adNblUooGlJkSQTv9O9aFoTe\"}},\"function\":{\"arguments\":\"{\\\"roles\\\":[{\\\"title\\\":\\\"Data Engineer\\\",\\\"to\\\":null,\\\"industry\\\":\\\"Marketing tech\\\",\\\"from\\\":\\\"2019-04\\\",\\\"skills\\\":[\\\"ClickHouse\\\",\\\"Kafka\\\",\\\"dbt\\\",\\\"Python\\\"],\\\"company\\\":\\\"Lumen Ads\\\",\\\"type\\\":\\\"full-time\\\"}]}\",\"name\":\"propose_profile_changes\"},\"id\":\"call_5274823555315790513\",\"type\":\"function\"}]},\"index\":0}],\"created\":1795093791,\"id\":\"F_X-apn9HtWC694PgoiXqA4\",\"model\":\"gemini-3.5-flash-lite\",\"object\":\"chat.completion.chunk\",\"usage\":{\"completion_tokens\":82,\"prompt_tokens\":2300,\"total_tokens\":2382}}",
+          "{\"choices\":[{\"delta\":{\"role\":\"assistant\"},\"finish_reason\":\"stop\",\"index\":0}],\"created\":1795093791,\"id\":\"F_X-apn9HtWC694PgoiXqA4\",\"model\":\"gemini-3.5-flash-lite\",\"object\":\"chat.completion.chunk\",\"usage\":{\"completion_tokens\":82,\"prompt_tokens\":2300,\"total_tokens\":2382}}",
+          "[DONE]"
+        ]
+      }
+    },
+    {
+      "response": {
+        "status": 200,
+        "contentType": "text/event-stream",
+        "sse": [
+          "{\"choices\":[{\"delta\":{\"content\":\"Got it\",\"role\":\"assistant\"},\"index\":0}],\"created\":1795093799,\"id\":\"IPX-aqqkAbDi694P88aIiAY\",\"model\":\"gemini-3.5-flash-lite\",\"object\":\"chat.completion.chunk\",\"usage\":{\"completion_tokens\":2,\"prompt_tokens\":2635,\"total_tokens\":2637}}",
+          "{\"choices\":[{\"delta\":{\"content\":\". Are there any other roles or projects you'd like to add? \\n\\n\",\"role\":\"assistant\"},\"index\":0}],\"created\":1795093799,\"id\":\"IPX-aqqkAbDi694P88aIiAY\",\"model\":\"gemini-3.5-flash-lite\",\"object\":\"chat.completion.chunk\",\"usage\":{\"completion_tokens\":19,\"prompt_tokens\":2635,\"total_tokens\":2654}}",
+          "{\"choices\":[{\"delta\":{\"content\":\"Also, when are you available to start a new engagement, what kind of work mode (remote, hybrid, onsite) and\",\"role\":\"assistant\"},\"index\":0}],\"created\":1795093799,\"id\":\"IPX-aqqkAbDi694P88aIiAY\",\"model\":\"gemini-3.5-flash-lite\",\"object\":\"chat.completion.chunk\",\"usage\":{\"completion_tokens\":44,\"prompt_tokens\":2635,\"total_tokens\":2679}}",
+          "{\"choices\":[{\"delta\":{\"content\":\" engagement type (full-time, contract, freelance) are you looking for, and what is your hourly rate?\",\"role\":\"assistant\"},\"index\":0}],\"created\":1795093799,\"id\":\"IPX-aqqkAbDi694P88aIiAY\",\"model\":\"gemini-3.5-flash-lite\",\"object\":\"chat.completion.chunk\",\"usage\":{\"completion_tokens\":67,\"prompt_tokens\":2635,\"total_tokens\":2702}}",
+          "{\"choices\":[{\"delta\":{\"extra_content\":{\"google\":{\"thought_signature\":\"EnkKdwFpFH0TWYUNO5KyaC+SXNT1g9bSv5V/e7p6wdBsImYnwkAeP9Gr3mFE162kOPAjgrcN+aE3zrqswrHrpgqMsi+OrfaqQhA4wlJWJYAXcGqROKXa+7JuPXjrqkZkSJWRwb2rORUoFR9LAJg5HFJwRDHMy1h3k7aU\"}},\"role\":\"assistant\"},\"finish_reason\":\"stop\",\"index\":0}],\"created\":1795093799,\"id\":\"IPX-aqqkAbDi694P88aIiAY\",\"model\":\"gemini-3.5-flash-lite\",\"object\":\"chat.completion.chunk\",\"usage\":{\"completion_tokens\":67,\"prompt_tokens\":2635,\"total_tokens\":2702}}",
+          "[DONE]"
+        ]
+      }
+    },
+    {
+      "response": {
+        "status": 200,
+        "contentType": "text/event-stream",
+        "sse": [
+          "{\"choices\":[{\"delta\":{\"role\":\"assistant\",\"tool_calls\":[{\"extra_content\":{\"google\":{\"thought_signature\":\"EnkKdwFpFH0TI4ddId4fsRjyAJ3WJzMrB03CnSICyvSvX+xBp0YfUitHotNdjooMSZGXCooEa4L2wkR1ZfFv11jC30KNjM6JcO+OY1eL3eLhe+EHqLhBVWkVU3lGLCaBisDYJY7XYdrVu+yB90TI9iwqB94PeiHSX1Ns\"}},\"function\":{\"arguments\":\"{\\\"roles\\\":[{\\\"from\\\":\\\"2016-06\\\",\\\"title\\\":\\\"Backend Developer\\\",\\\"to\\\":\\\"2019-03\\\",\\\"skills\\\":[\\\"Python\\\",\\\"PostgreSQL\\\"],\\\"type\\\":\\\"full-time\\\",\\\"company\\\":\\\"Parcelpoint\\\"}],\\\"projects\\\":[{\\\"description\\\":\\\"Open-source Kafka to ClickHouse connector\\\",\\\"role\\\":\\\"author\\\",\\\"from\\\":\\\"2022-01\\\",\\\"to\\\":\\\"2023-08\\\",\\\"skills\\\":[\\\"Kafka\\\",\\\"ClickHouse\\\",\\\"Python\\\"],\\\"title\\\":\\\"Kafka to ClickHouse connector\\\"}]}\",\"name\":\"propose_profile_changes\"},\"id\":\"call_17174413726685016965\",\"type\":\"function\"}]},\"index\":0}],\"created\":1795093808,\"id\":\"KPX-atL3GLaP3LUPkvW-oQ4\",\"model\":\"gemini-3.5-flash-lite\",\"object\":\"chat.completion.chunk\",\"usage\":{\"completion_tokens\":144,\"prompt_tokens\":2764,\"total_tokens\":2908}}",
+          "{\"choices\":[{\"delta\":{\"role\":\"assistant\"},\"finish_reason\":\"stop\",\"index\":0}],\"created\":1795093808,\"id\":\"KPX-atL3GLaP3LUPkvW-oQ4\",\"model\":\"gemini-3.5-flash-lite\",\"object\":\"chat.completion.chunk\",\"usage\":{\"completion_tokens\":144,\"prompt_tokens\":2764,\"total_tokens\":2908}}",
+          "[DONE]"
+        ]
+      }
+    },
+    {
+      "response": {
+        "status": 200,
+        "contentType": "text/event-stream",
+        "sse": [
+          "{\"choices\":[{\"delta\":{\"content\":\"Thanks\",\"role\":\"assistant\"},\"index\":0}],\"created\":1795093816,\"id\":\"MPX-arCwLuGg3LUPq4Go6Q4\",\"model\":\"gemini-3.5-flash-lite\",\"object\":\"chat.completion.chunk\",\"usage\":{\"completion_tokens\":1,\"prompt_tokens\":3145,\"total_tokens\":3146}}",
+          "{\"choices\":[{\"delta\":{\"content\":\", Rui. \\n\\nTo complete your profile, what is your availability, what engagement types\",\"role\":\"assistant\"},\"index\":0}],\"created\":1795093816,\"id\":\"MPX-arCwLuGg3LUPq4Go6Q4\",\"model\":\"gemini-3.5-flash-lite\",\"object\":\"chat.completion.chunk\",\"usage\":{\"completion_tokens\":19,\"prompt_tokens\":3145,\"total_tokens\":3164}}",
+          "{\"choices\":[{\"delta\":{\"content\":\" and work modes are you looking for, and what is your hourly rate?\",\"role\":\"assistant\"},\"index\":0}],\"created\":1795093816,\"id\":\"MPX-arCwLuGg3LUPq4Go6Q4\",\"model\":\"gemini-3.5-flash-lite\",\"object\":\"chat.completion.chunk\",\"usage\":{\"completion_tokens\":34,\"prompt_tokens\":3145,\"total_tokens\":3179}}",
+          "{\"choices\":[{\"delta\":{\"extra_content\":{\"google\":{\"thought_signature\":\"EnkKdwFpFH0TsuE/1rjyOSpIflSU4OiJrp4wCtICFWZawSec6Bmyeb+NPZonuHFTa0swYgFgoTTOqj9uMdf7zaVuTokejeSTpHNLmTXQf4PwS+XxSfMsp45939gk/XMzG2ucodZuLyTkiq46FcsN6ErL6aWnhC3XJNzw\"}},\"role\":\"assistant\"},\"finish_reason\":\"stop\",\"index\":0}],\"created\":1795093816,\"id\":\"MPX-arCwLuGg3LUPq4Go6Q4\",\"model\":\"gemini-3.5-flash-lite\",\"object\":\"chat.completion.chunk\",\"usage\":{\"completion_tokens\":34,\"prompt_tokens\":3145,\"total_tokens\":3179}}",
+          "[DONE]"
+        ]
+      }
+    },
+    {
+      "response": {
+        "status": 200,
+        "contentType": "text/event-stream",
+        "sse": [
+          "{\"choices\":[{\"delta\":{\"role\":\"assistant\",\"tool_calls\":[{\"extra_content\":{\"google\":{\"thought_signature\":\"EnkKdwFpFH0TIpA5hi8ybNJs3LGRYnPsulHQSNJCHV77MVuHMIeU6uZ0AVZ61CEl86PSahheDHcuHUQpEtciTyRULVSoBbw47Tp0jt7bfTMhUznwkVNbP/aqld1BFJxRLfQqWJ6quROmcr2EtAHO3vxuTYDodVBZQAhP\"}},\"function\":{\"arguments\":\"{\\\"profile\\\":{\\\"engagements\\\":[\\\"full-time\\\"],\\\"availability\\\":\\\"now\\\",\\\"rate\\\":70,\\\"workModes\\\":[\\\"remote\\\"]}}\",\"name\":\"propose_profile_changes\"},\"id\":\"call_13538329810516787404\",\"type\":\"function\"}]},\"index\":0}],\"created\":1795093824,\"id\":\"OPX-avr-OI2z694P16fhkAY\",\"model\":\"gemini-3.5-flash-lite\",\"object\":\"chat.completion.chunk\",\"usage\":{\"completion_tokens\":43,\"prompt_tokens\":3206,\"total_tokens\":3249}}",
+          "{\"choices\":[{\"delta\":{\"role\":\"assistant\"},\"finish_reason\":\"stop\",\"index\":0}],\"created\":1795093824,\"id\":\"OPX-avr-OI2z694P16fhkAY\",\"model\":\"gemini-3.5-flash-lite\",\"object\":\"chat.completion.chunk\",\"usage\":{\"completion_tokens\":43,\"prompt_tokens\":3206,\"total_tokens\":3249}}",
+          "[DONE]"
+        ]
+      }
+    },
+    {
+      "response": {
+        "status": 200,
+        "contentType": "text/event-stream",
+        "sse": [
+          "{\"choices\":[{\"delta\":{\"content\":\"All\",\"role\":\"assistant\"},\"index\":0}],\"created\":1795093830,\"id\":\"QPX-aom8JN3QjuMP2emvkQU\",\"model\":\"gemini-3.5-flash-lite\",\"object\":\"chat.completion.chunk\",\"usage\":{\"completion_tokens\":1,\"prompt_tokens\":3279,\"total_tokens\":3280}}",
+          "{\"choices\":[{\"delta\":{\"content\":\" set! Your profile is updated. Is there anything else you'd like to add or\",\"role\":\"assistant\"},\"index\":0}],\"created\":1795093830,\"id\":\"QPX-aom8JN3QjuMP2emvkQU\",\"model\":\"gemini-3.5-flash-lite\",\"object\":\"chat.completion.chunk\",\"usage\":{\"completion_tokens\":19,\"prompt_tokens\":3279,\"total_tokens\":3298}}",
+          "{\"choices\":[{\"delta\":{\"content\":\" tweak?\",\"role\":\"assistant\"},\"index\":0}],\"created\":1795093830,\"id\":\"QPX-aom8JN3QjuMP2emvkQU\",\"model\":\"gemini-3.5-flash-lite\",\"object\":\"chat.completion.chunk\",\"usage\":{\"completion_tokens\":21,\"prompt_tokens\":3279,\"total_tokens\":3300}}",
+          "{\"choices\":[{\"delta\":{\"extra_content\":{\"google\":{\"thought_signature\":\"EnkKdwFpFH0TxsGcV1iK42CqPqydmLGcgECeEIjHxrK8Z/QU1IZU+fE8P2l6NwbDIBAri2c3iQMNBKCsBmT+XgjS2nDdGLcxgfk81FiNfoyKfQ5Wa5GH2oVXuAsb14a1phnJpS3CP5u7kI5DGnjFsp4XjKonrKArxQRG\"}},\"role\":\"assistant\"},\"finish_reason\":\"stop\",\"index\":0}],\"created\":1795093830,\"id\":\"QPX-aom8JN3QjuMP2emvkQU\",\"model\":\"gemini-3.5-flash-lite\",\"object\":\"chat.completion.chunk\",\"usage\":{\"completion_tokens\":21,\"prompt_tokens\":3279,\"total_tokens\":3300}}",
+          "[DONE]"
+        ]
+      }
+    }
+  ],
+  "outcome": {
+    "label": "strong match",
+    "rank": 4,
+    "cards": 4
+  }
+}

@@ -17,6 +17,7 @@
       "!tools/spike/embed/golden.json",
       "!tools/spike/providers/fixtures",
       "!packages/loom-openai/fixtures",
+      "!apps/server/fixtures",
       "!data"
     ]
   },

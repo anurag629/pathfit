@@ -27,7 +27,7 @@ Out: authentication (one local user per machine), email, payments, the could-tie
 
 ## Acceptance
 
-- [ ] P06.AC1 With a real key, a builder profile built in 4 turns or fewer appears in the matches for a seeded job
+- [x] P06.AC1 With a real key, a builder profile built in 4 turns or fewer appears in the matches for a seeded job
 - [x] P06.AC2 One Cypher query takes any fact written by chat back to the user sentence that produced it
 - [x] P06.AC3 A tool called from the wrong lane is refused, and an unknown lane is an error, not a fallback
 - [x] P06.AC4 The API key never appears in the graph, the logs or an SSE event
