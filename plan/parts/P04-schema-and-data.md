@@ -34,18 +34,18 @@ Versions: v0 on Nov 22 (about 200 builders, enough for G1), v1 on Nov 28 (about 
 - [x] P04.AC2 `data/pathfit.rl` is under 25 MB
 - [x] P04.AC3 Every fact node and relationship has provenance (a `:Source` for generated data, a tool execution for chat-written data)
 - [x] P04.AC4 `data/sources/LICENSES.md` covers every dataset and model with its attribution text
-- [ ] P04.AC5 The five golden queries pass, including the ClickHouse case and at least one near miss and one IMPLIES path for each hero persona
+- [x] P04.AC5 The five golden queries pass, including the ClickHouse case and at least one near miss and one IMPLIES path for each hero persona
 
 ## Tasks
 
 - [x] P04.T01 Schema document and DDL: labels, relationship types, properties, constraints, indexes
-- [ ] P04.T02 Curated `skills.yaml`: about 400 technologies with ALIAS_OF, IMPLIES, PART_OF, RELATED_TO and IN_CATEGORY edges; RELATED_TO weights from O*NET occupation co-occurrence
+- [x] P04.T02 Curated `skills.yaml`: about 400 technologies with ALIAS_OF, IMPLIES, PART_OF, RELATED_TO and IN_CATEGORY edges; RELATED_TO weights from O*NET occupation co-occurrence
 - [x] P04.T03 GeoNames `cities15000` subset with POINT locations, country and IANA timezone
 - [x] P04.T04 Seeded generator (faker with a fixed seed) for builders, companies and jobs
 - [x] P04.T05 Career coherence: dated experience and projects, stacks that fit their era, seniority derived from evidence, companies linked to industries
 - [x] P04.T06 Batch embeddings with the P02 MiniLM module
 - [x] P04.T07 Build into a directory store, then `relate clone` to the compact `data/pathfit.rl`, and commit it
-- [ ] P04.T08 Hero personas for the video and the golden queries, including "ClickHouse"
+- [x] P04.T08 Hero personas for the video and the golden queries, including "ClickHouse"
 - [x] P04.T09 `data/sources/LICENSES.md` and the data policy (no real people, no production data)
 - [x] P04.T10 CI check for store size and generator determinism
 
@@ -100,15 +100,14 @@ Work, one commit each:
    - Job B, a platform role.
    - Job C, a frontend role.
    - Job D, a role H fits.
-   - About 12 supporting builders who give each job a direct match, an IMPLIES match, a near miss and a time zone outlier.
-4. **Golden queries (AC5) and the v1 build.** There are five queries:
-   - `hero_clickhouse`
-   - `hero_platform`
-   - `hero_frontend`
-   - `hero_reverse`
-   - the vector trap, tightened to the top 10
+   - 11 supporting builders who give each job a direct match, an IMPLIES match, a near miss and, for jobs A and C, a time zone outlier.
+4. **Golden queries (AC5) and the v1 build.** As built, one query covers all four hero jobs instead of one query per job:
+   - `hero_jobs`: each hero job's must-haves per hero builder, by tier
+   - `hero_reverse`: the chat builder against every job
+   - `hero_places`: time zones for the overlap check
+   - `clickhouse_vector_trap`: on job A's own text, top 10
 
-   They're checked against an `expect` list in `personas.yaml`. Then v1 is built and committed. The store is committed once at the end of P04, because every committed rebuild adds its size to git history.
+   Five tests (AC5.1 to AC5.5) check them against the `expect`, `absent`, `outliers` and `reverse` lists in `personas.yaml`. Then v1 is built and committed. The store is committed once at the end of P04, because every committed rebuild adds its size to git history.
 5. **Plan files.**
 
 ## Notes
@@ -117,6 +116,18 @@ Work, one commit each:
   - **Size:** `data/pathfit.rl` is 1.34 MB. It holds 200 builders, 60 companies, 120 jobs, 172 skills with 76 aliases, and 2,028 cities, for 4,041 nodes and 14,213 relationships. It builds in 1.4 s.
   - **Golden results:** 16 ClickHouse builders with evidence. 8 Postgres-only builders in the vector top 20 for "ClickHouse analytics database". 4 builders who meet a must-have only through IMPLIES. 0 records without provenance.
   - **Checks:** `pnpm data:check` builds twice with identical results and confirms the committed file is current. It runs in CI.
-- Still open for v1 and the final version: T02 (`skills.yaml` to about 400 skills; v0 has 172) and T08 (hero personas and their golden paths, AC5).
-- Text is template-based. LLM-written text (generated once, cached as JSON, disclosed) is reconsidered at v1 only if results look templated.
+- v1 and the hero personas committed on 2026-11-19, nine days before v1 was due:
+  - **Size:** `data/pathfit.rl` is 8.15 MB. It holds 2,012 builders (12 heroes), 315 companies (15 heroes), 604 jobs (4 heroes), 426 skills with 211 aliases, and 2,028 cities: 17,460 nodes, 128,136 relationships and 3,042 embeddings. It builds in 12 s, and `pnpm data:check` takes 27 s.
+  - **Golden results:**
+    - 103 ClickHouse builders with evidence.
+    - On job A's own text, the vector top 10 has Lena (the hand-written decoy) first and 3 Postgres-only builders.
+    - 365 builders meet a must-have of 204 jobs only through IMPLIES.
+    - Every hero expectation holds. Inês fits job D, is one near miss (Kafka, through RabbitMQ in 2 projects) from job B, and is two must-haves short of job A.
+  - **Coverage:** 400 of the 426 skills are held by at least one builder, and 90.3% of the skills a job can require have a near miss. That answers the product doc's open question 1.
+- Fixed while finishing, all in the generator:
+  - Backend and full-stack stacks almost never got a SQL database, because SQL counted as a language the builder had to know already. PostgreSQL went from 189 builders (mostly forced decoys) to 454.
+  - Services that are part of a cloud (BigQuery, Redshift, Aurora, SQS) were never picked, because the cloud slot came last.
+  - A skill that implies another in the same slot (Tailwind and CSS, Helm and Kubernetes) could never be picked.
+- **Finding: a short query hides the vector trap at v1.** With about 100 real ClickHouse builders whose summaries name it, a vector search for "ClickHouse analytics database" gets its top 10 right. A real job description doesn't: Lena wins it. The trap check now uses job A's text (D-036).
+- Text stays template-based (D-035). Hero text is hand-written.
 - Attribution texts: O*NET (CC BY 4.0, include the version), ESCO ("This service uses the ESCO classification of the European Commission", and say it's modified), GeoNames (CC BY 4.0).

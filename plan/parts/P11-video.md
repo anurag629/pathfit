@@ -46,3 +46,10 @@ Out: third-party music or footage without a license.
 ## Detailed plan
 
 Not planned yet. Run a plan-mode session for this part before starting it.
+
+## Notes
+
+- From P04 (D-034, D-036): storyboard against the hero personas in `data/sources/personas.yaml`.
+  - **Beat 1:** use job A's own description (`h-j-analytics`). Vector-only search puts Lena (`h-lena`, PostgreSQL only) first.
+  - **Beat 2:** Inês (`h-ines`) chats.
+  - **Beat 3:** the same job, where she has moved from a near miss to a match. Joris is a direct match, Agnieszka matches Kafka through Kafka Streams, Tomasz is one skill away through Apache Druid, and Maya has the skills but almost no overlap with Berlin.

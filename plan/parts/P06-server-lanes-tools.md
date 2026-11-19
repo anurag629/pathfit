@@ -49,3 +49,7 @@ Out: authentication (one local user per machine), email, payments, the could-tie
 ## Detailed plan
 
 Not planned yet. Run a plan-mode session for this part before starting it. Start from [plan/design/product.md](../design/product.md).
+
+## Notes
+
+- From P04 (D-034): the hero personas are in `data/sources/personas.yaml`. The builder lane needs a way to act as Inês (`h-ines`), the builder who chats in the video. The hiring lane needs to act as Fernquill Analytics (`h-c-fernquill`), whose job `h-j-analytics` asks for ClickHouse and Kafka. After her chat, the facts she confirms should make her a match for that job, with a path back to her sentence.

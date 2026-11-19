@@ -50,6 +50,7 @@ Dates are `YYYY-MM` strings (or a year for `since` and `last_used`), all relativ
 Every node and relationship has a `src` property:
 
 - `seed:<version>` for generated data. The matching `(:Source {id})` node names the generator, its seed, the as-of date and the datasets with their versions.
+- `seed:personas` for the hand-written hero personas in `data/sources/personas.yaml` (D-034). Their ids start with `h-` (`h-ines`, `h-j-analytics`), and everything hanging off them (roles, projects, claims) carries the same source.
 - `exec:<id>` for anything written by a chat tool (P05). The id is the tool execution, which links back to the model response and the user message.
 
 One property on everything, rather than a provenance edge per fact, keeps the store small and makes "where did this come from" a property lookup.

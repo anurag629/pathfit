@@ -104,7 +104,7 @@ Every write made by a tool links back to the tool execution, and the execution l
 
 ## Open questions for the plan sessions
 
-1. How many skills does the curated ontology need before the near misses look convincing? (P04)
+1. How many skills does the curated ontology need before the near misses look convincing? (P04) Answered: about 420 skills, with at least 90% of the skills a job can require linked to a near miss. v1 has 426 and 90.3%, and a test holds the line.
 2. Score formula: weights per dimension, and how a near miss counts. Decide with golden tests, not by guessing. (P07)
 3. Time zone overlap: model a job's working window as hours in its own zone, and compute overlap with the builder's typical hours. (P07)
 4. How the hiring lane turns a role conversation into both a job post and a brief without asking the same questions twice. (P06)

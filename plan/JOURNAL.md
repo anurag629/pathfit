@@ -14,12 +14,19 @@ Done:
   - **Provenance (AC2):** one Cypher query walks from any fact a tool wrote back to the user's words.
   - **Real providers (AC3):** OpenAI, Gemini and OpenRouter each ran one real turn and made the same graph shape as the fake provider. CI replays those recordings with no keys.
 - Rewrote `plan/design/engine.md` as the build spec. It answers the four open questions from the seed notes.
+- Finished P04, part by part as the user asked, instead of on Nov 28 and Dec 2:
+  - **Skills (T02):** 426 skills with 211 aliases and a new Security category. 90.3% of the skills a job can require have a near miss.
+  - **Text:** rewritten templates (D-035).
+  - **Hero personas (T08):** `data/sources/personas.yaml` with Inês, the chat builder, and four hero jobs (D-034).
+  - **v1 store:** 8.15 MB with 2,012 builders, and the five golden checks pass (AC5).
 
 Findings:
 
 - **A committed Relate write survives SIGKILL.** The crash test kills the process inside a tool after `running` is committed, and the reopened store still has it. P01 had only checked that the lock is released.
 - **Replays are exact.** Replaying a recorded turn makes Loom send the same request bodies it sent live, byte for byte, with Gemini's thought signatures in the second request.
 - **Each open Relate Database reserves memory, and none can be closed.** It's about 200 MB of address space and 68 MB of private data per store, but only about 0.5 MB resident. CI failed the crash test with `spawnSync ENOMEM`, because the test worker already held about 15 stores. The crash test now has its own file and forks first. The server opens only one or two stores, so it isn't affected. Recorded in `plan/spikes/relate.md`.
+- **The generator had three silent bugs that v0 hid.** Backend stacks almost never got a SQL database (SQL counted as a language to know first), services that are part of a cloud were never picked (the cloud slot came last), and a skill couldn't bring along one it implies from the same slot (Tailwind and CSS). Growing the catalogue made them visible. PostgreSQL went from 189 builders to 454.
+- **A short query hides the vector trap at v1.** "ClickHouse analytics database" finds real ClickHouse builders, because their summaries name it. A full job description puts the Postgres-only decoy first, so that's what the trap check and the video use (D-036).
 - **The live run cost almost nothing.** The OpenAI turn used about 380 input and 35 output tokens on `gpt-6-luna`, under a cent. The Gemini and OpenRouter models are free.
 
 Next:
@@ -27,10 +34,11 @@ Next:
 - G1 (Nov 24) still needs P06 T01 (the server and SSE), P07 T01 to T03 (structured search returning a path) and P09 T01 to T03 (compose).
 - P08's design system in Claude Design, for the user's review (D-018).
 - Watch the organizer questions thread (still 0 replies).
+- Next part, one at a time: P06.
 
 Blocked: nothing.
 
-AI used: Claude Code (Claude Opus 5.5) planned P05 with the user. It wrote both Loom packages, the test suites and the build spec. It ran the live provider turns with the user's keys.
+AI used: Claude Code (Claude Opus 5.5) planned P05 with the user. It wrote both Loom packages, the test suites and the build spec. It ran the live provider turns with the user's keys. It also planned the rest of P04 with the user. It curated the 250 new skills, wrote the hero personas and their text, fixed the generator and wrote the golden queries.
 
 Hours:
 
