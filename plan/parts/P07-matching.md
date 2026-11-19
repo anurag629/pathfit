@@ -45,4 +45,20 @@ Out: learning to rank, LLM re-ranking, personalisation from interaction history 
 
 ## Detailed plan
 
-Not planned yet. Run a plan-mode session for this part before starting it. Start from [plan/design/product.md](../design/product.md), the matching section.
+Planned on 2026-11-19 and finished the same day, ahead of P06: the user chose to build the ranker first, because P06's `search_candidates`, `explain_candidate`, `find_jobs` and P06.AC1 call it. [matching.md](../design/matching.md) is the build spec.
+
+- Cypher returns the facts and paths, and a pure TypeScript scorer ranks them (D-037). The queries are 20 `.cypher` files in `packages/pathfit/src/match/queries`.
+- Every query starts from the selective side and narrows builders with `b.id IN $ids`. That was measured before writing any code, on the committed store, read-only.
+- Brief: zod schema plus `resolveBrief()` and `briefFromJob()` (T01).
+- Recall: skills (the must-haves' reach, prescored, top 300), vector (top 50) and full text (top 30) (T02).
+- Tiers with paths, strength from level, evidence and recency (T03, T04). Domain, time zone overlap and distance (T05). Score, labels and flags (T06). Near-miss sentences (T07). Reverse match and openers (T08).
+- Tests: unit tests on a tiny fixture graph, golden checks and a latency check on the committed store (T09).
+
+Order of work, one commit each: brief and fact queries; scorer and search; reverse match with the speedups; golden checks, latency and `pnpm match`; this plan update.
+
+## Notes
+
+- Measured on v1 (this Mac): search median 96 ms and p95 157 ms over 60 runs (44 stored jobs, 10 typed briefs with embedding, 6 reverse matches). CI asserts under 1 s, because runner speed varies.
+- Job A on v1: Joris #1 (strong match), Maya #20 (flagged for overlap), Agnieszka #32 (Kafka through Kafka Connect), Tomasz #79 (near miss through Apache Druid), Lena #102 (partial). Vector search alone ranks Lena first.
+- Rates compare only with hourly budgets (D-038). The hero persona rates are well above the salary-equivalent of their jobs' budgets; that only shows up if a hero applies to a contract role.
+- Opener counts ("would make you a match for 25 more jobs") are over the jobs recalled for that builder, not every job in the store.

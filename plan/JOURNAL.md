@@ -19,6 +19,10 @@ Done:
   - **Text:** rewritten templates (D-035).
   - **Hero personas (T08):** `data/sources/personas.yaml` with Inês, the chat builder, and four hero jobs (D-034).
   - **v1 store:** 8.15 MB with 2,012 builders, and the five golden checks pass (AC5).
+- Planned and finished P07 before P06, because P06's search tools need the ranker. The user chose the order. The ranker is in `packages/pathfit/src/match`, and [matching.md](design/matching.md) is its build spec.
+  - Cypher returns the graph facts and paths, and a pure TypeScript scorer ranks them (D-037).
+  - Search and reverse match share one scorer, and `pnpm match` prints results with their paths.
+  - All three acceptance checks pass on v1. For job A, vector search alone puts 3 Postgres-only builders in the top 10 and the ranker puts none. Every hero persona lands where the video needs it, and p95 latency is 157 ms over 60 runs.
 
 Findings:
 
@@ -27,18 +31,21 @@ Findings:
 - **Each open Relate Database reserves memory, and none can be closed.** It's about 200 MB of address space and 68 MB of private data per store, but only about 0.5 MB resident. CI failed the crash test with `spawnSync ENOMEM`, because the test worker already held about 15 stores. The crash test now has its own file and forks first. The server opens only one or two stores, so it isn't affected. Recorded in `plan/spikes/relate.md`.
 - **The generator had three silent bugs that v0 hid.** Backend stacks almost never got a SQL database (SQL counted as a language to know first), services that are part of a cloud were never picked (the cloud slot came last), and a skill couldn't bring along one it implies from the same slot (Tailwind and CSS). Growing the catalogue made them visible. PostgreSQL went from 189 builders to 454.
 - **A short query hides the vector trap at v1.** "ClickHouse analytics database" finds real ClickHouse builders, because their summaries name it. A full job description puts the Postgres-only decoy first, so that's what the trap check and the video use (D-036).
+- Speed in Relate depends on where a query starts. The same facts took 234 ms to 1.3 s starting from the builders, and 2 to 19 ms starting from skills or industries. Reach over a hundred keys was ten times faster with `IN $keys` than with `UNWIND`. Reading evidence rows for every candidate cost 120 ms, counts cost 19 ms, so scores read counts and rows are read only for the page shown.
+- Comparing an hourly rate with a salary was wrong. Converting yearly budgets at 1,800 hours flagged every hero persona as over budget (Joris charges $95/h against $58/h). Rates now compare only with hourly budgets (D-038). Generated builders still run about 15% over their own seniority's hourly budgets, which is a calibration gap in the data.
+- The starting score weights held: the golden tests passed with them, so nothing was tuned by hand.
 - **The live run cost almost nothing.** The OpenAI turn used about 380 input and 35 output tokens on `gpt-6-luna`, under a cent. The Gemini and OpenRouter models are free.
 
 Next:
 
-- G1 (Nov 24) still needs P06 T01 (the server and SSE), P07 T01 to T03 (structured search returning a path) and P09 T01 to T03 (compose).
+- G1 (Nov 24) still needs P06 T01 (the server and SSE) and an endpoint for the structured search that P07 now returns with paths, plus P09 T01 to T03 (compose).
 - P08's design system in Claude Design, for the user's review (D-018).
 - Watch the organizer questions thread (still 0 replies).
-- Next part, one at a time: P06.
+- Next part, one at a time: P06, now that the ranker it calls exists.
 
 Blocked: nothing.
 
-AI used: Claude Code (Claude Opus 5.5) planned P05 with the user. It wrote both Loom packages, the test suites and the build spec. It ran the live provider turns with the user's keys. It also planned the rest of P04 with the user. It curated the 250 new skills, wrote the hero personas and their text, fixed the generator and wrote the golden queries.
+AI used: Claude Code (Claude Opus 5.5) planned P05 with the user. It wrote both Loom packages, the test suites and the build spec. It ran the live provider turns with the user's keys. It also planned the rest of P04 with the user. It curated the 250 new skills, wrote the hero personas and their text, fixed the generator and wrote the golden queries. It planned P07 with the user, measured the query shapes on v1, and wrote the ranker, its tests and matching.md.
 
 Hours:
 
