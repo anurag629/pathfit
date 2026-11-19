@@ -4,6 +4,7 @@
 import {
   type Brief,
   BriefInputSchema,
+  type BriefProblem,
   type Label,
   type MatchResult,
   type SearchResult,
@@ -14,12 +15,15 @@ import { z } from "zod";
 
 export type {
   Brief,
+  BriefInput,
+  BriefProblem,
   EvidenceItem,
   Flag,
   Label,
   MatchResult,
   NearMiss,
   Position,
+  Profile,
   RequirementMatch,
   SearchResult,
   Tier,
@@ -32,6 +36,9 @@ export const LANES = ["builder", "hiring", "find_work"] as const;
 export type LaneId = (typeof LANES)[number];
 
 export const PROVIDER_IDS = ["openai", "gemini", "openrouter"] as const;
+
+/** A match's labels, strongest first. */
+export const LABELS = ["strong match", "match", "near miss", "partial"] as const;
 export type ProviderName = (typeof PROVIDER_IDS)[number];
 
 // Requests --------------------------------------------------------------------------------------
@@ -60,7 +67,11 @@ export const ProviderSettingsBody = z.object({
 export const SearchBody = z.object({
   brief: BriefInputSchema,
   limit: z.number().int().min(1).max(100).default(20),
-  /** Also return what vector search alone finds, for the side-by-side. */
+  /** Results to skip, for "show more". */
+  offset: z.number().int().min(0).max(1000).default(0),
+  /** Only results with this label; ranks stay their place in the full ranking. */
+  label: z.enum(LABELS).optional(),
+  /** Also return what vector search alone finds, with each builder's rank by route. */
   compare: z.boolean().default(false),
 });
 
@@ -104,12 +115,33 @@ export interface ExplainView {
   queries: QueryTrace[];
 }
 
+/** A vector hit with where the same builder ranks by route. */
+export type ComparedHit = VectorHit & {
+  routeRank: number | null;
+  label: Label | null;
+  why: string | null;
+};
+
+/** `GET /api/jobs/:id`: a stored job's brief. */
+export interface JobView {
+  brief: PublicBrief;
+}
+
+/** `POST /api/search`: a typed brief's results, what it couldn't resolve, and the comparison. */
+export interface SearchView {
+  brief: PublicBrief;
+  problems: BriefProblem[];
+  result: SearchResult;
+  vector?: ComparedHit[];
+  queries: QueryTrace[];
+}
+
 /** `GET /api/jobs/:id/compare`: vector search's top 10, each with its rank by route. */
 export interface CompareView {
   brief: PublicBrief;
   /** Builders ranked by route. */
   total: number;
-  vector: (VectorHit & { routeRank: number | null; label: Label | null; why: string | null })[];
+  vector: ComparedHit[];
   top: { rank: number; id: string; name: string; label: Label; score: number }[];
   queries: QueryTrace[];
 }

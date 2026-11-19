@@ -32,11 +32,14 @@ export function routeOf(req: RequirementMatch, match: Pick<MatchResult, "nearMis
   };
 }
 
-/** Every requirement of a match as routes, must-haves first. */
+/** Every requirement of a match as routes, must-haves first; evidence only under must-haves. */
 export function routesOf(match: MatchResult): RouteProps[] {
   return [...match.requirements]
     .sort((a, b) => Number(b.must) - Number(a.must))
-    .map((r) => routeOf(r, match));
+    .map((r) => {
+      const route = routeOf(r, match);
+      return r.must ? route : { ...route, evidence: [] };
+    });
 }
 
 /** The must-haves as the match row's strip. */

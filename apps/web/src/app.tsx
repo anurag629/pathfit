@@ -2,6 +2,8 @@
 // what's coming, never a blank page.
 import { Notice } from "./ds/notice.tsx";
 import { Landing } from "./pages/landing.tsx";
+import { Results } from "./pages/results.tsx";
+import { Search } from "./pages/search.tsx";
 import { Link, useLocation } from "./router.tsx";
 import { Shell } from "./shell.tsx";
 
@@ -27,8 +29,6 @@ function NotFound() {
 }
 
 const PENDING: Record<string, string> = {
-  "/search": "Search",
-  "/results": "Results",
   "/chat": "Chat",
   "/explorer": "The explorer",
   "/replay": "The replay",
@@ -40,6 +40,8 @@ export function App() {
   const base = `/${path.split("/")[1] ?? ""}`;
   let screen = <NotFound />;
   if (path === "/") screen = <Landing />;
+  else if (path === "/search") screen = <Search />;
+  else if (path === "/results") screen = <Results />;
   else if (PENDING[base]) screen = <Pending title={PENDING[base]} />;
   return <Shell>{screen}</Shell>;
 }

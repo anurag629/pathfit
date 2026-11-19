@@ -51,17 +51,26 @@ export type Loaded<T> =
   | { state: "error"; error: ApiFailure }
   | { state: "ready"; data: T };
 
-/** GETs `path` (null waits) and reloads when it changes. */
-export function useApi<T>(path: string | null): Loaded<T> & { reload: () => void } {
+/**
+ * Loads `path` (null waits) and reloads when it or `body` changes. With a body it POSTs it as
+ * JSON, for searches whose brief is too rich for a query string.
+ */
+export function useApi<T>(path: string | null, body?: unknown): Loaded<T> & { reload: () => void } {
   const [loaded, setLoaded] = useState<Loaded<T>>({ state: "loading" });
   const [nonce, setNonce] = useState(0);
   const reload = useCallback(() => setNonce((n) => n + 1), []);
+  const payload = body === undefined ? undefined : JSON.stringify(body);
   useEffect(() => {
     if (path === null) return;
     const abort = new AbortController();
     setLoaded({ state: "loading" });
     // A reload skips the HTTP cache, so it always shows what the graph holds now.
-    api<T>(path, { signal: abort.signal, cache: nonce > 0 ? "no-store" : "default" }).then(
+    const init: RequestInit = { signal: abort.signal, cache: nonce > 0 ? "no-store" : "default" };
+    if (payload !== undefined) {
+      init.method = "POST";
+      init.body = payload;
+    }
+    api<T>(path, init).then(
       (data) => setLoaded({ state: "ready", data }),
       (error: unknown) => {
         if (abort.signal.aborted) return;
@@ -72,6 +81,6 @@ export function useApi<T>(path: string | null): Loaded<T> & { reload: () => void
       },
     );
     return () => abort.abort();
-  }, [path, nonce]);
+  }, [path, payload, nonce]);
   return { ...loaded, reload };
 }

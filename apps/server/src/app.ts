@@ -3,16 +3,22 @@
 // the only Relate writer (D-008).
 import {
   type ApiError,
+  type ComparedHit,
   type CompareView,
+  type JobView,
+  LABELS,
   ProviderSettingsBody,
   type QueryText,
   SearchBody,
+  type SearchView,
 } from "@pathfit/contracts";
 import {
   type Brief,
   briefFromJob,
   type Embed,
   explain,
+  type Label,
+  type Position,
   readProfile,
   resolveBrief,
   reverse,
@@ -63,6 +69,27 @@ export function splitComment(text: string): { comment: string; cypher: string } 
     comment: comment.join(" ").replace(/\s+/g, " ").trim(),
     cypher: lines.slice(i).join("\n").trim(),
   };
+}
+
+/** Vector hits with each builder's place in the ranking by route. */
+function withRouteRanks(
+  vector: Awaited<ReturnType<typeof vectorOnly>>,
+  positions: Record<string, Position> | undefined,
+): ComparedHit[] {
+  return vector.map((v) => {
+    const at = positions?.[v.id];
+    return { ...v, routeRank: at?.rank ?? null, label: at?.label ?? null, why: at?.why ?? null };
+  });
+}
+
+function labelParam(value: string | undefined): Label | undefined {
+  if (value === undefined) return undefined;
+  if ((LABELS as readonly string[]).includes(value)) return value as Label;
+  throw new HttpError(
+    400,
+    "bad_request",
+    `Unknown label ${value}; use one of: ${LABELS.join(", ")}.`,
+  );
 }
 
 function intParam(value: string | undefined, fallback: number, max: number): number {
@@ -148,27 +175,42 @@ export function createApp(deps: AppDeps): Hono {
     const body = SearchBody.parse(await c.req.json());
     const { brief, problems } = await resolveBrief(store, body.brief);
     const embed = deps.embed ? { embed: deps.embed } : {};
-    const { value, queries } = await traced(() =>
-      Promise.all([
-        search(store, brief, { limit: body.limit, ...embed }),
-        body.compare ? vectorOnly(store, brief, 10, deps.embed) : undefined,
-      ]),
-    );
-    const [result, vector] = value;
-    return c.json({
+    const { value, queries } = await traced(async () => {
+      const vector = body.compare ? await vectorOnly(store, brief, 10, deps.embed) : undefined;
+      const result = await search(store, brief, {
+        limit: body.limit,
+        offset: body.offset,
+        ...(body.label ? { label: body.label } : {}),
+        ...(vector ? { ranksFor: vector.map((v) => v.id) } : {}),
+        ...embed,
+      });
+      return { vector, result };
+    });
+    const { vector, result } = value;
+    const view: SearchView = {
       brief: publicBrief(brief),
       problems,
       result,
-      ...(vector ? { vector } : {}),
+      ...(vector ? { vector: withRouteRanks(vector, result.positions) } : {}),
       queries,
-    });
+    };
+    return c.json(view);
   });
 
   app.get("/api/jobs/:id/matches", async (c) => {
     const brief = await jobBrief(c.req.param("id"));
     const limit = intParam(c.req.query("limit"), 20, 200);
-    const { value: result, queries } = await traced(() => search(store, brief, { limit }));
+    const offset = Math.min(Math.max(Number(c.req.query("offset") ?? 0) || 0, 0), 1000);
+    const label = labelParam(c.req.query("label"));
+    const { value: result, queries } = await traced(() =>
+      search(store, brief, { limit, offset, ...(label ? { label } : {}) }),
+    );
     return c.json({ brief: publicBrief(brief), result, queries });
+  });
+
+  app.get("/api/jobs/:id", async (c) => {
+    const view: JobView = { brief: publicBrief(await jobBrief(c.req.param("id"))) };
+    return c.json(view);
   });
 
   app.get("/api/jobs/:id/vector", async (c) => {
@@ -190,15 +232,7 @@ export function createApp(deps: AppDeps): Hono {
     const view: CompareView = {
       brief: publicBrief(brief),
       total: result.total,
-      vector: vector.map((v) => {
-        const at = result.positions?.[v.id];
-        return {
-          ...v,
-          routeRank: at?.rank ?? null,
-          label: at?.label ?? null,
-          why: at?.why ?? null,
-        };
-      }),
+      vector: withRouteRanks(vector, result.positions),
       top: result.results.map((r) => ({
         rank: r.rank,
         id: r.builder.id,

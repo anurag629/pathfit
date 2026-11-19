@@ -172,11 +172,43 @@ describe("key-free API (T10)", () => {
     ]);
     expect(body.problems[0]).toMatchObject({ value: "Clickhose", suggestions: ["ClickHouse"] });
     expect(body.result.results).toHaveLength(3);
-    if (modelsDir()) expect(body.vector).toHaveLength(10);
+    if (modelsDir()) {
+      expect(body.vector).toHaveLength(10);
+      // Each vector hit carries its place by route, or null when the ranker didn't recall it.
+      for (const hit of body.vector) {
+        expect(hit).toHaveProperty("routeRank");
+        expect(hit).toHaveProperty("why");
+      }
+    }
     const bad = await send("POST", "/api/search", {
       brief: { requirements: [{ skill: "Go", weight: 9 }] },
     });
     expect(bad.status).toBe(400);
+  });
+
+  test("a label filter keeps each result's place in the full ranking, and counts every label (P08)", async () => {
+    const all = (await get("/api/jobs/h-j-analytics/matches?limit=5")).body.result;
+    const counts = all.labels;
+    expect(counts["strong match"] + counts.match + counts["near miss"] + counts.partial).toBe(
+      all.total,
+    );
+    const near = (await get("/api/jobs/h-j-analytics/matches?label=near%20miss&limit=3")).body
+      .result;
+    expect(near.results).toHaveLength(3);
+    expect(near.results.every((r: { label: string }) => r.label === "near miss")).toBe(true);
+    // Near misses rank after every full match, so the first one's place is past the matches.
+    expect(near.results[0].rank).toBe(counts["strong match"] + counts.match + 1);
+    expect(near.labels).toEqual(counts);
+    const next = (await get("/api/jobs/h-j-analytics/matches?label=near%20miss&limit=3&offset=3"))
+      .body.result;
+    expect(next.results[0].rank).toBeGreaterThan(near.results[2].rank);
+    expect((await get("/api/jobs/h-j-analytics/matches?label=nope")).status).toBe(400);
+
+    const job = await get("/api/jobs/h-j-analytics");
+    expect(job.status).toBe(200);
+    expect(job.body.brief).toMatchObject({ job: "h-j-analytics", company: "Fernquill Analytics" });
+    expect(job.body.brief.vector).toBeUndefined();
+    expect((await get("/api/jobs/nope")).status).toBe(404);
   });
 
   test("a builder's jobs and one explanation", async () => {

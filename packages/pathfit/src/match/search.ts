@@ -36,6 +36,10 @@ export interface SearchOptions {
   evidenceLimit?: number;
   /** Builders whose rank, label and score to report even when they fall past `limit` (P08). */
   ranksFor?: string[];
+  /** Only results with this label; ranks stay their place in the full ranking (P08). */
+  label?: Label;
+  /** Results to skip before the page starts (default 0). */
+  offset?: number;
 }
 
 export interface Position {
@@ -55,6 +59,8 @@ export interface SearchResult {
   /** Candidates dropped by the brief's deal-breakers. */
   excluded: number;
   results: MatchResult[];
+  /** How many ranked builders carry each label, whatever `label` filtered. */
+  labels: Record<Label, number>;
   /** For `ranksFor`: each builder that was ranked, by id. A builder not recalled is absent. */
   positions?: Record<string, Position>;
 }
@@ -246,7 +252,14 @@ export async function search(
     ranked.push({ ...scored, rank: 0, foundBy: found.foundBy.get(id) ?? [], vectorScore });
   }
   ranked.sort(compareResults);
-  const page = ranked.slice(0, options.limit ?? 20);
+  const labels: Record<Label, number> = { "strong match": 0, match: 0, "near miss": 0, partial: 0 };
+  for (const r of ranked) labels[r.label]++;
+  const offset = options.offset ?? 0;
+  const pageItems = ranked
+    .map((r, i) => ({ r, rank: i + 1 }))
+    .filter(({ r }) => !options.label || r.label === options.label)
+    .slice(offset, offset + (options.limit ?? 20));
+  const page = pageItems.map(({ r }) => r);
   const positions = options.ranksFor ? positionsOf(ranked, options.ranksFor) : undefined;
   // Titles, dates and sources of the evidence, for the page only (D-037).
   const details = await evidenceFor(
@@ -255,9 +268,9 @@ export async function search(
     keys,
     names,
   );
-  const results = page.map((r, i) => ({
+  const results = pageItems.map(({ r, rank }) => ({
     ...r,
-    rank: i + 1,
+    rank,
     requirements: r.requirements.map((q) => ({
       ...q,
       evidence: q.evidenceFrom
@@ -275,6 +288,7 @@ export async function search(
     total: ranked.length,
     excluded,
     results,
+    labels,
     ...(positions ? { positions } : {}),
   };
 }

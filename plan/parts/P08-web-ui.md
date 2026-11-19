@@ -40,9 +40,9 @@ Out: authentication, mobile layouts beyond basic responsiveness, the could-tier 
 - [x] P08.T03 App shell, routing, layout and theme, built from the design system tokens
 - [ ] P08.T04 SSE chat view for the lanes
 - [ ] P08.T05 Confirmation and success cards
-- [ ] P08.T06 Path ribbon: requirement to skill to evidence, near misses drawn dashed
+- [x] P08.T06 Path ribbon: requirement to skill to evidence, near misses drawn dashed
 - [ ] P08.T07 Graph explorer (cytoscape.js) with toggles for domain facts, provenance and the agent's session
-- [ ] P08.T08 Structured search form over the brief schema, no key needed
+- [x] P08.T08 Structured search form over the brief schema, no key needed
 - [ ] P08.T09 Replay viewer for `data/demo-session.rl`
 - [ ] P08.T10 Provider and key settings
 - [ ] P08.T11 Empty, loading and error states
