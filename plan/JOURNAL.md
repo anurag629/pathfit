@@ -2,6 +2,37 @@
 
 One entry per working day, newest first. Keep it short. The "AI used" lines are what the README and the Devpost form draw on for the AI-use statement the rules require, so record every AI tool and what it did.
 
+## 2026-11-19 (Thu)
+
+Done:
+
+- Planned P05 and finished it, a week before its hard date (Nov 26). Loom is two packages:
+  - **`@pathfit/loom`:** the engine. Sessions, turns, model responses, tool calls, executions and confirmations are all nodes in the Relate store, and status is derived from them (D-031 to D-033).
+  - **`@pathfit/loom-openai`:** the P02 transport, lifted out of the spike.
+- Tests:
+  - **Fake-provider suite (AC1):** 19 flows, including confirmations, cancel, a crash mid-tool, limits and provider errors.
+  - **Provenance (AC2):** one Cypher query walks from any fact a tool wrote back to the user's words.
+  - **Real providers (AC3):** OpenAI, Gemini and OpenRouter each ran one real turn and made the same graph shape as the fake provider. CI replays those recordings with no keys.
+- Rewrote `plan/design/engine.md` as the build spec. It answers the four open questions from the seed notes.
+
+Findings:
+
+- **A committed Relate write survives SIGKILL.** The crash test kills the process inside a tool after `running` is committed, and the reopened store still has it. P01 had only checked that the lock is released.
+- **Replays are exact.** Replaying a recorded turn makes Loom send the same request bodies it sent live, byte for byte, with Gemini's thought signatures in the second request.
+- **The live run cost almost nothing.** The OpenAI turn used about 380 input and 35 output tokens on `gpt-6-luna`, under a cent. The Gemini and OpenRouter models are free.
+
+Next:
+
+- G1 (Nov 24) still needs P06 T01 (the server and SSE), P07 T01 to T03 (structured search returning a path) and P09 T01 to T03 (compose).
+- P08's design system in Claude Design, for the user's review (D-018).
+- Watch the organizer questions thread (still 0 replies).
+
+Blocked: nothing.
+
+AI used: Claude Code (Claude Opus 5.5) planned P05 with the user. It wrote both Loom packages, the test suites and the build spec. It ran the live provider turns with the user's keys.
+
+Hours:
+
 ## 2026-11-18 (Wed)
 
 Done:

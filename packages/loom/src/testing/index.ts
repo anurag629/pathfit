@@ -13,5 +13,6 @@ export {
   notesTools,
   seedNotes,
 } from "./notes.ts";
+export { type SessionShape, shapeOf } from "./shape.ts";
 export { tempDir, tempStore } from "./store.ts";
 export { quietLog, testClock } from "./support.ts";

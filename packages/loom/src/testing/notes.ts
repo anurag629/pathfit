@@ -97,5 +97,11 @@ export function notesRegistry(options: NotesOptions = {}): ToolRegistry {
       },
     }),
     defineLane({ id: "reader", system: "You read notes.", tools: ["read_notes"] }),
+    defineLane({
+      id: "tagger",
+      system:
+        "You tag the user's notes with the add_tag tool. After the tool answers, reply with one short sentence.",
+      tools: ["add_tag"],
+    }),
   ]);
 }

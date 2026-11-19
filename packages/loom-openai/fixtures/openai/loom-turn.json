@@ -1,0 +1,188 @@
+{
+  "provider": "openai",
+  "case": "loom-turn",
+  "source": "recorded",
+  "recordedAt": "2026-11-19T04:56:33.785Z",
+  "model": "gpt-6-luna",
+  "message": "Please tag note n1 with the tag graph.",
+  "exchanges": [
+    {
+      "wireRequest": {
+        "model": "gpt-6-luna",
+        "messages": [
+          {
+            "role": "system",
+            "content": "You tag the user's notes with the add_tag tool. After the tool answers, reply with one short sentence."
+          },
+          {
+            "role": "user",
+            "content": "Please tag note n1 with the tag graph."
+          }
+        ],
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "add_tag",
+              "description": "Tag a note",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "note": {
+                    "type": "string"
+                  },
+                  "tag": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "note",
+                  "tag"
+                ]
+              }
+            }
+          }
+        ],
+        "reasoning_effort": "none",
+        "stream": true,
+        "stream_options": {
+          "include_usage": true
+        }
+      },
+      "response": {
+        "status": 200,
+        "contentType": "text/event-stream; charset=utf-8",
+        "sse": [
+          "{\"id\":\"chatcmpl-EloUBFcV0U0q3cW4us80DzlXpDfoF\",\"object\":\"chat.completion.chunk\",\"created\":1795064191,\"model\":\"gpt-6-luna\",\"service_tier\":\"default\",\"system_fingerprint\":null,\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":null,\"tool_calls\":[{\"index\":0,\"id\":\"call_6gxSQaGQa4mpaRuVjs2cDDD5\",\"type\":\"function\",\"function\":{\"name\":\"add_tag\",\"arguments\":\"\"}}],\"refusal\":null},\"finish_reason\":null}],\"usage\":null,\"obfuscation\":\"vBUu8IARNt9kH5l\"}",
+          "{\"id\":\"chatcmpl-EloUBFcV0U0q3cW4us80DzlXpDfoF\",\"object\":\"chat.completion.chunk\",\"created\":1795064191,\"model\":\"gpt-6-luna\",\"service_tier\":\"default\",\"system_fingerprint\":null,\"choices\":[{\"index\":0,\"delta\":{\"tool_calls\":[{\"index\":0,\"function\":{\"arguments\":\"{\\\"\"}}]},\"finish_reason\":null}],\"usage\":null,\"obfuscation\":\"n4lWh\"}",
+          "{\"id\":\"chatcmpl-EloUBFcV0U0q3cW4us80DzlXpDfoF\",\"object\":\"chat.completion.chunk\",\"created\":1795064191,\"model\":\"gpt-6-luna\",\"service_tier\":\"default\",\"system_fingerprint\":null,\"choices\":[{\"index\":0,\"delta\":{\"tool_calls\":[{\"index\":0,\"function\":{\"arguments\":\"note\"}}]},\"finish_reason\":null}],\"usage\":null,\"obfuscation\":\"3cqv\"}",
+          "{\"id\":\"chatcmpl-EloUBFcV0U0q3cW4us80DzlXpDfoF\",\"object\":\"chat.completion.chunk\",\"created\":1795064191,\"model\":\"gpt-6-luna\",\"service_tier\":\"default\",\"system_fingerprint\":null,\"choices\":[{\"index\":0,\"delta\":{\"tool_calls\":[{\"index\":0,\"function\":{\"arguments\":\"\\\":\\\"\"}}]},\"finish_reason\":null}],\"usage\":null,\"obfuscation\":\"CO6\"}",
+          "{\"id\":\"chatcmpl-EloUBFcV0U0q3cW4us80DzlXpDfoF\",\"object\":\"chat.completion.chunk\",\"created\":1795064191,\"model\":\"gpt-6-luna\",\"service_tier\":\"default\",\"system_fingerprint\":null,\"choices\":[{\"index\":0,\"delta\":{\"tool_calls\":[{\"index\":0,\"function\":{\"arguments\":\"n\"}}]},\"finish_reason\":null}],\"usage\":null,\"obfuscation\":\"9yWOQqn\"}",
+          "{\"id\":\"chatcmpl-EloUBFcV0U0q3cW4us80DzlXpDfoF\",\"object\":\"chat.completion.chunk\",\"created\":1795064191,\"model\":\"gpt-6-luna\",\"service_tier\":\"default\",\"system_fingerprint\":null,\"choices\":[{\"index\":0,\"delta\":{\"tool_calls\":[{\"index\":0,\"function\":{\"arguments\":\"1\"}}]},\"finish_reason\":null}],\"usage\":null,\"obfuscation\":\"1ThPosF\"}",
+          "{\"id\":\"chatcmpl-EloUBFcV0U0q3cW4us80DzlXpDfoF\",\"object\":\"chat.completion.chunk\",\"created\":1795064191,\"model\":\"gpt-6-luna\",\"service_tier\":\"default\",\"system_fingerprint\":null,\"choices\":[{\"index\":0,\"delta\":{\"tool_calls\":[{\"index\":0,\"function\":{\"arguments\":\"\\\",\\\"\"}}]},\"finish_reason\":null}],\"usage\":null,\"obfuscation\":\"qcC\"}",
+          "{\"id\":\"chatcmpl-EloUBFcV0U0q3cW4us80DzlXpDfoF\",\"object\":\"chat.completion.chunk\",\"created\":1795064191,\"model\":\"gpt-6-luna\",\"service_tier\":\"default\",\"system_fingerprint\":null,\"choices\":[{\"index\":0,\"delta\":{\"tool_calls\":[{\"index\":0,\"function\":{\"arguments\":\"tag\"}}]},\"finish_reason\":null}],\"usage\":null,\"obfuscation\":\"LVFMs\"}",
+          "{\"id\":\"chatcmpl-EloUBFcV0U0q3cW4us80DzlXpDfoF\",\"object\":\"chat.completion.chunk\",\"created\":1795064191,\"model\":\"gpt-6-luna\",\"service_tier\":\"default\",\"system_fingerprint\":null,\"choices\":[{\"index\":0,\"delta\":{\"tool_calls\":[{\"index\":0,\"function\":{\"arguments\":\"\\\":\\\"\"}}]},\"finish_reason\":null}],\"usage\":null,\"obfuscation\":\"JQW\"}",
+          "{\"id\":\"chatcmpl-EloUBFcV0U0q3cW4us80DzlXpDfoF\",\"object\":\"chat.completion.chunk\",\"created\":1795064191,\"model\":\"gpt-6-luna\",\"service_tier\":\"default\",\"system_fingerprint\":null,\"choices\":[{\"index\":0,\"delta\":{\"tool_calls\":[{\"index\":0,\"function\":{\"arguments\":\"graph\"}}]},\"finish_reason\":null}],\"usage\":null,\"obfuscation\":\"Lh6\"}",
+          "{\"id\":\"chatcmpl-EloUBFcV0U0q3cW4us80DzlXpDfoF\",\"object\":\"chat.completion.chunk\",\"created\":1795064191,\"model\":\"gpt-6-luna\",\"service_tier\":\"default\",\"system_fingerprint\":null,\"choices\":[{\"index\":0,\"delta\":{\"tool_calls\":[{\"index\":0,\"function\":{\"arguments\":\"\\\"}\"}}]},\"finish_reason\":null}],\"usage\":null,\"obfuscation\":\"qKXEX\"}",
+          "{\"id\":\"chatcmpl-EloUBFcV0U0q3cW4us80DzlXpDfoF\",\"object\":\"chat.completion.chunk\",\"created\":1795064191,\"model\":\"gpt-6-luna\",\"service_tier\":\"default\",\"system_fingerprint\":null,\"choices\":[{\"index\":0,\"delta\":{},\"finish_reason\":\"tool_calls\"}],\"usage\":null,\"obfuscation\":\"YiH7mC\"}",
+          "{\"id\":\"chatcmpl-EloUBFcV0U0q3cW4us80DzlXpDfoF\",\"object\":\"chat.completion.chunk\",\"created\":1795064191,\"model\":\"gpt-6-luna\",\"service_tier\":\"default\",\"system_fingerprint\":null,\"choices\":[],\"usage\":{\"prompt_tokens\":169,\"completion_tokens\":22,\"total_tokens\":191,\"prompt_tokens_details\":{\"cached_tokens\":0,\"cache_write_tokens\":0,\"audio_tokens\":0},\"completion_tokens_details\":{\"reasoning_tokens\":0,\"audio_tokens\":0,\"accepted_prediction_tokens\":0,\"rejected_prediction_tokens\":0}},\"obfuscation\":\"jCBDnhsC\"}",
+          "[DONE]"
+        ]
+      }
+    },
+    {
+      "wireRequest": {
+        "model": "gpt-6-luna",
+        "messages": [
+          {
+            "role": "system",
+            "content": "You tag the user's notes with the add_tag tool. After the tool answers, reply with one short sentence."
+          },
+          {
+            "role": "user",
+            "content": "Please tag note n1 with the tag graph."
+          },
+          {
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+              {
+                "id": "call_6gxSQaGQa4mpaRuVjs2cDDD5",
+                "type": "function",
+                "function": {
+                  "name": "add_tag",
+                  "arguments": "{\"note\":\"n1\",\"tag\":\"graph\"}"
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "call_6gxSQaGQa4mpaRuVjs2cDDD5",
+            "content": "Tagged n1 as graph."
+          }
+        ],
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "add_tag",
+              "description": "Tag a note",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "note": {
+                    "type": "string"
+                  },
+                  "tag": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "note",
+                  "tag"
+                ]
+              }
+            }
+          }
+        ],
+        "reasoning_effort": "none",
+        "stream": true,
+        "stream_options": {
+          "include_usage": true
+        }
+      },
+      "response": {
+        "status": 200,
+        "contentType": "text/event-stream; charset=utf-8",
+        "sse": [
+          "{\"id\":\"chatcmpl-EloUCO88R1Z2vypvAJ9FI8U6ukG8q\",\"object\":\"chat.completion.chunk\",\"created\":1795064192,\"model\":\"gpt-6-luna\",\"service_tier\":\"default\",\"system_fingerprint\":null,\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"\",\"refusal\":null},\"finish_reason\":null}],\"usage\":null,\"obfuscation\":\"\"}",
+          "{\"id\":\"chatcmpl-EloUCO88R1Z2vypvAJ9FI8U6ukG8q\",\"object\":\"chat.completion.chunk\",\"created\":1795064192,\"model\":\"gpt-6-luna\",\"service_tier\":\"default\",\"system_fingerprint\":null,\"choices\":[{\"index\":0,\"delta\":{\"content\":\"Tagged\"},\"finish_reason\":null}],\"usage\":null,\"obfuscation\":\"smjNO1glrzIj\"}",
+          "{\"id\":\"chatcmpl-EloUCO88R1Z2vypvAJ9FI8U6ukG8q\",\"object\":\"chat.completion.chunk\",\"created\":1795064192,\"model\":\"gpt-6-luna\",\"service_tier\":\"default\",\"system_fingerprint\":null,\"choices\":[{\"index\":0,\"delta\":{\"content\":\" note\"},\"finish_reason\":null}],\"usage\":null,\"obfuscation\":\"Z61QJGVA1TDCd\"}",
+          "{\"id\":\"chatcmpl-EloUCO88R1Z2vypvAJ9FI8U6ukG8q\",\"object\":\"chat.completion.chunk\",\"created\":1795064192,\"model\":\"gpt-6-luna\",\"service_tier\":\"default\",\"system_fingerprint\":null,\"choices\":[{\"index\":0,\"delta\":{\"content\":\" n\"},\"finish_reason\":null}],\"usage\":null,\"obfuscation\":\"\"}",
+          "{\"id\":\"chatcmpl-EloUCO88R1Z2vypvAJ9FI8U6ukG8q\",\"object\":\"chat.completion.chunk\",\"created\":1795064192,\"model\":\"gpt-6-luna\",\"service_tier\":\"default\",\"system_fingerprint\":null,\"choices\":[{\"index\":0,\"delta\":{\"content\":\"1\"},\"finish_reason\":null}],\"usage\":null,\"obfuscation\":\"c\"}",
+          "{\"id\":\"chatcmpl-EloUCO88R1Z2vypvAJ9FI8U6ukG8q\",\"object\":\"chat.completion.chunk\",\"created\":1795064192,\"model\":\"gpt-6-luna\",\"service_tier\":\"default\",\"system_fingerprint\":null,\"choices\":[{\"index\":0,\"delta\":{\"content\":\" with\"},\"finish_reason\":null}],\"usage\":null,\"obfuscation\":\"9C8ydHVkYJrEU\"}",
+          "{\"id\":\"chatcmpl-EloUCO88R1Z2vypvAJ9FI8U6ukG8q\",\"object\":\"chat.completion.chunk\",\"created\":1795064192,\"model\":\"gpt-6-luna\",\"service_tier\":\"default\",\"system_fingerprint\":null,\"choices\":[{\"index\":0,\"delta\":{\"content\":\" the\"},\"finish_reason\":null}],\"usage\":null,\"obfuscation\":\"lYizKD1mcM3Ekl\"}",
+          "{\"id\":\"chatcmpl-EloUCO88R1Z2vypvAJ9FI8U6ukG8q\",\"object\":\"chat.completion.chunk\",\"created\":1795064192,\"model\":\"gpt-6-luna\",\"service_tier\":\"default\",\"system_fingerprint\":null,\"choices\":[{\"index\":0,\"delta\":{\"content\":\" tag\"},\"finish_reason\":null}],\"usage\":null,\"obfuscation\":\"kgbeEyT9NH22Ah\"}",
+          "{\"id\":\"chatcmpl-EloUCO88R1Z2vypvAJ9FI8U6ukG8q\",\"object\":\"chat.completion.chunk\",\"created\":1795064192,\"model\":\"gpt-6-luna\",\"service_tier\":\"default\",\"system_fingerprint\":null,\"choices\":[{\"index\":0,\"delta\":{\"content\":\" “\"},\"finish_reason\":null}],\"usage\":null,\"obfuscation\":\"\"}",
+          "{\"id\":\"chatcmpl-EloUCO88R1Z2vypvAJ9FI8U6ukG8q\",\"object\":\"chat.completion.chunk\",\"created\":1795064192,\"model\":\"gpt-6-luna\",\"service_tier\":\"default\",\"system_fingerprint\":null,\"choices\":[{\"index\":0,\"delta\":{\"content\":\"graph\"},\"finish_reason\":null}],\"usage\":null,\"obfuscation\":\"H7yqcp2naNcgH\"}",
+          "{\"id\":\"chatcmpl-EloUCO88R1Z2vypvAJ9FI8U6ukG8q\",\"object\":\"chat.completion.chunk\",\"created\":1795064192,\"model\":\"gpt-6-luna\",\"service_tier\":\"default\",\"system_fingerprint\":null,\"choices\":[{\"index\":0,\"delta\":{\"content\":\".”\"},\"finish_reason\":null}],\"usage\":null,\"obfuscation\":\"\"}",
+          "{\"id\":\"chatcmpl-EloUCO88R1Z2vypvAJ9FI8U6ukG8q\",\"object\":\"chat.completion.chunk\",\"created\":1795064192,\"model\":\"gpt-6-luna\",\"service_tier\":\"default\",\"system_fingerprint\":null,\"choices\":[{\"index\":0,\"delta\":{},\"finish_reason\":\"stop\"}],\"usage\":null,\"obfuscation\":\"hjDvDSmiCSAn\"}",
+          "{\"id\":\"chatcmpl-EloUCO88R1Z2vypvAJ9FI8U6ukG8q\",\"object\":\"chat.completion.chunk\",\"created\":1795064192,\"model\":\"gpt-6-luna\",\"service_tier\":\"default\",\"system_fingerprint\":null,\"choices\":[],\"usage\":{\"prompt_tokens\":208,\"completion_tokens\":13,\"total_tokens\":221,\"prompt_tokens_details\":{\"cached_tokens\":0,\"cache_write_tokens\":0,\"audio_tokens\":0},\"completion_tokens_details\":{\"reasoning_tokens\":0,\"audio_tokens\":0,\"accepted_prediction_tokens\":0,\"rejected_prediction_tokens\":0}},\"obfuscation\":\"ISe2xES7\"}",
+          "[DONE]"
+        ]
+      }
+    }
+  ],
+  "shape": {
+    "entries": [
+      "1:user",
+      "1:assistant",
+      "1:assistant",
+      "1:turn_finish"
+    ],
+    "steps": [
+      [
+        "add_tag"
+      ],
+      []
+    ],
+    "executions": [
+      "completed"
+    ],
+    "confirmations": [],
+    "relationships": [
+      "CALLED",
+      "EXECUTED_AS",
+      "HEAD",
+      "NEXT"
+    ],
+    "facts": {
+      "nodes": 1,
+      "relationships": 1
+    },
+    "provenance": true
+  }
+}

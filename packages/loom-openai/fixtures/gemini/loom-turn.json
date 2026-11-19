@@ -1,0 +1,170 @@
+{
+  "provider": "gemini",
+  "case": "loom-turn",
+  "source": "recorded",
+  "recordedAt": "2026-11-19T04:56:55.117Z",
+  "model": "gemini-3.5-flash-lite",
+  "message": "Please tag note n1 with the tag graph.",
+  "exchanges": [
+    {
+      "wireRequest": {
+        "model": "gemini-3.5-flash-lite",
+        "messages": [
+          {
+            "role": "system",
+            "content": "You tag the user's notes with the add_tag tool. After the tool answers, reply with one short sentence."
+          },
+          {
+            "role": "user",
+            "content": "Please tag note n1 with the tag graph."
+          }
+        ],
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "add_tag",
+              "description": "Tag a note",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "note": {
+                    "type": "string"
+                  },
+                  "tag": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "note",
+                  "tag"
+                ]
+              }
+            }
+          }
+        ],
+        "stream": true,
+        "stream_options": {
+          "include_usage": true
+        }
+      },
+      "response": {
+        "status": 200,
+        "contentType": "text/event-stream",
+        "sse": [
+          "{\"choices\":[{\"delta\":{\"role\":\"assistant\",\"tool_calls\":[{\"extra_content\":{\"google\":{\"thought_signature\":\"EnkKdwFpFH0TEGzMzpAiteLgWTOHdErmN/mqDVK2O5Dowul27LvdW0uE3RIiu+XdhIeZq0Yuh9FG00H/mgMJ9QIP/vcWsuslMe1osFjTKKK9Z5MHH0eX7+YThsfHxcnRWPtLzogc4s25l7MnCvC6ZCdsLWKnRZmGOBUe\"}},\"function\":{\"arguments\":\"{\\\"tag\\\":\\\"graph\\\",\\\"note\\\":\\\"n1\\\"}\",\"name\":\"add_tag\"},\"id\":\"call_9491165028149484680\",\"type\":\"function\"}]},\"index\":0}],\"created\":1795064204,\"id\":\"goH-avXQINOx3LUPt4vPYA\",\"model\":\"gemini-3.5-flash-lite\",\"object\":\"chat.completion.chunk\",\"usage\":{\"completion_tokens\":23,\"prompt_tokens\":93,\"total_tokens\":116}}",
+          "{\"choices\":[{\"delta\":{\"role\":\"assistant\"},\"finish_reason\":\"stop\",\"index\":0}],\"created\":1795064204,\"id\":\"goH-avXQINOx3LUPt4vPYA\",\"model\":\"gemini-3.5-flash-lite\",\"object\":\"chat.completion.chunk\",\"usage\":{\"completion_tokens\":23,\"prompt_tokens\":93,\"total_tokens\":116}}",
+          "[DONE]"
+        ]
+      }
+    },
+    {
+      "wireRequest": {
+        "model": "gemini-3.5-flash-lite",
+        "messages": [
+          {
+            "role": "system",
+            "content": "You tag the user's notes with the add_tag tool. After the tool answers, reply with one short sentence."
+          },
+          {
+            "role": "user",
+            "content": "Please tag note n1 with the tag graph."
+          },
+          {
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+              {
+                "extra_content": {
+                  "google": {
+                    "thought_signature": "EnkKdwFpFH0TEGzMzpAiteLgWTOHdErmN/mqDVK2O5Dowul27LvdW0uE3RIiu+XdhIeZq0Yuh9FG00H/mgMJ9QIP/vcWsuslMe1osFjTKKK9Z5MHH0eX7+YThsfHxcnRWPtLzogc4s25l7MnCvC6ZCdsLWKnRZmGOBUe"
+                  }
+                },
+                "id": "call_9491165028149484680",
+                "type": "function",
+                "function": {
+                  "name": "add_tag",
+                  "arguments": "{\"tag\":\"graph\",\"note\":\"n1\"}"
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "call_9491165028149484680",
+            "content": "Tagged n1 as graph."
+          }
+        ],
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "add_tag",
+              "description": "Tag a note",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "note": {
+                    "type": "string"
+                  },
+                  "tag": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "note",
+                  "tag"
+                ]
+              }
+            }
+          }
+        ],
+        "stream": true,
+        "stream_options": {
+          "include_usage": true
+        }
+      },
+      "response": {
+        "status": 200,
+        "contentType": "text/event-stream",
+        "sse": [
+          "{\"choices\":[{\"delta\":{\"content\":\"I have\",\"role\":\"assistant\"},\"index\":0}],\"created\":1795064215,\"id\":\"jIH-ate8LIaX3LUPgpncqAE\",\"model\":\"gemini-3.5-flash-lite\",\"object\":\"chat.completion.chunk\",\"usage\":{\"completion_tokens\":2,\"prompt_tokens\":135,\"total_tokens\":137}}",
+          "{\"choices\":[{\"delta\":{\"content\":\" successfully tagged note n1 as graph.\",\"role\":\"assistant\"},\"index\":0}],\"created\":1795064215,\"id\":\"jIH-ate8LIaX3LUPgpncqAE\",\"model\":\"gemini-3.5-flash-lite\",\"object\":\"chat.completion.chunk\",\"usage\":{\"completion_tokens\":10,\"prompt_tokens\":135,\"total_tokens\":145}}",
+          "{\"choices\":[{\"delta\":{\"extra_content\":{\"google\":{\"thought_signature\":\"EnkKdwFpFH0Tqp6ktUDz2rge/RxRUNvKtqPmGSH0qzKXnoMm7dHJFzW8n9LFlgGNiXcya5CFTPxTh6jcGptvuQGsqzK7YPO3Cq5zcM90pl6SE/BylQ72xphdsaNSZddzHOMwtsKnRR3DpTWKK1LQarkn+0FIXUg3P9LX\"}},\"role\":\"assistant\"},\"finish_reason\":\"stop\",\"index\":0}],\"created\":1795064215,\"id\":\"jIH-ate8LIaX3LUPgpncqAE\",\"model\":\"gemini-3.5-flash-lite\",\"object\":\"chat.completion.chunk\",\"usage\":{\"completion_tokens\":10,\"prompt_tokens\":135,\"total_tokens\":145}}",
+          "[DONE]"
+        ]
+      }
+    }
+  ],
+  "shape": {
+    "entries": [
+      "1:user",
+      "1:assistant",
+      "1:assistant",
+      "1:turn_finish"
+    ],
+    "steps": [
+      [
+        "add_tag"
+      ],
+      []
+    ],
+    "executions": [
+      "completed"
+    ],
+    "confirmations": [],
+    "relationships": [
+      "CALLED",
+      "EXECUTED_AS",
+      "HEAD",
+      "NEXT"
+    ],
+    "facts": {
+      "nodes": 1,
+      "relationships": 1
+    },
+    "provenance": true
+  }
+}

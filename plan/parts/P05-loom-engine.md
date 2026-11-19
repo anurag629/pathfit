@@ -27,9 +27,9 @@ Out: subagents, compaction, tool-spec drift hashing, pause and replay of provide
 
 ## Acceptance
 
-- [ ] P05.AC1 The fake-provider suite covers a turn with two tool calls, a rejected confirmation, a confirmation whose payload doesn't match the preview (refused), a crash mid-tool that reloads as `interrupted`, and a cancel
-- [ ] P05.AC2 A Cypher query walks from any domain fact written by a tool back to the user entry that triggered it
-- [ ] P05.AC3 A real-provider turn through `loom-openai` writes the same graph shape as the fake-provider turn
+- [x] P05.AC1 The fake-provider suite covers a turn with two tool calls, a rejected confirmation, a confirmation whose payload doesn't match the preview (refused), a crash mid-tool that reloads as `interrupted`, and a cancel
+- [x] P05.AC2 A Cypher query walks from any domain fact written by a tool back to the user entry that triggered it
+- [x] P05.AC3 A real-provider turn through `loom-openai` writes the same graph shape as the fake-provider turn
 
 ## Tasks
 
@@ -42,7 +42,7 @@ Out: subagents, compaction, tool-spec drift hashing, pause and replay of provide
 - [x] P05.T07 Pure history projection from entries to provider messages
 - [x] P05.T08 Three hooks: `assembleContext` (Cypher), `transformToolResult`, `onEvent`
 - [x] P05.T09 Reload recovery (`running` becomes `interrupted`, never re-run) and a durable `cancel_requested` entry
-- [ ] P05.T10 Fake-provider test suite and the provenance query
+- [x] P05.T10 Fake-provider test suite and the provenance query
 
 ## Detailed plan
 

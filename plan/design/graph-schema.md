@@ -52,7 +52,12 @@ Every node and relationship has a `src` property:
 - `seed:<version>` for generated data. The matching `(:Source {id})` node names the generator, its seed, the as-of date and the datasets with their versions.
 - `exec:<id>` for anything written by a chat tool (P05). The id is the tool execution, which links back to the model response and the user message.
 
-One property on everything, rather than a provenance edge per fact, keeps the store small and makes "where did this come from" a property lookup. `:Meta` is the only label without `src`.
+One property on everything, rather than a provenance edge per fact, keeps the store small and makes "where did this come from" a property lookup.
+
+Two groups of labels have no `src`:
+
+- `:Meta`.
+- The agent session labels: `Session`, `Entry`, `ToolCall`, `ToolExecution` and `Confirmation` (D-031). They are the provenance, and `provenance.cypher` in `packages/loom` walks them from an `exec:` value back to the user's message. The session graph is described in [engine.md](engine.md).
 
 ## Search indexes
 
