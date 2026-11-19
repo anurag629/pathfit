@@ -34,6 +34,9 @@ Done:
   - It passed the smoke checks natively on arm64 and under emulation on amd64. CI builds and checks it on every push, including a `down -v` reset.
   - A fresh-clone rehearsal with no cache reached a match in 170 s. The README says how to run it, with and without Docker.
   - G1 is met, five days early (D-044).
+- P08 design, ahead of its Nov 21 start: the transit-map design system and 12 screens are in Claude Design for the user's review (T01, T02). No UI code until they're approved (D-018).
+  - The system has 15 components. The user took all ten design suggestions, so it adds a Cypher fold under every result view, a slope chart of vector rank against route rank, stations that open the explorer, "from chat" links into the replay, and one draw-in animation when a confirmed card changes a route.
+  - Every name, rank, score, near-miss sentence and query time on the screens comes from the v1 store. The reach query returns 82 rows in 3.8 ms, and the builder lane's context query takes 9.8 ms.
 
 Findings:
 
@@ -45,6 +48,8 @@ Findings:
 - Speed in Relate depends on where a query starts. The same facts took 234 ms to 1.3 s starting from the builders, and 2 to 19 ms starting from skills or industries. Reach over a hundred keys was ten times faster with `IN $keys` than with `UNWIND`. Reading evidence rows for every candidate cost 120 ms, counts cost 19 ms, so scores read counts and rows are read only for the page shown.
 - Comparing an hourly rate with a salary was wrong. Converting yearly budgets at 1,800 hours flagged every hero persona as over budget (Joris charges $95/h against $58/h). Rates now compare only with hourly budgets (D-038). Generated builders still run about 15% over their own seniority's hourly budgets, which is a calibration gap in the data.
 - The starting score weights held: the golden tests passed with them, so nothing was tuned by hand.
+- **The vector trap makes a good picture.** Of vector search's top 10 for job A, only 3 are in the ranker's top 10. Lena, first by similarity, is 102nd by route, and two more Postgres-only builders drop to 134th and 183rd. That slope chart is now the first beat of the video.
+- The server can send three error codes the first design had no words for: `no_chat`, `unknown_session` and `bad_state`. They have their own messages now, so AC3 covers every code the server sends.
 - A provider's 401 quotes the API key back, and before P06 that text went straight into the graph (`Entry.error`) and the event stream. The key is now scrubbed in `loom-openai` before it becomes an error, and again in every server log line, SSE event and error response (D-042).
 - Only confirmation cards were being stored, so a reloaded session lost its search results and explanations. Loom now stores every card on its execution.
 - Even the free models handle the full profile schema. Gemini's free `gemini-3.5-flash-lite` and OpenRouter's free Nemotron each turned four plain messages into four correct cards, though they took 70 s and 52 s against OpenAI's 17 s.
@@ -58,13 +63,12 @@ Findings:
 Next:
 
 - G1 is met (D-044). G2 (Nov 29) needs both lanes end to end in Docker with a real key: the lanes run with the key in `.env`, so that's a check, not new work.
-- P08's design system in Claude Design, for the user's review (D-018).
+- The user reviews the P08 design system and screens. After their approval (recorded in DECISIONS), build `apps/web` to match. P09's clone tests stay on Dec 3 and Dec 7.
 - Watch the organizer questions thread (still 0 replies).
-- Next part, one at a time: P08 (the UI), which starts in Claude Design and needs the user's approval of the designs before any UI code (D-018). P09's clone tests stay on Dec 3 and Dec 7.
 
 Blocked: nothing.
 
-AI used: Claude Code (Claude Opus 5.5) planned P05 with the user. It wrote both Loom packages, the test suites and the build spec. It ran the live provider turns with the user's keys. It also planned the rest of P04 with the user. It curated the 250 new skills, wrote the hero personas and their text, fixed the generator and wrote the golden queries. It planned P07 with the user, measured the query shapes on v1, and wrote the ranker, its tests and matching.md. It planned P06 with the user, wrote the server, the three lanes and their prompts, the tests and lanes-and-tools.md, and ran AC1 live with the user's keys. It planned P09 with the user and wrote the Dockerfile, compose file, smoke test, CI job and README section, then built and checked both architectures.
+AI used: Claude Code (Claude Opus 5.5) planned P05 with the user. It wrote both Loom packages, the test suites and the build spec. It ran the live provider turns with the user's keys. It also planned the rest of P04 with the user. It curated the 250 new skills, wrote the hero personas and their text, fixed the generator and wrote the golden queries. It planned P07 with the user, measured the query shapes on v1, and wrote the ranker, its tests and matching.md. It planned P06 with the user, wrote the server, the three lanes and their prompts, the tests and lanes-and-tools.md, and ran AC1 live with the user's keys. It planned P09 with the user and wrote the Dockerfile, compose file, smoke test, CI job and README section, then built and checked both architectures. It planned P08 with the user, suggested the ten design additions the user accepted, and made the design system and the screens in Claude Design from the store's real data.
 
 Hours:
 

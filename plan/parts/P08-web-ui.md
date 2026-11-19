@@ -35,8 +35,8 @@ Out: authentication, mobile layouts beyond basic responsiveness, the could-tier 
 
 ## Tasks
 
-- [ ] P08.T01 Design system in Claude Design: a new visual style for Pathfit (not a stock dashboard look), with color tokens for both themes, type scale and fonts, spacing, radius and the core components
-- [ ] P08.T02 Screen designs on the Claude Design canvas: start page with key-free search, results with the path ribbon, graph explorer, chat lanes with confirmation cards, replay. The user reviews and approves them before any UI code.
+- [~] P08.T01 Design system in Claude Design: a new visual style for Pathfit (not a stock dashboard look), with color tokens for both themes, type scale and fonts, spacing, radius and the core components
+- [~] P08.T02 Screen designs on the Claude Design canvas: start page with key-free search, results with the path ribbon, graph explorer, chat lanes with confirmation cards, replay. The user reviews and approves them before any UI code.
 - [ ] P08.T03 App shell, routing, layout and theme, built from the design system tokens
 - [ ] P08.T04 SSE chat view for the lanes
 - [ ] P08.T05 Confirmation and success cards
@@ -53,6 +53,11 @@ Not planned yet. Run a plan-mode session for this part before starting it. Desig
 
 ## Notes
 
+- From the design (2026-11-19, waiting for the user's approval): the screens need four things the server doesn't give yet.
+  - A view's query name, row count and time, for the Cypher fold under every result view.
+  - Vector rank and route rank for the same job in one response, for the slope chart.
+  - An explorer entry point by node name, for station links.
+  - A replay position by `exec:` source, for "from chat" links.
 - From P06 ([lanes-and-tools.md](../design/lanes-and-tools.md)): the UI talks only to the HTTP API, typed by `packages/contracts`. Chat is SSE from `POST /api/sessions/:id/messages` and `.../confirmations/:cid`; a `done` with status `blocked` means a confirmation card is waiting. `GET /api/sessions/:id` reloads a session with its cards. A 409 `no_key` means the settings form should ask for a key.
 - Every card kind is listed in lanes-and-tools.md. `results` and `jobs` are compact; the full paths for the ribbon come from `explanation` cards, `GET /api/explain` or `GET /api/jobs/:id/matches`.
 - The explorer reads `GET /api/graph?node=Label:key&layers=…`, and a fact's provenance comes from `GET /api/provenance?src=`.
