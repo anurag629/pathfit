@@ -629,3 +629,33 @@ describe("find-work lane over SSE", () => {
     });
   });
 });
+
+describe("provenance of everything chat wrote (AC2)", () => {
+  // Runs last: by now the builder, hiring and find-work flows above have written their facts.
+  test("every node and relationship with an exec: source leads back to the user's sentence", async () => {
+    const sources = await store.read(
+      `MATCH (n) WHERE n.src STARTS WITH 'exec:' RETURN DISTINCT n.src AS src
+       UNION
+       MATCH ()-[r]->() WHERE r.src STARTS WITH 'exec:' RETURN DISTINCT r.src AS src
+       UNION
+       MATCH (b:Builder) WHERE b.last_src IS NOT NULL RETURN DISTINCT b.last_src AS src`,
+    );
+    const srcs = sources.rows.map((r) => String(r.src));
+    // Four profile cards, two briefs, a search run, a job post and an application.
+    expect(srcs.length).toBeGreaterThanOrEqual(9);
+    // One query, from a fact's source to the user entry of the turn that wrote it.
+    const traced = await store.read(
+      `UNWIND $srcs AS src
+       MATCH (x:ToolExecution {id: substring(src, 5)})<-[:EXECUTED_AS]-(:ToolCall)<-[:CALLED]-(a:Entry)
+       MATCH (u:Entry)-[:NEXT*0..]->(a)
+       WHERE u.kind = 'user' AND u.session = a.session AND u.turn = a.turn
+       RETURN src, u.text AS text`,
+      { srcs },
+    );
+    const bySrc = new Map(traced.rows.map((r) => [String(r.src), String(r.text)]));
+    for (const src of srcs) {
+      expect(bySrc.get(src), src).toEqual(expect.any(String));
+      expect(bySrc.get(src)?.length).toBeGreaterThan(5);
+    }
+  });
+});

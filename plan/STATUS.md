@@ -28,7 +28,7 @@ Tasks: 72 of 112 done (64%), 0 in progress, 0 blocked, 0 cut.
 | [P03](parts/P03-relate-kit-and-store.md) | relate-kit and store lifecycle | 2026-11-20 to 2026-11-22 | done | n/a | 9/9 | 3/3 | G1 |
 | [P04](parts/P04-schema-and-data.md) | Graph schema and data generator | 2026-11-21 to 2026-12-02 | done | n/a | 10/10 | 5/5 | G1, G3 |
 | [P05](parts/P05-loom-engine.md) | Loom engine | 2026-11-21 to 2026-11-26 | done | n/a | 10/10 | 3/3 | G2 |
-| [P06](parts/P06-server-lanes-tools.md) | Server, lanes and tools | 2026-11-23 to 2026-11-29 | active | on-track | 8/11 | 0/4 | G2 |
+| [P06](parts/P06-server-lanes-tools.md) | Server, lanes and tools | 2026-11-23 to 2026-11-29 | active | on-track | 8/11 | 3/4 | G2 |
 | [P07](parts/P07-matching.md) | Matching and explanations | 2026-11-24 to 2026-12-01 | done | n/a | 9/9 | 3/3 | G2 |
 | [P08](parts/P08-web-ui.md) | Web UI | 2026-11-21 to 2026-12-02 | planned | on-track | 0/11 | 0/4 | G3 |
 | [P09](parts/P09-docker-and-reproducibility.md) | Docker and reproducibility | 2026-11-22 to 2026-12-08 | planned | on-track | 0/9 | 0/3 | G1, G4 |

@@ -20,7 +20,8 @@
     "data:build": "node tools/datagen/src/build.ts",
     "data:check": "node tools/datagen/src/check.ts",
     "match": "node packages/pathfit/src/match/cli.ts",
-    "serve": "node apps/server/src/main.ts"
+    "serve": "node apps/server/src/main.ts",
+    "chat": "node apps/server/src/chat-cli.ts"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.8",
