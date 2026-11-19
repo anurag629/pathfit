@@ -566,3 +566,66 @@ describe("hiring lane over SSE", () => {
     expect(run.list.at(-1)).toMatchObject({ type: "done", status: "idle", reason: "end" });
   });
 });
+
+describe("find-work lane over SSE", () => {
+  test("Inês finds her jobs, applies to job D with the fit frozen, and can't apply twice", async () => {
+    const apply = callTools([
+      [
+        "apply_to_job",
+        { job: "h-j-go-backend", note: "Go and PostgreSQL every day for six years." },
+      ],
+    ]);
+    const h = harness([
+      callTools([["find_jobs", { limit: 5 }]]),
+      reply("The Go backend role at Wendcrest fits you fully."),
+      apply,
+      reply("Applied."),
+      apply,
+      reply("You've already applied there."),
+    ]);
+    const { id } = (await h.json("POST", "/api/sessions", { lane: "find_work", subject: "h-ines" }))
+      .body;
+    const found = await h.events(`/api/sessions/${id}/messages`, { text: "Which jobs fit me?" });
+    const jobs = found.list.find((e) => e.type === "card" && e.card.kind === "jobs");
+    // biome-ignore lint/suspicious/noExplicitAny: card fields
+    const card = (jobs as any).card;
+    // The Lisbon job the new company posted above fits her best now; job D is still a full fit.
+    expect(card.results).toContainEqual(
+      expect.objectContaining({
+        job: expect.objectContaining({ id: "h-j-go-backend" }),
+        label: "strong match",
+      }),
+    );
+    expect(card.openers.length).toBeGreaterThan(0);
+
+    const asked = await h.events(`/api/sessions/${id}/messages`, { text: "Apply to the Go role." });
+    const proposal = h.card(asked.list);
+    expect(proposal.preview.title).toBe(
+      "Apply to Senior Backend Engineer (Go) at Wendcrest Learning?",
+    );
+    expect(proposal.preview.changes[0]).toMatch(
+      /^Fit now: strong match, \d+\. Go: has it; PostgreSQL: has it\.$/,
+    );
+    await h.events(`/api/sessions/${id}/confirmations/${proposal.confirmationId}`, {
+      decision: "confirm",
+      payloadHash: proposal.payloadHash,
+    });
+    const graph = (await h.json("GET", "/api/graph?node=Job:h-j-go-backend&limit=200")).body;
+    const application = graph.nodes.find((n: { label: string }) => n.label === "Application");
+    expect(application.props).toMatchObject({
+      label: "strong match",
+      src: expect.stringMatching(/^exec:/),
+    });
+    expect(JSON.parse(application.props.fit_json)).toMatchObject({
+      builder: { id: "h-ines" },
+      label: "strong match",
+    });
+
+    const again = await h.events(`/api/sessions/${id}/messages`, { text: "Apply again." });
+    expect(again.list.find((e) => e.type === "tool_done")).toMatchObject({
+      name: "apply_to_job",
+      status: "rejected",
+      text: "Inês Duarte has already applied to h-j-go-backend.",
+    });
+  });
+});

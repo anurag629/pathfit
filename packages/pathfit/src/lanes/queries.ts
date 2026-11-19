@@ -3,6 +3,7 @@ import { join } from "node:path";
 import { loadQueries, type NamedQuery } from "@pathfit/relate-kit";
 
 const NAMES = [
+  "applications",
   "brief",
   "company",
   "dated_use",

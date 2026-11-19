@@ -35,8 +35,8 @@ Out: authentication (one local user per machine), email, payments, the could-tie
 ## Tasks
 
 - [x] P06.T01 Hono server with SSE events: conversation, text_delta, tool_call, card, tool_done, turn_end, error
-- [ ] P06.T02 Lane registry: builder, hiring, find-work (should tier); each lane names its toolset and prompt
-- [ ] P06.T03 Provenance writers: every write links the tool execution to the nodes and relationships it created or changed
+- [x] P06.T02 Lane registry: builder, hiring, find-work (should tier); each lane names its toolset and prompt
+- [x] P06.T03 Provenance writers: every write links the tool execution to the nodes and relationships it created or changed
 - [x] P06.T04 Builder tools: `propose_profile_changes` (one confirmation per turn) and `read_profile`
 - [x] P06.T05 `import_text`: a pasted resume becomes one `propose_profile_changes` card
 - [x] P06.T06 Hiring tools: `propose_job` and `update_brief`
@@ -44,7 +44,7 @@ Out: authentication (one local user per machine), email, payments, the could-tie
 - [ ] P06.T08 Lane prompts and the context queries each lane uses
 - [ ] P06.T09 Provider and key settings, held in memory only
 - [ ] P06.T10 REST endpoints for the explorer, structured search and replay
-- [ ] P06.T11 Find-work lane: `find_jobs` and `apply_to_job` with fit frozen at apply time (should tier, cut X1 and X3)
+- [x] P06.T11 Find-work lane: `find_jobs` and `apply_to_job` with fit frozen at apply time (should tier, cut X1 and X3)
 
 ## Detailed plan
 
