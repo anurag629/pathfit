@@ -19,6 +19,7 @@ Done:
 - P10 step 2: README v1 on the organizer's template (T01, T05, AC3), with the data and tools tables and a draft AI-use statement for the user to approve. The first-result `curl` was unquoted, and zsh, the Mac default, reads its `?` as a glob and fails, so it's quoted now.
 - P10 step 3: `docs/ARCHITECTURE.md` (T03), three Mermaid diagrams checked with the renderer: the components, one chat turn from sentence to confirmed facts, and one match from brief to routes.
 - P10 step 4: the Devpost draft in `plan/devpost.md` (T06 in progress). It waits on the videos, the gallery, the AI-use wording and the form's custom questions.
+- Rehearsed clone test #1 with the new README: a fresh clone from GitHub reached the first result with no key in 271 s from a no-cache build, and the in-container query paths worked as written (R05).
 
 Findings:
 
