@@ -194,9 +194,18 @@ function requirementText(q: RequirementMatch): string {
 }
 
 /** One result explained in plain lines: what the model reads from explain_candidate. */
+/** What a label means, said next to it so the model reports the label it was given. */
+const LABEL_MEANS: Record<string, string> = {
+  "strong match": "Every must-have is reached at the level asked.",
+  match:
+    "Every must-have is reached. A level below the one asked is a flag on a match, not a near miss.",
+  "near miss": "One must-have is missing, with a closely related skill in its place. Not a match.",
+  partial: "Must-haves are missing.",
+};
+
 export function describeMatch(r: MatchResult): string {
   return [
-    `${r.builder.name} (${r.builder.id}), ${r.builder.city}, ${r.builder.country}: ${r.label}, score ${r.score}.`,
+    `${r.builder.name} (${r.builder.id}), ${r.builder.city}, ${r.builder.country}. Label: ${r.label}, score ${r.score}. ${LABEL_MEANS[r.label] ?? ""}`.trim(),
     ...r.requirements.map((q) => `- ${requirementText(q)}`),
     ...r.nearMisses.map((n) => `Near miss: ${n.text}`),
     ...r.flags.map((f) => `Flag: ${f.text}`),
@@ -297,6 +306,41 @@ export interface JobPost {
     minOverlapHours: number;
     budget: { min: number | null; max: number; unit: string } | null;
     requirements: { key: string; weight: number; must: boolean; minLevel: number }[];
+  };
+}
+
+/** Lower case without accents: "Inês" and "ines" compare equal. */
+function plain(text: string): string {
+  return text.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().replace(/\s+/g, " ").trim();
+}
+
+/**
+ * A builder by id or by name. The model often passes the name the user typed, so an id that
+ * isn't one is read as a name: a full name first, then a unique part of one. Several matches
+ * come back as a question with each one's id.
+ */
+export async function builderNamed(
+  store: Store,
+  ref: string,
+): Promise<{ id: string } | { error: string }> {
+  const rows = (await store.run(LQ.builder_names, {})).rows.map((r) => ({
+    id: str(r.id),
+    name: str(r.name),
+    city: strOrNull(r.city),
+  }));
+  if (rows.some((r) => r.id === ref)) return { id: ref };
+  const wanted = plain(ref);
+  const exact = rows.filter((r) => plain(r.name) === wanted);
+  const found =
+    exact.length > 0 ? exact : rows.filter((r) => wanted && plain(r.name).includes(wanted));
+  if (found.length === 1) return { id: (found[0] as { id: string }).id };
+  if (found.length === 0) return { error: `There is no builder with the id or name ${ref}.` };
+  const list = found
+    .slice(0, 5)
+    .map((r) => `${r.name} (${r.id}${r.city ? `, ${r.city}` : ""})`)
+    .join("; ");
+  return {
+    error: `${found.length} builders match ${ref}: ${list}${found.length > 5 ? "; and more" : ""}. Ask which one, or use an id.`,
   };
 }
 
@@ -434,6 +478,8 @@ export function hiringTools(deps: HiringDeps): Tool[] {
         total: result.total,
         recall: result.recall,
         results: top,
+        // The brief as searched, so the UI can open the full ranking on the results page.
+        brief: { title: brief.title ?? null, input: stored.input },
       });
       return {
         text: [
@@ -448,7 +494,7 @@ export function hiringTools(deps: HiringDeps): Tool[] {
   const explainCandidate = defineTool({
     name: "explain_candidate",
     description:
-      "The full evidence for one builder against the brief: how each requirement is met (with the project or role and whether it came from their chat), near misses, flags, time zone overlap. Name a builder by id, or by a search run and rank.",
+      "The full evidence for one builder against the brief: how each requirement is met (with the project or role and whether it came from their chat), near misses, flags, time zone overlap. Name a builder by id or full name, or by a search run and rank.",
     kind: "read",
     input: z.object({
       builder: z.string().optional(),
@@ -468,6 +514,11 @@ export function hiringTools(deps: HiringDeps): Tool[] {
         input = JSON.parse(str(row.brief_json)) as BriefInput;
       }
       if (!builder) return { text: "Name a builder id, or a run and a rank.", isError: true };
+      if (!args.run) {
+        const found = await builderNamed(store, builder);
+        if ("error" in found) return { text: found.error, isError: true };
+        builder = found.id;
+      }
       input ??= (await readBrief(store, session.id)).input;
       if (!input) return { text: "There's no brief yet. Use update_brief first.", isError: true };
       const { brief } = await resolveBrief(store, input);

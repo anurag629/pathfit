@@ -156,6 +156,14 @@ export interface ChatTurnProps {
   children?: ReactNode;
 }
 
+/** A model's text with its **bold** kept as bold; everything else stays plain text. */
+export function richText(text: string): ReactNode[] {
+  return text.split(/\*\*([^*\n]+)\*\*/g).map((part, i) =>
+    // biome-ignore lint/suspicious/noArrayIndexKey: the parts of one string, in order.
+    i % 2 === 1 ? <strong key={i}>{part}</strong> : part,
+  );
+}
+
 export function ChatTurn(props: ChatTurnProps) {
   if (props.speaker === "user") {
     return (
@@ -180,7 +188,7 @@ export function ChatTurn(props: ChatTurnProps) {
           ))}
         </ol>
       ) : null}
-      {props.text ? <p className="pf-turn__text">{props.text}</p> : null}
+      {props.text ? <p className="pf-turn__text">{richText(props.text)}</p> : null}
       {props.children}
     </div>
   );

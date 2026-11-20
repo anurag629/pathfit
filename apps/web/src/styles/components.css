@@ -961,9 +961,15 @@
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
 }
 
 .pf-key__provider {
+  display: inline-flex;
+  align-items: center;
   height: 34px;
   padding: 0 var(--space-3);
   border-radius: var(--radius-sm);
@@ -976,8 +982,14 @@
   cursor: pointer;
 }
 
-.pf-key__provider[aria-checked="true"] {
+.pf-key__provider[aria-checked="true"],
+.pf-key__provider--on {
   border: 2px solid var(--ink);
+}
+
+.pf-key__provider:has(:focus-visible) {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
 }
 
 .pf-field {

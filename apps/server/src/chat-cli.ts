@@ -10,7 +10,7 @@
 // model key on the server (held in its memory only), /quit leaves. Ctrl-C stops a running turn.
 import { createInterface } from "node:readline/promises";
 import { parseArgs } from "node:util";
-import type { ServerEvent } from "@pathfit/contracts";
+import { readEvents } from "@pathfit/contracts/sse";
 
 const { values } = parseArgs({
   options: {
@@ -103,41 +103,25 @@ async function stream(path: string, body: unknown, signal: AbortSignal): Promise
     return undefined;
   }
   let pending: Card | undefined;
-  let buffer = "";
   let speaking = false;
-  const decoder = new TextDecoder();
-  for await (const chunk of res.body) {
-    buffer += decoder.decode(chunk, { stream: true });
-    let cut = buffer.indexOf("\n\n");
-    while (cut >= 0) {
-      const block = buffer.slice(0, cut);
-      buffer = buffer.slice(cut + 2);
-      cut = buffer.indexOf("\n\n");
-      const data = block
-        .split("\n")
-        .filter((l) => l.startsWith("data:"))
-        .map((l) => l.slice(5).trimStart())
-        .join("\n");
-      if (!data) continue;
-      const event = JSON.parse(data) as ServerEvent;
-      if (event.type === "text_delta") {
-        if (!speaking) process.stdout.write("\npathfit> ");
-        speaking = true;
-        process.stdout.write(event.text);
-        continue;
-      }
-      if (speaking) process.stdout.write("\n");
-      speaking = false;
-      if (event.type === "tool_call") console.log(dim(`  calling ${event.name}`));
-      else if (event.type === "tool_done" && event.isError)
-        console.log(dim(`  ${event.name}: ${event.text}`));
-      else if (event.type === "card") {
-        printCard(event.card as Card);
-        if (event.card.kind === "confirmation") pending = event.card as Card;
-      } else if (event.type === "error") console.log(`! ${event.message}`);
-      else if (event.type === "done" && event.status === "open") {
-        console.log(dim("  (stopped with the turn open; /run picks it up)"));
-      }
+  for await (const event of readEvents(res.body)) {
+    if (event.type === "text_delta") {
+      if (!speaking) process.stdout.write("\npathfit> ");
+      speaking = true;
+      process.stdout.write(event.text);
+      continue;
+    }
+    if (speaking) process.stdout.write("\n");
+    speaking = false;
+    if (event.type === "tool_call") console.log(dim(`  calling ${event.name}`));
+    else if (event.type === "tool_done" && event.isError)
+      console.log(dim(`  ${event.name}: ${event.text}`));
+    else if (event.type === "card") {
+      printCard(event.card as Card);
+      if (event.card.kind === "confirmation") pending = event.card as Card;
+    } else if (event.type === "error") console.log(`! ${event.message}`);
+    else if (event.type === "done" && event.status === "open") {
+      console.log(dim("  (stopped with the turn open; /run picks it up)"));
     }
   }
   if (speaking) process.stdout.write("\n");

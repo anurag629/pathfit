@@ -38,13 +38,13 @@ Out: authentication, mobile layouts beyond basic responsiveness, the could-tier 
 - [x] P08.T01 Design system in Claude Design: a new visual style for Pathfit (not a stock dashboard look), with color tokens for both themes, type scale and fonts, spacing, radius and the core components
 - [x] P08.T02 Screen designs on the Claude Design canvas: start page with key-free search, results with the path ribbon, graph explorer, chat lanes with confirmation cards, replay. The user reviews and approves them before any UI code.
 - [x] P08.T03 App shell, routing, layout and theme, built from the design system tokens
-- [ ] P08.T04 SSE chat view for the lanes
-- [ ] P08.T05 Confirmation and success cards
+- [x] P08.T04 SSE chat view for the lanes
+- [x] P08.T05 Confirmation and success cards
 - [x] P08.T06 Path ribbon: requirement to skill to evidence, near misses drawn dashed
 - [ ] P08.T07 Graph explorer (cytoscape.js) with toggles for domain facts, provenance and the agent's session
 - [x] P08.T08 Structured search form over the brief schema, no key needed
 - [ ] P08.T09 Replay viewer for `data/demo-session.rl`
-- [ ] P08.T10 Provider and key settings
+- [x] P08.T10 Provider and key settings
 - [ ] P08.T11 Empty, loading and error states
 
 ## Detailed plan
@@ -71,6 +71,15 @@ Server additions the screens need, each built with the step that first uses it:
 - `GET /api/sessions/:id/context`: the lane's context Cypher and what it returns now.
 
 ## Notes
+
+- Step 3, the chat flow (2026-11-20):
+  - Settings saves the key with `PUT /api/settings/provider` and clears the field; "Start chat" then leads to the picker, or back to the chat that sent you (`?next=`, chat paths only).
+  - A new chat lives at `/chat/new?lane=&as=` and creates its session with the first message, so browsing lanes leaves no empty sessions. When the stream ends the chat reloads `GET /api/sessions/:id`, so the screen always matches the graph.
+  - The SSE reader moved to `@pathfit/contracts/sse`, shared by `pnpm chat` and the UI.
+  - Tool lines are made from the card each tool sent ("313 builders ranked."), because the tool results are written for the model, with ids.
+  - The builder lane's panel fetches the routes again after every saved card and draws the changed ones in; the hiring lane's panel shows the brief the session holds.
+  - `pnpm serve:scripted` runs the server with a scripted model on a throwaway copy of the store (D-048). Step 6's browser check uses it.
+  - A live check with `gpt-6-luna` found that the model asks `explain_candidate` about "Inês Duarte" by name when she isn't in the top results it saw. The tool now takes a name too. It also called her a near miss when the ranker said match, so the tool text now says what each label means.
 
 - The landing page and the chat flow (D-045): `/` is a landing page with Start chat and Search the graph. Start chat goes to Settings, then a chat picker, then the lane. The UI never labels what works without a key.
 - From the design (2026-11-19, waiting for the user's approval): the screens need four things the server doesn't give yet.

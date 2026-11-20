@@ -5,7 +5,8 @@
   "description": "An agent engine whose whole state is graph data in a Relate store",
   "exports": {
     ".": "./src/index.ts",
-    "./testing": "./src/testing/index.ts"
+    "./testing": "./src/testing/index.ts",
+    "./fake-provider": "./src/testing/fake-provider.ts"
   },
   "dependencies": {
     "@pathfit/relate-kit": "workspace:*",

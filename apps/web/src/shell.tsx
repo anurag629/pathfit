@@ -3,6 +3,7 @@
 import type { ProviderSettingsView } from "@pathfit/contracts";
 import { createContext, type ReactNode, useContext, useEffect, useState } from "react";
 import { useApi } from "./api.ts";
+import { PROVIDER_NAMES } from "./ds/key.tsx";
 import { Link, useLocation } from "./router.tsx";
 
 interface SettingsState {
@@ -28,12 +29,6 @@ const NAV = [
   { to: "/replay", label: "Replay", match: ["/replay"] },
   { to: "/settings", label: "Settings", match: ["/settings"] },
 ];
-
-const PROVIDER_NAMES: Record<string, string> = {
-  openai: "OpenAI",
-  gemini: "Gemini",
-  openrouter: "OpenRouter",
-};
 
 function Brand() {
   return (
@@ -69,7 +64,7 @@ function Header() {
         {settings?.hasKey ? (
           <Link to="/settings" className="app-key">
             <span className="app-key__dot" aria-hidden="true" />
-            {PROVIDER_NAMES[settings.provider ?? ""] ?? settings.provider} key held ·{" "}
+            {settings.provider ? PROVIDER_NAMES[settings.provider] : "Model"} key held ·{" "}
             {settings.model}
           </Link>
         ) : null}

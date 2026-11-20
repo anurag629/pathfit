@@ -21,6 +21,7 @@
     "data:check": "node tools/datagen/src/check.ts",
     "match": "node packages/pathfit/src/match/cli.ts",
     "serve": "node apps/server/src/main.ts",
+    "serve:scripted": "node apps/server/src/scripted.ts",
     "chat": "node apps/server/src/chat-cli.ts",
     "web": "pnpm --filter @pathfit/web dev",
     "web:build": "pnpm --filter @pathfit/web build"

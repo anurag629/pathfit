@@ -2,6 +2,30 @@
 
 One entry per working day, newest first. Keep it short. The "AI used" lines are what the README and the Devpost form draw on for the AI-use statement the rules require, so record every AI tool and what it did.
 
+## 2026-11-20 (Fri)
+
+Done:
+
+- P08 step 3, the chat flow (T04, T05, T10): Settings with the key form, the chat picker, and the chat over SSE for all three lanes. Tool lines, the confirmation card with its station diff, the results, jobs and explanation cards, stop and pick up, and the builder's routes drawing in after Confirm. Checked in the browser at desktop and phone width, in both themes.
+- `pnpm serve:scripted` for UI work with no key (D-048). The whole flow was clicked through on it first.
+- A short live run on `gpt-6-luna` on a throwaway store: Inês went from partial (40) to match (66) on one card, and Fernquill's chat explained her match down to her own sentence.
+
+Findings:
+
+- **The model names people, not ids.** Asked "Why is Inês Duarte a match?", `gpt-6-luna` called `explain_candidate` with her name, because she wasn't in the five results it had seen. The tool only took ids, so it failed. It now takes a full name, ignoring case and accents.
+- **The model misread "below the level asked" as a near miss.** The tool text said "match, score 66", but the model still called Inês a near miss. The text now says what the label means, and the hiring prompt defines all four. In a fresh chat the model got it right.
+- A stopped turn loses the text that was streaming: Loom stores whole model responses only, so "Pick it up" asks the model again.
+
+Next:
+
+- P08 step 4: the explorer and the replay.
+
+Blocked: nothing.
+
+AI used: Claude Code (Claude Opus 5.5) wrote the chat flow, the scripted server and the tests, clicked through the screens in a browser, and ran the live check with the key in `.env`.
+
+Hours:
+
 ## 2026-11-19 (Thu)
 
 Done:
@@ -34,6 +58,7 @@ Done:
   - It passed the smoke checks natively on arm64 and under emulation on amd64. CI builds and checks it on every push, including a `down -v` reset.
   - A fresh-clone rehearsal with no cache reached a match in 170 s. The README says how to run it, with and without Docker.
   - G1 is met, five days early (D-044).
+- P08 build, steps 1 and 2 in the evening: `apps/web` with the shell, the landing page built from live data, the design system ported to React, search with stored jobs or a typed brief, and results with routes, label filters, the score breakdown and the vector comparison. The server gained query traces, the comparison endpoint and serving the built UI.
 - P08 design, ahead of its Nov 21 start: the transit-map design system and 14 screens in Claude Design, approved by the user (T01, T02, D-047). After review the user asked for a proper landing page and a chat flow through Settings, with no "no key" labels (D-045), and for two videos (D-046).
   - The system has 15 components. The user took all ten design suggestions, so it adds a Cypher fold under every result view, a slope chart of vector rank against route rank, stations that open the explorer, "from chat" links into the replay, and one draw-in animation when a confirmed card changes a route.
   - Every name, rank, score, near-miss sentence and query time on the screens comes from the v1 store. The reach query returns 82 rows in 3.8 ms, and the builder lane's context query takes 9.8 ms.

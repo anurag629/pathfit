@@ -80,7 +80,7 @@ One draft `:Brief` per hiring session is the only place requirements are collect
 |---|---|---|
 | `update_brief` | write, no card | Adds or changes requirements by skill, sets the other brief fields, clears fields, or starts over from one of the company's posted jobs (`fromJob`). Stores the brief as typed, resolves it, and returns any problems (unknown skill, city) for the model to fix. Card: `brief` |
 | `search_candidates` | write | Runs `search()` on the resolved brief and stores a `:SearchRun` with the brief, the top 20 results, and `RANKED {rank, score, label}` edges to those builders. Card: `results` (top results, compact). The model reads one line per result |
-| `explain_candidate` | read | `explain()` for one builder, named by id or by run and rank, against the run's brief or the draft. The model reads each requirement's path and evidence, marked when it came from the builder's own chat. Card: `explanation` (the full result) |
+| `explain_candidate` | read | `explain()` for one builder, named by id, full name (case and accents ignored; several matches come back as a question with ids) or by run and rank, against the run's brief or the draft. The model reads each requirement's path and evidence, marked when it came from the builder's own chat. Card: `explanation` (the full result) |
 | `propose_job` | confirm | Posts a `:Job` built from the brief plus a title, a summary and a budget, creating the company when the subject is new (name, industry, city, size). The job is `LOCATED_IN` the brief's city or the company's, and the brief links to it with `FOR_JOB`. Card: `job_posted` |
 
 ## Find-work lane
@@ -113,7 +113,7 @@ Loom now stores a tool's cards as `cards_json` on its execution (D-042), so a se
 | `confirmation` | any confirm tool | `confirmationId`, `payloadHash`, `tool`, `preview` (title, changes, claims), `expiresAt` |
 | `profile` | `propose_profile_changes` | `builder`, `src`, `claims` changed |
 | `brief` | `update_brief` | `brief`, `problems` |
-| `results` | `search_candidates` | `run`, `total`, `recall`, `results` |
+| `results` | `search_candidates` | `run`, `total`, `recall`, `results`, `brief` (`title` and the `input` it searched, so the UI can open the full ranking) |
 | `explanation` | `explain_candidate` | `builder`, `run`, `result` |
 | `job_posted` | `propose_job` | `job`, `title`, `company` |
 | `jobs` | `find_jobs` | `builder`, `total`, `results`, `openers` |

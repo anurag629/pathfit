@@ -27,6 +27,7 @@ export {
 } from "./find-work.ts";
 export {
   briefInputOf,
+  builderNamed,
   COMPANY_SIZES,
   type CompactResult,
   compact,

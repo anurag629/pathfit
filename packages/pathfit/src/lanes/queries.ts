@@ -5,6 +5,7 @@ import { loadQueries, type NamedQuery } from "@pathfit/relate-kit";
 const NAMES = [
   "applications",
   "brief",
+  "builder_names",
   "company",
   "dated_use",
   "find_company",

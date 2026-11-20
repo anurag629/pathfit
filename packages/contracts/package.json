@@ -4,7 +4,8 @@
   "type": "module",
   "description": "The HTTP API's request, response, card and SSE event shapes, shared by the server and the UI",
   "exports": {
-    ".": "./src/index.ts"
+    ".": "./src/index.ts",
+    "./sse": "./src/sse.ts"
   },
   "dependencies": {
     "@pathfit/core": "workspace:*",

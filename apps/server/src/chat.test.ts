@@ -5,7 +5,7 @@ import { mkdtempSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import type { ServerEvent } from "@pathfit/contracts";
-import { createRegistry, DDL, RUNTIME_DDL } from "@pathfit/core";
+import { builderNamed, createRegistry, DDL, RUNTIME_DDL } from "@pathfit/core";
 import { createLoom, LOOM_DDL } from "@pathfit/loom";
 import { callTools, type FakeStep, fakeProvider, quietLog, reply } from "@pathfit/loom/testing";
 import { bootStore, repoRoot, type Store } from "@pathfit/relate-kit";
@@ -417,7 +417,8 @@ describe("hiring lane over SSE", () => {
         ["search_candidates", { limit: 10 }],
       ]),
       reply("Joris leads; Agnieszka meets Kafka through Kafka Connect."),
-      callTools([["explain_candidate", { builder: "h-ines" }]]),
+      // The model often has only the name the user typed, without its accent.
+      callTools([["explain_candidate", { builder: "Ines Duarte" }]]),
       reply("Inês has Kafka and ClickHouse since March 2025, from her own chat."),
     ]);
     const { id } = (
@@ -437,6 +438,11 @@ describe("hiring lane over SSE", () => {
       builder: { id: "h-joris" },
       label: "strong match",
     });
+    // The card carries the brief it searched, so the UI can open the full ranking.
+    expect(results.brief).toMatchObject({
+      title: "Senior Analytics Engineer",
+      input: { requirements: expect.arrayContaining([expect.objectContaining({ must: true })]) },
+    });
     const searchText = first.list.find(
       (e) => e.type === "tool_done" && e.name === "search_candidates",
     );
@@ -450,6 +456,7 @@ describe("hiring lane over SSE", () => {
     const explanation = second.list.find((e) => e.type === "card" && e.card.kind === "explanation");
     // biome-ignore lint/suspicious/noExplicitAny: card fields
     const result = (explanation as any).card.result;
+    expect(result.builder.id).toBe("h-ines");
     expect(result.label).toBe("match");
     const clickhouse = result.requirements.find((r: { key: string }) => r.key === "clickhouse");
     expect(clickhouse.claim.src).toMatch(/^exec:/);
@@ -657,5 +664,20 @@ describe("provenance of everything chat wrote (AC2)", () => {
       expect(bySrc.get(src), src).toEqual(expect.any(String));
       expect(bySrc.get(src)?.length).toBeGreaterThan(5);
     }
+  });
+});
+
+describe("explain_candidate names", () => {
+  test("a builder is found by id, by full name without accents, or asked about when several fit", async () => {
+    expect(await builderNamed(store, "h-ines")).toEqual({ id: "h-ines" });
+    expect(await builderNamed(store, "INES duarte")).toEqual({ id: "h-ines" });
+    expect(await builderNamed(store, "Joris van Dijk")).toEqual({ id: "h-joris" });
+    expect(await builderNamed(store, "Nobody Atall")).toEqual({
+      error: "There is no builder with the id or name Nobody Atall.",
+    });
+    const several = await builderNamed(store, "a");
+    expect("error" in several && several.error).toMatch(
+      /builders match a: .*\(.+\).*Ask which one/,
+    );
   });
 });
