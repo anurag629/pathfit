@@ -2,7 +2,7 @@
   "provider": "openai",
   "case": "parallel-tool-calls",
   "source": "recorded",
-  "recordedAt": "2026-11-18T17:02:17.604Z",
+  "recordedAt": "2026-11-20T13:25:10.824Z",
   "model": "gpt-6-luna",
   "mode": "chat",
   "request": {
@@ -109,9 +109,9 @@
     "status": 200,
     "contentType": "application/json",
     "body": {
-      "id": "chatcmpl-EldKywXm5CvK1crz7DbZC36JiCWGC",
+      "id": "chatcmpl-EmItxpyh0KV8zBQICHA10iKV05yqO",
       "object": "chat.completion",
-      "created": 1795021336,
+      "created": 1795181109,
       "model": "gpt-6-luna",
       "choices": [
         {
@@ -121,7 +121,7 @@
             "content": null,
             "tool_calls": [
               {
-                "id": "call_1fRpgG33pu4JWyRzDjCvEnx5",
+                "id": "call_EL9ZpQnzNkW4jC2BunT6bzir",
                 "type": "function",
                 "function": {
                   "name": "search_builders",
@@ -129,7 +129,7 @@
                 }
               },
               {
-                "id": "call_QyDrh0z2zIbZhEDPGsqBsanT",
+                "id": "call_hSIWBL6WMI4hY0cjMuu9lZ2Z",
                 "type": "function",
                 "function": {
                   "name": "get_job",
@@ -168,12 +168,12 @@
       "text": "",
       "toolCalls": [
         {
-          "id": "call_1fRpgG33pu4JWyRzDjCvEnx5",
+          "id": "call_EL9ZpQnzNkW4jC2BunT6bzir",
           "name": "search_builders",
           "argumentsJson": "{\"skill\": \"Go\"}"
         },
         {
-          "id": "call_QyDrh0z2zIbZhEDPGsqBsanT",
+          "id": "call_hSIWBL6WMI4hY0cjMuu9lZ2Z",
           "name": "get_job",
           "argumentsJson": "{\"job_id\": \"j-42\"}"
         }

@@ -48,7 +48,7 @@ pnpm web:build                    # the web UI, into apps/web/dist
 pnpm serve                        # clones data/pathfit.rl into .data/store, serves on 8787
 ```
 
-`pnpm chat --lane builder --as h-ines` then talks to the builder lane from a terminal (with a key in `.env`). `pnpm serve:scripted` runs the same server with a scripted model and no key, on a throwaway copy of the store, and `pnpm web:e2e` walks the UI in Chromium against it.
+`pnpm chat --lane builder --as h-ines` then talks to the builder lane from a terminal (with a key in `.env`). `pnpm serve:scripted` runs the same server with a scripted model and no key, on a throwaway copy of the store, and `pnpm web:e2e` walks the UI in Chromium against it. `pnpm web:live` walks the demo video's flow on a real model, against a server that already holds a key (see [apps/web/playwright.live.config.ts](apps/web/playwright.live.config.ts)). It calls the provider, so it never runs in CI.
 
 ## Where the data lives
 

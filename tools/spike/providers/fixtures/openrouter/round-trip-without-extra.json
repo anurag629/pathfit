@@ -2,7 +2,7 @@
   "provider": "openrouter",
   "case": "round-trip-without-extra",
   "source": "recorded",
-  "recordedAt": "2026-11-18T17:05:25.912Z",
+  "recordedAt": "2026-11-20T13:28:28.721Z",
   "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
   "mode": "chat",
   "request": {
@@ -16,7 +16,7 @@
         "content": "",
         "toolCalls": [
           {
-            "id": "call-d1575de1-81c0-4bd6-b2cd-9c5b23be551e",
+            "id": "call-df7d8909-c30f-4d5a-929f-3de3465364a8",
             "name": "search_builders",
             "argumentsJson": "{\"skill\":\"Rust\"}"
           }
@@ -24,7 +24,7 @@
       },
       {
         "role": "tool",
-        "toolCallId": "call-d1575de1-81c0-4bd6-b2cd-9c5b23be551e",
+        "toolCallId": "call-df7d8909-c30f-4d5a-929f-3de3465364a8",
         "content": "[{\"name\":\"Ana Ruiz\",\"skills\":[\"Rust\",\"Go\"],\"city\":\"Lisbon\"}]"
       }
     ],
@@ -63,7 +63,7 @@
         "content": "",
         "tool_calls": [
           {
-            "id": "call-d1575de1-81c0-4bd6-b2cd-9c5b23be551e",
+            "id": "call-df7d8909-c30f-4d5a-929f-3de3465364a8",
             "type": "function",
             "function": {
               "name": "search_builders",
@@ -74,7 +74,7 @@
       },
       {
         "role": "tool",
-        "tool_call_id": "call-d1575de1-81c0-4bd6-b2cd-9c5b23be551e",
+        "tool_call_id": "call-df7d8909-c30f-4d5a-929f-3de3465364a8",
         "content": "[{\"name\":\"Ana Ruiz\",\"skills\":[\"Rust\",\"Go\"],\"city\":\"Lisbon\"}]"
       }
     ],
@@ -108,9 +108,9 @@
     "status": 200,
     "contentType": "application/json",
     "body": {
-      "id": "gen-1795021524-NxStL4nVt5mPMyG47c9k",
+      "id": "gen-1795181306-fXWa1MsSHGlS74vzYQEu",
       "object": "chat.completion",
-      "created": 1795021524,
+      "created": 1795181306,
       "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
       "provider": "Nvidia",
       "system_fingerprint": null,
@@ -123,13 +123,13 @@
           "native_finish_reason": "stop",
           "message": {
             "role": "assistant",
-            "content": "I found one builder who knows Rust:\n\n**Ana Ruiz**\n- **Skills:** Rust, Go\n- **City:** Lisbon\n\nShe's the only builder in the database with Rust expertise.",
+            "content": "I found one builder who knows Rust:\n\n**Ana Ruiz**\n- **Skills:** Rust, Go\n- **City:** Lisbon\n\nShe's the only builder matching the Rust skill in the current database.",
             "refusal": null,
-            "reasoning": "The search returned one builder: Ana Ruiz from Lisbon, with skills Rust and Go. I'll present this information to the user.",
+            "reasoning": "The search returned one builder who knows Rust: Ana Ruiz, who also knows Go and is based in Lisbon. I'll present this information to the user.",
             "reasoning_details": [
               {
                 "type": "reasoning.text",
-                "text": "The search returned one builder: Ana Ruiz from Lisbon, with skills Rust and Go. I'll present this information to the user.",
+                "text": "The search returned one builder who knows Rust: Ana Ruiz, who also knows Go and is based in Lisbon. I'll present this information to the user.",
                 "format": "unknown",
                 "index": 0
               }
@@ -139,8 +139,8 @@
       ],
       "usage": {
         "prompt_tokens": 392,
-        "completion_tokens": 66,
-        "total_tokens": 458,
+        "completion_tokens": 73,
+        "total_tokens": 465,
         "cost": 0,
         "is_byok": false,
         "prompt_tokens_details": {
@@ -155,7 +155,7 @@
           "upstream_inference_completions_cost": 0
         },
         "completion_tokens_details": {
-          "reasoning_tokens": 26,
+          "reasoning_tokens": 31,
           "image_tokens": 0,
           "audio_tokens": 0
         }
@@ -164,23 +164,23 @@
   },
   "expected": {
     "result": {
-      "text": "I found one builder who knows Rust:\n\n**Ana Ruiz**\n- **Skills:** Rust, Go\n- **City:** Lisbon\n\nShe's the only builder in the database with Rust expertise.",
+      "text": "I found one builder who knows Rust:\n\n**Ana Ruiz**\n- **Skills:** Rust, Go\n- **City:** Lisbon\n\nShe's the only builder matching the Rust skill in the current database.",
       "toolCalls": [],
       "usage": {
         "input": 392,
-        "output": 66,
-        "reasoning": 26,
+        "output": 73,
+        "reasoning": 31,
         "cached": 0
       },
       "stop": "end",
       "finishReason": "stop",
       "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
       "extra": {
-        "reasoning": "The search returned one builder: Ana Ruiz from Lisbon, with skills Rust and Go. I'll present this information to the user.",
+        "reasoning": "The search returned one builder who knows Rust: Ana Ruiz, who also knows Go and is based in Lisbon. I'll present this information to the user.",
         "reasoning_details": [
           {
             "type": "reasoning.text",
-            "text": "The search returned one builder: Ana Ruiz from Lisbon, with skills Rust and Go. I'll present this information to the user.",
+            "text": "The search returned one builder who knows Rust: Ana Ruiz, who also knows Go and is based in Lisbon. I'll present this information to the user.",
             "format": "unknown",
             "index": 0
           }

@@ -2,7 +2,7 @@
   "provider": "openrouter",
   "case": "error-invalid-schema",
   "source": "recorded",
-  "recordedAt": "2026-11-18T17:06:16.357Z",
+  "recordedAt": "2026-11-20T13:29:32.987Z",
   "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
   "mode": "chat",
   "request": {
@@ -58,9 +58,9 @@
     "status": 200,
     "contentType": "application/json",
     "body": {
-      "id": "gen-1795021572-zXJ32NAy0SXAkhoTccss",
+      "id": "gen-1795181372-sjkFriXLLBzDDRs1Uqs9",
       "object": "chat.completion",
-      "created": 1795021572,
+      "created": 1795181372,
       "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
       "provider": "Nvidia",
       "system_fingerprint": null,
@@ -75,11 +75,11 @@
             "role": "assistant",
             "content": "ok",
             "refusal": null,
-            "reasoning": "The user wants me to reply with \"ok\". I should just respond with \"ok\". No need to use any tools.",
+            "reasoning": "The user wants me to reply with \"ok\". I should just respond with that.",
             "reasoning_details": [
               {
                 "type": "reasoning.text",
-                "text": "The user wants me to reply with \"ok\". I should just respond with \"ok\". No need to use any tools.",
+                "text": "The user wants me to reply with \"ok\". I should just respond with that.",
                 "format": "unknown",
                 "index": 0
               }
@@ -89,8 +89,8 @@
       ],
       "usage": {
         "prompt_tokens": 258,
-        "completion_tokens": 28,
-        "total_tokens": 286,
+        "completion_tokens": 20,
+        "total_tokens": 278,
         "cost": 0,
         "is_byok": false,
         "prompt_tokens_details": {
@@ -105,7 +105,7 @@
           "upstream_inference_completions_cost": 0
         },
         "completion_tokens_details": {
-          "reasoning_tokens": 25,
+          "reasoning_tokens": 17,
           "image_tokens": 0,
           "audio_tokens": 0
         }
@@ -118,19 +118,19 @@
       "toolCalls": [],
       "usage": {
         "input": 258,
-        "output": 28,
-        "reasoning": 25,
+        "output": 20,
+        "reasoning": 17,
         "cached": 0
       },
       "stop": "end",
       "finishReason": "stop",
       "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
       "extra": {
-        "reasoning": "The user wants me to reply with \"ok\". I should just respond with \"ok\". No need to use any tools.",
+        "reasoning": "The user wants me to reply with \"ok\". I should just respond with that.",
         "reasoning_details": [
           {
             "type": "reasoning.text",
-            "text": "The user wants me to reply with \"ok\". I should just respond with \"ok\". No need to use any tools.",
+            "text": "The user wants me to reply with \"ok\". I should just respond with that.",
             "format": "unknown",
             "index": 0
           }

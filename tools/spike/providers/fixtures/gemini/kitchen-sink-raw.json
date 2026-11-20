@@ -2,7 +2,7 @@
   "provider": "gemini",
   "case": "kitchen-sink-raw",
   "source": "recorded",
-  "recordedAt": "2026-11-18T17:05:11.344Z",
+  "recordedAt": "2026-11-20T13:28:15.872Z",
   "model": "gemini-3.5-flash-lite",
   "mode": "chat",
   "request": {
@@ -240,22 +240,22 @@
               {
                 "extra_content": {
                   "google": {
-                    "thought_signature": "EogBCoUBAWkUfRPmmTJrGEifX+pcDdJNXkOaQncEgjTiD75lItbBDcuWJiB/EbpS73eSac+n7YACDP4LhKrO0LOIiicy72ZbkbIN27K2n3avWM9tIFhQKhw2TSpiIXk0pTRFj77AfcWHU3Nuj13X7wvHk0k9zfST1mhj09xD+XoFogipjCybaGHPEA=="
+                    "thought_signature": "EnkKdwFpFH0TEshHQhkPCuyC47IS6UW15xW/13s6am1C6ZNt6v1qCXVhwkCcMWQbVyGIYFNZHpwvm2CLWhaRymQrEvcFWPLbRmgp6XbpGsls0RsXKqCL2CaXEu/xpJoPLSLnsJtpt8kliGVqDFs3/yxsarvRs6jIdTuF"
                   }
                 },
                 "function": {
-                  "arguments": "{\"seniority\":\"senior\",\"skills\":[\"Rust\",\"Go\"],\"location\":{\"city\":\"Lisbon\",\"country\":\"PT\"}}",
+                  "arguments": "{\"skills\":[\"Rust\",\"Go\"],\"seniority\":\"senior\",\"location\":{\"city\":\"Lisbon\",\"country\":\"PT\"}}",
                   "name": "search_builders"
                 },
-                "id": "call_9757038599497597152",
+                "id": "call_384121543220407481",
                 "type": "function"
               }
             ]
           }
         }
       ],
-      "created": 1795021511,
-      "id": "wNr9asTCC_TG694PvIHcsAM",
+      "created": 1795181295,
+      "id": "5koAa6n5AtrZjNAPwuOI0Aw",
       "model": "gemini-3.5-flash-lite",
       "object": "chat.completion",
       "usage": {
@@ -270,13 +270,13 @@
       "text": "",
       "toolCalls": [
         {
-          "id": "call_9757038599497597152",
+          "id": "call_384121543220407481",
           "name": "search_builders",
-          "argumentsJson": "{\"seniority\":\"senior\",\"skills\":[\"Rust\",\"Go\"],\"location\":{\"city\":\"Lisbon\",\"country\":\"PT\"}}",
+          "argumentsJson": "{\"skills\":[\"Rust\",\"Go\"],\"seniority\":\"senior\",\"location\":{\"city\":\"Lisbon\",\"country\":\"PT\"}}",
           "extra": {
             "extra_content": {
               "google": {
-                "thought_signature": "EogBCoUBAWkUfRPmmTJrGEifX+pcDdJNXkOaQncEgjTiD75lItbBDcuWJiB/EbpS73eSac+n7YACDP4LhKrO0LOIiicy72ZbkbIN27K2n3avWM9tIFhQKhw2TSpiIXk0pTRFj77AfcWHU3Nuj13X7wvHk0k9zfST1mhj09xD+XoFogipjCybaGHPEA=="
+                "thought_signature": "EnkKdwFpFH0TEshHQhkPCuyC47IS6UW15xW/13s6am1C6ZNt6v1qCXVhwkCcMWQbVyGIYFNZHpwvm2CLWhaRymQrEvcFWPLbRmgp6XbpGsls0RsXKqCL2CaXEu/xpJoPLSLnsJtpt8kliGVqDFs3/yxsarvRs6jIdTuF"
               }
             }
           }

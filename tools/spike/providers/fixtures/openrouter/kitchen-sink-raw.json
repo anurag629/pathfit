@@ -2,7 +2,7 @@
   "provider": "openrouter",
   "case": "kitchen-sink-raw",
   "source": "recorded",
-  "recordedAt": "2026-11-18T17:06:05.331Z",
+  "recordedAt": "2026-11-20T13:29:23.491Z",
   "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
   "mode": "chat",
   "request": {
@@ -230,9 +230,9 @@
     "status": 200,
     "contentType": "application/json",
     "body": {
-      "id": "gen-1795021559-CXd4SzAmqBDfDdWJO2IK",
+      "id": "gen-1795181356-cTpvVpIANgIEPR5uOhps",
       "object": "chat.completion",
-      "created": 1795021559,
+      "created": 1795181356,
       "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
       "provider": "Nvidia",
       "system_fingerprint": null,
@@ -247,22 +247,22 @@
             "role": "assistant",
             "content": null,
             "refusal": null,
-            "reasoning": "The user wants to find senior builders who know Rust and Go, based in Lisbon, Portugal (PT). I need to use the search_builders tool with the appropriate filters.\n\nParameters:\n- skills: [\"Rust\", \"Go\"] (both required)\n- seniority: \"senior\"\n- location: city \"Lisbon\", country \"PT\"\n- kind: \"builder\" (required but constant)\n- min_years: default is 2, but for senior maybe we can leave default or specify higher? The tool has min_years with default 2. Might be okay.\n- remote: optional, not specified.\n\nI'll call the tool with these parameters.",
+            "reasoning": "The user wants to find senior builders who know Rust and Go, based in Lisbon, Portugal (PT). I need to use the search_builders tool with the appropriate filters.\n\nParameters:\n- skills: [\"Rust\", \"Go\"]\n- seniority: \"senior\"\n- location: city: \"Lisbon\", country: \"PT\" (ISO 2-letter code)\n- remote: maybe not specified, but could be optional. The user didn't specify remote, so maybe we don't need to filter by remote. We can leave it out or set to null.\n- min_years: default is 2, but for senior maybe we can leave default or specify higher. Not specified, so default.\n- available_from: not specified.\n- salary: not specified.\n- filters: maybe additional filters, but not needed.\n\nLet's call the tool.",
             "tool_calls": [
               {
                 "type": "function",
                 "index": 0,
-                "id": "call-d9a4e9c1-39a6-4c55-970c-0aa6eb9586a0",
+                "id": "call-3918815a-adc8-43e4-ae69-9a67f6d37958",
                 "function": {
                   "name": "search_builders",
-                  "arguments": "{\"skills\": [\"Rust\", \"Go\"], \"seniority\": \"senior\", \"location\": {\"city\": \"Lisbon\", \"country\": \"PT\"}, \"kind\": \"builder\"}"
+                  "arguments": "{\"skills\": [\"Rust\", \"Go\"], \"seniority\": \"senior\", \"location\": {\"city\": \"Lisbon\", \"country\": \"PT\"}}"
                 }
               }
             ],
             "reasoning_details": [
               {
                 "type": "reasoning.text",
-                "text": "The user wants to find senior builders who know Rust and Go, based in Lisbon, Portugal (PT). I need to use the search_builders tool with the appropriate filters.\n\nParameters:\n- skills: [\"Rust\", \"Go\"] (both required)\n- seniority: \"senior\"\n- location: city \"Lisbon\", country \"PT\"\n- kind: \"builder\" (required but constant)\n- min_years: default is 2, but for senior maybe we can leave default or specify higher? The tool has min_years with default 2. Might be okay.\n- remote: optional, not specified.\n\nI'll call the tool with these parameters.",
+                "text": "The user wants to find senior builders who know Rust and Go, based in Lisbon, Portugal (PT). I need to use the search_builders tool with the appropriate filters.\n\nParameters:\n- skills: [\"Rust\", \"Go\"]\n- seniority: \"senior\"\n- location: city: \"Lisbon\", country: \"PT\" (ISO 2-letter code)\n- remote: maybe not specified, but could be optional. The user didn't specify remote, so maybe we don't need to filter by remote. We can leave it out or set to null.\n- min_years: default is 2, but for senior maybe we can leave default or specify higher. Not specified, so default.\n- available_from: not specified.\n- salary: not specified.\n- filters: maybe additional filters, but not needed.\n\nLet's call the tool.",
                 "format": "unknown",
                 "index": 0
               }
@@ -272,8 +272,8 @@
       ],
       "usage": {
         "prompt_tokens": 659,
-        "completion_tokens": 194,
-        "total_tokens": 853,
+        "completion_tokens": 228,
+        "total_tokens": 887,
         "cost": 0,
         "is_byok": false,
         "prompt_tokens_details": {
@@ -288,7 +288,7 @@
           "upstream_inference_completions_cost": 0
         },
         "completion_tokens_details": {
-          "reasoning_tokens": 137,
+          "reasoning_tokens": 176,
           "image_tokens": 0,
           "audio_tokens": 0
         }
@@ -300,26 +300,26 @@
       "text": "",
       "toolCalls": [
         {
-          "id": "call-d9a4e9c1-39a6-4c55-970c-0aa6eb9586a0",
+          "id": "call-3918815a-adc8-43e4-ae69-9a67f6d37958",
           "name": "search_builders",
-          "argumentsJson": "{\"skills\": [\"Rust\", \"Go\"], \"seniority\": \"senior\", \"location\": {\"city\": \"Lisbon\", \"country\": \"PT\"}, \"kind\": \"builder\"}"
+          "argumentsJson": "{\"skills\": [\"Rust\", \"Go\"], \"seniority\": \"senior\", \"location\": {\"city\": \"Lisbon\", \"country\": \"PT\"}}"
         }
       ],
       "usage": {
         "input": 659,
-        "output": 194,
-        "reasoning": 137,
+        "output": 228,
+        "reasoning": 176,
         "cached": 0
       },
       "stop": "tool_use",
       "finishReason": "tool_calls",
       "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
       "extra": {
-        "reasoning": "The user wants to find senior builders who know Rust and Go, based in Lisbon, Portugal (PT). I need to use the search_builders tool with the appropriate filters.\n\nParameters:\n- skills: [\"Rust\", \"Go\"] (both required)\n- seniority: \"senior\"\n- location: city \"Lisbon\", country \"PT\"\n- kind: \"builder\" (required but constant)\n- min_years: default is 2, but for senior maybe we can leave default or specify higher? The tool has min_years with default 2. Might be okay.\n- remote: optional, not specified.\n\nI'll call the tool with these parameters.",
+        "reasoning": "The user wants to find senior builders who know Rust and Go, based in Lisbon, Portugal (PT). I need to use the search_builders tool with the appropriate filters.\n\nParameters:\n- skills: [\"Rust\", \"Go\"]\n- seniority: \"senior\"\n- location: city: \"Lisbon\", country: \"PT\" (ISO 2-letter code)\n- remote: maybe not specified, but could be optional. The user didn't specify remote, so maybe we don't need to filter by remote. We can leave it out or set to null.\n- min_years: default is 2, but for senior maybe we can leave default or specify higher. Not specified, so default.\n- available_from: not specified.\n- salary: not specified.\n- filters: maybe additional filters, but not needed.\n\nLet's call the tool.",
         "reasoning_details": [
           {
             "type": "reasoning.text",
-            "text": "The user wants to find senior builders who know Rust and Go, based in Lisbon, Portugal (PT). I need to use the search_builders tool with the appropriate filters.\n\nParameters:\n- skills: [\"Rust\", \"Go\"] (both required)\n- seniority: \"senior\"\n- location: city \"Lisbon\", country \"PT\"\n- kind: \"builder\" (required but constant)\n- min_years: default is 2, but for senior maybe we can leave default or specify higher? The tool has min_years with default 2. Might be okay.\n- remote: optional, not specified.\n\nI'll call the tool with these parameters.",
+            "text": "The user wants to find senior builders who know Rust and Go, based in Lisbon, Portugal (PT). I need to use the search_builders tool with the appropriate filters.\n\nParameters:\n- skills: [\"Rust\", \"Go\"]\n- seniority: \"senior\"\n- location: city: \"Lisbon\", country: \"PT\" (ISO 2-letter code)\n- remote: maybe not specified, but could be optional. The user didn't specify remote, so maybe we don't need to filter by remote. We can leave it out or set to null.\n- min_years: default is 2, but for senior maybe we can leave default or specify higher. Not specified, so default.\n- available_from: not specified.\n- salary: not specified.\n- filters: maybe additional filters, but not needed.\n\nLet's call the tool.",
             "format": "unknown",
             "index": 0
           }

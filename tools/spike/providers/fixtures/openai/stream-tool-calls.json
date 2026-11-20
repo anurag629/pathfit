@@ -2,7 +2,7 @@
   "provider": "openai",
   "case": "stream-tool-calls",
   "source": "recorded",
-  "recordedAt": "2026-11-18T17:02:21.233Z",
+  "recordedAt": "2026-11-20T13:25:14.358Z",
   "model": "gpt-6-luna",
   "mode": "stream",
   "request": {
@@ -111,18 +111,18 @@
     "status": 200,
     "contentType": "text/event-stream; charset=utf-8",
     "sse": [
-      "{\"id\":\"chatcmpl-EldL2eeT5Va8oRBDP0JXNyE3FWmwh\",\"object\":\"chat.completion.chunk\",\"created\":1795021340,\"model\":\"gpt-6-luna\",\"service_tier\":\"default\",\"system_fingerprint\":null,\"usage\":null,\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":null},\"finish_reason\":null}],\"obfuscation\":\"VrC485AZOk25p\"}",
-      "{\"id\":\"chatcmpl-EldL2eeT5Va8oRBDP0JXNyE3FWmwh\",\"object\":\"chat.completion.chunk\",\"created\":1795021340,\"model\":\"gpt-6-luna\",\"service_tier\":\"default\",\"system_fingerprint\":null,\"usage\":null,\"choices\":[{\"index\":0,\"delta\":{\"tool_calls\":[{\"index\":0,\"id\":\"call_yVf99W4u4Com2K1NTaYlrZOT\",\"type\":\"function\",\"function\":{\"name\":\"search_builders\",\"arguments\":\"\"}}]},\"finish_reason\":null}],\"obfuscation\":\"ny2bdZOG\"}",
-      "{\"id\":\"chatcmpl-EldL2eeT5Va8oRBDP0JXNyE3FWmwh\",\"object\":\"chat.completion.chunk\",\"created\":1795021340,\"model\":\"gpt-6-luna\",\"service_tier\":\"default\",\"system_fingerprint\":null,\"usage\":null,\"choices\":[{\"index\":0,\"delta\":{\"tool_calls\":[{\"index\":0,\"function\":{\"arguments\":\"{\\\"sk\"}}]},\"finish_reason\":null}],\"obfuscation\":\"NDX\"}",
-      "{\"id\":\"chatcmpl-EldL2eeT5Va8oRBDP0JXNyE3FWmwh\",\"object\":\"chat.completion.chunk\",\"created\":1795021340,\"model\":\"gpt-6-luna\",\"service_tier\":\"default\",\"system_fingerprint\":null,\"usage\":null,\"choices\":[{\"index\":0,\"delta\":{\"tool_calls\":[{\"index\":0,\"function\":{\"arguments\":\"ill\\\":\"}}]},\"finish_reason\":null}],\"obfuscation\":\"rN\"}",
-      "{\"id\":\"chatcmpl-EldL2eeT5Va8oRBDP0JXNyE3FWmwh\",\"object\":\"chat.completion.chunk\",\"created\":1795021340,\"model\":\"gpt-6-luna\",\"service_tier\":\"default\",\"system_fingerprint\":null,\"usage\":null,\"choices\":[{\"index\":0,\"delta\":{\"tool_calls\":[{\"index\":0,\"function\":{\"arguments\":\" \\\"Go\\\"}\"}}]},\"finish_reason\":null}],\"obfuscation\":\"\"}",
-      "{\"id\":\"chatcmpl-EldL2eeT5Va8oRBDP0JXNyE3FWmwh\",\"object\":\"chat.completion.chunk\",\"created\":1795021340,\"model\":\"gpt-6-luna\",\"service_tier\":\"default\",\"system_fingerprint\":null,\"usage\":null,\"choices\":[{\"index\":0,\"delta\":{\"tool_calls\":[{\"index\":1,\"id\":\"call_bXA4cWAWliYuLtuId3uYXO9I\",\"type\":\"function\",\"function\":{\"name\":\"get_job\",\"arguments\":\"\"}}]},\"finish_reason\":null}],\"obfuscation\":\"\"}",
-      "{\"id\":\"chatcmpl-EldL2eeT5Va8oRBDP0JXNyE3FWmwh\",\"object\":\"chat.completion.chunk\",\"created\":1795021340,\"model\":\"gpt-6-luna\",\"service_tier\":\"default\",\"system_fingerprint\":null,\"usage\":null,\"choices\":[{\"index\":0,\"delta\":{\"tool_calls\":[{\"index\":1,\"function\":{\"arguments\":\"{\\\"jo\"}}]},\"finish_reason\":null}],\"obfuscation\":\"BMa\"}",
-      "{\"id\":\"chatcmpl-EldL2eeT5Va8oRBDP0JXNyE3FWmwh\",\"object\":\"chat.completion.chunk\",\"created\":1795021340,\"model\":\"gpt-6-luna\",\"service_tier\":\"default\",\"system_fingerprint\":null,\"usage\":null,\"choices\":[{\"index\":0,\"delta\":{\"tool_calls\":[{\"index\":1,\"function\":{\"arguments\":\"b_id\\\"\"}}]},\"finish_reason\":null}],\"obfuscation\":\"Eo\"}",
-      "{\"id\":\"chatcmpl-EldL2eeT5Va8oRBDP0JXNyE3FWmwh\",\"object\":\"chat.completion.chunk\",\"created\":1795021340,\"model\":\"gpt-6-luna\",\"service_tier\":\"default\",\"system_fingerprint\":null,\"usage\":null,\"choices\":[{\"index\":0,\"delta\":{\"tool_calls\":[{\"index\":1,\"function\":{\"arguments\":\": \\\"j-4\"}}]},\"finish_reason\":null}],\"obfuscation\":\"4\"}",
-      "{\"id\":\"chatcmpl-EldL2eeT5Va8oRBDP0JXNyE3FWmwh\",\"object\":\"chat.completion.chunk\",\"created\":1795021340,\"model\":\"gpt-6-luna\",\"service_tier\":\"default\",\"system_fingerprint\":null,\"usage\":null,\"choices\":[{\"index\":0,\"delta\":{\"tool_calls\":[{\"index\":1,\"function\":{\"arguments\":\"2\\\"}\"}}]},\"finish_reason\":null}],\"obfuscation\":\"0Zye\"}",
-      "{\"id\":\"chatcmpl-EldL2eeT5Va8oRBDP0JXNyE3FWmwh\",\"object\":\"chat.completion.chunk\",\"created\":1795021340,\"model\":\"gpt-6-luna\",\"service_tier\":\"default\",\"system_fingerprint\":null,\"choices\":[{\"index\":0,\"delta\":{},\"finish_reason\":\"tool_calls\"}],\"usage\":null,\"obfuscation\":\"XSlycw\"}",
-      "{\"id\":\"chatcmpl-EldL2eeT5Va8oRBDP0JXNyE3FWmwh\",\"object\":\"chat.completion.chunk\",\"created\":1795021340,\"model\":\"gpt-6-luna\",\"service_tier\":\"default\",\"system_fingerprint\":null,\"choices\":[],\"usage\":{\"prompt_tokens\":195,\"completion_tokens\":51,\"total_tokens\":246,\"prompt_tokens_details\":{\"cached_tokens\":0,\"cache_write_tokens\":0,\"audio_tokens\":0},\"completion_tokens_details\":{\"reasoning_tokens\":0,\"audio_tokens\":0,\"accepted_prediction_tokens\":0,\"rejected_prediction_tokens\":0}},\"obfuscation\":\"bDl1Tf5k\"}",
+      "{\"id\":\"chatcmpl-EmIu1hshXxEjvvHCWhERjt0dNnWEH\",\"object\":\"chat.completion.chunk\",\"created\":1795181113,\"model\":\"gpt-6-luna\",\"service_tier\":\"default\",\"system_fingerprint\":null,\"usage\":null,\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":null},\"finish_reason\":null}],\"obfuscation\":\"56qTk1K4cBXje\"}",
+      "{\"id\":\"chatcmpl-EmIu1hshXxEjvvHCWhERjt0dNnWEH\",\"object\":\"chat.completion.chunk\",\"created\":1795181113,\"model\":\"gpt-6-luna\",\"service_tier\":\"default\",\"system_fingerprint\":null,\"usage\":null,\"choices\":[{\"index\":0,\"delta\":{\"tool_calls\":[{\"index\":0,\"id\":\"call_0z34ZKtBzpfqEtodDMB6lCRO\",\"type\":\"function\",\"function\":{\"name\":\"search_builders\",\"arguments\":\"\"}}]},\"finish_reason\":null}],\"obfuscation\":\"Eat90AWE\"}",
+      "{\"id\":\"chatcmpl-EmIu1hshXxEjvvHCWhERjt0dNnWEH\",\"object\":\"chat.completion.chunk\",\"created\":1795181113,\"model\":\"gpt-6-luna\",\"service_tier\":\"default\",\"system_fingerprint\":null,\"usage\":null,\"choices\":[{\"index\":0,\"delta\":{\"tool_calls\":[{\"index\":0,\"function\":{\"arguments\":\"{\\\"sk\"}}]},\"finish_reason\":null}],\"obfuscation\":\"7DG\"}",
+      "{\"id\":\"chatcmpl-EmIu1hshXxEjvvHCWhERjt0dNnWEH\",\"object\":\"chat.completion.chunk\",\"created\":1795181113,\"model\":\"gpt-6-luna\",\"service_tier\":\"default\",\"system_fingerprint\":null,\"usage\":null,\"choices\":[{\"index\":0,\"delta\":{\"tool_calls\":[{\"index\":0,\"function\":{\"arguments\":\"ill\\\":\"}}]},\"finish_reason\":null}],\"obfuscation\":\"Uc\"}",
+      "{\"id\":\"chatcmpl-EmIu1hshXxEjvvHCWhERjt0dNnWEH\",\"object\":\"chat.completion.chunk\",\"created\":1795181113,\"model\":\"gpt-6-luna\",\"service_tier\":\"default\",\"system_fingerprint\":null,\"usage\":null,\"choices\":[{\"index\":0,\"delta\":{\"tool_calls\":[{\"index\":0,\"function\":{\"arguments\":\" \\\"Go\\\"}\"}}]},\"finish_reason\":null}],\"obfuscation\":\"\"}",
+      "{\"id\":\"chatcmpl-EmIu1hshXxEjvvHCWhERjt0dNnWEH\",\"object\":\"chat.completion.chunk\",\"created\":1795181113,\"model\":\"gpt-6-luna\",\"service_tier\":\"default\",\"system_fingerprint\":null,\"usage\":null,\"choices\":[{\"index\":0,\"delta\":{\"tool_calls\":[{\"index\":1,\"id\":\"call_qBjFfN5EBXVuiYLRdROXecH6\",\"type\":\"function\",\"function\":{\"name\":\"get_job\",\"arguments\":\"\"}}]},\"finish_reason\":null}],\"obfuscation\":\"\"}",
+      "{\"id\":\"chatcmpl-EmIu1hshXxEjvvHCWhERjt0dNnWEH\",\"object\":\"chat.completion.chunk\",\"created\":1795181113,\"model\":\"gpt-6-luna\",\"service_tier\":\"default\",\"system_fingerprint\":null,\"usage\":null,\"choices\":[{\"index\":0,\"delta\":{\"tool_calls\":[{\"index\":1,\"function\":{\"arguments\":\"{\\\"jo\"}}]},\"finish_reason\":null}],\"obfuscation\":\"3Sw\"}",
+      "{\"id\":\"chatcmpl-EmIu1hshXxEjvvHCWhERjt0dNnWEH\",\"object\":\"chat.completion.chunk\",\"created\":1795181113,\"model\":\"gpt-6-luna\",\"service_tier\":\"default\",\"system_fingerprint\":null,\"usage\":null,\"choices\":[{\"index\":0,\"delta\":{\"tool_calls\":[{\"index\":1,\"function\":{\"arguments\":\"b_id\\\"\"}}]},\"finish_reason\":null}],\"obfuscation\":\"AO\"}",
+      "{\"id\":\"chatcmpl-EmIu1hshXxEjvvHCWhERjt0dNnWEH\",\"object\":\"chat.completion.chunk\",\"created\":1795181113,\"model\":\"gpt-6-luna\",\"service_tier\":\"default\",\"system_fingerprint\":null,\"usage\":null,\"choices\":[{\"index\":0,\"delta\":{\"tool_calls\":[{\"index\":1,\"function\":{\"arguments\":\": \\\"j-4\"}}]},\"finish_reason\":null}],\"obfuscation\":\"i\"}",
+      "{\"id\":\"chatcmpl-EmIu1hshXxEjvvHCWhERjt0dNnWEH\",\"object\":\"chat.completion.chunk\",\"created\":1795181113,\"model\":\"gpt-6-luna\",\"service_tier\":\"default\",\"system_fingerprint\":null,\"usage\":null,\"choices\":[{\"index\":0,\"delta\":{\"tool_calls\":[{\"index\":1,\"function\":{\"arguments\":\"2\\\"}\"}}]},\"finish_reason\":null}],\"obfuscation\":\"YeAB\"}",
+      "{\"id\":\"chatcmpl-EmIu1hshXxEjvvHCWhERjt0dNnWEH\",\"object\":\"chat.completion.chunk\",\"created\":1795181113,\"model\":\"gpt-6-luna\",\"service_tier\":\"default\",\"system_fingerprint\":null,\"choices\":[{\"index\":0,\"delta\":{},\"finish_reason\":\"tool_calls\"}],\"usage\":null,\"obfuscation\":\"UGpBiD\"}",
+      "{\"id\":\"chatcmpl-EmIu1hshXxEjvvHCWhERjt0dNnWEH\",\"object\":\"chat.completion.chunk\",\"created\":1795181113,\"model\":\"gpt-6-luna\",\"service_tier\":\"default\",\"system_fingerprint\":null,\"choices\":[],\"usage\":{\"prompt_tokens\":195,\"completion_tokens\":51,\"total_tokens\":246,\"prompt_tokens_details\":{\"cached_tokens\":0,\"cache_write_tokens\":0,\"audio_tokens\":0},\"completion_tokens_details\":{\"reasoning_tokens\":0,\"audio_tokens\":0,\"accepted_prediction_tokens\":0,\"rejected_prediction_tokens\":0}},\"obfuscation\":\"T3gInIcJ\"}",
       "[DONE]"
     ]
   },
@@ -131,12 +131,12 @@
       "text": "",
       "toolCalls": [
         {
-          "id": "call_yVf99W4u4Com2K1NTaYlrZOT",
+          "id": "call_0z34ZKtBzpfqEtodDMB6lCRO",
           "name": "search_builders",
           "argumentsJson": "{\"skill\": \"Go\"}"
         },
         {
-          "id": "call_bXA4cWAWliYuLtuId3uYXO9I",
+          "id": "call_qBjFfN5EBXVuiYLRdROXecH6",
           "name": "get_job",
           "argumentsJson": "{\"job_id\": \"j-42\"}"
         }

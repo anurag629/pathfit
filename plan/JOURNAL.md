@@ -12,6 +12,9 @@ Done:
 - P08 step 4, the explorer and the replay (T07, T09). The explorer draws a node's neighbourhood as routes or freely, with the turn that wrote its chat facts on its own line, and the panel follows a fact back to the user's sentence. The replay steps through a session with the facts each step wrote. Each links to the other, and both read the recorded store with `?from=replay` (D-049). Checked in the browser at desktop and phone width, in both themes, on the scripted server.
 - P08 step 5, the states (T11). A message for each of the 33 error codes, provider failures in chat told apart from server bugs, a boundary so a broken screen is never blank, and `/states` showing them all. Checked in the browser, with the scripted model failing on cue.
 - P08 step 6, Docker and tests. The image builds and serves the UI. AC1, AC2 and AC3 are met and checked by tests: the no-key paths walked in Chromium (2, 2, 1 and 3 clicks), component tests for near misses and every error code, and the chat flow on the scripted model. A token test and 28 screenshots stand for AC4, which waits on the user's comparison with the canvas.
+- G2 met, nine days early (D-051). The builder, find-work and hiring lanes ran end to end in the Docker image on the real key from `.env`. The key appears nowhere in the container's logs, its store or the new fixtures.
+- `pnpm web:live` walks the video's flow in Chromium on a real model, against a server that already holds a key, and saves a screenshot per beat for the storyboard. Two runs from a reset store took 21 and 24 seconds.
+- Reran the live provider matrix before G2 (R08): 27 checks, a Loom turn and the AC1 conversation pass on OpenAI, Gemini and OpenRouter. The fixtures are re-recorded.
 
 Findings:
 
@@ -22,16 +25,20 @@ Findings:
 - Stop read as "This chat is still answering". The chat reloaded the session the moment the stream dropped, while the server was still winding the run down, and stayed on that answer. It now waits for the run to stop, about a second at most.
 - The approved match row puts the label beside the score when the headline is short and under it when it's long, so a list of near misses looks ragged. The port matches the design system exactly, so it's left for the user's AC4 review.
 - The error boundary broke new chats, and only a browser check found it. Keyed by the URL, it remounted the chat when `/chat/new` became `/chat/<id>` after the first message, which dropped the stream and left the turn open. It now resets when the URL changes but never remounts a working screen. Step 6's browser check must send a first message in a new chat.
+- The find-work lane had the hiring lane's label slip. It called Fernquill's role a near miss because Inês's ClickHouse is a level short, and wrote scores as "94% fit". Its prompt now has the hiring prompt's label rule and says scores aren't percentages. The next run said "match, score 66" and named the level as a flag.
+- Model replies use "- " lists, which showed as "-Senior Backend Engineer". The chat now draws them as bullets.
+- The latency test failed once (p95 over 300 ms) while the container, two dev servers and the live tests all ran on this Mac. Run alone it passes.
 - A skill's neighbourhood filled up with roles. Kafka has hundreds of `USED` edges, so the first 60 neighbours were all role titles. The query now ranks the taxonomy first, then the jobs that require the skill, then the builders who hold it.
 
 Next:
 
 - The user compares the 28 screenshots with the canvas for P08.AC4.
-- P09 clone test #1 on Dec 3; P11 video scripts.
+- P10 docs ahead of schedule: README v1, `docs/queries.md`, the architecture doc, the tools and AI statement, data licenses.
+- P11 storyboard from the live screenshots; P09 clone test #1 on Dec 3.
 
 Blocked: nothing.
 
-AI used: Claude Code (Claude Opus 5.5) wrote the chat flow, the explorer, the replay, the states, the scripted server, the Docker web stage and the tests (unit, component and browser), clicked through the screens in a browser, and ran the live check with the key in `.env`.
+AI used: Claude Code (Claude Opus 5.5) wrote the chat flow, the explorer, the replay, the states, the scripted server, the Docker web stage and the tests (unit, component and browser), clicked through the screens in a browser, ran the live check with the key in `.env`, and for G2 reran the live provider matrix and wrote and ran `pnpm web:live`, on the user's keys.
 
 Hours:
 

@@ -2,7 +2,7 @@
   "provider": "openai",
   "case": "round-trip",
   "source": "recorded",
-  "recordedAt": "2026-11-18T17:02:15.559Z",
+  "recordedAt": "2026-11-20T13:25:08.986Z",
   "model": "gpt-6-luna",
   "mode": "chat",
   "request": {
@@ -16,7 +16,7 @@
         "content": "",
         "toolCalls": [
           {
-            "id": "call_vC2Mn67rv9Vxe4Dhifg0PKmu",
+            "id": "call_weFfqwV5igoUfJsxaVtajpFj",
             "name": "search_builders",
             "argumentsJson": "{\"skill\":\"Rust\"}"
           }
@@ -24,7 +24,7 @@
       },
       {
         "role": "tool",
-        "toolCallId": "call_vC2Mn67rv9Vxe4Dhifg0PKmu",
+        "toolCallId": "call_weFfqwV5igoUfJsxaVtajpFj",
         "content": "[{\"name\":\"Ana Ruiz\",\"skills\":[\"Rust\",\"Go\"],\"city\":\"Lisbon\"}]"
       }
     ],
@@ -63,7 +63,7 @@
         "content": "",
         "tool_calls": [
           {
-            "id": "call_vC2Mn67rv9Vxe4Dhifg0PKmu",
+            "id": "call_weFfqwV5igoUfJsxaVtajpFj",
             "type": "function",
             "function": {
               "name": "search_builders",
@@ -74,7 +74,7 @@
       },
       {
         "role": "tool",
-        "tool_call_id": "call_vC2Mn67rv9Vxe4Dhifg0PKmu",
+        "tool_call_id": "call_weFfqwV5igoUfJsxaVtajpFj",
         "content": "[{\"name\":\"Ana Ruiz\",\"skills\":[\"Rust\",\"Go\"],\"city\":\"Lisbon\"}]"
       }
     ],
@@ -109,16 +109,16 @@
     "status": 200,
     "contentType": "application/json",
     "body": {
-      "id": "chatcmpl-EldKwXZQdReqUwNXln01Z28YHF1BF",
+      "id": "chatcmpl-EmItwQeBtalug6T9SVemEucw4EVVS",
       "object": "chat.completion",
-      "created": 1795021334,
+      "created": 1795181108,
       "model": "gpt-6-luna",
       "choices": [
         {
           "index": 0,
           "message": {
             "role": "assistant",
-            "content": "Ana Ruiz — Rust and Go; based in Lisbon.",
+            "content": "Found one builder who knows Rust: Ana Ruiz (also skilled in Go), based in Lisbon.",
             "refusal": null,
             "annotations": []
           },
@@ -127,8 +127,8 @@
       ],
       "usage": {
         "prompt_tokens": 209,
-        "completion_tokens": 14,
-        "total_tokens": 223,
+        "completion_tokens": 22,
+        "total_tokens": 231,
         "prompt_tokens_details": {
           "cached_tokens": 0,
           "cache_write_tokens": 0,
@@ -147,11 +147,11 @@
   },
   "expected": {
     "result": {
-      "text": "Ana Ruiz — Rust and Go; based in Lisbon.",
+      "text": "Found one builder who knows Rust: Ana Ruiz (also skilled in Go), based in Lisbon.",
       "toolCalls": [],
       "usage": {
         "input": 209,
-        "output": 14,
+        "output": 22,
         "reasoning": 0,
         "cached": 0
       },

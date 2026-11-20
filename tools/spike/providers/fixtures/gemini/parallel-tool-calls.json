@@ -2,7 +2,7 @@
   "provider": "gemini",
   "case": "parallel-tool-calls",
   "source": "recorded",
-  "recordedAt": "2026-11-18T17:03:20.872Z",
+  "recordedAt": "2026-11-20T13:25:59.044Z",
   "model": "gemini-3.5-flash-lite",
   "mode": "chat",
   "request": {
@@ -118,14 +118,14 @@
               {
                 "extra_content": {
                   "google": {
-                    "thought_signature": "EogBCoUBAWkUfRPHgVWtbuWfaQO5PMbtyVEr9vh3atCsK67hDfxGSs0dnLYNgLRkACsp8sAWjzXAv07yiE5K6G59R9xuSnG6DZUX+QtWdhD3Og9c3R91kVZQ4zwSvOHiOv5TayF7ae++AQvnvZNzr9PE3Gr1U89QtPgRh92CVD+ces1FN+23dzip2Q=="
+                    "thought_signature": "EowBCokBAWkUfRPMf2h3v8W6Ia+zxvRQEoUDn/FBVhZtZ/NVTL8vxHoGJj+hODmcoPbSKReFvSytSdU4JiSaRepVXCmtIdtJqqf51wj+Sa+Z7riggX1EUHmFwS37Vg/3tG5eD4zIff+8kaiBdNy2eUEeb62FCXVONLgUY6HXal5y+Co6IYhFsWpvPdr2ljI="
                   }
                 },
                 "function": {
                   "arguments": "{\"skill\":\"Go\"}",
                   "name": "search_builders"
                 },
-                "id": "call_10823370711654181613",
+                "id": "call_18222233371121920425",
                 "type": "function"
               },
               {
@@ -133,15 +133,15 @@
                   "arguments": "{\"job_id\":\"j-42\"}",
                   "name": "get_job"
                 },
-                "id": "call_10823370711654180820",
+                "id": "call_18222233371121919578",
                 "type": "function"
               }
             ]
           }
         }
       ],
-      "created": 1795021400,
-      "id": "Udr9aoWsIfWr3LUPgv2J4QM",
+      "created": 1795181159,
+      "id": "YUoAa-u_DZuW3LUPjrT9sAQ",
       "model": "gemini-3.5-flash-lite",
       "object": "chat.completion",
       "usage": {
@@ -156,19 +156,19 @@
       "text": "",
       "toolCalls": [
         {
-          "id": "call_10823370711654181613",
+          "id": "call_18222233371121920425",
           "name": "search_builders",
           "argumentsJson": "{\"skill\":\"Go\"}",
           "extra": {
             "extra_content": {
               "google": {
-                "thought_signature": "EogBCoUBAWkUfRPHgVWtbuWfaQO5PMbtyVEr9vh3atCsK67hDfxGSs0dnLYNgLRkACsp8sAWjzXAv07yiE5K6G59R9xuSnG6DZUX+QtWdhD3Og9c3R91kVZQ4zwSvOHiOv5TayF7ae++AQvnvZNzr9PE3Gr1U89QtPgRh92CVD+ces1FN+23dzip2Q=="
+                "thought_signature": "EowBCokBAWkUfRPMf2h3v8W6Ia+zxvRQEoUDn/FBVhZtZ/NVTL8vxHoGJj+hODmcoPbSKReFvSytSdU4JiSaRepVXCmtIdtJqqf51wj+Sa+Z7riggX1EUHmFwS37Vg/3tG5eD4zIff+8kaiBdNy2eUEeb62FCXVONLgUY6HXal5y+Co6IYhFsWpvPdr2ljI="
               }
             }
           }
         },
         {
-          "id": "call_10823370711654180820",
+          "id": "call_18222233371121919578",
           "name": "get_job",
           "argumentsJson": "{\"job_id\":\"j-42\"}"
         }

@@ -2,7 +2,7 @@
   "provider": "gemini",
   "case": "reasoning-low",
   "source": "recorded",
-  "recordedAt": "2026-11-18T17:03:50.004Z",
+  "recordedAt": "2026-11-20T13:26:27.478Z",
   "model": "gemini-3.5-flash-lite",
   "mode": "chat",
   "request": {
@@ -36,15 +36,15 @@
             "content": "ok",
             "extra_content": {
               "google": {
-                "thought_signature": "EogBCoUBAWkUfRP7dkZSn2UzVDpu/JgiLr+w/S+gvl/69L/fHZL7ZBBFoe5ho4D7c6/zJYJXKoyQx2LVSImEjtOlSJN1dbs2Nk6+j2MR0NpOa845CzpTG6Tgw9o/zMEZT51RKkdqQEtqhrCLsn7P6azR8uEBKU6hcRW15c1kFWGAr7OhDgA3aV7M9w=="
+                "thought_signature": "EowBCokBAWkUfRO2O6buKrnlMYJ8a6wjexw00o39eseM7cFTsJ3JWVyQuHuCXOolzy2ZH5tdJhGBhpoV73w+bYXDOENhhspSoJ3sxmglowIGriys/o0RdRWhqDPWp4ILlh1MiKthqMTzo9ksJmYh3aNa2KM7T4v/kaQKE4NjJ3f1YHYAllheVygiJlcoh+4="
               }
             },
             "role": "assistant"
           }
         }
       ],
-      "created": 1795021430,
-      "id": "b9r9aoiRIIqng8UPyq_i6AU",
+      "created": 1795181187,
+      "id": "f0oAa_rvAezcg8UP3ZySiQg",
       "model": "gemini-3.5-flash-lite",
       "object": "chat.completion",
       "usage": {
@@ -68,7 +68,7 @@
       "extra": {
         "extra_content": {
           "google": {
-            "thought_signature": "EogBCoUBAWkUfRP7dkZSn2UzVDpu/JgiLr+w/S+gvl/69L/fHZL7ZBBFoe5ho4D7c6/zJYJXKoyQx2LVSImEjtOlSJN1dbs2Nk6+j2MR0NpOa845CzpTG6Tgw9o/zMEZT51RKkdqQEtqhrCLsn7P6azR8uEBKU6hcRW15c1kFWGAr7OhDgA3aV7M9w=="
+            "thought_signature": "EowBCokBAWkUfRO2O6buKrnlMYJ8a6wjexw00o39eseM7cFTsJ3JWVyQuHuCXOolzy2ZH5tdJhGBhpoV73w+bYXDOENhhspSoJ3sxmglowIGriys/o0RdRWhqDPWp4ILlh1MiKthqMTzo9ksJmYh3aNa2KM7T4v/kaQKE4NjJ3f1YHYAllheVygiJlcoh+4="
           }
         }
       }

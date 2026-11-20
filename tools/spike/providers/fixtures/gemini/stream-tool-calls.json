@@ -2,7 +2,7 @@
   "provider": "gemini",
   "case": "stream-tool-calls",
   "source": "recorded",
-  "recordedAt": "2026-11-18T17:03:29.313Z",
+  "recordedAt": "2026-11-20T13:26:13.503Z",
   "model": "gemini-3.5-flash-lite",
   "mode": "stream",
   "request": {
@@ -110,9 +110,9 @@
     "status": 200,
     "contentType": "text/event-stream",
     "sse": [
-      "{\"choices\":[{\"delta\":{\"role\":\"assistant\",\"tool_calls\":[{\"extra_content\":{\"google\":{\"thought_signature\":\"EogBCoUBAWkUfRO2pYb2DvbJSEiLRCk+mMV34yGYlZxV1vzmUpP3EUSMxLWX9qXscZ81nN0Kkg9P/HchNH4Ha6cFkEt7jSZ9Nhy2/BDWLamDS40c2rlx9YPcU1OiDb2SesKDRAAPvWk53FcN13oFZZSIZV3/ogLMwZVj18xyfnS79IGIYs1Jkhb7kQ==\"}},\"function\":{\"arguments\":\"{\\\"skill\\\":\\\"Go\\\"}\",\"name\":\"search_builders\"},\"id\":\"call_1961182859276228843\",\"type\":\"function\"}]},\"index\":0}],\"created\":1795021409,\"id\":\"Wtr9aoukFoWN3LUPxJu-sAQ\",\"model\":\"gemini-3.5-flash-lite\",\"object\":\"chat.completion.chunk\",\"usage\":{\"completion_tokens\":16,\"prompt_tokens\":152,\"total_tokens\":168}}",
-      "{\"choices\":[{\"delta\":{\"role\":\"assistant\",\"tool_calls\":[{\"function\":{\"arguments\":\"{\\\"job_id\\\":\\\"j-42\\\"}\",\"name\":\"get_job\"},\"id\":\"call_1961182859276227340\",\"type\":\"function\"}]},\"index\":0}],\"created\":1795021409,\"id\":\"Wtr9aoukFoWN3LUPxJu-sAQ\",\"model\":\"gemini-3.5-flash-lite\",\"object\":\"chat.completion.chunk\",\"usage\":{\"completion_tokens\":37,\"prompt_tokens\":152,\"total_tokens\":189}}",
-      "{\"choices\":[{\"delta\":{\"role\":\"assistant\"},\"finish_reason\":\"stop\",\"index\":0}],\"created\":1795021409,\"id\":\"Wtr9aoukFoWN3LUPxJu-sAQ\",\"model\":\"gemini-3.5-flash-lite\",\"object\":\"chat.completion.chunk\",\"usage\":{\"completion_tokens\":37,\"prompt_tokens\":152,\"total_tokens\":189}}",
+      "{\"choices\":[{\"delta\":{\"role\":\"assistant\",\"tool_calls\":[{\"extra_content\":{\"google\":{\"thought_signature\":\"EnkKdwFpFH0TW1L9SRSceIBEk44MEvh1k4J/QgL8eTgWp4oea96Auee/F6qa1sJMsfIkZvOSmEZNQZLYs+YdU8JuQizAEq/Nnoi64v3/LNtIeSonP01fDwTSbPQbDoPAyLjhBEuMoP1gSlXAX7PrXWz4IRUUqM9+kyMf\"}},\"function\":{\"arguments\":\"{\\\"skill\\\":\\\"Go\\\"}\",\"name\":\"search_builders\"},\"id\":\"call_4753342780067931116\",\"type\":\"function\"}]},\"index\":0}],\"created\":1795181173,\"id\":\"bUoAa-v3DM7YjNAPqd-uoAg\",\"model\":\"gemini-3.5-flash-lite\",\"object\":\"chat.completion.chunk\",\"usage\":{\"completion_tokens\":16,\"prompt_tokens\":152,\"total_tokens\":168}}",
+      "{\"choices\":[{\"delta\":{\"role\":\"assistant\",\"tool_calls\":[{\"function\":{\"arguments\":\"{\\\"job_id\\\":\\\"j-42\\\"}\",\"name\":\"get_job\"},\"id\":\"call_4753342780067931133\",\"type\":\"function\"}]},\"index\":0}],\"created\":1795181173,\"id\":\"bUoAa-v3DM7YjNAPqd-uoAg\",\"model\":\"gemini-3.5-flash-lite\",\"object\":\"chat.completion.chunk\",\"usage\":{\"completion_tokens\":37,\"prompt_tokens\":152,\"total_tokens\":189}}",
+      "{\"choices\":[{\"delta\":{\"role\":\"assistant\"},\"finish_reason\":\"stop\",\"index\":0}],\"created\":1795181173,\"id\":\"bUoAa-v3DM7YjNAPqd-uoAg\",\"model\":\"gemini-3.5-flash-lite\",\"object\":\"chat.completion.chunk\",\"usage\":{\"completion_tokens\":37,\"prompt_tokens\":152,\"total_tokens\":189}}",
       "[DONE]"
     ]
   },
@@ -121,19 +121,19 @@
       "text": "",
       "toolCalls": [
         {
-          "id": "call_1961182859276228843",
+          "id": "call_4753342780067931116",
           "name": "search_builders",
           "argumentsJson": "{\"skill\":\"Go\"}",
           "extra": {
             "extra_content": {
               "google": {
-                "thought_signature": "EogBCoUBAWkUfRO2pYb2DvbJSEiLRCk+mMV34yGYlZxV1vzmUpP3EUSMxLWX9qXscZ81nN0Kkg9P/HchNH4Ha6cFkEt7jSZ9Nhy2/BDWLamDS40c2rlx9YPcU1OiDb2SesKDRAAPvWk53FcN13oFZZSIZV3/ogLMwZVj18xyfnS79IGIYs1Jkhb7kQ=="
+                "thought_signature": "EnkKdwFpFH0TW1L9SRSceIBEk44MEvh1k4J/QgL8eTgWp4oea96Auee/F6qa1sJMsfIkZvOSmEZNQZLYs+YdU8JuQizAEq/Nnoi64v3/LNtIeSonP01fDwTSbPQbDoPAyLjhBEuMoP1gSlXAX7PrXWz4IRUUqM9+kyMf"
               }
             }
           }
         },
         {
-          "id": "call_1961182859276227340",
+          "id": "call_4753342780067931133",
           "name": "get_job",
           "argumentsJson": "{\"job_id\":\"j-42\"}"
         }

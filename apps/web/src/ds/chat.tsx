@@ -156,12 +156,43 @@ export interface ChatTurnProps {
   children?: ReactNode;
 }
 
-/** A model's text with its **bold** kept as bold; everything else stays plain text. */
+function bold(text: string, at: string): ReactNode[] {
+  return text
+    .split(/\*\*([^*\n]+)\*\*/g)
+    .map((part, i) =>
+      // biome-ignore lint/suspicious/noArrayIndexKey: the parts of one string, in order.
+      i % 2 === 1 ? <strong key={`${at}-${i}`}>{part}</strong> : part,
+    )
+    .filter((part) => part !== "");
+}
+
+/** A line the model wrote as a list item: "- ", "* " or "• " at its start. */
+const ITEM = /^\s*[-*•]\s+/;
+
+/** A model's text with its **bold** kept as bold and its "- " lines as list items; everything
+ * else stays plain text (the turn keeps line breaks with pre-wrap). */
 export function richText(text: string): ReactNode[] {
-  return text.split(/\*\*([^*\n]+)\*\*/g).map((part, i) =>
-    // biome-ignore lint/suspicious/noArrayIndexKey: the parts of one string, in order.
-    i % 2 === 1 ? <strong key={i}>{part}</strong> : part,
-  );
+  const out: ReactNode[] = [];
+  let plain: string[] = [];
+  const flush = (at: number) => {
+    if (plain.length > 0) out.push(...bold(plain.join("\n"), `t${at}`));
+    plain = [];
+  };
+  text.split("\n").forEach((line, i) => {
+    if (!ITEM.test(line)) {
+      plain.push(line);
+      return;
+    }
+    flush(i);
+    out.push(
+      // biome-ignore lint/suspicious/noArrayIndexKey: the lines of one string, in order.
+      <span key={`i${i}`} className="pf-turn__item">
+        {bold(line.replace(ITEM, ""), `i${i}`)}
+      </span>,
+    );
+  });
+  flush(-1);
+  return out;
 }
 
 export function ChatTurn(props: ChatTurnProps) {

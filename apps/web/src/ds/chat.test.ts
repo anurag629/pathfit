@@ -13,5 +13,22 @@ describe("richText", () => {
 
   it("leaves text without markers alone", () => {
     expect(richText("plain")).toEqual(["plain"]);
+    expect(richText("a - b\n-5 degrees")).toEqual(["a - b\n-5 degrees"]);
+  });
+
+  it("turns '- ' lines into list items, keeping their bold", () => {
+    const parts = richText(
+      "Fits:\n\n- **Data Engineer**: 67\n* Staff Data Engineer: 58\n\nThat's all.",
+    );
+    expect(parts[0]).toBe("Fits:\n");
+    const items = parts.filter(isValidElement) as {
+      props: { className: string; children: unknown[] };
+    }[];
+    expect(items.map((p) => p.props.className)).toEqual(["pf-turn__item", "pf-turn__item"]);
+    const first = items[0]?.props.children ?? [];
+    expect(isValidElement(first[0])).toBe(true);
+    expect(first[1]).toBe(": 67");
+    expect(items[1]?.props.children).toEqual(["Staff Data Engineer: 58"]);
+    expect(parts.at(-1)).toBe("\nThat's all.");
   });
 });

@@ -2,7 +2,7 @@
   "provider": "openai",
   "case": "kitchen-sink-raw",
   "source": "recorded",
-  "recordedAt": "2026-11-18T17:02:39.302Z",
+  "recordedAt": "2026-11-20T13:25:31.715Z",
   "model": "gpt-6-luna",
   "mode": "chat",
   "request": {
@@ -231,9 +231,9 @@
     "status": 200,
     "contentType": "application/json",
     "body": {
-      "id": "chatcmpl-EldLK2CWinYkDC1uMjYBf9COFa5z8",
+      "id": "chatcmpl-EmIuIjwAYtsPfMXmntntQ6tTrvJ4B",
       "object": "chat.completion",
-      "created": 1795021358,
+      "created": 1795181130,
       "model": "gpt-6-luna",
       "choices": [
         {
@@ -243,11 +243,11 @@
             "content": null,
             "tool_calls": [
               {
-                "id": "call_ix9fvSfmkTQi8oFYaTsxwvf7",
+                "id": "call_O4HvT9Fs2cFcrfNZKsGEKPZv",
                 "type": "function",
                 "function": {
                   "name": "search_builders",
-                  "arguments": "{\"skills\":[\"Rust\",\"Go\"],\"seniority\":\"senior\",\"location\":{\"city\":\"Lisbon\",\"country\":\"PT\"},\"kind\":\"builder\"}"
+                  "arguments": "{\"skills\":[\"Rust\",\"Go\"],\"seniority\":\"senior\",\"location\":{\"city\":\"Lisbon\",\"country\":\"PT\"}}"
                 }
               }
             ],
@@ -259,8 +259,8 @@
       ],
       "usage": {
         "prompt_tokens": 257,
-        "completion_tokens": 43,
-        "total_tokens": 300,
+        "completion_tokens": 38,
+        "total_tokens": 295,
         "prompt_tokens_details": {
           "cached_tokens": 0,
           "cache_write_tokens": 0,
@@ -282,14 +282,14 @@
       "text": "",
       "toolCalls": [
         {
-          "id": "call_ix9fvSfmkTQi8oFYaTsxwvf7",
+          "id": "call_O4HvT9Fs2cFcrfNZKsGEKPZv",
           "name": "search_builders",
-          "argumentsJson": "{\"skills\":[\"Rust\",\"Go\"],\"seniority\":\"senior\",\"location\":{\"city\":\"Lisbon\",\"country\":\"PT\"},\"kind\":\"builder\"}"
+          "argumentsJson": "{\"skills\":[\"Rust\",\"Go\"],\"seniority\":\"senior\",\"location\":{\"city\":\"Lisbon\",\"country\":\"PT\"}}"
         }
       ],
       "usage": {
         "input": 257,
-        "output": 43,
+        "output": 38,
         "reasoning": 0,
         "cached": 0
       },

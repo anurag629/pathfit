@@ -2,7 +2,7 @@
   "provider": "gemini",
   "case": "loom-turn",
   "source": "recorded",
-  "recordedAt": "2026-11-19T04:56:55.117Z",
+  "recordedAt": "2026-11-20T13:29:48.680Z",
   "model": "gemini-3.5-flash-lite",
   "message": "Please tag note n1 with the tag graph.",
   "exchanges": [
@@ -53,8 +53,8 @@
         "status": 200,
         "contentType": "text/event-stream",
         "sse": [
-          "{\"choices\":[{\"delta\":{\"role\":\"assistant\",\"tool_calls\":[{\"extra_content\":{\"google\":{\"thought_signature\":\"EnkKdwFpFH0TEGzMzpAiteLgWTOHdErmN/mqDVK2O5Dowul27LvdW0uE3RIiu+XdhIeZq0Yuh9FG00H/mgMJ9QIP/vcWsuslMe1osFjTKKK9Z5MHH0eX7+YThsfHxcnRWPtLzogc4s25l7MnCvC6ZCdsLWKnRZmGOBUe\"}},\"function\":{\"arguments\":\"{\\\"tag\\\":\\\"graph\\\",\\\"note\\\":\\\"n1\\\"}\",\"name\":\"add_tag\"},\"id\":\"call_9491165028149484680\",\"type\":\"function\"}]},\"index\":0}],\"created\":1795064204,\"id\":\"goH-avXQINOx3LUPt4vPYA\",\"model\":\"gemini-3.5-flash-lite\",\"object\":\"chat.completion.chunk\",\"usage\":{\"completion_tokens\":23,\"prompt_tokens\":93,\"total_tokens\":116}}",
-          "{\"choices\":[{\"delta\":{\"role\":\"assistant\"},\"finish_reason\":\"stop\",\"index\":0}],\"created\":1795064204,\"id\":\"goH-avXQINOx3LUPt4vPYA\",\"model\":\"gemini-3.5-flash-lite\",\"object\":\"chat.completion.chunk\",\"usage\":{\"completion_tokens\":23,\"prompt_tokens\":93,\"total_tokens\":116}}",
+          "{\"choices\":[{\"delta\":{\"role\":\"assistant\",\"tool_calls\":[{\"extra_content\":{\"google\":{\"thought_signature\":\"EowBCokBAWkUfRNvqRN5Tpr4RxwQnhOdTPdWRyI3fipTNI+epuo2sYh3a2sAXqsejiXRb4GD7F/98n0WMe2rdvvK1VRkdsAPb7MqfLY43SDpW9x712VGoTNmI6DA75gxAhfYNs42zzcjPC6At3xMtSs9GkjZSIFLlfJNH/zQG8s1wGg+G8KJCLi0bp63dGs=\"}},\"function\":{\"arguments\":\"{\\\"note\\\":\\\"n1\\\",\\\"tag\\\":\\\"graph\\\"}\",\"name\":\"add_tag\"},\"id\":\"call_3976498110440868013\",\"type\":\"function\"}]},\"index\":0}],\"created\":1795181382,\"id\":\"QEsAa-6yOYWomNMPzvCoiAg\",\"model\":\"gemini-3.5-flash-lite\",\"object\":\"chat.completion.chunk\",\"usage\":{\"completion_tokens\":23,\"prompt_tokens\":93,\"total_tokens\":116}}",
+          "{\"choices\":[{\"delta\":{\"role\":\"assistant\"},\"finish_reason\":\"stop\",\"index\":0}],\"created\":1795181382,\"id\":\"QEsAa-6yOYWomNMPzvCoiAg\",\"model\":\"gemini-3.5-flash-lite\",\"object\":\"chat.completion.chunk\",\"usage\":{\"completion_tokens\":23,\"prompt_tokens\":93,\"total_tokens\":116}}",
           "[DONE]"
         ]
       }
@@ -78,21 +78,21 @@
               {
                 "extra_content": {
                   "google": {
-                    "thought_signature": "EnkKdwFpFH0TEGzMzpAiteLgWTOHdErmN/mqDVK2O5Dowul27LvdW0uE3RIiu+XdhIeZq0Yuh9FG00H/mgMJ9QIP/vcWsuslMe1osFjTKKK9Z5MHH0eX7+YThsfHxcnRWPtLzogc4s25l7MnCvC6ZCdsLWKnRZmGOBUe"
+                    "thought_signature": "EowBCokBAWkUfRNvqRN5Tpr4RxwQnhOdTPdWRyI3fipTNI+epuo2sYh3a2sAXqsejiXRb4GD7F/98n0WMe2rdvvK1VRkdsAPb7MqfLY43SDpW9x712VGoTNmI6DA75gxAhfYNs42zzcjPC6At3xMtSs9GkjZSIFLlfJNH/zQG8s1wGg+G8KJCLi0bp63dGs="
                   }
                 },
-                "id": "call_9491165028149484680",
+                "id": "call_3976498110440868013",
                 "type": "function",
                 "function": {
                   "name": "add_tag",
-                  "arguments": "{\"tag\":\"graph\",\"note\":\"n1\"}"
+                  "arguments": "{\"note\":\"n1\",\"tag\":\"graph\"}"
                 }
               }
             ]
           },
           {
             "role": "tool",
-            "tool_call_id": "call_9491165028149484680",
+            "tool_call_id": "call_3976498110440868013",
             "content": "Tagged n1 as graph."
           }
         ],
@@ -130,9 +130,9 @@
         "status": 200,
         "contentType": "text/event-stream",
         "sse": [
-          "{\"choices\":[{\"delta\":{\"content\":\"I have\",\"role\":\"assistant\"},\"index\":0}],\"created\":1795064215,\"id\":\"jIH-ate8LIaX3LUPgpncqAE\",\"model\":\"gemini-3.5-flash-lite\",\"object\":\"chat.completion.chunk\",\"usage\":{\"completion_tokens\":2,\"prompt_tokens\":135,\"total_tokens\":137}}",
-          "{\"choices\":[{\"delta\":{\"content\":\" successfully tagged note n1 as graph.\",\"role\":\"assistant\"},\"index\":0}],\"created\":1795064215,\"id\":\"jIH-ate8LIaX3LUPgpncqAE\",\"model\":\"gemini-3.5-flash-lite\",\"object\":\"chat.completion.chunk\",\"usage\":{\"completion_tokens\":10,\"prompt_tokens\":135,\"total_tokens\":145}}",
-          "{\"choices\":[{\"delta\":{\"extra_content\":{\"google\":{\"thought_signature\":\"EnkKdwFpFH0Tqp6ktUDz2rge/RxRUNvKtqPmGSH0qzKXnoMm7dHJFzW8n9LFlgGNiXcya5CFTPxTh6jcGptvuQGsqzK7YPO3Cq5zcM90pl6SE/BylQ72xphdsaNSZddzHOMwtsKnRR3DpTWKK1LQarkn+0FIXUg3P9LX\"}},\"role\":\"assistant\"},\"finish_reason\":\"stop\",\"index\":0}],\"created\":1795064215,\"id\":\"jIH-ate8LIaX3LUPgpncqAE\",\"model\":\"gemini-3.5-flash-lite\",\"object\":\"chat.completion.chunk\",\"usage\":{\"completion_tokens\":10,\"prompt_tokens\":135,\"total_tokens\":145}}",
+          "{\"choices\":[{\"delta\":{\"content\":\"I have\",\"role\":\"assistant\"},\"index\":0}],\"created\":1795181388,\"id\":\"RksAa-TuI_uA694P5oaIwAM\",\"model\":\"gemini-3.5-flash-lite\",\"object\":\"chat.completion.chunk\",\"usage\":{\"completion_tokens\":2,\"prompt_tokens\":135,\"total_tokens\":137}}",
+          "{\"choices\":[{\"delta\":{\"content\":\" tagged note n1 as graph.\",\"role\":\"assistant\"},\"index\":0}],\"created\":1795181388,\"id\":\"RksAa-TuI_uA694P5oaIwAM\",\"model\":\"gemini-3.5-flash-lite\",\"object\":\"chat.completion.chunk\",\"usage\":{\"completion_tokens\":9,\"prompt_tokens\":135,\"total_tokens\":144}}",
+          "{\"choices\":[{\"delta\":{\"extra_content\":{\"google\":{\"thought_signature\":\"EnkKdwFpFH0TaiZ7PjDfpMzDZIKTRC0kxgCk3cNJ+UI96wx9v7h4BR4wsumSi2180h5t4wkkYZjfyBHgKMeetEXPBSGkmDHHEgQ+Vvo392rQBhuTmK96Rzz8wExAwoPYLnJ5TTdrOcuziJ5uZePmC1kx6BsrNKaebcXH\"}},\"role\":\"assistant\"},\"finish_reason\":\"stop\",\"index\":0}],\"created\":1795181388,\"id\":\"RksAa-TuI_uA694P5oaIwAM\",\"model\":\"gemini-3.5-flash-lite\",\"object\":\"chat.completion.chunk\",\"usage\":{\"completion_tokens\":9,\"prompt_tokens\":135,\"total_tokens\":144}}",
           "[DONE]"
         ]
       }

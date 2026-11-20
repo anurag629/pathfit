@@ -7,6 +7,8 @@ const port = Number(process.env.PATHFIT_E2E_PORT ?? 8791);
 
 export default defineConfig({
   testDir: "e2e",
+  // e2e/live calls a real provider: playwright.live.config.ts runs it, never this config.
+  testIgnore: "live/**",
   outputDir: "e2e/.results",
   // One server, one store: the specs share it and run in order.
   workers: 1,

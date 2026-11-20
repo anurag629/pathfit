@@ -2,7 +2,7 @@
   "provider": "gemini",
   "case": "round-trip-without-extra",
   "source": "recorded",
-  "recordedAt": "2026-11-18T17:03:13.318Z",
+  "recordedAt": "2026-11-20T13:25:53.005Z",
   "model": "gemini-3.5-flash-lite",
   "mode": "chat",
   "request": {
@@ -16,7 +16,7 @@
         "content": "",
         "toolCalls": [
           {
-            "id": "call_8878873618170756082",
+            "id": "call_5174054476320858079",
             "name": "search_builders",
             "argumentsJson": "{\"skill\":\"Rust\"}"
           }
@@ -24,7 +24,7 @@
       },
       {
         "role": "tool",
-        "toolCallId": "call_8878873618170756082",
+        "toolCallId": "call_5174054476320858079",
         "content": "[{\"name\":\"Ana Ruiz\",\"skills\":[\"Rust\",\"Go\"],\"city\":\"Lisbon\"}]"
       }
     ],
@@ -63,7 +63,7 @@
         "content": "",
         "tool_calls": [
           {
-            "id": "call_8878873618170756082",
+            "id": "call_5174054476320858079",
             "type": "function",
             "function": {
               "name": "search_builders",
@@ -74,7 +74,7 @@
       },
       {
         "role": "tool",
-        "tool_call_id": "call_8878873618170756082",
+        "tool_call_id": "call_5174054476320858079",
         "content": "[{\"name\":\"Ana Ruiz\",\"skills\":[\"Rust\",\"Go\"],\"city\":\"Lisbon\"}]"
       }
     ],
@@ -120,9 +120,9 @@
   "expected": {
     "error": {
       "status": 400,
+      "code": "INVALID_ARGUMENT",
       "kind": "bad_request",
-      "retryable": false,
-      "code": "INVALID_ARGUMENT"
+      "retryable": false
     }
   }
 }

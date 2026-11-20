@@ -2,7 +2,7 @@
   "provider": "gemini",
   "case": "round-trip",
   "source": "recorded",
-  "recordedAt": "2026-11-18T17:03:12.891Z",
+  "recordedAt": "2026-11-20T13:25:52.194Z",
   "model": "gemini-3.5-flash-lite",
   "mode": "chat",
   "request": {
@@ -16,13 +16,13 @@
         "content": "",
         "toolCalls": [
           {
-            "id": "call_8878873618170756082",
+            "id": "call_5174054476320858079",
             "name": "search_builders",
             "argumentsJson": "{\"skill\":\"Rust\"}",
             "extra": {
               "extra_content": {
                 "google": {
-                  "thought_signature": "EogBCoUBAWkUfRO5U+nteZDwSF8dfvtaf5SvLpfuE1tS9F1mNzmd7qjVYW/D2+OZJL/bVl/SFMItY6Q3E5s+kBgd/DOoaoZWJQ8JNPAj6i3zt7iN0ki3d0PrcRVVRnkLsPeHEUfx+zhfgHSonAg/SyS5mWaZsaAanuaZbHRm2DM8QBfmhnEnYbVP1g=="
+                  "thought_signature": "EnkKdwFpFH0TIGVcBmDJWPhn3CzLlDlp1UtLjy2xXuTwBtUCF9wri3FrHYJ1blHccDGepbT3P3Il0h/Mfr8abEKale8vF6wkpGjZ5NlnOHcDCClLP42i1FIRzPcmYh6KBpqLozNSxa3TvfTcasdQWN1rH9blut6F8Ez5"
                 }
               }
             }
@@ -31,7 +31,7 @@
       },
       {
         "role": "tool",
-        "toolCallId": "call_8878873618170756082",
+        "toolCallId": "call_5174054476320858079",
         "content": "[{\"name\":\"Ana Ruiz\",\"skills\":[\"Rust\",\"Go\"],\"city\":\"Lisbon\"}]"
       }
     ],
@@ -72,10 +72,10 @@
           {
             "extra_content": {
               "google": {
-                "thought_signature": "EogBCoUBAWkUfRO5U+nteZDwSF8dfvtaf5SvLpfuE1tS9F1mNzmd7qjVYW/D2+OZJL/bVl/SFMItY6Q3E5s+kBgd/DOoaoZWJQ8JNPAj6i3zt7iN0ki3d0PrcRVVRnkLsPeHEUfx+zhfgHSonAg/SyS5mWaZsaAanuaZbHRm2DM8QBfmhnEnYbVP1g=="
+                "thought_signature": "EnkKdwFpFH0TIGVcBmDJWPhn3CzLlDlp1UtLjy2xXuTwBtUCF9wri3FrHYJ1blHccDGepbT3P3Il0h/Mfr8abEKale8vF6wkpGjZ5NlnOHcDCClLP42i1FIRzPcmYh6KBpqLozNSxa3TvfTcasdQWN1rH9blut6F8Ez5"
               }
             },
-            "id": "call_8878873618170756082",
+            "id": "call_5174054476320858079",
             "type": "function",
             "function": {
               "name": "search_builders",
@@ -86,7 +86,7 @@
       },
       {
         "role": "tool",
-        "tool_call_id": "call_8878873618170756082",
+        "tool_call_id": "call_5174054476320858079",
         "content": "[{\"name\":\"Ana Ruiz\",\"skills\":[\"Rust\",\"Go\"],\"city\":\"Lisbon\"}]"
       }
     ],
@@ -125,18 +125,18 @@
           "finish_reason": "stop",
           "index": 0,
           "message": {
-            "content": "Found 1 builder with Rust skills:\n- **Ana Ruiz** (Lisbon) — Skills: Rust, Go",
+            "content": "I found a builder who knows Rust:\n\n* **Ana Ruiz** (Lisbon) — Skills: Rust, Go",
             "extra_content": {
               "google": {
-                "thought_signature": "EogBCoUBAWkUfRP7jtcOkpVjRP+sd4Ndpih9zTwmHVN3BbDQrDheJtUt5gyYVJPsRnJ956DFfTqfFAm1CXwDLj7eit/1sztc+zIH+lptQ2do8UWiJbCKiNTAzCigdOtzFWuz3JT8TbPCQqCClnV0WtwmDZE3PooW74G8RKKVfRTRo6cnh7X8ShENOw=="
+                "thought_signature": "EnkKdwFpFH0TWKZju4aHDZscvO9sFZYciBAnAxiQrYpyjDAoZZG5Ui2Ca9WWkn7odGOQx1Ks3+timhARmttsMXnnfzzTfoTHvY0FYTzTCtHV6vEdDEzqxqSf/WYqfqO17Fe0yWz4CIJof/7B2W3ItOhyXRYKEshSajTT"
               }
             },
             "role": "assistant"
           }
         }
       ],
-      "created": 1795021392,
-      "id": "Sdr9aueoOr7B0r4Po-3YCA",
+      "created": 1795181152,
+      "id": "V0oAa5XDEv6_0r4PsuKH4Ak",
       "model": "gemini-3.5-flash-lite",
       "object": "chat.completion",
       "usage": {
@@ -148,7 +148,7 @@
   },
   "expected": {
     "result": {
-      "text": "Found 1 builder with Rust skills:\n- **Ana Ruiz** (Lisbon) — Skills: Rust, Go",
+      "text": "I found a builder who knows Rust:\n\n* **Ana Ruiz** (Lisbon) — Skills: Rust, Go",
       "toolCalls": [],
       "usage": {
         "input": 137,
@@ -160,7 +160,7 @@
       "extra": {
         "extra_content": {
           "google": {
-            "thought_signature": "EogBCoUBAWkUfRP7jtcOkpVjRP+sd4Ndpih9zTwmHVN3BbDQrDheJtUt5gyYVJPsRnJ956DFfTqfFAm1CXwDLj7eit/1sztc+zIH+lptQ2do8UWiJbCKiNTAzCigdOtzFWuz3JT8TbPCQqCClnV0WtwmDZE3PooW74G8RKKVfRTRo6cnh7X8ShENOw=="
+            "thought_signature": "EnkKdwFpFH0TWKZju4aHDZscvO9sFZYciBAnAxiQrYpyjDAoZZG5Ui2Ca9WWkn7odGOQx1Ks3+timhARmttsMXnnfzzTfoTHvY0FYTzTCtHV6vEdDEzqxqSf/WYqfqO17Fe0yWz4CIJof/7B2W3ItOhyXRYKEshSajTT"
           }
         }
       }

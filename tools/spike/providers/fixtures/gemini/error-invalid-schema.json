@@ -2,7 +2,7 @@
   "provider": "gemini",
   "case": "error-invalid-schema",
   "source": "recorded",
-  "recordedAt": "2026-11-18T17:07:03.191Z",
+  "recordedAt": "2026-11-20T13:28:23.485Z",
   "model": "gemini-3.5-flash-lite",
   "mode": "chat",
   "request": {

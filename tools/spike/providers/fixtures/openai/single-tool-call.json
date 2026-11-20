@@ -2,7 +2,7 @@
   "provider": "openai",
   "case": "single-tool-call",
   "source": "recorded",
-  "recordedAt": "2026-11-18T17:02:13.861Z",
+  "recordedAt": "2026-11-20T13:25:07.492Z",
   "model": "gpt-6-luna",
   "mode": "chat",
   "request": {
@@ -76,9 +76,9 @@
     "status": 200,
     "contentType": "application/json",
     "body": {
-      "id": "chatcmpl-EldKvQDtq37A1lB3RCKgZwjHeIWuu",
+      "id": "chatcmpl-EmItu94kU9ZzzZEAi2EXoqFCRR5Wu",
       "object": "chat.completion",
-      "created": 1795021333,
+      "created": 1795181106,
       "model": "gpt-6-luna",
       "choices": [
         {
@@ -88,7 +88,7 @@
             "content": null,
             "tool_calls": [
               {
-                "id": "call_vC2Mn67rv9Vxe4Dhifg0PKmu",
+                "id": "call_weFfqwV5igoUfJsxaVtajpFj",
                 "type": "function",
                 "function": {
                   "name": "search_builders",
@@ -127,7 +127,7 @@
       "text": "",
       "toolCalls": [
         {
-          "id": "call_vC2Mn67rv9Vxe4Dhifg0PKmu",
+          "id": "call_weFfqwV5igoUfJsxaVtajpFj",
           "name": "search_builders",
           "argumentsJson": "{\"skill\":\"Rust\"}"
         }

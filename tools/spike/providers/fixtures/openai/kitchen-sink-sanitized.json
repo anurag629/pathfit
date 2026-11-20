@@ -2,7 +2,7 @@
   "provider": "openai",
   "case": "kitchen-sink-sanitized",
   "source": "recorded",
-  "recordedAt": "2026-11-18T17:02:40.909Z",
+  "recordedAt": "2026-11-20T13:25:32.962Z",
   "model": "gpt-6-luna",
   "mode": "chat",
   "request": {
@@ -230,9 +230,9 @@
     "status": 200,
     "contentType": "application/json",
     "body": {
-      "id": "chatcmpl-EldLLPFV1939I8WfFxPgZOEevNoSa",
+      "id": "chatcmpl-EmIuKs4QKLiMvsm3vAGo8Ylkp7uSw",
       "object": "chat.completion",
-      "created": 1795021359,
+      "created": 1795181132,
       "model": "gpt-6-luna",
       "choices": [
         {
@@ -242,7 +242,7 @@
             "content": null,
             "tool_calls": [
               {
-                "id": "call_LtkgNdEFLFz1F1FrEAYpRDVX",
+                "id": "call_aMBVG7wqOsylbmOxcb9esT1u",
                 "type": "function",
                 "function": {
                   "name": "search_builders",
@@ -281,7 +281,7 @@
       "text": "",
       "toolCalls": [
         {
-          "id": "call_LtkgNdEFLFz1F1FrEAYpRDVX",
+          "id": "call_aMBVG7wqOsylbmOxcb9esT1u",
           "name": "search_builders",
           "argumentsJson": "{\"skills\":[\"Rust\",\"Go\"],\"seniority\":\"senior\",\"location\":{\"city\":\"Lisbon\",\"country\":\"PT\"},\"kind\":\"builder\"}"
         }

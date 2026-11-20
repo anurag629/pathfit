@@ -2,7 +2,7 @@
   "provider": "gemini",
   "case": "stream-text",
   "source": "recorded",
-  "recordedAt": "2026-11-18T17:03:22.147Z",
+  "recordedAt": "2026-11-20T13:26:04.992Z",
   "model": "gemini-3.5-flash-lite",
   "mode": "stream",
   "request": {
@@ -30,8 +30,8 @@
     "status": 200,
     "contentType": "text/event-stream",
     "sse": [
-      "{\"choices\":[{\"delta\":{\"content\":\"ready\",\"role\":\"assistant\"},\"index\":0}],\"created\":1795021402,\"id\":\"Wdr9avKvBvaHz7sPqIjxoQ8\",\"model\":\"gemini-3.5-flash-lite\",\"object\":\"chat.completion.chunk\",\"usage\":{\"completion_tokens\":1,\"prompt_tokens\":8,\"total_tokens\":9}}",
-      "{\"choices\":[{\"delta\":{\"extra_content\":{\"google\":{\"thought_signature\":\"EogBCoUBAWkUfRP6OSPYWzkb8fEf4b10wVvnHb3fYXMFgBWtkBz6Zkzi1bdyPNyK+S/zPz+3ScYDo1Z9F59NJOp0sQLuNVVq4zKMSn7M6oB2dWZqie+VnZXlKqCOc3coy2nUbl2PO0Scb8iyqyO+hJ3qw4tzTzfYLU8drKc+5xrxzH0AwykcnMsW8Q==\"}},\"role\":\"assistant\"},\"finish_reason\":\"stop\",\"index\":0}],\"created\":1795021402,\"id\":\"Wdr9avKvBvaHz7sPqIjxoQ8\",\"model\":\"gemini-3.5-flash-lite\",\"object\":\"chat.completion.chunk\",\"usage\":{\"completion_tokens\":1,\"prompt_tokens\":8,\"total_tokens\":9}}",
+      "{\"choices\":[{\"delta\":{\"content\":\"ready\",\"role\":\"assistant\"},\"index\":0}],\"created\":1795181164,\"id\":\"Z0oAa-n3D9-q694Pm-7wuAs\",\"model\":\"gemini-3.5-flash-lite\",\"object\":\"chat.completion.chunk\",\"usage\":{\"completion_tokens\":1,\"prompt_tokens\":8,\"total_tokens\":9}}",
+      "{\"choices\":[{\"delta\":{\"extra_content\":{\"google\":{\"thought_signature\":\"EnkKdwFpFH0TgHOM3TcYaTCiLwOKsEkBTeroA7KZI0B61+wUO5Law2KdGa2TYCCFFUs4GvgKxdK7Nl5oUuFYXZT2gxrvnmSPefB2po4Lq1AAmTMKetpbUk358QIiiadqz8FS2+Enf0QF9jmNnKJuu8sIongstqYBNFDT\"}},\"role\":\"assistant\"},\"finish_reason\":\"stop\",\"index\":0}],\"created\":1795181164,\"id\":\"Z0oAa-n3D9-q694Pm-7wuAs\",\"model\":\"gemini-3.5-flash-lite\",\"object\":\"chat.completion.chunk\",\"usage\":{\"completion_tokens\":1,\"prompt_tokens\":8,\"total_tokens\":9}}",
       "[DONE]"
     ]
   },
@@ -49,7 +49,7 @@
       "extra": {
         "extra_content": {
           "google": {
-            "thought_signature": "EogBCoUBAWkUfRP6OSPYWzkb8fEf4b10wVvnHb3fYXMFgBWtkBz6Zkzi1bdyPNyK+S/zPz+3ScYDo1Z9F59NJOp0sQLuNVVq4zKMSn7M6oB2dWZqie+VnZXlKqCOc3coy2nUbl2PO0Scb8iyqyO+hJ3qw4tzTzfYLU8drKc+5xrxzH0AwykcnMsW8Q=="
+            "thought_signature": "EnkKdwFpFH0TgHOM3TcYaTCiLwOKsEkBTeroA7KZI0B61+wUO5Law2KdGa2TYCCFFUs4GvgKxdK7Nl5oUuFYXZT2gxrvnmSPefB2po4Lq1AAmTMKetpbUk358QIiiadqz8FS2+Enf0QF9jmNnKJuu8sIongstqYBNFDT"
           }
         }
       }

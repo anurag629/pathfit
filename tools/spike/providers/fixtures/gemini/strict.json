@@ -2,7 +2,7 @@
   "provider": "gemini",
   "case": "strict",
   "source": "recorded",
-  "recordedAt": "2026-11-18T17:03:36.327Z",
+  "recordedAt": "2026-11-20T13:26:16.599Z",
   "model": "gemini-3.5-flash-lite",
   "mode": "chat",
   "request": {
@@ -94,22 +94,22 @@
               {
                 "extra_content": {
                   "google": {
-                    "thought_signature": "EogBCoUBAWkUfRNmsEEEfk0xLpJcpOlyKU4ppFZg/IgiZoMEeIPx0CmkcRHCYUS7Te3S04k440J3z7SaACFEsWCwn/5iOjFfHrAZdOqdVPv+C9NpstJtLJPK0UCOzsP3VksJQwCNIJdOLF4Y5kE2ZY9tV7XfZExEGWGLHlZ/wq0DR9Q0qLGY7LByHg=="
+                    "thought_signature": "EowBCokBAWkUfRPMoy2v/aOFDrG2srGFwqqs3byKyLGVmwsM5XTY3xrp/KzG8o321s986kXXZAly0cIrGciVt9ejdpCm+1fbKAg5ninEarmHpj1tdy3WaSJWeqidD6FDk4cGUDoaAyFiCf2k+gpPEnEN1PvAHPkCPQV7iXSh3J/ecqqaMaN4Co4suWL/tEg="
                   }
                 },
                 "function": {
                   "arguments": "{\"skill\":\"Rust\",\"city\":\"Lisbon\"}",
                   "name": "search_builders"
                 },
-                "id": "call_10860934512240569550",
+                "id": "call_2950112888117769850",
                 "type": "function"
               }
             ]
           }
         }
       ],
-      "created": 1795021416,
-      "id": "Ydr9aqXYH7uL3LUP06Kr8A4",
+      "created": 1795181176,
+      "id": "dUoAa5DYK9SHz7sP3NPu-Qo",
       "model": "gemini-3.5-flash-lite",
       "object": "chat.completion",
       "usage": {
@@ -124,13 +124,13 @@
       "text": "",
       "toolCalls": [
         {
-          "id": "call_10860934512240569550",
+          "id": "call_2950112888117769850",
           "name": "search_builders",
           "argumentsJson": "{\"skill\":\"Rust\",\"city\":\"Lisbon\"}",
           "extra": {
             "extra_content": {
               "google": {
-                "thought_signature": "EogBCoUBAWkUfRNmsEEEfk0xLpJcpOlyKU4ppFZg/IgiZoMEeIPx0CmkcRHCYUS7Te3S04k440J3z7SaACFEsWCwn/5iOjFfHrAZdOqdVPv+C9NpstJtLJPK0UCOzsP3VksJQwCNIJdOLF4Y5kE2ZY9tV7XfZExEGWGLHlZ/wq0DR9Q0qLGY7LByHg=="
+                "thought_signature": "EowBCokBAWkUfRPMoy2v/aOFDrG2srGFwqqs3byKyLGVmwsM5XTY3xrp/KzG8o321s986kXXZAly0cIrGciVt9ejdpCm+1fbKAg5ninEarmHpj1tdy3WaSJWeqidD6FDk4cGUDoaAyFiCf2k+gpPEnEN1PvAHPkCPQV7iXSh3J/ecqqaMaN4Co4suWL/tEg="
               }
             }
           }

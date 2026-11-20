@@ -2,7 +2,7 @@
   "provider": "openrouter",
   "case": "kitchen-sink-sanitized",
   "source": "recorded",
-  "recordedAt": "2026-11-18T17:06:11.675Z",
+  "recordedAt": "2026-11-20T13:29:31.989Z",
   "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
   "mode": "chat",
   "request": {
@@ -229,9 +229,9 @@
     "status": 200,
     "contentType": "application/json",
     "body": {
-      "id": "gen-1795021565-BJgNzxr8h3VVRslvbYOU",
+      "id": "gen-1795181363-eF6mHkmRwphJYwjyoqkV",
       "object": "chat.completion",
-      "created": 1795021565,
+      "created": 1795181363,
       "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
       "provider": "Nvidia",
       "system_fingerprint": null,
@@ -246,22 +246,22 @@
             "role": "assistant",
             "content": null,
             "refusal": null,
-            "reasoning": "The user wants to find senior builders who know Rust and Go, based in Lisbon, Portugal (PT). I need to use the search_builders tool with the appropriate filters.\n\nParameters needed:\n- skills: should include \"Rust\" and \"Go\"\n- seniority: \"senior\"\n- location: city \"Lisbon\", country \"PT\"\n- kind: \"builder\" (required)\n- remote: maybe not specified, but could be optional. The tool expects remote as boolean or null. I'll leave it out or set to null.\n- min_years: default is 2, but for senior maybe higher. I'll keep default or maybe set higher? The tool has min_years with default 2. I can leave it.\n- available_from: optional\n- salary: optional\n- filters: optional array of field/value pairs.\n\nI'll call the tool with skills: [\"Rust\", \"Go\"], seniority: \"senior\", location: {city: \"Lisbon\", country: \"PT\"}, kind: \"builder\".",
+            "reasoning": "The user wants to find senior builders who know Rust and Go, based in Lisbon, Portugal (PT). I need to use the search_builders tool with the appropriate filters.\n\nThe tool requires the \"skills\" parameter as an array of strings. The user wants Rust and Go, so I should include both. The seniority parameter can be \"senior\". The location parameter requires city and country. Lisbon is the city, PT is the country code (Portugal). The country code should be uppercase two-letter code: PT. The remote parameter is optional; we can omit or set to null. The min_years defaults to 2, but for senior maybe we can leave default or specify higher? The tool has min_years with default 2. We can leave it. The kind parameter is required but it's const \"builder\", so we don't need to pass it? Actually the schema shows \"kind\": {\"const\": \"builder\"} but it's not required. It might be optional. We'll include skills, seniority, location. Also available_from and salary optional. We'll just search.\n\nLet's call the tool.",
             "tool_calls": [
               {
                 "type": "function",
                 "index": 0,
-                "id": "call-1997ce31-9835-430c-8562-a0713d2aa1b9",
+                "id": "call-ef6918e7-e4ef-4fa9-99fc-f66239d61104",
                 "function": {
                   "name": "search_builders",
-                  "arguments": "{\"skills\": [\"Rust\", \"Go\"], \"seniority\": \"senior\", \"location\": {\"city\": \"Lisbon\", \"country\": \"PT\"}, \"kind\": \"builder\"}"
+                  "arguments": "{\"skills\": [\"Rust\", \"Go\"], \"seniority\": \"senior\", \"location\": {\"city\": \"Lisbon\", \"country\": \"PT\"}}"
                 }
               }
             ],
             "reasoning_details": [
               {
                 "type": "reasoning.text",
-                "text": "The user wants to find senior builders who know Rust and Go, based in Lisbon, Portugal (PT). I need to use the search_builders tool with the appropriate filters.\n\nParameters needed:\n- skills: should include \"Rust\" and \"Go\"\n- seniority: \"senior\"\n- location: city \"Lisbon\", country \"PT\"\n- kind: \"builder\" (required)\n- remote: maybe not specified, but could be optional. The tool expects remote as boolean or null. I'll leave it out or set to null.\n- min_years: default is 2, but for senior maybe higher. I'll keep default or maybe set higher? The tool has min_years with default 2. I can leave it.\n- available_from: optional\n- salary: optional\n- filters: optional array of field/value pairs.\n\nI'll call the tool with skills: [\"Rust\", \"Go\"], seniority: \"senior\", location: {city: \"Lisbon\", country: \"PT\"}, kind: \"builder\".",
+                "text": "The user wants to find senior builders who know Rust and Go, based in Lisbon, Portugal (PT). I need to use the search_builders tool with the appropriate filters.\n\nThe tool requires the \"skills\" parameter as an array of strings. The user wants Rust and Go, so I should include both. The seniority parameter can be \"senior\". The location parameter requires city and country. Lisbon is the city, PT is the country code (Portugal). The country code should be uppercase two-letter code: PT. The remote parameter is optional; we can omit or set to null. The min_years defaults to 2, but for senior maybe we can leave default or specify higher? The tool has min_years with default 2. We can leave it. The kind parameter is required but it's const \"builder\", so we don't need to pass it? Actually the schema shows \"kind\": {\"const\": \"builder\"} but it's not required. It might be optional. We'll include skills, seniority, location. Also available_from and salary optional. We'll just search.\n\nLet's call the tool.",
                 "format": "unknown",
                 "index": 0
               }
@@ -271,8 +271,8 @@
       ],
       "usage": {
         "prompt_tokens": 659,
-        "completion_tokens": 274,
-        "total_tokens": 933,
+        "completion_tokens": 282,
+        "total_tokens": 941,
         "cost": 0,
         "is_byok": false,
         "prompt_tokens_details": {
@@ -287,7 +287,7 @@
           "upstream_inference_completions_cost": 0
         },
         "completion_tokens_details": {
-          "reasoning_tokens": 217,
+          "reasoning_tokens": 230,
           "image_tokens": 0,
           "audio_tokens": 0
         }
@@ -299,26 +299,26 @@
       "text": "",
       "toolCalls": [
         {
-          "id": "call-1997ce31-9835-430c-8562-a0713d2aa1b9",
+          "id": "call-ef6918e7-e4ef-4fa9-99fc-f66239d61104",
           "name": "search_builders",
-          "argumentsJson": "{\"skills\": [\"Rust\", \"Go\"], \"seniority\": \"senior\", \"location\": {\"city\": \"Lisbon\", \"country\": \"PT\"}, \"kind\": \"builder\"}"
+          "argumentsJson": "{\"skills\": [\"Rust\", \"Go\"], \"seniority\": \"senior\", \"location\": {\"city\": \"Lisbon\", \"country\": \"PT\"}}"
         }
       ],
       "usage": {
         "input": 659,
-        "output": 274,
-        "reasoning": 217,
+        "output": 282,
+        "reasoning": 230,
         "cached": 0
       },
       "stop": "tool_use",
       "finishReason": "tool_calls",
       "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
       "extra": {
-        "reasoning": "The user wants to find senior builders who know Rust and Go, based in Lisbon, Portugal (PT). I need to use the search_builders tool with the appropriate filters.\n\nParameters needed:\n- skills: should include \"Rust\" and \"Go\"\n- seniority: \"senior\"\n- location: city \"Lisbon\", country \"PT\"\n- kind: \"builder\" (required)\n- remote: maybe not specified, but could be optional. The tool expects remote as boolean or null. I'll leave it out or set to null.\n- min_years: default is 2, but for senior maybe higher. I'll keep default or maybe set higher? The tool has min_years with default 2. I can leave it.\n- available_from: optional\n- salary: optional\n- filters: optional array of field/value pairs.\n\nI'll call the tool with skills: [\"Rust\", \"Go\"], seniority: \"senior\", location: {city: \"Lisbon\", country: \"PT\"}, kind: \"builder\".",
+        "reasoning": "The user wants to find senior builders who know Rust and Go, based in Lisbon, Portugal (PT). I need to use the search_builders tool with the appropriate filters.\n\nThe tool requires the \"skills\" parameter as an array of strings. The user wants Rust and Go, so I should include both. The seniority parameter can be \"senior\". The location parameter requires city and country. Lisbon is the city, PT is the country code (Portugal). The country code should be uppercase two-letter code: PT. The remote parameter is optional; we can omit or set to null. The min_years defaults to 2, but for senior maybe we can leave default or specify higher? The tool has min_years with default 2. We can leave it. The kind parameter is required but it's const \"builder\", so we don't need to pass it? Actually the schema shows \"kind\": {\"const\": \"builder\"} but it's not required. It might be optional. We'll include skills, seniority, location. Also available_from and salary optional. We'll just search.\n\nLet's call the tool.",
         "reasoning_details": [
           {
             "type": "reasoning.text",
-            "text": "The user wants to find senior builders who know Rust and Go, based in Lisbon, Portugal (PT). I need to use the search_builders tool with the appropriate filters.\n\nParameters needed:\n- skills: should include \"Rust\" and \"Go\"\n- seniority: \"senior\"\n- location: city \"Lisbon\", country \"PT\"\n- kind: \"builder\" (required)\n- remote: maybe not specified, but could be optional. The tool expects remote as boolean or null. I'll leave it out or set to null.\n- min_years: default is 2, but for senior maybe higher. I'll keep default or maybe set higher? The tool has min_years with default 2. I can leave it.\n- available_from: optional\n- salary: optional\n- filters: optional array of field/value pairs.\n\nI'll call the tool with skills: [\"Rust\", \"Go\"], seniority: \"senior\", location: {city: \"Lisbon\", country: \"PT\"}, kind: \"builder\".",
+            "text": "The user wants to find senior builders who know Rust and Go, based in Lisbon, Portugal (PT). I need to use the search_builders tool with the appropriate filters.\n\nThe tool requires the \"skills\" parameter as an array of strings. The user wants Rust and Go, so I should include both. The seniority parameter can be \"senior\". The location parameter requires city and country. Lisbon is the city, PT is the country code (Portugal). The country code should be uppercase two-letter code: PT. The remote parameter is optional; we can omit or set to null. The min_years defaults to 2, but for senior maybe we can leave default or specify higher? The tool has min_years with default 2. We can leave it. The kind parameter is required but it's const \"builder\", so we don't need to pass it? Actually the schema shows \"kind\": {\"const\": \"builder\"} but it's not required. It might be optional. We'll include skills, seniority, location. Also available_from and salary optional. We'll just search.\n\nLet's call the tool.",
             "format": "unknown",
             "index": 0
           }

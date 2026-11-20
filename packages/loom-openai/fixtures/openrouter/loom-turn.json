@@ -2,7 +2,7 @@
   "provider": "openrouter",
   "case": "loom-turn",
   "source": "recorded",
-  "recordedAt": "2026-11-19T04:56:58.879Z",
+  "recordedAt": "2026-11-20T13:29:56.332Z",
   "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
   "message": "Please tag note n1 with the tag graph.",
   "exchanges": [
@@ -53,20 +53,19 @@
         "status": 200,
         "contentType": "text/event-stream",
         "sse": [
-          "{\"id\":\"gen-1795064215-P6X5n4Phiq9k0C96fp5f\",\"object\":\"chat.completion.chunk\",\"created\":1795064215,\"model\":\"nvidia/nemotron-3-ultra-550b-a55b:free\",\"provider\":\"Nvidia\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"\",\"role\":\"assistant\",\"reasoning\":\"The\",\"reasoning_details\":[{\"type\":\"reasoning.text\",\"text\":\"The\",\"format\":\"unknown\",\"index\":0}]},\"finish_reason\":null,\"native_finish_reason\":null}]}",
-          "{\"id\":\"gen-1795064215-P6X5n4Phiq9k0C96fp5f\",\"object\":\"chat.completion.chunk\",\"created\":1795064215,\"model\":\"nvidia/nemotron-3-ultra-550b-a55b:free\",\"provider\":\"Nvidia\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"\",\"role\":\"assistant\",\"reasoning\":\" user wants me to tag note\",\"reasoning_details\":[{\"type\":\"reasoning.text\",\"text\":\" user wants me to tag note\",\"format\":\"unknown\",\"index\":0}]},\"finish_reason\":null,\"native_finish_reason\":null}]}",
-          "{\"id\":\"gen-1795064215-P6X5n4Phiq9k0C96fp5f\",\"object\":\"chat.completion.chunk\",\"created\":1795064215,\"model\":\"nvidia/nemotron-3-ultra-550b-a55b:free\",\"provider\":\"Nvidia\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"\",\"role\":\"assistant\",\"reasoning\":\" n\",\"reasoning_details\":[{\"type\":\"reasoning.text\",\"text\":\" n\",\"format\":\"unknown\",\"index\":0}]},\"finish_reason\":null,\"native_finish_reason\":null}]}",
-          "{\"id\":\"gen-1795064215-P6X5n4Phiq9k0C96fp5f\",\"object\":\"chat.completion.chunk\",\"created\":1795064215,\"model\":\"nvidia/nemotron-3-ultra-550b-a55b:free\",\"provider\":\"Nvidia\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"\",\"role\":\"assistant\",\"reasoning\":\"1 with the tag \\\"graph\",\"reasoning_details\":[{\"type\":\"reasoning.text\",\"text\":\"1 with the tag \\\"graph\",\"format\":\"unknown\",\"index\":0}]},\"finish_reason\":null,\"native_finish_reason\":null}]}",
-          "{\"id\":\"gen-1795064215-P6X5n4Phiq9k0C96fp5f\",\"object\":\"chat.completion.chunk\",\"created\":1795064215,\"model\":\"nvidia/nemotron-3-ultra-550b-a55b:free\",\"provider\":\"Nvidia\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"\",\"role\":\"assistant\",\"reasoning\":\"\\\". I need to use the\",\"reasoning_details\":[{\"type\":\"reasoning.text\",\"text\":\"\\\". I need to use the\",\"format\":\"unknown\",\"index\":0}]},\"finish_reason\":null,\"native_finish_reason\":null}]}",
-          "{\"id\":\"gen-1795064215-P6X5n4Phiq9k0C96fp5f\",\"object\":\"chat.completion.chunk\",\"created\":1795064215,\"model\":\"nvidia/nemotron-3-ultra-550b-a55b:free\",\"provider\":\"Nvidia\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"\",\"role\":\"assistant\",\"reasoning\":\" add_tag tool with\",\"reasoning_details\":[{\"type\":\"reasoning.text\",\"text\":\" add_tag tool with\",\"format\":\"unknown\",\"index\":0}]},\"finish_reason\":null,\"native_finish_reason\":null}]}",
-          "{\"id\":\"gen-1795064215-P6X5n4Phiq9k0C96fp5f\",\"object\":\"chat.completion.chunk\",\"created\":1795064215,\"model\":\"nvidia/nemotron-3-ultra-550b-a55b:free\",\"provider\":\"Nvidia\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"\",\"role\":\"assistant\",\"reasoning\":\" note\",\"reasoning_details\":[{\"type\":\"reasoning.text\",\"text\":\" note\",\"format\":\"unknown\",\"index\":0}]},\"finish_reason\":null,\"native_finish_reason\":null}]}",
-          "{\"id\":\"gen-1795064215-P6X5n4Phiq9k0C96fp5f\",\"object\":\"chat.completion.chunk\",\"created\":1795064215,\"model\":\"nvidia/nemotron-3-ultra-550b-a55b:free\",\"provider\":\"Nvidia\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"\",\"role\":\"assistant\",\"reasoning\":\" \\\"n1\\\" and tag\",\"reasoning_details\":[{\"type\":\"reasoning.text\",\"text\":\" \\\"n1\\\" and tag\",\"format\":\"unknown\",\"index\":0}]},\"finish_reason\":null,\"native_finish_reason\":null}]}",
-          "{\"id\":\"gen-1795064215-P6X5n4Phiq9k0C96fp5f\",\"object\":\"chat.completion.chunk\",\"created\":1795064215,\"model\":\"nvidia/nemotron-3-ultra-550b-a55b:free\",\"provider\":\"Nvidia\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"\",\"role\":\"assistant\",\"reasoning\":\" \\\"graph\\\". Let\",\"reasoning_details\":[{\"type\":\"reasoning.text\",\"text\":\" \\\"graph\\\". Let\",\"format\":\"unknown\",\"index\":0}]},\"finish_reason\":null,\"native_finish_reason\":null}]}",
-          "{\"id\":\"gen-1795064215-P6X5n4Phiq9k0C96fp5f\",\"object\":\"chat.completion.chunk\",\"created\":1795064215,\"model\":\"nvidia/nemotron-3-ultra-550b-a55b:free\",\"provider\":\"Nvidia\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"\",\"role\":\"assistant\",\"reasoning\":\" me do that.\",\"reasoning_details\":[{\"type\":\"reasoning.text\",\"text\":\" me do that.\",\"format\":\"unknown\",\"index\":0}]},\"finish_reason\":null,\"native_finish_reason\":null}]}",
-          "{\"id\":\"gen-1795064215-P6X5n4Phiq9k0C96fp5f\",\"object\":\"chat.completion.chunk\",\"created\":1795064215,\"model\":\"nvidia/nemotron-3-ultra-550b-a55b:free\",\"provider\":\"Nvidia\",\"choices\":[{\"index\":0,\"delta\":{\"content\":null,\"role\":\"assistant\",\"tool_calls\":[{\"index\":0,\"id\":\"call-f4a1f1f0-38a6-4ae6-b798-0e9539e1047e\",\"type\":\"function\",\"function\":{\"name\":\"add_tag\",\"arguments\":\"\"}}]},\"finish_reason\":null,\"native_finish_reason\":null}]}",
-          "{\"id\":\"gen-1795064215-P6X5n4Phiq9k0C96fp5f\",\"object\":\"chat.completion.chunk\",\"created\":1795064215,\"model\":\"nvidia/nemotron-3-ultra-550b-a55b:free\",\"provider\":\"Nvidia\",\"choices\":[{\"index\":0,\"delta\":{\"content\":null,\"role\":\"assistant\",\"tool_calls\":[{\"index\":0,\"function\":{\"arguments\":\"{\\\"note\\\":\\\"n1\\\",\\\"tag\\\":\\\"graph\\\"}\"}}]},\"finish_reason\":null,\"native_finish_reason\":null}]}",
-          "{\"id\":\"gen-1795064215-P6X5n4Phiq9k0C96fp5f\",\"object\":\"chat.completion.chunk\",\"created\":1795064215,\"model\":\"nvidia/nemotron-3-ultra-550b-a55b:free\",\"provider\":\"Nvidia\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"\",\"role\":\"assistant\",\"reasoning\":null},\"finish_reason\":\"tool_calls\",\"native_finish_reason\":\"tool_calls\"}]}",
-          "{\"id\":\"gen-1795064215-P6X5n4Phiq9k0C96fp5f\",\"object\":\"chat.completion.chunk\",\"created\":1795064215,\"model\":\"nvidia/nemotron-3-ultra-550b-a55b:free\",\"provider\":\"Nvidia\",\"service_tier\":null,\"choices\":[{\"index\":0,\"delta\":{\"content\":\"\",\"role\":\"assistant\"},\"finish_reason\":\"tool_calls\",\"native_finish_reason\":\"tool_calls\"}],\"usage\":{\"prompt_tokens\":329,\"completion_tokens\":76,\"total_tokens\":405,\"cost\":0,\"is_byok\":false,\"prompt_tokens_details\":{\"cached_tokens\":0,\"cache_write_tokens\":0,\"audio_tokens\":0,\"video_tokens\":0},\"cost_details\":{\"upstream_inference_cost\":0,\"upstream_inference_prompt_cost\":0,\"upstream_inference_completions_cost\":0},\"completion_tokens_details\":{\"reasoning_tokens\":39,\"image_tokens\":0,\"audio_tokens\":0}}}",
+          "{\"id\":\"gen-1795181389-Za4IjYviIa3scifvgotz\",\"object\":\"chat.completion.chunk\",\"created\":1795181389,\"model\":\"nvidia/nemotron-3-ultra-550b-a55b:free\",\"provider\":\"Nvidia\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"\",\"role\":\"assistant\",\"reasoning\":\"The\",\"reasoning_details\":[{\"type\":\"reasoning.text\",\"text\":\"The\",\"format\":\"unknown\",\"index\":0}]},\"finish_reason\":null,\"native_finish_reason\":null}]}",
+          "{\"id\":\"gen-1795181389-Za4IjYviIa3scifvgotz\",\"object\":\"chat.completion.chunk\",\"created\":1795181389,\"model\":\"nvidia/nemotron-3-ultra-550b-a55b:free\",\"provider\":\"Nvidia\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"\",\"role\":\"assistant\",\"reasoning\":\" user wants me to tag note\",\"reasoning_details\":[{\"type\":\"reasoning.text\",\"text\":\" user wants me to tag note\",\"format\":\"unknown\",\"index\":0}]},\"finish_reason\":null,\"native_finish_reason\":null}]}",
+          "{\"id\":\"gen-1795181389-Za4IjYviIa3scifvgotz\",\"object\":\"chat.completion.chunk\",\"created\":1795181389,\"model\":\"nvidia/nemotron-3-ultra-550b-a55b:free\",\"provider\":\"Nvidia\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"\",\"role\":\"assistant\",\"reasoning\":\" \\\"n1\\\" with the\",\"reasoning_details\":[{\"type\":\"reasoning.text\",\"text\":\" \\\"n1\\\" with the\",\"format\":\"unknown\",\"index\":0}]},\"finish_reason\":null,\"native_finish_reason\":null}]}",
+          "{\"id\":\"gen-1795181389-Za4IjYviIa3scifvgotz\",\"object\":\"chat.completion.chunk\",\"created\":1795181389,\"model\":\"nvidia/nemotron-3-ultra-550b-a55b:free\",\"provider\":\"Nvidia\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"\",\"role\":\"assistant\",\"reasoning\":\" tag \\\"graph\\\". I need\",\"reasoning_details\":[{\"type\":\"reasoning.text\",\"text\":\" tag \\\"graph\\\". I need\",\"format\":\"unknown\",\"index\":0}]},\"finish_reason\":null,\"native_finish_reason\":null}]}",
+          "{\"id\":\"gen-1795181389-Za4IjYviIa3scifvgotz\",\"object\":\"chat.completion.chunk\",\"created\":1795181389,\"model\":\"nvidia/nemotron-3-ultra-550b-a55b:free\",\"provider\":\"Nvidia\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"\",\"role\":\"assistant\",\"reasoning\":\" to use the add_tag tool\",\"reasoning_details\":[{\"type\":\"reasoning.text\",\"text\":\" to use the add_tag tool\",\"format\":\"unknown\",\"index\":0}]},\"finish_reason\":null,\"native_finish_reason\":null}]}",
+          "{\"id\":\"gen-1795181389-Za4IjYviIa3scifvgotz\",\"object\":\"chat.completion.chunk\",\"created\":1795181389,\"model\":\"nvidia/nemotron-3-ultra-550b-a55b:free\",\"provider\":\"Nvidia\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"\",\"role\":\"assistant\",\"reasoning\":\" with note\",\"reasoning_details\":[{\"type\":\"reasoning.text\",\"text\":\" with note\",\"format\":\"unknown\",\"index\":0}]},\"finish_reason\":null,\"native_finish_reason\":null}]}",
+          "{\"id\":\"gen-1795181389-Za4IjYviIa3scifvgotz\",\"object\":\"chat.completion.chunk\",\"created\":1795181389,\"model\":\"nvidia/nemotron-3-ultra-550b-a55b:free\",\"provider\":\"Nvidia\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"\",\"role\":\"assistant\",\"reasoning\":\" \\\"\",\"reasoning_details\":[{\"type\":\"reasoning.text\",\"text\":\" \\\"\",\"format\":\"unknown\",\"index\":0}]},\"finish_reason\":null,\"native_finish_reason\":null}]}",
+          "{\"id\":\"gen-1795181389-Za4IjYviIa3scifvgotz\",\"object\":\"chat.completion.chunk\",\"created\":1795181389,\"model\":\"nvidia/nemotron-3-ultra-550b-a55b:free\",\"provider\":\"Nvidia\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"\",\"role\":\"assistant\",\"reasoning\":\"n1\\\" and tag \\\"\",\"reasoning_details\":[{\"type\":\"reasoning.text\",\"text\":\"n1\\\" and tag \\\"\",\"format\":\"unknown\",\"index\":0}]},\"finish_reason\":null,\"native_finish_reason\":null}]}",
+          "{\"id\":\"gen-1795181389-Za4IjYviIa3scifvgotz\",\"object\":\"chat.completion.chunk\",\"created\":1795181389,\"model\":\"nvidia/nemotron-3-ultra-550b-a55b:free\",\"provider\":\"Nvidia\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"\",\"role\":\"assistant\",\"reasoning\":\"graph\\\".\",\"reasoning_details\":[{\"type\":\"reasoning.text\",\"text\":\"graph\\\".\",\"format\":\"unknown\",\"index\":0}]},\"finish_reason\":null,\"native_finish_reason\":null}]}",
+          "{\"id\":\"gen-1795181389-Za4IjYviIa3scifvgotz\",\"object\":\"chat.completion.chunk\",\"created\":1795181389,\"model\":\"nvidia/nemotron-3-ultra-550b-a55b:free\",\"provider\":\"Nvidia\",\"choices\":[{\"index\":0,\"delta\":{\"content\":null,\"role\":\"assistant\",\"tool_calls\":[{\"index\":0,\"id\":\"call-52f27162-e667-40ec-908c-e4db4c04d840\",\"type\":\"function\",\"function\":{\"name\":\"add_tag\",\"arguments\":\"\"}}]},\"finish_reason\":null,\"native_finish_reason\":null}]}",
+          "{\"id\":\"gen-1795181389-Za4IjYviIa3scifvgotz\",\"object\":\"chat.completion.chunk\",\"created\":1795181389,\"model\":\"nvidia/nemotron-3-ultra-550b-a55b:free\",\"provider\":\"Nvidia\",\"choices\":[{\"index\":0,\"delta\":{\"content\":null,\"role\":\"assistant\",\"tool_calls\":[{\"index\":0,\"function\":{\"arguments\":\"{\\\"note\\\":\\\"n1\\\",\\\"tag\\\":\\\"graph\\\"}\"}}]},\"finish_reason\":null,\"native_finish_reason\":null}]}",
+          "{\"id\":\"gen-1795181389-Za4IjYviIa3scifvgotz\",\"object\":\"chat.completion.chunk\",\"created\":1795181389,\"model\":\"nvidia/nemotron-3-ultra-550b-a55b:free\",\"provider\":\"Nvidia\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"\",\"role\":\"assistant\",\"reasoning\":null},\"finish_reason\":\"tool_calls\",\"native_finish_reason\":\"tool_calls\"}]}",
+          "{\"id\":\"gen-1795181389-Za4IjYviIa3scifvgotz\",\"object\":\"chat.completion.chunk\",\"created\":1795181389,\"model\":\"nvidia/nemotron-3-ultra-550b-a55b:free\",\"provider\":\"Nvidia\",\"service_tier\":null,\"choices\":[{\"index\":0,\"delta\":{\"content\":\"\",\"role\":\"assistant\"},\"finish_reason\":\"tool_calls\",\"native_finish_reason\":\"tool_calls\"}],\"usage\":{\"prompt_tokens\":329,\"completion_tokens\":73,\"total_tokens\":402,\"cost\":0,\"is_byok\":false,\"prompt_tokens_details\":{\"cached_tokens\":0,\"cache_write_tokens\":0,\"audio_tokens\":0,\"video_tokens\":0},\"cost_details\":{\"upstream_inference_cost\":0,\"upstream_inference_prompt_cost\":0,\"upstream_inference_completions_cost\":0},\"completion_tokens_details\":{\"reasoning_tokens\":36,\"image_tokens\":0,\"audio_tokens\":0}}}",
           "[DONE]"
         ]
       }
@@ -84,7 +83,7 @@
             "content": "Please tag note n1 with the tag graph."
           },
           {
-            "reasoning": "The user wants me to tag note n1 with the tag \"graph\". I need to use the add_tag tool with note \"n1\" and tag \"graph\". Let me do that.",
+            "reasoning": "The user wants me to tag note \"n1\" with the tag \"graph\". I need to use the add_tag tool with note \"n1\" and tag \"graph\".",
             "reasoning_details": [
               {
                 "type": "reasoning.text",
@@ -100,49 +99,43 @@
               },
               {
                 "type": "reasoning.text",
-                "text": " n",
+                "text": " \"n1\" with the",
                 "format": "unknown",
                 "index": 0
               },
               {
                 "type": "reasoning.text",
-                "text": "1 with the tag \"graph",
+                "text": " tag \"graph\". I need",
                 "format": "unknown",
                 "index": 0
               },
               {
                 "type": "reasoning.text",
-                "text": "\". I need to use the",
+                "text": " to use the add_tag tool",
                 "format": "unknown",
                 "index": 0
               },
               {
                 "type": "reasoning.text",
-                "text": " add_tag tool with",
+                "text": " with note",
                 "format": "unknown",
                 "index": 0
               },
               {
                 "type": "reasoning.text",
-                "text": " note",
+                "text": " \"",
                 "format": "unknown",
                 "index": 0
               },
               {
                 "type": "reasoning.text",
-                "text": " \"n1\" and tag",
+                "text": "n1\" and tag \"",
                 "format": "unknown",
                 "index": 0
               },
               {
                 "type": "reasoning.text",
-                "text": " \"graph\". Let",
-                "format": "unknown",
-                "index": 0
-              },
-              {
-                "type": "reasoning.text",
-                "text": " me do that.",
+                "text": "graph\".",
                 "format": "unknown",
                 "index": 0
               }
@@ -151,7 +144,7 @@
             "content": "",
             "tool_calls": [
               {
-                "id": "call-f4a1f1f0-38a6-4ae6-b798-0e9539e1047e",
+                "id": "call-52f27162-e667-40ec-908c-e4db4c04d840",
                 "type": "function",
                 "function": {
                   "name": "add_tag",
@@ -162,7 +155,7 @@
           },
           {
             "role": "tool",
-            "tool_call_id": "call-f4a1f1f0-38a6-4ae6-b798-0e9539e1047e",
+            "tool_call_id": "call-52f27162-e667-40ec-908c-e4db4c04d840",
             "content": "Tagged n1 as graph."
           }
         ],
@@ -200,20 +193,19 @@
         "status": 200,
         "contentType": "text/event-stream",
         "sse": [
-          "{\"id\":\"gen-1795064218-RlH3tL3Mb0DVY7Tf3tQY\",\"object\":\"chat.completion.chunk\",\"created\":1795064218,\"model\":\"nvidia/nemotron-3-ultra-550b-a55b:free\",\"provider\":\"Nvidia\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"\",\"role\":\"assistant\",\"reasoning\":\"The\",\"reasoning_details\":[{\"type\":\"reasoning.text\",\"text\":\"The\",\"format\":\"unknown\",\"index\":0}]},\"finish_reason\":null,\"native_finish_reason\":null}]}",
-          "{\"id\":\"gen-1795064218-RlH3tL3Mb0DVY7Tf3tQY\",\"object\":\"chat.completion.chunk\",\"created\":1795064218,\"model\":\"nvidia/nemotron-3-ultra-550b-a55b:free\",\"provider\":\"Nvidia\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"\",\"role\":\"assistant\",\"reasoning\":\"\\n tool successfully tagged note\",\"reasoning_details\":[{\"type\":\"reasoning.text\",\"text\":\"\\n tool successfully tagged note\",\"format\":\"unknown\",\"index\":0}]},\"finish_reason\":null,\"native_finish_reason\":null}]}",
-          "{\"id\":\"gen-1795064218-RlH3tL3Mb0DVY7Tf3tQY\",\"object\":\"chat.completion.chunk\",\"created\":1795064218,\"model\":\"nvidia/nemotron-3-ultra-550b-a55b:free\",\"provider\":\"Nvidia\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"\",\"role\":\"assistant\",\"reasoning\":\"\\n n1 as \\\"graph\",\"reasoning_details\":[{\"type\":\"reasoning.text\",\"text\":\"\\n n1 as \\\"graph\",\"format\":\"unknown\",\"index\":0}]},\"finish_reason\":null,\"native_finish_reason\":null}]}",
-          "{\"id\":\"gen-1795064218-RlH3tL3Mb0DVY7Tf3tQY\",\"object\":\"chat.completion.chunk\",\"created\":1795064218,\"model\":\"nvidia/nemotron-3-ultra-550b-a55b:free\",\"provider\":\"Nvidia\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"\",\"role\":\"assistant\",\"reasoning\":\"\\n\\\". I\\n should\",\"reasoning_details\":[{\"type\":\"reasoning.text\",\"text\":\"\\n\\\". I\\n should\",\"format\":\"unknown\",\"index\":0}]},\"finish_reason\":null,\"native_finish_reason\":null}]}",
-          "{\"id\":\"gen-1795064218-RlH3tL3Mb0DVY7Tf3tQY\",\"object\":\"chat.completion.chunk\",\"created\":1795064218,\"model\":\"nvidia/nemotron-3-ultra-550b-a55b:free\",\"provider\":\"Nvidia\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"\",\"role\":\"assistant\",\"reasoning\":\"\\n reply with one\\n short sentence\",\"reasoning_details\":[{\"type\":\"reasoning.text\",\"text\":\"\\n reply with one\\n short sentence\",\"format\":\"unknown\",\"index\":0}]},\"finish_reason\":null,\"native_finish_reason\":null}]}",
-          "{\"id\":\"gen-1795064218-RlH3tL3Mb0DVY7Tf3tQY\",\"object\":\"chat.completion.chunk\",\"created\":1795064218,\"model\":\"nvidia/nemotron-3-ultra-550b-a55b:free\",\"provider\":\"Nvidia\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"\",\"role\":\"assistant\",\"reasoning\":\" confirming\",\"reasoning_details\":[{\"type\":\"reasoning.text\",\"text\":\" confirming\",\"format\":\"unknown\",\"index\":0}]},\"finish_reason\":null,\"native_finish_reason\":null}]}",
-          "{\"id\":\"gen-1795064218-RlH3tL3Mb0DVY7Tf3tQY\",\"object\":\"chat.completion.chunk\",\"created\":1795064218,\"model\":\"nvidia/nemotron-3-ultra-550b-a55b:free\",\"provider\":\"Nvidia\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"\",\"role\":\"assistant\",\"reasoning\":\"\\n this\",\"reasoning_details\":[{\"type\":\"reasoning.text\",\"text\":\"\\n this\",\"format\":\"unknown\",\"index\":0}]},\"finish_reason\":null,\"native_finish_reason\":null}]}",
-          "{\"id\":\"gen-1795064218-RlH3tL3Mb0DVY7Tf3tQY\",\"object\":\"chat.completion.chunk\",\"created\":1795064218,\"model\":\"nvidia/nemotron-3-ultra-550b-a55b:free\",\"provider\":\"Nvidia\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"\",\"role\":\"assistant\",\"reasoning\":\".\",\"reasoning_details\":[{\"type\":\"reasoning.text\",\"text\":\".\",\"format\":\"unknown\",\"index\":0}]},\"finish_reason\":null,\"native_finish_reason\":null}]}",
-          "{\"id\":\"gen-1795064218-RlH3tL3Mb0DVY7Tf3tQY\",\"object\":\"chat.completion.chunk\",\"created\":1795064218,\"model\":\"nvidia/nemotron-3-ultra-550b-a55b:free\",\"provider\":\"Nvidia\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"Note\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}",
-          "{\"id\":\"gen-1795064218-RlH3tL3Mb0DVY7Tf3tQY\",\"object\":\"chat.completion.chunk\",\"created\":1795064218,\"model\":\"nvidia/nemotron-3-ultra-550b-a55b:free\",\"provider\":\"Nvidia\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" n1 has been tagged with\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}",
-          "{\"id\":\"gen-1795064218-RlH3tL3Mb0DVY7Tf3tQY\",\"object\":\"chat.completion.chunk\",\"created\":1795064218,\"model\":\"nvidia/nemotron-3-ultra-550b-a55b:free\",\"provider\":\"Nvidia\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" \\\"\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}",
-          "{\"id\":\"gen-1795064218-RlH3tL3Mb0DVY7Tf3tQY\",\"object\":\"chat.completion.chunk\",\"created\":1795064218,\"model\":\"nvidia/nemotron-3-ultra-550b-a55b:free\",\"provider\":\"Nvidia\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"graph\\\".\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}",
-          "{\"id\":\"gen-1795064218-RlH3tL3Mb0DVY7Tf3tQY\",\"object\":\"chat.completion.chunk\",\"created\":1795064218,\"model\":\"nvidia/nemotron-3-ultra-550b-a55b:free\",\"provider\":\"Nvidia\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"\",\"role\":\"assistant\",\"reasoning\":null},\"finish_reason\":\"stop\",\"native_finish_reason\":\"stop\"}]}",
-          "{\"id\":\"gen-1795064218-RlH3tL3Mb0DVY7Tf3tQY\",\"object\":\"chat.completion.chunk\",\"created\":1795064218,\"model\":\"nvidia/nemotron-3-ultra-550b-a55b:free\",\"provider\":\"Nvidia\",\"service_tier\":null,\"choices\":[{\"index\":0,\"delta\":{\"content\":\"\",\"role\":\"assistant\"},\"finish_reason\":\"stop\",\"native_finish_reason\":\"stop\"}],\"usage\":{\"prompt_tokens\":437,\"completion_tokens\":40,\"total_tokens\":477,\"cost\":0,\"is_byok\":false,\"prompt_tokens_details\":{\"cached_tokens\":0,\"cache_write_tokens\":0,\"audio_tokens\":0,\"video_tokens\":0},\"cost_details\":{\"upstream_inference_cost\":0,\"upstream_inference_prompt_cost\":0,\"upstream_inference_completions_cost\":0},\"completion_tokens_details\":{\"reasoning_tokens\":28,\"image_tokens\":0,\"audio_tokens\":0}}}",
+          "{\"id\":\"gen-1795181392-35LbzHPIpaqBn05jRR0i\",\"object\":\"chat.completion.chunk\",\"created\":1795181392,\"model\":\"nvidia/nemotron-3-ultra-550b-a55b:free\",\"provider\":\"Nvidia\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"\",\"role\":\"assistant\",\"reasoning\":\"The\",\"reasoning_details\":[{\"type\":\"reasoning.text\",\"text\":\"The\",\"format\":\"unknown\",\"index\":0}]},\"finish_reason\":null,\"native_finish_reason\":null}]}",
+          "{\"id\":\"gen-1795181392-35LbzHPIpaqBn05jRR0i\",\"object\":\"chat.completion.chunk\",\"created\":1795181392,\"model\":\"nvidia/nemotron-3-ultra-550b-a55b:free\",\"provider\":\"Nvidia\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"\",\"role\":\"assistant\",\"reasoning\":\" tool has successfully\",\"reasoning_details\":[{\"type\":\"reasoning.text\",\"text\":\" tool has successfully\",\"format\":\"unknown\",\"index\":0}]},\"finish_reason\":null,\"native_finish_reason\":null}]}",
+          "{\"id\":\"gen-1795181392-35LbzHPIpaqBn05jRR0i\",\"object\":\"chat.completion.chunk\",\"created\":1795181392,\"model\":\"nvidia/nemotron-3-ultra-550b-a55b:free\",\"provider\":\"Nvidia\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"\",\"role\":\"assistant\",\"reasoning\":\" tagged note\",\"reasoning_details\":[{\"type\":\"reasoning.text\",\"text\":\" tagged note\",\"format\":\"unknown\",\"index\":0}]},\"finish_reason\":null,\"native_finish_reason\":null}]}",
+          "{\"id\":\"gen-1795181392-35LbzHPIpaqBn05jRR0i\",\"object\":\"chat.completion.chunk\",\"created\":1795181392,\"model\":\"nvidia/nemotron-3-ultra-550b-a55b:free\",\"provider\":\"Nvidia\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"\",\"role\":\"assistant\",\"reasoning\":\" n1 with the tag \\\"\",\"reasoning_details\":[{\"type\":\"reasoning.text\",\"text\":\" n1 with the tag \\\"\",\"format\":\"unknown\",\"index\":0}]},\"finish_reason\":null,\"native_finish_reason\":null}]}",
+          "{\"id\":\"gen-1795181392-35LbzHPIpaqBn05jRR0i\",\"object\":\"chat.completion.chunk\",\"created\":1795181392,\"model\":\"nvidia/nemotron-3-ultra-550b-a55b:free\",\"provider\":\"Nvidia\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"\",\"role\":\"assistant\",\"reasoning\":\"graph\\\". Now I should reply\",\"reasoning_details\":[{\"type\":\"reasoning.text\",\"text\":\"graph\\\". Now I should reply\",\"format\":\"unknown\",\"index\":0}]},\"finish_reason\":null,\"native_finish_reason\":null}]}",
+          "{\"id\":\"gen-1795181392-35LbzHPIpaqBn05jRR0i\",\"object\":\"chat.completion.chunk\",\"created\":1795181392,\"model\":\"nvidia/nemotron-3-ultra-550b-a55b:free\",\"provider\":\"Nvidia\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"\",\"role\":\"assistant\",\"reasoning\":\" with one\",\"reasoning_details\":[{\"type\":\"reasoning.text\",\"text\":\" with one\",\"format\":\"unknown\",\"index\":0}]},\"finish_reason\":null,\"native_finish_reason\":null}]}",
+          "{\"id\":\"gen-1795181392-35LbzHPIpaqBn05jRR0i\",\"object\":\"chat.completion.chunk\",\"created\":1795181392,\"model\":\"nvidia/nemotron-3-ultra-550b-a55b:free\",\"provider\":\"Nvidia\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"\",\"role\":\"assistant\",\"reasoning\":\" short sentence confirming\",\"reasoning_details\":[{\"type\":\"reasoning.text\",\"text\":\" short sentence confirming\",\"format\":\"unknown\",\"index\":0}]},\"finish_reason\":null,\"native_finish_reason\":null}]}",
+          "{\"id\":\"gen-1795181392-35LbzHPIpaqBn05jRR0i\",\"object\":\"chat.completion.chunk\",\"created\":1795181392,\"model\":\"nvidia/nemotron-3-ultra-550b-a55b:free\",\"provider\":\"Nvidia\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"\",\"role\":\"assistant\",\"reasoning\":\" this.\",\"reasoning_details\":[{\"type\":\"reasoning.text\",\"text\":\" this.\",\"format\":\"unknown\",\"index\":0}]},\"finish_reason\":null,\"native_finish_reason\":null}]}",
+          "{\"id\":\"gen-1795181392-35LbzHPIpaqBn05jRR0i\",\"object\":\"chat.completion.chunk\",\"created\":1795181392,\"model\":\"nvidia/nemotron-3-ultra-550b-a55b:free\",\"provider\":\"Nvidia\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"Note n1\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}",
+          "{\"id\":\"gen-1795181392-35LbzHPIpaqBn05jRR0i\",\"object\":\"chat.completion.chunk\",\"created\":1795181392,\"model\":\"nvidia/nemotron-3-ultra-550b-a55b:free\",\"provider\":\"Nvidia\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" has been tagged with \\\"\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}",
+          "{\"id\":\"gen-1795181392-35LbzHPIpaqBn05jRR0i\",\"object\":\"chat.completion.chunk\",\"created\":1795181392,\"model\":\"nvidia/nemotron-3-ultra-550b-a55b:free\",\"provider\":\"Nvidia\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"graph\\\".\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}",
+          "{\"id\":\"gen-1795181392-35LbzHPIpaqBn05jRR0i\",\"object\":\"chat.completion.chunk\",\"created\":1795181392,\"model\":\"nvidia/nemotron-3-ultra-550b-a55b:free\",\"provider\":\"Nvidia\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"\",\"role\":\"assistant\",\"reasoning\":null},\"finish_reason\":\"stop\",\"native_finish_reason\":\"stop\"}]}",
+          "{\"id\":\"gen-1795181392-35LbzHPIpaqBn05jRR0i\",\"object\":\"chat.completion.chunk\",\"created\":1795181392,\"model\":\"nvidia/nemotron-3-ultra-550b-a55b:free\",\"provider\":\"Nvidia\",\"service_tier\":null,\"choices\":[{\"index\":0,\"delta\":{\"content\":\"\",\"role\":\"assistant\"},\"finish_reason\":\"stop\",\"native_finish_reason\":\"stop\"}],\"usage\":{\"prompt_tokens\":431,\"completion_tokens\":37,\"total_tokens\":468,\"cost\":0,\"is_byok\":false,\"prompt_tokens_details\":{\"cached_tokens\":0,\"cache_write_tokens\":0,\"audio_tokens\":0,\"video_tokens\":0},\"cost_details\":{\"upstream_inference_cost\":0,\"upstream_inference_prompt_cost\":0,\"upstream_inference_completions_cost\":0},\"completion_tokens_details\":{\"reasoning_tokens\":25,\"image_tokens\":0,\"audio_tokens\":0}}}",
           "[DONE]"
         ]
       }

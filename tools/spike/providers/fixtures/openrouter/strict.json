@@ -2,7 +2,7 @@
   "provider": "openrouter",
   "case": "strict",
   "source": "recorded",
-  "recordedAt": "2026-11-18T17:05:40.249Z",
+  "recordedAt": "2026-11-20T13:28:36.161Z",
   "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
   "mode": "chat",
   "request": {
@@ -84,9 +84,9 @@
     "status": 200,
     "contentType": "application/json",
     "body": {
-      "id": "gen-1795021536-IVCXXzqv5KHuofgW5Uyf",
+      "id": "gen-1795181315-azlfprJ7OiGSyLx54rCu",
       "object": "chat.completion",
-      "created": 1795021536,
+      "created": 1795181315,
       "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
       "provider": "Nvidia",
       "system_fingerprint": null,
@@ -101,12 +101,12 @@
             "role": "assistant",
             "content": null,
             "refusal": null,
-            "reasoning": "The user wants to find builders who know Rust in Lisbon. I need to use the search_builders tool with skill \"Rust\" and city \"Lisbon\". Let me call that function.",
+            "reasoning": "The user is asking to find builders who know Rust in Lisbon. I need to use the search_builders tool with skill \"Rust\" and city \"Lisbon\". Let me call that function.",
             "tool_calls": [
               {
                 "type": "function",
                 "index": 0,
-                "id": "call-f9f8e291-b531-45ac-96e8-7bf65b240d96",
+                "id": "call-ca9e8fc5-ef31-484f-99ca-5fb2aa046edd",
                 "function": {
                   "name": "search_builders",
                   "arguments": "{\"skill\": \"Rust\", \"city\": \"Lisbon\"}"
@@ -116,7 +116,7 @@
             "reasoning_details": [
               {
                 "type": "reasoning.text",
-                "text": "The user wants to find builders who know Rust in Lisbon. I need to use the search_builders tool with skill \"Rust\" and city \"Lisbon\". Let me call that function.",
+                "text": "The user is asking to find builders who know Rust in Lisbon. I need to use the search_builders tool with skill \"Rust\" and city \"Lisbon\". Let me call that function.",
                 "format": "unknown",
                 "index": 0
               }
@@ -126,8 +126,8 @@
       ],
       "usage": {
         "prompt_tokens": 324,
-        "completion_tokens": 70,
-        "total_tokens": 394,
+        "completion_tokens": 71,
+        "total_tokens": 395,
         "cost": 0,
         "is_byok": false,
         "prompt_tokens_details": {
@@ -142,7 +142,7 @@
           "upstream_inference_completions_cost": 0
         },
         "completion_tokens_details": {
-          "reasoning_tokens": 40,
+          "reasoning_tokens": 41,
           "image_tokens": 0,
           "audio_tokens": 0
         }
@@ -154,26 +154,26 @@
       "text": "",
       "toolCalls": [
         {
-          "id": "call-f9f8e291-b531-45ac-96e8-7bf65b240d96",
+          "id": "call-ca9e8fc5-ef31-484f-99ca-5fb2aa046edd",
           "name": "search_builders",
           "argumentsJson": "{\"skill\": \"Rust\", \"city\": \"Lisbon\"}"
         }
       ],
       "usage": {
         "input": 324,
-        "output": 70,
-        "reasoning": 40,
+        "output": 71,
+        "reasoning": 41,
         "cached": 0
       },
       "stop": "tool_use",
       "finishReason": "tool_calls",
       "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
       "extra": {
-        "reasoning": "The user wants to find builders who know Rust in Lisbon. I need to use the search_builders tool with skill \"Rust\" and city \"Lisbon\". Let me call that function.",
+        "reasoning": "The user is asking to find builders who know Rust in Lisbon. I need to use the search_builders tool with skill \"Rust\" and city \"Lisbon\". Let me call that function.",
         "reasoning_details": [
           {
             "type": "reasoning.text",
-            "text": "The user wants to find builders who know Rust in Lisbon. I need to use the search_builders tool with skill \"Rust\" and city \"Lisbon\". Let me call that function.",
+            "text": "The user is asking to find builders who know Rust in Lisbon. I need to use the search_builders tool with skill \"Rust\" and city \"Lisbon\". Let me call that function.",
             "format": "unknown",
             "index": 0
           }

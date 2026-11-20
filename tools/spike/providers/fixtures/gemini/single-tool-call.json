@@ -2,7 +2,7 @@
   "provider": "gemini",
   "case": "single-tool-call",
   "source": "recorded",
-  "recordedAt": "2026-11-18T17:03:05.754Z",
+  "recordedAt": "2026-11-20T13:25:43.078Z",
   "model": "gemini-3.5-flash-lite",
   "mode": "chat",
   "request": {
@@ -85,22 +85,22 @@
               {
                 "extra_content": {
                   "google": {
-                    "thought_signature": "EogBCoUBAWkUfRO5U+nteZDwSF8dfvtaf5SvLpfuE1tS9F1mNzmd7qjVYW/D2+OZJL/bVl/SFMItY6Q3E5s+kBgd/DOoaoZWJQ8JNPAj6i3zt7iN0ki3d0PrcRVVRnkLsPeHEUfx+zhfgHSonAg/SyS5mWaZsaAanuaZbHRm2DM8QBfmhnEnYbVP1g=="
+                    "thought_signature": "EnkKdwFpFH0TIGVcBmDJWPhn3CzLlDlp1UtLjy2xXuTwBtUCF9wri3FrHYJ1blHccDGepbT3P3Il0h/Mfr8abEKale8vF6wkpGjZ5NlnOHcDCClLP42i1FIRzPcmYh6KBpqLozNSxa3TvfTcasdQWN1rH9blut6F8Ez5"
                   }
                 },
                 "function": {
                   "arguments": "{\"skill\":\"Rust\"}",
                   "name": "search_builders"
                 },
-                "id": "call_8878873618170756082",
+                "id": "call_5174054476320858079",
                 "type": "function"
               }
             ]
           }
         }
       ],
-      "created": 1795021385,
-      "id": "Mtr9auv0JZim694P6pSloAo",
+      "created": 1795181143,
+      "id": "UUoAa6v6JL_h694Pi4TVwAE",
       "model": "gemini-3.5-flash-lite",
       "object": "chat.completion",
       "usage": {
@@ -115,13 +115,13 @@
       "text": "",
       "toolCalls": [
         {
-          "id": "call_8878873618170756082",
+          "id": "call_5174054476320858079",
           "name": "search_builders",
           "argumentsJson": "{\"skill\":\"Rust\"}",
           "extra": {
             "extra_content": {
               "google": {
-                "thought_signature": "EogBCoUBAWkUfRO5U+nteZDwSF8dfvtaf5SvLpfuE1tS9F1mNzmd7qjVYW/D2+OZJL/bVl/SFMItY6Q3E5s+kBgd/DOoaoZWJQ8JNPAj6i3zt7iN0ki3d0PrcRVVRnkLsPeHEUfx+zhfgHSonAg/SyS5mWaZsaAanuaZbHRm2DM8QBfmhnEnYbVP1g=="
+                "thought_signature": "EnkKdwFpFH0TIGVcBmDJWPhn3CzLlDlp1UtLjy2xXuTwBtUCF9wri3FrHYJ1blHccDGepbT3P3Il0h/Mfr8abEKale8vF6wkpGjZ5NlnOHcDCClLP42i1FIRzPcmYh6KBpqLozNSxa3TvfTcasdQWN1rH9blut6F8Ez5"
               }
             }
           }

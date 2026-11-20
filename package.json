@@ -23,6 +23,7 @@
     "serve": "node apps/server/src/main.ts",
     "serve:scripted": "node apps/server/src/scripted.ts",
     "web:e2e": "pnpm --filter @pathfit/web e2e",
+    "web:live": "pnpm --filter @pathfit/web exec playwright test -c playwright.live.config.ts",
     "chat": "node apps/server/src/chat-cli.ts",
     "web": "pnpm --filter @pathfit/web dev",
     "web:build": "pnpm --filter @pathfit/web build"

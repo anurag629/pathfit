@@ -2,7 +2,7 @@
   "provider": "openrouter",
   "case": "single-tool-call",
   "source": "recorded",
-  "recordedAt": "2026-11-18T17:05:21.879Z",
+  "recordedAt": "2026-11-20T13:28:25.750Z",
   "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
   "mode": "chat",
   "request": {
@@ -75,9 +75,9 @@
     "status": 200,
     "contentType": "application/json",
     "body": {
-      "id": "gen-1795021519-6dldJEMijS1rgkJjpjUM",
+      "id": "gen-1795181304-NLL4zAx2zUpDBxchbqOg",
       "object": "chat.completion",
-      "created": 1795021519,
+      "created": 1795181304,
       "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
       "provider": "Nvidia",
       "system_fingerprint": null,
@@ -92,12 +92,12 @@
             "role": "assistant",
             "content": null,
             "refusal": null,
-            "reasoning": "The user wants to find builders who know Rust. I should use the search_builders tool with skill \"Rust\". No city specified, so just skill. Let's do that.",
+            "reasoning": "The user wants to find builders who know Rust. I should use the search_builders tool with skill \"Rust\". No city specified, so just skill.",
             "tool_calls": [
               {
                 "type": "function",
                 "index": 0,
-                "id": "call-d1575de1-81c0-4bd6-b2cd-9c5b23be551e",
+                "id": "call-df7d8909-c30f-4d5a-929f-3de3465364a8",
                 "function": {
                   "name": "search_builders",
                   "arguments": "{\"skill\":\"Rust\"}"
@@ -107,7 +107,7 @@
             "reasoning_details": [
               {
                 "type": "reasoning.text",
-                "text": "The user wants to find builders who know Rust. I should use the search_builders tool with skill \"Rust\". No city specified, so just skill. Let's do that.",
+                "text": "The user wants to find builders who know Rust. I should use the search_builders tool with skill \"Rust\". No city specified, so just skill.",
                 "format": "unknown",
                 "index": 0
               }
@@ -117,8 +117,8 @@
       ],
       "usage": {
         "prompt_tokens": 326,
-        "completion_tokens": 65,
-        "total_tokens": 391,
+        "completion_tokens": 60,
+        "total_tokens": 386,
         "cost": 0,
         "is_byok": false,
         "prompt_tokens_details": {
@@ -133,7 +133,7 @@
           "upstream_inference_completions_cost": 0
         },
         "completion_tokens_details": {
-          "reasoning_tokens": 37,
+          "reasoning_tokens": 32,
           "image_tokens": 0,
           "audio_tokens": 0
         }
@@ -145,26 +145,26 @@
       "text": "",
       "toolCalls": [
         {
-          "id": "call-d1575de1-81c0-4bd6-b2cd-9c5b23be551e",
+          "id": "call-df7d8909-c30f-4d5a-929f-3de3465364a8",
           "name": "search_builders",
           "argumentsJson": "{\"skill\":\"Rust\"}"
         }
       ],
       "usage": {
         "input": 326,
-        "output": 65,
-        "reasoning": 37,
+        "output": 60,
+        "reasoning": 32,
         "cached": 0
       },
       "stop": "tool_use",
       "finishReason": "tool_calls",
       "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
       "extra": {
-        "reasoning": "The user wants to find builders who know Rust. I should use the search_builders tool with skill \"Rust\". No city specified, so just skill. Let's do that.",
+        "reasoning": "The user wants to find builders who know Rust. I should use the search_builders tool with skill \"Rust\". No city specified, so just skill.",
         "reasoning_details": [
           {
             "type": "reasoning.text",
-            "text": "The user wants to find builders who know Rust. I should use the search_builders tool with skill \"Rust\". No city specified, so just skill. Let's do that.",
+            "text": "The user wants to find builders who know Rust. I should use the search_builders tool with skill \"Rust\". No city specified, so just skill.",
             "format": "unknown",
             "index": 0
           }
