@@ -48,6 +48,14 @@ Used for: the 384-dimension embeddings on builders, jobs and skills, and for emb
 
 Source: <https://huggingface.co/Xenova/all-MiniLM-L6-v2>. License: <https://www.apache.org/licenses/LICENSE-2.0>.
 
+## Fonts
+
+The web UI bundles three typefaces through Fontsource (`@fontsource/*` 5.3.0), each under the SIL Open Font License 1.1 (<https://openfontlicense.org/>), with the license file shipped in its package:
+
+- Barlow Semi Condensed: Copyright 2017 The Barlow Project Authors (<https://github.com/jpt/barlow>).
+- Public Sans: Copyright 2015 The Public Sans Project Authors (<https://github.com/uswds/public-sans>).
+- IBM Plex Mono: Copyright 2017 IBM Corp.
+
 ## Libraries used by the generator
 
 - `@faker-js/faker` (MIT) for fictional names.
