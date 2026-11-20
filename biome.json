@@ -18,7 +18,8 @@
       "!tools/spike/providers/fixtures",
       "!packages/loom-openai/fixtures",
       "!apps/server/fixtures",
-      "!data"
+      "!data",
+      "!video"
     ]
   },
   "formatter": {

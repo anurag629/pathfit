@@ -11,51 +11,64 @@ gate: G4
 
 ## Goal
 
-Two videos that show Relate doing something a search box can't, presented by the user with a voiceover (D-046): a Devpost cut of 2:00 or less, and a walkthrough of about 8 minutes linked from the README. Plus the exact session from the video, committed as a store judges can open.
+Two videos that show Relate doing something a search box can't: a Devpost cut of 2:00 or less, and a walkthrough of about 8 minutes linked from the README. Both are built in HyperFrames from footage of the running app, captured by Playwright, with a generated voice made on Google Colab (D-053). Plus the exact session from the video, committed as a store judges can open.
 
 ## Scope
 
-In: both scripts, storyboard, dry runs, recording with a real key pasted on camera, `data/demo-session.rl`, editing, captions, upload, screenshots.
+In: both scripts and their narration files, the beat check, the voice on Colab, the storyboard, capturing the app, the HyperFrames builds, captions, `data/demo-session.rl`, screenshots and a GIF, and the links once uploaded.
 
-Out: third-party music or footage without a license.
+Out: third-party music or footage without a license. Typing any key into the UI. Uploading to YouTube, which the author does from their own account.
 
 ## Deliverables
 
 - [plan/video/script.md](../video/script.md) and [plan/video/shotlist.md](../video/shotlist.md)
+- `video/devpost-cut/` and `video/walkthrough/`: the HyperFrames projects, each with `BRIEF.md`, `narration.json`, the storyboard and the compositions
+- `tools/video/`: the beat check, the voice (`tts.py` on Colab, `voice.mjs` here), the store reset and the session save
 - The Devpost cut and the walkthrough, both unlisted on YouTube
 - `data/demo-session.rl`
-- Screenshots or a GIF for the README and Devpost
+- Screenshots and a GIF for the README and Devpost
 
 ## Acceptance
 
 - [ ] P11.AC1 The final cut is 2:00 or shorter and plays in a private browser window with no login
 - [ ] P11.AC2 `data/demo-session.rl` opens read-only with the Relate CLI and a secret scan finds no API key in it
-- [ ] P11.AC3 Every beat in the script shows something running, not a slide
+- [ ] P11.AC3 Every beat in the script shows the running app, captured from it, not a slide. Title and end cards are the only frames that aren't footage
 - [ ] P11.AC4 The walkthrough has chapters, plays with no login, and is linked from the README and the Devpost description
-- [ ] P11.AC5 No frame of either video shows the API key, and the recording key is revoked before upload
+- [ ] P11.AC5 No frame of either video shows an API key, and no key is typed into the UI during capture
 
 ## Tasks
 
-- [~] P11.T01 Scripts: the Devpost cut timed to 1:55, and the walkthrough's chapters
-- [ ] P11.T02 Storyboard and a check that the hero data produces every beat
-- [ ] P11.T03 Two dry runs
-- [ ] P11.T04 Record, resetting the store before each take
-- [ ] P11.T05 Stop the app and `relate clone` the live store to `data/demo-session.rl`; secret scan
-- [ ] P11.T06 Edit, captions, length check, no unlicensed material
-- [ ] P11.T07 Upload as unlisted YouTube and add the link to the README and Devpost
-- [ ] P11.T08 Screenshots and a short GIF
-- [ ] P11.T09 Record and edit the walkthrough (about 8 minutes) with chapters, and link it from the README and the Devpost description
-- [ ] P11.T10 Check the frames around each key paste, then revoke the recording key
+- [~] P11.T01 Scripts and narration: the Devpost cut timed to 1:55 in third person, `narration.json` with caption and spoken text, and the walkthrough's chapters
+- [~] P11.T02 The beat check (`tools/video/beats.test.ts`), then the storyboard in HyperFrames, approved by the author
+- [ ] P11.T03 The voice on Colab: an audition the author hears, then every line, normalized and measured
+- [ ] P11.T04 Capture the app on the frozen UI with `capture.spec.ts`, from a reset store, one clip per beat at 1920x1080
+- [ ] P11.T05 Stop the app and `relate clone` the capture run's store to `data/demo-session.rl`; secret scan; the session queries in `docs/queries.md`
+- [ ] P11.T06 Build the cut in HyperFrames: footage cut to the voice, callouts, captions burned in plus an SRT, `hyperframes check`, render, length check
+- [ ] P11.T07 The author uploads it unlisted to YouTube; add the link to the README and Devpost
+- [ ] P11.T08 Screenshots and a short GIF from the footage
+- [ ] P11.T09 The walkthrough (about 8 minutes) through the same pipeline, with chapters, linked from the README and the Devpost description
+- [ ] P11.T10 Check the frames of both videos for any key: the Settings frames by eye, every frame's text for key prefixes
 
 ## Detailed plan
 
-Not planned yet. Run a plan-mode session for this part before starting it.
+Planned on 2026-11-20 (plan mode), after the author changed how the videos are made (D-053). It started then, ahead of its dates, and every step can be rerun, so a UI change before the Dec 3 freeze costs a recapture and a re-render, not a re-edit.
+
+1. **Script (T01).** The cut moved to the third person, since one generated voice now narrates both the builder and the company. "52 more are one skill away" was wrong (51) and on no screen, so it's gone. The walkthrough drops the reach query's timing (3.8 to 16 ms between runs) and names the find-work jobs, which the ranker decides. Every number the voice says is in the script's "Numbers the voiceover says" table with the screen it's on and the check that holds it. The lines live in `video/devpost-cut/narration.json`, with `say` respelling the names a model might misread.
+2. **Beat check (T02).** `tools/video/beats.test.ts` runs in CI with no key and pins the pre-chat numbers on the committed store: Lena vector #1 (0.877 of 2,012) and route #102, Inês partial at 40, 313 ranked, Joris first at 95 with both must-haves direct, 3 of the vector top 10 in the route top 10, and the reach query's 82 rows. The capture run asserts the post-chat ones.
+3. **Capture (T04).** `pnpm video:reset` resets the Docker store and checks the key is held, Inês is at 40 and Lena is 102nd. `apps/web/e2e/live/capture.spec.ts` drives the cut's beats in order, landing first, on a 1280x720 page at 1.5x, with a drawn pointer, readable typing and a sidecar of event times for the edit. The terminal beat replays real command output.
+4. **Voice (T03).** Qwen3-TTS 12Hz 1.7B (Apache-2.0, checked on the model card) on a Colab T4 through google-colab-cli 0.7.5, with Kokoro-82M (Apache-2.0) as the fallback. `tools/video/voice.mjs` sends only the narration text, runs `tools/video/tts.py`, downloads the WAVs, brings them to -16 LUFS and measures each line. The audition reads two lines in four voices; the author picks.
+5. **Storyboard (T02).** HyperFrames general-video, companion flow, storyboard first (`video/devpost-cut/BRIEF.md`). The full treatment goes to the author in chat, then `storyboard.html`, then the shot list.
+6. **Build (T06).** One composition per beat, footage cut to the voice, callouts, captions; `hyperframes check`; a render at 1920x1080 and 30 fps; `ffprobe` at 120.0 s or less; review pass by pass.
+7. **After the cut (T05, T08, T10).** `pnpm video:save` clones the capture run's stopped store to `data/demo-session.rl`, scans it, opens it read-only and prints its size against R11. Screenshots and the GIF come from the footage.
+8. **Walkthrough (T09).** The same pipeline once the cut is approved.
 
 ## Notes
 
 - From P04 (D-034, D-036): storyboard against the hero personas in `data/sources/personas.yaml`.
   - **Beat 1:** use job A's own description (`h-j-analytics`). Vector-only search puts Lena (`h-lena`, PostgreSQL only) first.
   - **Beat 2:** Inês (`h-ines`) chats.
-  - **Beat 3:** the same job, where she has moved from partial (40) to a match. Joris is a direct match, Agnieszka matches Kafka through Kafka Connect, Tomasz is one skill away through Apache Druid, and Maya has the skills but almost no overlap with Berlin.
-- From P06: `pnpm chat --lane builder --as h-ines` and `--lane hiring --as h-c-fernquill` rehearse beats 2 and 3 before the UI exists. `chat.test.ts` runs the same story with a fake provider. `GET /api/replay` serves `data/demo-session.rl` read-only once it's recorded, with the cards each turn sent. The clone includes the whole graph (8 MB or more), so check its size against R11 before committing it.
-- From G2 (D-051): `pnpm web:live` runs beats 2 to 4 and find work on a real model against the Docker image, from a reset store, and saves a screenshot per beat to `apps/web/e2e/screens-live/`. Use it for T02's beat check and before each dry run. On 2026-11-20 it gave: Inês partial (40) to match (66) on one card; Fernquill's chat ranked 313 and put Joris first; find work ranked Inês's jobs with AWS as the biggest opener (25 jobs).
+  - **Beat 3:** the same job, where she has moved from partial (40) to a match. Joris is a direct match, Agnieszka matches Kafka through Kafka Connect, Tomasz is one skill away through Apache Druid, and Maya has the skills but a short overlap with Berlin.
+- From P06: `GET /api/replay` serves `data/demo-session.rl` read-only once it's recorded, with the cards each turn sent. The clone includes the whole graph (8 MB or more); `.git` was 11 MB on 2026-11-20, well inside R11.
+- From G2 (D-051): `pnpm web:live` runs beats 2 to 4 and find work on a real model against the Docker image and saves a screenshot per beat to `apps/web/e2e/screens-live/`. On 2026-11-20 it gave: Inês partial (40) to match (66) on one card; Fernquill's chat ranked 313 and put Joris first; find work ranked Inês's jobs with AWS as the biggest opener (25 jobs).
+- Lena is 102nd only before Inês's chat. Once Inês is a match she's 103rd, so the capture always records beat 1 first, from a reset store.
+- The author signs in to the Colab CLI once (Application Default Credentials with the Colab scopes). The agent can't do that sign-in.

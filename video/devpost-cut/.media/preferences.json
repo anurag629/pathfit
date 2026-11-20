@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "preferences": {
+    "flow": {
+      "value": "companion",
+      "confirmed_in": [
+        "devpost-cut"
+      ],
+      "updated_at": "2026-11-20T15:58:33.809Z"
+    },
+    "storyboard": {
+      "value": "yes",
+      "confirmed_in": [
+        "devpost-cut"
+      ],
+      "updated_at": "2026-11-20T15:58:33.853Z"
+    }
+  },
+  "sightings": {}
+}

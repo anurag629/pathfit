@@ -20,6 +20,8 @@ Done:
 - P10 step 3: `docs/ARCHITECTURE.md` (T03), three Mermaid diagrams checked with the renderer: the components, one chat turn from sentence to confirmed facts, and one match from brief to routes.
 - P10 step 4: the Devpost draft in `plan/devpost.md` (T06 in progress). It waits on the videos, the gallery, the AI-use wording and the form's custom questions.
 - Rehearsed clone test #1 with the new README: a fresh clone from GitHub reached the first result with no key in 271 s from a no-cache build, and the in-container query paths worked as written (R05).
+- Planned P11 in plan mode and started it early. The author changed how the videos are made (D-053): footage of the running app captured by Playwright, a generated voice made on Google Colab, and the edit in HyperFrames, in companion flow with a storyboard first. The chat runs on the key from `.env`, so no key is typed on screen.
+- P11 steps 1 and 2: the script moved to the third person for one narrator, with its lines in `video/devpost-cut/narration.json` and a table of every number the voice says. `tools/video/beats.test.ts` pins those numbers on the committed store in CI. `tools/video/tts.py` and `voice.mjs` make the voice on Colab; they wait on the author signing the Colab CLI in.
 
 Findings:
 
@@ -34,12 +36,14 @@ Findings:
 - Model replies use "- " lists, which showed as "-Senior Backend Engineer". The chat now draws them as bullets.
 - The latency test failed once (p95 over 300 ms) while the container, two dev servers and the live tests all ran on this Mac. Run alone it passes.
 - A skill's neighbourhood filled up with roles. Kafka has hundreds of `USED` edges, so the first 60 neighbours were all role titles. The query now ranks the taxonomy first, then the jobs that require the skill, then the builders who hold it.
+- The script said Fernquill's search left "52 more one skill away". The ranker gives 51 near misses, and no screen shows that number, so the line is gone. Lena is 102nd only before Inês's chat; afterwards she's 103rd, so beat 1 is always captured first from a reset store.
+- Inês isn't recalled for Fernquill's job before her chat (no skill of hers reaches either must-have), so her "partial, 40" comes from scoring her alone, the way her routes panel does.
 
 Next:
 
 - The user compares the 28 screenshots with the canvas for P08.AC4.
 - P10 docs ahead of schedule: README v1, `docs/queries.md`, the architecture doc, the tools and AI statement, data licenses.
-- P11 storyboard from the live screenshots; P09 clone test #1 on Dec 3.
+- P11: the voice audition once the author signs in to the Colab CLI, the capture spec, then the storyboard. P09 clone test #1 on Dec 3.
 
 Blocked: nothing.
 

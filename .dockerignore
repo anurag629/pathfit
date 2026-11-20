@@ -15,3 +15,5 @@ data/live
 docs/requirements/sources
 # The runtime store the server clones from data/pathfit.rl (D-007)
 .data/
+# The video projects, their footage and audio (P11, D-053): not part of the app
+video/

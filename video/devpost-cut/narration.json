@@ -1,0 +1,42 @@
+{
+  "source": "plan/video/script.md, Devpost cut",
+  "note": "caption is what the captions show; say is what the voice reads, with names respelled (script.md, Spoken names). Times are targets: each line's measured audio sets its beat.",
+  "lines": [
+    {
+      "id": "b1-similarity",
+      "target": [0, 15],
+      "caption": "Ask vector search for a ClickHouse engineer and Lena comes first. She sounds like the job, but there's no ClickHouse in her profile. Pathfit ranks her 102nd. It matches on routes through a graph, not on wording.",
+      "say": "Ask vector search for a ClickHouse engineer, and LAY-na comes first. She sounds like the job, but there's no ClickHouse in her profile. Pathfit ranks her a hundred and second. It matches on routes through a graph, not on wording."
+    },
+    {
+      "id": "b2-key",
+      "target": [15, 23],
+      "caption": "Chat runs on your own model key. It stays in the server's memory and never touches the graph.",
+      "say": "Chat runs on your own model key. It stays in the server's memory, and never touches the graph."
+    },
+    {
+      "id": "b3-builder",
+      "target": [23, 53],
+      "caption": "Inês is a backend engineer in Lisbon. She tells the builder chat about her ad events pipeline, in plain words. Pathfit proposes one card: the project, plus Kafka and ClickHouse at level two, worked out from her dates. Nothing is saved until she confirms. Now her routes to Fernquill's analytics role redraw, and she's a match.",
+      "say": "ee-NESH is a backend engineer in Lisbon. She tells the builder chat about her ad events pipeline, in plain words. Pathfit proposes one card: the project, plus Kafka and ClickHouse at level two, worked out from her dates. Nothing is saved until she confirms. Now her routes to FERN-kwill's analytics role redraw, and she's a match."
+    },
+    {
+      "id": "b4-hiring",
+      "target": [53, 83],
+      "caption": "Now the other side. Fernquill is hiring. One line, and Pathfit builds the brief from their job and ranks 313 builders by route. Joris leads, with both must-haves met directly. Why is Inês a match? Each route ends at her own words, from the chat a minute ago.",
+      "say": "Now the other side. FERN-kwill is hiring. One line, and Pathfit builds the brief from their job, and ranks three hundred and thirteen builders by route. Joris leads, with both must-haves met directly. Why is ee-NESH a match? Each route ends at her own words, from the chat a minute ago."
+    },
+    {
+      "id": "b5-explorer",
+      "target": [83, 101],
+      "caption": "The agent lives in the same graph. Here's its session: her turn, the tool call, and every fact it wrote, each pointing back to its source. And this is the Cypher the lane reads before every turn.",
+      "say": "The agent lives in the same graph. Here's its session: her turn, the tool call, and every fact it wrote, each pointing back to its source. And this is the Cypher the lane reads before every turn."
+    },
+    {
+      "id": "b6-run-it",
+      "target": [101, 115],
+      "caption": "It runs on your machine with docker compose up, and the whole graph is one file you can open with the Relate CLI. Every match is a route you can check.",
+      "say": "It runs on your machine with docker compose up, and the whole graph is one file you can open with the Relate C L I. Every match is a route you can check."
+    }
+  ]
+}

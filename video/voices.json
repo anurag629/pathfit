@@ -1,0 +1,30 @@
+{
+  "note": "The narrator voices for P11 (D-053), read by tools/video/voice.mjs. The audition reads auditionLines in every voice; chosen is set once the author has heard them. A designed voice is kept steady by cloning its approved audition clip (video/voice/ref.wav, saying refText).",
+  "auditionLines": ["b1-similarity", "b3-builder"],
+  "audition": [
+    {
+      "id": "ryan",
+      "engine": "qwen-custom",
+      "speaker": "Ryan",
+      "instruct": "Calm, clear narration for a software product demo. Measured pace, warm and confident, never salesy."
+    },
+    {
+      "id": "aiden",
+      "engine": "qwen-custom",
+      "speaker": "Aiden",
+      "instruct": "Calm, clear narration for a software product demo. Measured pace, warm and confident, never salesy."
+    },
+    {
+      "id": "designed",
+      "engine": "qwen-design",
+      "instruct": "A woman in her thirties narrating a software product demo. Neutral international English accent, clear diction, warm and calm, measured pace, quietly confident, never salesy."
+    },
+    {
+      "id": "kokoro-heart",
+      "engine": "kokoro",
+      "voice": "af_heart"
+    }
+  ],
+  "chosen": null,
+  "refText": null
+}
