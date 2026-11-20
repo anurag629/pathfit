@@ -2,16 +2,22 @@
 // theme switch, and the provider settings that decide where "Start chat" goes (D-045).
 import type { ProviderSettingsView } from "@pathfit/contracts";
 import { createContext, type ReactNode, useContext, useEffect, useState } from "react";
-import { useApi } from "./api.ts";
+import { type ApiFailure, useApi } from "./api.ts";
 import { PROVIDER_NAMES } from "./ds/key.tsx";
 import { Link, useLocation } from "./router.tsx";
 
 interface SettingsState {
   settings: ProviderSettingsView | null;
+  /** Why the settings couldn't be read, so a screen that needs them can say so. */
+  error: ApiFailure | null;
   reload: () => void;
 }
 
-const SettingsContext = createContext<SettingsState>({ settings: null, reload: () => {} });
+const SettingsContext = createContext<SettingsState>({
+  settings: null,
+  error: null,
+  reload: () => {},
+});
 
 export function useSettings(): SettingsState {
   return useContext(SettingsContext);
@@ -119,6 +125,7 @@ export function Shell({ children }: { children: ReactNode }) {
   const settings = useApi<ProviderSettingsView>("/api/settings");
   const value: SettingsState = {
     settings: settings.state === "ready" ? settings.data : null,
+    error: settings.state === "error" ? settings.error : null,
     reload: settings.reload,
   };
   return (

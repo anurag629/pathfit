@@ -121,7 +121,7 @@ Loom now stores a tool's cards as `cards_json` on its execution (D-042), so a se
 
 ## HTTP API
 
-All JSON, with errors as `{error, message, details?}`. The explorer's reads (`graph`, `nodes`, `provenance`, `context`, `builders/:id`) take `?from=replay` to read the recorded store instead, so the replay's facts open in the explorer.
+All JSON, with errors as `{error, message, details?}`. Every `error` code is listed in `packages/contracts/src/errors.ts` (the server's own, Loom's kinds, and `store_<kind>`), and the server's errors are typed with that list. A chat stream's `error` event carries the provider's kind (`auth`, `rate_limit`, `timeout`…), which the UI shows as `provider_<kind>`. The explorer's reads (`graph`, `nodes`, `provenance`, `context`, `builders/:id`) take `?from=replay` to read the recorded store instead, so the replay's facts open in the explorer.
 
 | Endpoint | Key needed | What |
 |---|---|---|

@@ -2233,3 +2233,42 @@ a.pf-btn {
     flex-basis: 100%;
   }
 }
+
+/* ---------- States (P08.T11) ---------- */
+
+.boundary-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.states {
+  max-width: 1376px;
+}
+
+.states__section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.states__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 22px;
+  line-height: 26px;
+  font-weight: 600;
+}
+
+.states__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: var(--space-4);
+  align-items: start;
+}
+
+@media (max-width: 720px) {
+  .states__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

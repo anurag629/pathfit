@@ -5,7 +5,8 @@
   "description": "The HTTP API's request, response, card and SSE event shapes, shared by the server and the UI",
   "exports": {
     ".": "./src/index.ts",
-    "./sse": "./src/sse.ts"
+    "./sse": "./src/sse.ts",
+    "./errors": "./src/errors.ts"
   },
   "dependencies": {
     "@pathfit/core": "workspace:*",

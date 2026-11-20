@@ -45,7 +45,7 @@ Out: authentication, mobile layouts beyond basic responsiveness, the could-tier 
 - [x] P08.T08 Structured search form over the brief schema, no key needed
 - [x] P08.T09 Replay viewer for `data/demo-session.rl`
 - [x] P08.T10 Provider and key settings
-- [ ] P08.T11 Empty, loading and error states
+- [x] P08.T11 Empty, loading and error states
 
 ## Detailed plan
 
@@ -71,6 +71,14 @@ Server additions the screens need, each built with the step that first uses it:
 - `GET /api/context?session=` (or `?lane=&subject=` before a session exists): the lane's context Cypher and what it returns now.
 
 ## Notes
+
+- Step 5, the states (2026-11-20):
+  - Every code the API can send is listed once in `@pathfit/contracts/errors`, and the server's errors are typed with it, so a Loom or store kind with no entry fails to compile. The UI has a title and a next step for each, 33 in all, and a test checks that none falls back to "Something broke on the server".
+  - A model provider failing mid-chat shows as `provider_<kind>` (refused key, rate limit, timeout and so on) with the provider's own words under the hint and a link to Settings. Before this, a refused key read as a server bug. A reloaded chat keeps the code, read back from the stored turn.
+  - A screen that throws while drawing, or a part that fails to load (the explorer's canvas after a rebuild), shows a message with Reload instead of a blank page.
+  - Settings says why when it can't read the settings. Results says "No builder reaches this brief" when nobody does. The explorer asks for a node when one doesn't exist.
+  - `/states`, outside the nav, shows every state as the approved States screen does, for step 6's browser check and screenshots.
+  - The scripted model fails on cue: a message with "fail with auth" (or `rate_limit`, `server`, `network`, `bad_request`).
 
 - Step 4, the explorer and the replay (2026-11-20):
   - The explorer draws a node's neighbourhood with cytoscape.js 3.34.4, loaded only on that page (140 kB gzipped). The route layout puts evidence left, the skills held right as stations, jobs further right, places below and the agent's turn on its own line above; long columns split in two. The free layout is cytoscape's force layout started from those positions. Colours come from the tokens and follow the theme.

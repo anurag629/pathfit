@@ -2,6 +2,7 @@
 // and notes for errors and stops. A stored session (GET /api/sessions/:id) and the live stream's
 // events build the same items, so a reload shows what the stream showed.
 import type { Card, ServerEvent, SessionView } from "@pathfit/contracts";
+import { streamErrorCode } from "@pathfit/contracts/errors";
 
 export interface ChatConfirmation {
   id: string;
@@ -39,6 +40,21 @@ function plainCards(cards: Card[]): Card[] {
   return cards.filter((c) => c.kind !== "confirmation");
 }
 
+/** A provider's message often starts with its kind again ("auth: ..."); the code says it already. */
+function withoutKind(kind: string, text: string): string {
+  let out = text;
+  while (out.startsWith(`${kind}: `)) out = out.slice(kind.length + 2);
+  return out;
+}
+
+/** A stored turn error is "<kind>: <why>"; the kind becomes the note's code. */
+export function storedError(error: string | null): { text: string; code?: string } {
+  const m = /^([a-z_]+): ([\s\S]*)$/.exec(error ?? "");
+  if (!m) return { text: error ?? "The turn failed." };
+  const kind = m[1] as string;
+  return { text: withoutKind(kind, m[2] as string), code: streamErrorCode(kind) };
+}
+
 export function fromView(view: SessionView): ChatItem[] {
   const items: ChatItem[] = [];
   for (const item of view.items) {
@@ -60,7 +76,7 @@ export function fromView(view: SessionView): ChatItem[] {
       });
     } else if (item.kind === "turn_end") {
       if (item.reason === "error") {
-        items.push({ kind: "note", tone: "error", text: item.error ?? "The turn failed." });
+        items.push({ kind: "note", tone: "error", ...storedError(item.error) });
       } else if (STOPS[item.reason]) {
         items.push({ kind: "note", tone: "info", text: STOPS[item.reason] as string });
       }
@@ -142,7 +158,15 @@ export function applyEvent(items: ChatItem[], event: ServerEvent): ChatItem[] {
         isError: event.isError,
       }));
     case "error":
-      return [...items, { kind: "note", tone: "error", text: event.message, code: event.kind }];
+      return [
+        ...items,
+        {
+          kind: "note",
+          tone: "error",
+          text: withoutKind(event.kind, event.message),
+          code: streamErrorCode(event.kind),
+        },
+      ];
     default:
       return items;
   }

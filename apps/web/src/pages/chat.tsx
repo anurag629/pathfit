@@ -342,6 +342,7 @@ function ChatView(props: ChatViewProps) {
             <Notice
               kind="error"
               code={failure.code}
+              detail={failure.code === "provider" ? failure.message : undefined}
               action={
                 failure.code === "no_key" || failure.code === "provider" ? (
                   <Link to={settingsHref} className="pf-btn pf-btn--primary">

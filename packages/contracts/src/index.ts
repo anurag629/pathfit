@@ -77,6 +77,8 @@ export const SearchBody = z.object({
 
 // Responses ---------------------------------------------------------------------------------------
 
+export type { ApiErrorCode, StreamErrorKind } from "./errors.ts";
+
 export interface ApiError {
   error: string;
   message: string;

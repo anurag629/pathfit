@@ -23,7 +23,7 @@ function nextPath(raw: string | null): string {
 }
 
 export function Settings() {
-  const { settings, reload } = useSettings();
+  const { settings, error: unread, reload } = useSettings();
   const { query } = useLocation();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -87,6 +87,16 @@ export function Settings() {
               error={error}
               onSave={save}
               onRemove={remove}
+            />
+          ) : unread ? (
+            <Notice
+              kind="error"
+              code={unread.code}
+              action={
+                <button type="button" className="pf-btn pf-btn--quiet" onClick={reload}>
+                  Try again
+                </button>
+              }
             />
           ) : (
             <Notice kind="loading" title="Reading the settings" />

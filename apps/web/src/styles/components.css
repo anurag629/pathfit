@@ -1063,6 +1063,14 @@
   color: var(--ink-muted);
 }
 
+.pf-notice__detail {
+  margin: 0;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--ink-muted);
+  overflow-wrap: anywhere;
+}
+
 .pf-notice--error .pf-notice__hint {
   color: var(--ink);
 }

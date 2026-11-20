@@ -2,7 +2,9 @@
 // a throwaway copy of data/pathfit.rl, so nothing it writes outlives the process, and starts with
 // no key: any key pasted in Settings selects the script. The script plays the hero scenes
 // (D-034): Inês adds her ad events pipeline, Fernquill searches for job A and asks about Inês,
-// and Inês looks for work. It never calls a real provider. The replay reads this same throwaway
+// and Inês looks for work. It never calls a real provider. A message with "slow" streams for a
+// while (for Stop), and "fail with auth" (or rate_limit, server, network, bad_request) makes the
+// provider fail on cue. The replay reads this same throwaway
 // store, so the replay viewer can be built and tested before P11 records the real session.
 //
 //   PATHFIT_PORT  port (default 8788, so it can run beside `pnpm serve`)
@@ -11,7 +13,14 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { serve } from "@hono/node-server";
 import { createRegistry, DDL, RUNTIME_DDL, SCHEMA_VERSION } from "@pathfit/core";
-import { type ChatRequest, type ChatResult, createLoom, LOOM_DDL } from "@pathfit/loom";
+import {
+  type ChatRequest,
+  type ChatResult,
+  createLoom,
+  LOOM_DDL,
+  LoomError,
+  type ProviderErrorKind,
+} from "@pathfit/loom";
 import { callTools, fakeProvider, reply } from "@pathfit/loom/fake-provider";
 import { bootStore, installShutdown, repoRoot } from "@pathfit/relate-kit";
 import { createApp } from "./app.ts";
@@ -58,6 +67,18 @@ function scriptedStep(request: ChatRequest): ChatResult {
   }
 
   const text = last?.role === "user" ? last.content : "";
+  // "fail with auth" (or rate_limit, server, network, bad_request): the provider fails on cue, to
+  // test how the chat shows it (P08.AC3).
+  const fail = /\bfail with (auth|rate_limit|server|network|bad_request)\b/i.exec(text)?.[1];
+  if (fail) {
+    const kind = fail.toLowerCase() as ProviderErrorKind;
+    throw new LoomError("provider", `${kind}: the scripted provider failed on cue`, {
+      kind,
+      status: kind === "auth" ? 401 : kind === "rate_limit" ? 429 : 500,
+      retryable: kind !== "auth" && kind !== "bad_request",
+      message: "the scripted provider failed on cue",
+    });
+  }
   // A long answer that streams for several seconds, to test Stop and picking the turn back up.
   if (/\bslow\b/i.test(text)) {
     return reply(

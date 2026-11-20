@@ -7,6 +7,7 @@ import {
   fromView,
   latestCard,
   savedCount,
+  storedError,
   toolLine,
   toolSummary,
   waitingCard,
@@ -176,6 +177,31 @@ describe("fromView", () => {
     expect(savedCount(items)).toBe(1);
     expect(latestCard(items, "profile")).toEqual({ kind: "profile", src: "exec:e1" });
     expect(latestCard(items, "confirmation")).toBeUndefined();
+  });
+
+  it("keeps a failed turn's kind as its code, so a refused key says so after a reload", () => {
+    expect(storedError("auth: auth: 401 Incorrect API key provided: [redacted]")).toEqual({
+      text: "401 Incorrect API key provided: [redacted]",
+      code: "provider_auth",
+    });
+    expect(storedError("timeout: the model didn't answer within 60000 ms").code).toBe(
+      "provider_timeout",
+    );
+    expect(storedError(null)).toEqual({ text: "The turn failed." });
+    expect(storedError("no kind here")).toEqual({ text: "no kind here" });
+  });
+});
+
+describe("stream errors", () => {
+  it("a provider failure becomes a provider_ note; other codes stay as they are", () => {
+    const items = run([
+      { type: "error", session: S, kind: "rate_limit", message: "rate_limit: 429 slow down" },
+      { type: "error", session: S, kind: "busy", message: "already running" },
+    ]);
+    expect(items).toEqual([
+      { kind: "note", tone: "error", text: "429 slow down", code: "provider_rate_limit" },
+      { kind: "note", tone: "error", text: "already running", code: "busy" },
+    ]);
   });
 });
 

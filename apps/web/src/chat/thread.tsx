@@ -4,6 +4,7 @@
 import { Fragment } from "react";
 import { ChatTurn } from "../ds/chat.tsx";
 import { Notice } from "../ds/notice.tsx";
+import { Link } from "../router.tsx";
 import { ConfirmView, ExplanationCard, JobPostedCard, JobsCard, ResultsCard } from "./cards.tsx";
 import { type ChatCall, type ChatItem, latestCard, toolLine } from "./model.ts";
 
@@ -52,9 +53,22 @@ export function Thread(props: { items: ChatItem[]; busy: boolean; onAnswer: Answ
         if (item.kind === "user") return <ChatTurn key={key} speaker="user" text={item.text} />;
         if (item.kind === "note") {
           return item.tone === "error" ? (
-            <Notice key={key} kind="error" code={item.code ?? "internal"}>
-              <p className="pf-notice__hint">{item.text}</p>
-            </Notice>
+            <Notice
+              key={key}
+              kind="error"
+              code={item.code ?? "internal"}
+              detail={item.text}
+              action={
+                item.code?.startsWith("provider") ? (
+                  <Link
+                    to={`/settings?next=${encodeURIComponent(window.location.pathname)}`}
+                    className="pf-btn pf-btn--quiet"
+                  >
+                    Open Settings
+                  </Link>
+                ) : undefined
+              }
+            />
           ) : (
             <p key={key} className="chat-note">
               {item.text}

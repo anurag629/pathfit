@@ -1,4 +1,5 @@
 // The screens by path. An unknown path says so, never a blank page.
+import { ScreenBoundary } from "./ds/boundary.tsx";
 import { Notice } from "./ds/notice.tsx";
 import { Chat } from "./pages/chat.tsx";
 import { ChatStart } from "./pages/chat-start.tsx";
@@ -8,6 +9,7 @@ import { Replay } from "./pages/replay.tsx";
 import { Results } from "./pages/results.tsx";
 import { Search } from "./pages/search.tsx";
 import { Settings } from "./pages/settings.tsx";
+import { States } from "./pages/states.tsx";
 import { Link, useLocation } from "./router.tsx";
 import { Shell } from "./shell.tsx";
 
@@ -30,5 +32,11 @@ export function App() {
   else if (path.startsWith("/chat/") && path.length > "/chat/".length) screen = <Chat />;
   else if (path === "/explorer") screen = <Explorer />;
   else if (path === "/replay") screen = <Replay />;
-  return <Shell>{screen}</Shell>;
+  else if (path === "/states") screen = <States />;
+  // Leaving a broken screen clears the error; a working one is never remounted by it.
+  return (
+    <Shell>
+      <ScreenBoundary resetKey={path}>{screen}</ScreenBoundary>
+    </Shell>
+  );
 }

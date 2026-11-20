@@ -10,6 +10,7 @@ Done:
 - `pnpm serve:scripted` for UI work with no key (D-048). The whole flow was clicked through on it first.
 - A short live run on `gpt-6-luna` on a throwaway store: Inês went from partial (40) to match (66) on one card, and Fernquill's chat explained her match down to her own sentence.
 - P08 step 4, the explorer and the replay (T07, T09). The explorer draws a node's neighbourhood as routes or freely, with the turn that wrote its chat facts on its own line, and the panel follows a fact back to the user's sentence. The replay steps through a session with the facts each step wrote. Each links to the other, and both read the recorded store with `?from=replay` (D-049). Checked in the browser at desktop and phone width, in both themes, on the scripted server.
+- P08 step 5, the states (T11). A message for each of the 33 error codes, provider failures in chat told apart from server bugs, a boundary so a broken screen is never blank, and `/states` showing them all. Checked in the browser, with the scripted model failing on cue.
 
 Findings:
 
@@ -17,11 +18,12 @@ Findings:
 - **The model misread "below the level asked" as a near miss.** The tool text said "match, score 66", but the model still called Inês a near miss. The text now says what the label means, and the hiring prompt defines all four. In a fresh chat the model got it right.
 - A stopped turn loses the text that was streaming: Loom stores whole model responses only, so "Pick it up" asks the model again.
 - One pattern comprehension cost 4 seconds. The name lookup first read each job's company with `[(co:Company)-[:POSTED]->(n) | co.name][0]` over 10,581 nodes, and the explorer sat on "Looking for…". As two plain reads joined in JS it takes 5 ms, and a cold lookup is now 245 ms.
+- The error boundary broke new chats, and only a browser check found it. Keyed by the URL, it remounted the chat when `/chat/new` became `/chat/<id>` after the first message, which dropped the stream and left the turn open. It now resets when the URL changes but never remounts a working screen. Step 6's browser check must send a first message in a new chat.
 - A skill's neighbourhood filled up with roles. Kafka has hundreds of `USED` edges, so the first 60 neighbours were all role titles. The query now ranks the taxonomy first, then the jobs that require the skill, then the builders who hold it.
 
 Next:
 
-- P08 step 5: empty, loading and error states for every screen.
+- P08 step 6: the Docker web stage, component tests for AC2 and AC3, and the browser check of AC1 and AC4 against `pnpm serve:scripted`.
 
 Blocked: nothing.
 

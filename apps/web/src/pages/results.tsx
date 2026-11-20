@@ -456,7 +456,11 @@ export function Results() {
   if (loaded.state === "loading") {
     return (
       <main className="page">
-        <Notice kind="loading" title="Ranking builders by route" />
+        <Notice kind="loading" title="Ranking builders by route">
+          <p className="pf-notice__hint">
+            Recalling by skill, vector and text, then walking each route.
+          </p>
+        </Notice>
       </main>
     );
   }
@@ -506,7 +510,22 @@ export function Results() {
           </div>
         )
       ) : "result" in data ? (
-        <RankedList data={data} label={label} limit={limit} />
+        data.result.total === 0 && !label ? (
+          <div className="page">
+            <Notice
+              kind="empty"
+              title="No builder reaches this brief"
+              action={<Link to={editHref}>Edit the brief</Link>}
+            >
+              <p className="pf-notice__hint">
+                Nobody holds a skill that reaches a must-have, even one step away. Make a must-have
+                a nice-to-have, or add a related skill.
+              </p>
+            </Notice>
+          </div>
+        ) : (
+          <RankedList data={data} label={label} limit={limit} />
+        )
       ) : null}
     </main>
   );

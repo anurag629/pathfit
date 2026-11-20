@@ -245,13 +245,26 @@ export function Explorer() {
           </div>
         ) : graph.state === "error" ? (
           <div className="explorer-main">
-            <Notice
-              kind="error"
-              code={graph.error.code}
-              action={<Link to={explorerHref(HERO_NODE, from)}>Open Inês Duarte</Link>}
-            >
-              <p className="pf-notice__hint">{graph.error.message}</p>
-            </Notice>
+            {graph.error.code === "not_found" || graph.error.code === "bad_node" ? (
+              <Notice
+                kind="empty"
+                title="Pick a node to explore"
+                action={<Link to={explorerHref(HERO_NODE, from)}>Open Inês Duarte</Link>}
+                detail={graph.error.message}
+              >
+                <p className="pf-notice__hint">
+                  Search for a builder, skill or job above, or open one from a route. The explorer
+                  starts from there.
+                </p>
+              </Notice>
+            ) : (
+              <Notice
+                kind="error"
+                code={graph.error.code}
+                detail={graph.error.message}
+                action={<Link to={explorerHref(HERO_NODE, from)}>Open Inês Duarte</Link>}
+              />
+            )}
           </div>
         ) : view && selected ? (
           <>

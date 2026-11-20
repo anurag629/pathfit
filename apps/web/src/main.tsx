@@ -1,5 +1,5 @@
 // The UI's entry: self-hosted fonts (no request leaves the machine), the design tokens and
-// components, then the app.
+// components, then the app, inside a boundary so even a broken header never leaves a blank page.
 import "@fontsource/barlow-semi-condensed/500.css";
 import "@fontsource/barlow-semi-condensed/600.css";
 import "@fontsource/barlow-semi-condensed/700.css";
@@ -14,11 +14,14 @@ import "./styles/app.css";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { App } from "./app.tsx";
+import { ScreenBoundary } from "./ds/boundary.tsx";
 
 const root = document.getElementById("root");
 if (!root) throw new Error("index.html has no #root");
 createRoot(root).render(
   <StrictMode>
-    <App />
+    <ScreenBoundary>
+      <App />
+    </ScreenBoundary>
   </StrictMode>,
 );
