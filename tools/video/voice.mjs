@@ -81,7 +81,7 @@ writeFileSync(
   JSON.stringify({
     voices: pass.voices,
     lines: pass.lines.map(({ id, say }) => ({ id, say })),
-    align: !values.audition,
+    align: true,
   }),
 );
 
@@ -130,23 +130,66 @@ function finish(from, to) {
 
 const audio = join(project, "audio");
 const lines = [];
+
+/** Word error rate of what Whisper heard against what the voice was asked to say. */
+function wer(said, heard) {
+  const norm = (t) =>
+    t
+      .toLowerCase()
+      .replace(/[^a-z0-9' ]+/g, " ")
+      .split(/\s+/)
+      .filter(Boolean);
+  const a = norm(said);
+  const b = norm(heard);
+  const d = Array.from({ length: a.length + 1 }, (_, i) => [i, ...Array(b.length).fill(0)]);
+  for (let j = 1; j <= b.length; j++) d[0][j] = j;
+  for (let i = 1; i <= a.length; i++) {
+    for (let j = 1; j <= b.length; j++) {
+      const same = a[i - 1] === b[j - 1] ? 0 : 1;
+      d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + same);
+    }
+  }
+  return d[a.length][b.length] / Math.max(1, a.length);
+}
+
 if (values.audition) {
-  for (const { voice, line } of made.made) {
+  for (const { voice, line, words } of made.made) {
     const dir = join(audio, "audition", voice);
     mkdirSync(dir, { recursive: true });
-    lines.push({
-      voice,
-      line,
-      seconds: finish(join(raw, voice, `${line}.wav`), join(dir, `${line}.wav`)),
-    });
+    const seconds = finish(join(raw, voice, `${line}.wav`), join(dir, `${line}.wav`));
+    const said = narration.lines.find((l) => l.id === line)?.say ?? "";
+    const heard = (words ?? []).map((w) => w.w).join(" ");
+    const wps = said.split(/\s+/).length / seconds;
+    lines.push({ voice, line, seconds, wps, wer: wer(said, heard) });
   }
+  // The pick: the fewest words misheard, at a pace between 2.1 and 3.0 words a second.
+  const byVoice = {};
+  for (const l of lines) {
+    byVoice[l.voice] ??= [];
+    byVoice[l.voice].push(l);
+  }
+  const scores = Object.entries(byVoice).map(([voice, ls]) => ({
+    voice,
+    wer: ls.reduce((s, l) => s + l.wer, 0) / ls.length,
+    wps: ls.reduce((s, l) => s + l.wps, 0) / ls.length,
+  }));
+  const paced = scores.filter((sc) => sc.wps >= 2.1 && sc.wps <= 3.0);
+  const best = [...(paced.length > 0 ? paced : scores)].sort((x, y) => x.wer - y.wer)[0];
+  for (const sc of scores) {
+    console.log(
+      `${sc.voice}: ${(sc.wer * 100).toFixed(1)}% misheard, ${sc.wps.toFixed(2)} words/s`,
+    );
+  }
+  console.log(`picked: ${best?.voice}`);
+  writeFileSync(
+    join(audio, "audition", "scores.json"),
+    `${JSON.stringify({ scores, picked: best?.voice }, null, 2)}\n`,
+  );
 } else {
   mkdirSync(audio, { recursive: true });
-  for (const { voice, line } of made.made) {
-    lines.push({
-      line,
-      seconds: finish(join(raw, voice, `${line}.wav`), join(audio, `${line}.wav`)),
-    });
+  for (const { voice, line, words } of made.made) {
+    const seconds = finish(join(raw, voice, `${line}.wav`), join(audio, `${line}.wav`));
+    lines.push({ line, seconds, words: words ?? [] });
   }
   const manifest = {
     ...made,
@@ -161,5 +204,6 @@ copyFileSync(
   join(audio, values.audition ? "audition/colab.json" : "colab.json"),
 );
 rmSync(work, { recursive: true, force: true });
-for (const l of lines)
+for (const l of lines) {
   console.log(`${l.voice ? `${l.voice}/` : ""}${l.line}: ${l.seconds.toFixed(1)} s`);
+}

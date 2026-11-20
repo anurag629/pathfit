@@ -24,6 +24,7 @@
     "video:capture": "pnpm --filter @pathfit/web exec playwright test -c playwright.capture.config.ts",
     "video:voice": "node tools/video/voice.mjs",
     "video:save": "node tools/video/save-session.ts",
+    "video:finish": "node tools/video/finish.mjs",
     "match": "node packages/pathfit/src/match/cli.ts",
     "serve": "node apps/server/src/main.ts",
     "serve:scripted": "node apps/server/src/scripted.ts",
