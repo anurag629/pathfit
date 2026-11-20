@@ -3,25 +3,9 @@
 // graph stored, so the screen always matches it. The builder lane redraws the builder's routes
 // after every saved card; the hiring lane shows the brief the session holds.
 import type { LaneId, SessionStatus, SessionView } from "@pathfit/contracts";
-import {
-  Fragment,
-  type KeyboardEvent,
-  useCallback,
-  useEffect,
-  useId,
-  useRef,
-  useState,
-} from "react";
+import { type KeyboardEvent, useCallback, useEffect, useId, useRef, useState } from "react";
 import { ApiFailure, api, useApi } from "../api.ts";
-import {
-  BriefPanel,
-  ConfirmView,
-  ExplanationCard,
-  FitPanel,
-  JobPostedCard,
-  JobsCard,
-  ResultsCard,
-} from "../chat/cards.tsx";
+import { BriefPanel, FitPanel } from "../chat/cards.tsx";
 import {
   DEFAULT_SUBJECT,
   LANE_INFO,
@@ -40,11 +24,10 @@ import {
   fromView,
   latestCard,
   savedCount,
-  toolLine,
   waitingCard,
 } from "../chat/model.ts";
 import { streamRun } from "../chat/stream.ts";
-import { ChatTurn } from "../ds/chat.tsx";
+import { Thread } from "../chat/thread.tsx";
 import { Notice } from "../ds/notice.tsx";
 import { Button } from "../ds/parts.tsx";
 import { Link, navigate, useLocation } from "../router.tsx";
@@ -116,34 +99,6 @@ function LaneBar(props: {
       </label>
       <span className="chat-bar__note">{SAVES[props.lane]}</span>
     </section>
-  );
-}
-
-function Calls(props: {
-  calls: ChatCall[];
-  job: string;
-  busy: boolean;
-  onAnswer: (call: ChatCall, decision: "confirm" | "reject") => void;
-}) {
-  return (
-    <>
-      {props.calls.map((call) => (
-        <Fragment key={call.callId}>
-          {call.confirmation ? (
-            <ConfirmView call={call} busy={props.busy} onAnswer={props.onAnswer} />
-          ) : null}
-          {call.cards.map((card, i) => {
-            const key = `${call.callId}-${i}`;
-            if (card.kind === "results") return <ResultsCard key={key} card={card} />;
-            if (card.kind === "jobs") return <JobsCard key={key} card={card} />;
-            if (card.kind === "explanation")
-              return <ExplanationCard key={key} card={card} job={props.job} />;
-            if (card.kind === "job_posted") return <JobPostedCard key={key} card={card} />;
-            return null;
-          })}
-        </Fragment>
-      ))}
-    </>
   );
 }
 
@@ -315,9 +270,6 @@ function ChatView(props: ChatViewProps) {
 
   const waiting = waitingCard(items);
   const briefCard = latestCard(items, "brief");
-  const jobTitle = String(
-    (briefCard?.brief as { title?: string } | undefined)?.title ?? "the brief",
-  );
   const noKey = settings !== null && !settings.hasKey;
   const settingsHref = `/settings?next=${encodeURIComponent(
     session ? `/chat/${session}` : chatHref(lane, subject ?? ""),
@@ -355,35 +307,7 @@ function ChatView(props: ChatViewProps) {
               </button>
             </div>
           ) : null}
-          {items.map((item, i) => {
-            const key = `${i}-${item.kind}`;
-            if (item.kind === "user") return <ChatTurn key={key} speaker="user" text={item.text} />;
-            if (item.kind === "note") {
-              return item.tone === "error" ? (
-                <Notice key={key} kind="error" code={item.code ?? "internal"}>
-                  <p className="pf-notice__hint">{item.text}</p>
-                </Notice>
-              ) : (
-                <p key={key} className="chat-note">
-                  {item.text}
-                </p>
-              );
-            }
-            return (
-              <Fragment key={key}>
-                <ChatTurn
-                  speaker="assistant"
-                  text={item.text}
-                  tools={item.calls.map((c) => ({
-                    name: c.name,
-                    status: c.status,
-                    text: toolLine(c),
-                  }))}
-                />
-                <Calls calls={item.calls} job={jobTitle} busy={running} onAnswer={answer} />
-              </Fragment>
-            );
-          })}
+          <Thread items={items} busy={running} onAnswer={answer} />
           {running ? (
             <p className="chat-working" role="status">
               <span className="chat-working__dot" aria-hidden="true" />

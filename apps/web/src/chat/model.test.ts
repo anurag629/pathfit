@@ -149,6 +149,7 @@ describe("fromView", () => {
           calls: [
             {
               callId: "c1",
+              executionId: "x1",
               name: "propose_profile_changes",
               args: {},
               status: "completed",

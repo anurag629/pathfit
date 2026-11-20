@@ -14,6 +14,8 @@ export interface ChatConfirmation {
 
 export interface ChatCall {
   callId: string;
+  /** The execution behind the call, once the stored session says so (the replay's facts). */
+  executionId?: string;
   name: string;
   status: string;
   text: string | null;
@@ -47,6 +49,7 @@ export function fromView(view: SessionView): ChatItem[] {
         text: item.text,
         calls: item.calls.map((c) => ({
           callId: c.callId,
+          executionId: c.executionId,
           name: c.name,
           status: c.status,
           text: c.resultText,

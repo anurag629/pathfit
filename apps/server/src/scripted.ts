@@ -2,7 +2,8 @@
 // a throwaway copy of data/pathfit.rl, so nothing it writes outlives the process, and starts with
 // no key: any key pasted in Settings selects the script. The script plays the hero scenes
 // (D-034): Inês adds her ad events pipeline, Fernquill searches for job A and asks about Inês,
-// and Inês looks for work. It never calls a real provider.
+// and Inês looks for work. It never calls a real provider. The replay reads this same throwaway
+// store, so the replay viewer can be built and tested before P11 records the real session.
 //
 //   PATHFIT_PORT  port (default 8788, so it can run beside `pnpm serve`)
 import { mkdtempSync } from "node:fs";
@@ -112,6 +113,8 @@ const app = createApp({
   settings,
   log,
   loom,
+  replay: store,
+  recording: "this scripted server's store",
   webDir: process.env.PATHFIT_WEB ?? join(root, "apps", "web", "dist"),
 });
 const port = Number(process.env.PATHFIT_PORT ?? 8788);

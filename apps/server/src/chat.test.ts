@@ -39,7 +39,8 @@ function harness(steps: FakeStep[]) {
     registry: createRegistry({ month: () => "2026-11" }),
     log: quietLog,
   });
-  const app = createApp({ store, settings, log, loom });
+  // The replay reads the same store here, so `?from=replay` is tested on a session that exists.
+  const app = createApp({ store, settings, log, loom, replay: store, recording: "the test store" });
   const json = async (
     method: string,
     path: string,
@@ -214,6 +215,70 @@ describe("builder lane over SSE", () => {
     expect(call.confirmation.state).toBe("confirmed");
     expect(call.cards).toEqual([expect.objectContaining({ kind: "profile", builder: "h-ines" })]);
     expect((await h.json("GET", "/api/sessions?subject=h-ines")).body.sessions[0].id).toBe(id);
+    expect(`exec:${call.executionId}`).toBe(kafka.src);
+
+    // The explorer (P08.T07): her facts, the execution that wrote them, and the turn behind it.
+    const graph = (
+      await h.json("GET", "/api/graph?node=Builder:h-ines&layers=domain,provenance,session")
+    ).body;
+    const exec = `ToolExecution:${call.executionId}`;
+    const edge = (type: string, from: string, to: string) =>
+      graph.edges.some(
+        (e: { type: string; from: string; to: string }) =>
+          e.type === type && e.from === from && e.to === to,
+      );
+    expect(edge("SOURCE", "Skill:apache kafka", exec)).toBe(true);
+    expect(edge("SOURCE", "Skill:clickhouse", exec)).toBe(true);
+    expect(edge("SOURCE", "Builder:h-ines", "Source:seed:personas")).toBe(true);
+    expect(edge("EXECUTED_AS", `ToolCall:${call.callId}`, exec)).toBe(true);
+    const entries = graph.nodes.filter((n: { label: string }) => n.label === "Entry");
+    expect(entries.map((e: { props: { kind: string } }) => e.props.kind)).toEqual([
+      "user",
+      "assistant",
+    ]);
+    expect(entries[0].props.text).toBe(INES_SAYS);
+    expect(edge("NEXT", entries[0].id, entries[1].id)).toBe(true);
+    expect(edge("CALLED", entries[1].id, `ToolCall:${call.callId}`)).toBe(true);
+    expect(edge("AWAITS", exec, `Confirmation:${call.confirmation.id}`)).toBe(true);
+    // Without the session layer, the execution stays but the turn doesn't come with it.
+    const bare = (await h.json("GET", "/api/graph?node=Builder:h-ines&layers=domain,provenance"))
+      .body;
+    expect(bare.nodes.some((n: { id: string }) => n.id === exec)).toBe(true);
+    expect(bare.nodes.some((n: { label: string }) => n.label === "Entry")).toBe(false);
+
+    // Provenance names both ends of every relationship it wrote.
+    expect(why.body.source).toBeNull();
+    expect(why.body.relationships).toContainEqual(
+      expect.objectContaining({
+        type: "HAS_SKILL",
+        fromName: "Inês Duarte",
+        toName: "Apache Kafka",
+      }),
+    );
+
+    // The lane's context as it reads now (video beat 4): the profile, with the new project.
+    const context = (await h.json("GET", `/api/context?session=${id}`)).body;
+    expect(context).toMatchObject({ lane: "builder", subject: "h-ines", session: id });
+    expect(context.facts).toContain("Ad events pipeline");
+    expect(context.queries.map((q: { name: string }) => q.name)).toContain("profile");
+    const bySubject = (await h.json("GET", "/api/context?lane=builder&subject=h-ines")).body;
+    expect(bySubject.facts).toBe(context.facts);
+    expect((await h.json("GET", "/api/context?session=nope")).status).toBe(404);
+    expect((await h.json("GET", "/api/context?lane=nope")).status).toBe(400);
+    expect((await h.json("GET", "/api/context")).status).toBe(400);
+
+    // The replay store answers the same questions with ?from=replay.
+    const replayed = (await h.json("GET", "/api/replay")).body;
+    expect(replayed.recording).toBe("the test store");
+    expect(replayed.sessions.map((s: { id: string }) => s.id)).toContain(id);
+    const fromReplay = await h.json(
+      "GET",
+      `/api/provenance?src=${encodeURIComponent(kafka.src)}&from=replay`,
+    );
+    expect(fromReplay.body.origin.user_text).toBe(INES_SAYS);
+    expect((await h.json("GET", `/api/context?session=${id}&from=replay`)).body.facts).toBe(
+      context.facts,
+    );
   });
 
   test("a new builder: the first card needs a name and a city, then the profile exists", async () => {

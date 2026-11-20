@@ -43,6 +43,7 @@ export async function sessionView(store: Store, id: string, loom?: Loom): Promis
           usage: { input: Number(e.input ?? 0), output: Number(e.output ?? 0) },
           calls: e.calls.map((c) => ({
             callId: c.call.id,
+            executionId: c.execution.id,
             name: c.call.name,
             args: parse(c.call.args_json),
             status: c.execution.status,

@@ -121,7 +121,7 @@ Loom now stores a tool's cards as `cards_json` on its execution (D-042), so a se
 
 ## HTTP API
 
-All JSON, with errors as `{error, message, details?}`.
+All JSON, with errors as `{error, message, details?}`. The explorer's reads (`graph`, `nodes`, `provenance`, `context`, `builders/:id`) take `?from=replay` to read the recorded store instead, so the replay's facts open in the explorer.
 
 | Endpoint | Key needed | What |
 |---|---|---|
@@ -133,9 +133,11 @@ All JSON, with errors as `{error, message, details?}`.
 | `GET /api/jobs/:id/matches`, `GET /api/jobs/:id/vector` | no | A stored job's ranked builders; what vector search alone returns |
 | `GET /api/builders/:id`, `GET /api/builders/:id/jobs` | no | A profile; its reverse match and openers |
 | `GET /api/explain?job=&builder=` | no | One builder's full evidence for one job |
-| `GET /api/graph?node=Label:key&layers=domain,session,provenance` | no | A node's neighbourhood; `provenance` adds a `SOURCE` edge to the execution or seed source |
-| `GET /api/provenance?src=` | no | The user's sentence behind an `exec:` source, and every node and relationship it wrote |
-| `GET /api/replay`, `GET /api/replay/:id` | no | Sessions in `data/demo-session.rl`, read-only, once P11 records it (404 until then) |
+| `GET /api/graph?node=Label:key&layers=domain,session,provenance` | no | A node's neighbourhood, taxonomy and jobs first when it has more than `limit`. `provenance` adds a `SOURCE` edge from the centre to its seed source, and from every fact in view to the chat execution that wrote it; `session` adds that execution's turn (user entry, assistant entry, call, confirmation) |
+| `GET /api/nodes?q=` | no | Nodes found by name or title, accents ignored, exact first; an alias finds its skill |
+| `GET /api/provenance?src=` | no | The user's sentence behind an `exec:` source, or the seed `Source` node for any other; every node and relationship it wrote, with both ends named |
+| `GET /api/context?session=`, `GET /api/context?lane=&subject=` | no | What a lane reads before every model step, as it reads now: the facts block and the named queries behind it (503 without chat) |
+| `GET /api/replay`, `GET /api/replay/:id` | no | The recording's name and its sessions, read-only (404 `no_recording` until P11 records `data/demo-session.rl`; `PATHFIT_REPLAY` points elsewhere) |
 | `POST /api/sessions`, `GET /api/sessions?subject=`, `GET /api/sessions/:id` | no | Create, list, and reload a session: turns, tool calls, results, cards, confirmation states |
 | `POST /api/sessions/:id/messages` | yes | Send a message (SSE) |
 | `POST /api/sessions/:id/confirmations/:cid` | yes | Confirm (with `payloadHash`) or reject a card, then continue (SSE) |

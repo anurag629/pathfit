@@ -41,9 +41,9 @@ Out: authentication, mobile layouts beyond basic responsiveness, the could-tier 
 - [x] P08.T04 SSE chat view for the lanes
 - [x] P08.T05 Confirmation and success cards
 - [x] P08.T06 Path ribbon: requirement to skill to evidence, near misses drawn dashed
-- [ ] P08.T07 Graph explorer (cytoscape.js) with toggles for domain facts, provenance and the agent's session
+- [x] P08.T07 Graph explorer (cytoscape.js) with toggles for domain facts, provenance and the agent's session
 - [x] P08.T08 Structured search form over the brief schema, no key needed
-- [ ] P08.T09 Replay viewer for `data/demo-session.rl`
+- [x] P08.T09 Replay viewer for `data/demo-session.rl`
 - [x] P08.T10 Provider and key settings
 - [ ] P08.T11 Empty, loading and error states
 
@@ -68,9 +68,17 @@ Server additions the screens need, each built with the step that first uses it:
 - `GET /api/jobs/:id/compare`: vector search's top 10 with each builder's route rank and label.
 - A node lookup by name, so a station opens the explorer.
 - The replay position of an `exec:` source, so "from chat" opens the replay at that turn.
-- `GET /api/sessions/:id/context`: the lane's context Cypher and what it returns now.
+- `GET /api/context?session=` (or `?lane=&subject=` before a session exists): the lane's context Cypher and what it returns now.
 
 ## Notes
+
+- Step 4, the explorer and the replay (2026-11-20):
+  - The explorer draws a node's neighbourhood with cytoscape.js 3.34.4, loaded only on that page (140 kB gzipped). The route layout puts evidence left, the skills held right as stations, jobs further right, places below and the agent's turn on its own line above; long columns split in two. The free layout is cytoscape's force layout started from those positions. Colours come from the tokens and follow the theme.
+  - Clicking a line or a node fills the panel: its properties, the projects and roles behind a skill, its `src`, and where that came from (the user's sentence for a chat fact, the datasets for seed data). Under it is the Cypher behind the lane's context, with what the model reads now. Every node and line is also a list of buttons for keyboards.
+  - `?find=` looks a node up by name (station links use it). One exact match opens; several are listed.
+  - The replay steps through a recorded session: user, reply, tool and card steps, the chat drawn with the chat's own components at that step, the next step shown faintly, and the facts the step wrote read back by its `src`. Arrow keys step. `?exec=` opens the step that wrote a fact, or the chat on this server when the fact isn't in the recording.
+  - `?from=replay` makes the explorer read the recorded store (D-049), so the replay's facts open there with no key. The scripted server replays its own store, so both screens work before P11 records `data/demo-session.rl`.
+  - The chat and the replay share one thread component.
 
 - Step 3, the chat flow (2026-11-20):
   - Settings saves the key with `PUT /api/settings/provider` and clears the field; "Start chat" then leads to the picker, or back to the chat that sent you (`?next=`, chat paths only).

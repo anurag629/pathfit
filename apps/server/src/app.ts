@@ -5,10 +5,12 @@ import {
   type ApiError,
   type ComparedHit,
   type CompareView,
+  type ContextView,
   type JobView,
   LABELS,
   ProviderSettingsBody,
   type QueryText,
+  type ReplayList,
   SearchBody,
   type SearchView,
 } from "@pathfit/contracts";
@@ -25,11 +27,11 @@ import {
   search,
   vectorOnly,
 } from "@pathfit/core";
-import type { Loom } from "@pathfit/loom";
+import { type Loom, readSession, type SessionInfo } from "@pathfit/loom";
 import { health, namedQuery, type Store, traced } from "@pathfit/relate-kit";
-import { Hono } from "hono";
+import { type Context, Hono } from "hono";
 import { HttpError, toApiError } from "./errors.ts";
-import { jobs, type Layer, neighbourhood, personas, provenance } from "./explore.ts";
+import { findNodes, jobs, type Layer, neighbourhood, personas, provenance } from "./explore.ts";
 import type { AppLog } from "./log.ts";
 import { sessionRoutes } from "./sessions.ts";
 import type { ProviderSettings } from "./settings.ts";
@@ -46,6 +48,8 @@ export interface AppDeps {
   loom?: Loom;
   /** The recorded demo session (data/demo-session.rl), opened read-only, once P11 records it. */
   replay?: Store;
+  /** What the replay store is, as the replay viewer names it (default data/demo-session.rl). */
+  recording?: string;
   /** The built UI (apps/web/dist); without it only the API is served. */
   webDir?: string;
 }
@@ -124,6 +128,16 @@ export function createApp(deps: AppDeps): Hono {
       404,
     ),
   );
+
+  // The recorded session, read-only, for the key-free replay viewer. The explorer, provenance and
+  // context endpoints read it too with ?from=replay, so the replay's facts open in the explorer.
+  const replay = (): Store => {
+    if (!deps.replay) {
+      throw new HttpError(404, "no_recording", "No recorded session yet (data/demo-session.rl).");
+    }
+    return deps.replay;
+  };
+  const storeOf = (c: Context): Store => (c.req.query("from") === "replay" ? replay() : store);
 
   // Health and settings ---------------------------------------------------------------------------
 
@@ -279,24 +293,65 @@ export function createApp(deps: AppDeps): Hono {
       .split(",")
       .filter((l): l is Layer => l === "domain" || l === "session" || l === "provenance");
     return c.json(
-      await neighbourhood(store, node, { layers, limit: intParam(c.req.query("limit"), 60, 500) }),
+      await neighbourhood(storeOf(c), node, {
+        layers,
+        limit: intParam(c.req.query("limit"), 60, 500),
+      }),
     );
   });
 
+  app.get("/api/nodes", async (c) => {
+    const q = c.req.query("q") ?? "";
+    if (!q.trim()) throw new HttpError(400, "bad_request", "Give ?q= with a name to look for.");
+    return c.json({
+      query: q,
+      nodes: await findNodes(storeOf(c), q, intParam(c.req.query("limit"), 8, 50)),
+    });
+  });
+
   app.get("/api/builders/:id", async (c) => {
-    const profile = await readProfile(store, c.req.param("id"));
+    const profile = await readProfile(storeOf(c), c.req.param("id"));
     if (!profile) throw new HttpError(404, "not_found", `No builder ${c.req.param("id")}.`);
     return c.json(profile);
   });
 
-  // The recorded session, read-only, for the key-free replay viewer.
-  const replay = () => {
-    if (!deps.replay) {
-      throw new HttpError(404, "no_recording", "No recorded session yet (data/demo-session.rl).");
+  // What a lane reads before every model step (video beat 4): a session's, or a lane's for a
+  // subject before any session exists. The lane's own facts function runs, with its queries traced.
+  app.get("/api/context", async (c) => {
+    const registry = deps.loom?.registry;
+    if (!registry) throw new HttpError(503, "no_chat", "Chat isn't running on this server.");
+    const from = storeOf(c);
+    const id = c.req.query("session");
+    let session: SessionInfo;
+    if (id) session = (await readSession(from, id)).session;
+    else {
+      const lane = c.req.query("lane");
+      if (!lane)
+        throw new HttpError(400, "bad_request", "Give ?session=, or ?lane= and ?subject=.");
+      const subject = c.req.query("subject");
+      session = { id: "", lane, created_at: "", ...(subject ? { subject } : {}) };
     }
-    return deps.replay;
-  };
-  app.get("/api/replay", async (c) => c.json({ sessions: await listSessions(replay()) }));
+    const lane = registry.lane(session.lane);
+    const { value: facts, queries } = await traced(
+      async () => (await lane.facts?.(from, session)) ?? "",
+    );
+    const view: ContextView = {
+      lane: lane.id,
+      subject: session.subject ?? null,
+      session: id ?? null,
+      facts,
+      queries,
+    };
+    return c.json(view);
+  });
+
+  app.get("/api/replay", async (c) => {
+    const view: ReplayList = {
+      recording: deps.recording ?? "data/demo-session.rl",
+      sessions: await listSessions(replay()),
+    };
+    return c.json(view);
+  });
   app.get("/api/replay/:id", async (c) => c.json(await sessionView(replay(), c.req.param("id"))));
 
   sessionRoutes(app, deps);
@@ -304,7 +359,7 @@ export function createApp(deps: AppDeps): Hono {
   app.get("/api/provenance", async (c) => {
     const src = c.req.query("src");
     if (!src) throw new HttpError(400, "bad_request", "Give ?src=, for example exec:<id>.");
-    return c.json(await provenance(store, src));
+    return c.json(await provenance(storeOf(c), src));
   });
 
   // The UI, last, so it never shadows an API route. Unknown /api paths stay JSON 404s.

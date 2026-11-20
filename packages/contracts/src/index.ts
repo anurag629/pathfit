@@ -199,6 +199,67 @@ export interface Neighbourhood {
   truncated: boolean;
 }
 
+/** `GET /api/nodes?q=`: a node found by its name or title. An alias finds its skill. */
+export interface NodeHit {
+  /** "Label:key", as `GET /api/graph?node=` takes it. */
+  id: string;
+  label: string;
+  key: string;
+  name: string;
+  /** The alias the query matched ("Golang" for Go), or null. */
+  alias: string | null;
+  /** A builder's headline or a job's company. */
+  detail: string | null;
+}
+
+/** The chat turn behind an `exec:` source. */
+export interface ProvenanceOrigin {
+  session: string;
+  turn: number;
+  user_entry: string;
+  user_text: string;
+  assistant_entry: string;
+  tool: string;
+  args_json: string;
+  status: string;
+}
+
+/** `GET /api/provenance?src=`: where a `src` came from, and everything it wrote. */
+export interface ProvenanceView {
+  src: string;
+  /** The chat turn, for an `exec:` source; null for seed data. */
+  origin: ProvenanceOrigin | null;
+  /** The seed Source node, for any other source. */
+  source: GraphNode | null;
+  nodes: GraphNode[];
+  relationships: {
+    type: string;
+    from: string;
+    fromName: string;
+    to: string;
+    toName: string;
+    props: Record<string, unknown>;
+  }[];
+}
+
+/**
+ * `GET /api/context`: what a lane reads from the graph before every model step, as it reads now.
+ * `facts` is the block the model gets; `queries` are the named queries that built it.
+ */
+export interface ContextView {
+  lane: string;
+  subject: string | null;
+  session: string | null;
+  facts: string;
+  queries: QueryTrace[];
+}
+
+/** `GET /api/replay`: the recorded sessions, and which store they come from. */
+export interface ReplayList {
+  recording: string;
+  sessions: SessionSummary[];
+}
+
 /** A session as the UI reloads it, and as the replay viewer shows a recorded one. */
 export interface SessionSummary {
   id: string;
@@ -210,6 +271,8 @@ export interface SessionSummary {
 
 export interface ViewCall {
   callId: string;
+  /** The execution's id: the facts it wrote carry `src: "exec:<executionId>"`. */
+  executionId: string;
   name: string;
   args: unknown;
   status: string;

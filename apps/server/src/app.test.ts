@@ -245,9 +245,35 @@ describe("key-free API (T10)", () => {
     expect((await get("/api/graph?node=Builder:nobody")).status).toBe(404);
   });
 
+  test("finding a node by name: accents folded, exact before prefix, an alias finds its skill", async () => {
+    const ines = (await get("/api/nodes?q=ines duarte")).body;
+    expect(ines.nodes[0]).toMatchObject({ id: "Builder:h-ines", name: "Inês Duarte" });
+    const go = (await get("/api/nodes?q=golang")).body;
+    expect(go.nodes[0]).toMatchObject({ id: "Skill:go", name: "Go", alias: "Golang" });
+    const kafka = (await get("/api/nodes?q=kafka")).body;
+    expect(kafka.nodes.map((n: { id: string }) => n.id)).toContain("Skill:apache kafka");
+    const job = (await get("/api/nodes?q=senior analytics engineer")).body;
+    expect(job.nodes[0]).toMatchObject({ label: "Job", detail: "Fernquill Analytics" });
+    expect((await get("/api/nodes?q=zzzz-nothing")).body.nodes).toEqual([]);
+    expect((await get("/api/nodes?q=")).status).toBe(400);
+  });
+
+  test("the replay and context need what this server has", async () => {
+    expect(await get("/api/replay")).toMatchObject({
+      status: 404,
+      body: { error: "no_recording" },
+    });
+    expect((await get("/api/graph?node=Builder:h-ines&from=replay")).status).toBe(404);
+    expect(await get("/api/context?lane=builder&subject=h-ines")).toMatchObject({
+      status: 503,
+      body: { error: "no_chat" },
+    });
+  });
+
   test("provenance of seeded facts names no chat turn", async () => {
     const { body } = await get("/api/provenance?src=seed:personas");
     expect(body.origin).toBeNull();
+    expect(body.source).toMatchObject({ id: "Source:seed:personas", label: "Source" });
     expect(body.nodes.length).toBeGreaterThan(50);
     expect(body.relationships.length).toBeGreaterThan(100);
   });
