@@ -13,6 +13,7 @@
     "e2e/**/*.ts",
     "vite.config.ts",
     "playwright.config.ts",
-    "playwright.live.config.ts"
+    "playwright.live.config.ts",
+    "playwright.capture.config.ts"
   ]
 }

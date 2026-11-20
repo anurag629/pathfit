@@ -2,7 +2,7 @@
 // (plan/video/script.md, "Numbers the voiceover says"). A data or ranker change that breaks the
 // story fails here, named by the script line to fix, before anything is captured or rendered.
 // The numbers that exist only after Inês's chat (match at 66, her jobs, AWS opening 25) are
-// asserted by the live capture, apps/web/e2e/live/capture.spec.ts. Who matches through which tier
+// asserted by the live capture, apps/web/e2e/capture/capture.spec.ts. Who matches through which tier
 // is held by packages/pathfit/src/match/golden.test.ts.
 import { join } from "node:path";
 import { beforeAll, describe, expect, test } from "vitest";

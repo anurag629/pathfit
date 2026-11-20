@@ -5,7 +5,7 @@ Filled in by [P11](../parts/P11-video.md). There are two videos, both built from
 - **The Devpost cut:** 2:00 hard limit, target 1:55. This is the video on the Devpost form, because the rules allow a demo video of up to 2 minutes.
 - **The walkthrough:** about 8 minutes, with chapters. Unlisted on YouTube, linked from the README and the Devpost description.
 
-Playwright drives the app and captures each beat (`apps/web/e2e/live/capture.spec.ts`). The voice is Qwen3-TTS, run on Colab by `tools/video/tts.py`. HyperFrames builds the video in `video/devpost-cut/`. The narrator speaks in the third person, so one voice can describe both the builder and the company.
+Playwright drives the app and captures each beat (`apps/web/e2e/capture/capture.spec.ts`). The voice is Qwen3-TTS, run on Colab by `tools/video/tts.py`. HyperFrames builds the video in `video/devpost-cut/`. The narrator speaks in the third person, so one voice can describe both the builder and the company.
 
 The voice describes what happens and never quotes the model, because replies vary a little between runs. Every number it says is on screen and checked (see "Numbers the voiceover says").
 

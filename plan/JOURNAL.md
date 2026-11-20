@@ -22,6 +22,7 @@ Done:
 - Rehearsed clone test #1 with the new README: a fresh clone from GitHub reached the first result with no key in 271 s from a no-cache build, and the in-container query paths worked as written (R05).
 - Planned P11 in plan mode and started it early. The author changed how the videos are made (D-053): footage of the running app captured by Playwright, a generated voice made on Google Colab, and the edit in HyperFrames, in companion flow with a storyboard first. The chat runs on the key from `.env`, so no key is typed on screen.
 - P11 steps 1 and 2: the script moved to the third person for one narrator, with its lines in `video/devpost-cut/narration.json` and a table of every number the voice says. `tools/video/beats.test.ts` pins those numbers on the committed store in CI. `tools/video/tts.py` and `voice.mjs` make the voice on Colab; they wait on the author signing the Colab CLI in.
+- P11 capture tools: `pnpm video:reset` resets the Docker store and checks the state the video starts from, `pnpm video:capture` drives the cut's beats on the real model and records each as a 1920x1080 clip with marks for the edit, and `pnpm video:save` clones the store, scans it for keys and opens it read-only. Two draft captures on today's UI passed all six beats, including the post-chat numbers (Inês at match 66, her four jobs, AWS opening 25). A dry run of the save gave 8.2 MB with three sessions and a clean scan.
 
 Findings:
 
@@ -38,7 +39,7 @@ Findings:
 - A skill's neighbourhood filled up with roles. Kafka has hundreds of `USED` edges, so the first 60 neighbours were all role titles. The query now ranks the taxonomy first, then the jobs that require the skill, then the builders who hold it.
 - The script said Fernquill's search left "52 more one skill away". The ranker gives 51 near misses, and no screen shows that number, so the line is gone. Lena is 102nd only before Inês's chat; afterwards she's 103rd, so beat 1 is always captured first from a reset store.
 - Inês isn't recalled for Fernquill's job before her chat (no skill of hers reaches either must-have), so her "partial, 40" comes from scoring her alone, the way her routes panel does.
-
+- ffmpeg 9 counts the last frame of a concat list twice when it's repeated, so every clip's final hold came out doubled (up to 5 s too long). The recorder now cuts the output to the measured length, and each clip matches its marks to within a frame.
 Next:
 
 - The user compares the 28 screenshots with the canvas for P08.AC4.

@@ -50,3 +50,4 @@ video/*/footage/
 video/*/audio/**/*.wav
 video/*/renders/
 video/*/.hyperframes/
+apps/web/e2e/.results-capture/
