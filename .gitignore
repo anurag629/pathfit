@@ -1,3 +1,7 @@
+# browser check output (P08 step 6): screenshots and failure traces
+apps/web/e2e/screens/
+apps/web/e2e/.results/
+
 # dependencies and builds
 node_modules/
 dist/

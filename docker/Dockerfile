@@ -1,5 +1,5 @@
-# P09.T01: Pathfit's image. One process serves the API (and, from P08, the UI) and is the only
-# Relate writer (D-008). The store lives on a volume; on first boot the server clones the
+# P09.T01: Pathfit's image. One process serves the API and the UI and is the only Relate writer
+# (D-008). The store lives on a volume; on first boot the server clones the
 # committed data/pathfit.rl into it (D-007).
 #
 #   docker compose up        builds this, boots, and serves on http://localhost:8787
@@ -53,7 +53,24 @@ COPY data/*.rl data/*.json data/
 # Readable by `node` whatever the working copy says: relate clone writes the .rl as 0600.
 RUN chmod 0644 data/*.rl data/*.json
 
-# 3. What runs: node, the app, the binary and the model. Not root; the store volume is the only
+# 3. The web UI (P08), built here so the image never depends on a dist/ left in a working copy.
+#    Only the web app's own dependencies are installed: it imports types and two plain files from
+#    contracts, and nothing else from the server's packages.
+FROM ${BASE} AS web
+ENV COREPACK_ENABLE_DOWNLOAD_PROMPT=0 CI=true DO_NOT_TRACK=1
+RUN corepack enable
+WORKDIR /app
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
+COPY tools/plan/install-hooks.mjs tools/plan/install-hooks.mjs
+COPY apps/web/package.json apps/web/package.json
+COPY packages/contracts/package.json packages/contracts/package.json
+RUN pnpm install --frozen-lockfile --filter "@pathfit/web"
+COPY tsconfig.base.json ./
+COPY apps/web apps/web
+COPY packages/contracts/src packages/contracts/src
+RUN pnpm --filter @pathfit/web build
+
+# 4. What runs: node, the app, the binary and the model. Not root; the store volume is the only
 #    place it writes.
 FROM ${BASE} AS runtime
 ENV NODE_ENV=production \
@@ -66,6 +83,7 @@ ENV NODE_ENV=production \
 COPY --from=tools /out/relate /usr/local/bin/relate
 COPY --from=tools /out/models /models
 COPY --from=deps /app /app
+COPY --from=web /app/apps/web/dist /app/apps/web/dist
 RUN mkdir -p /data && chown node:node /data
 WORKDIR /app
 USER node

@@ -137,7 +137,7 @@ function ChatView(props: ChatViewProps) {
   const composer = useRef<HTMLTextAreaElement | null>(null);
   const inputId = useId();
 
-  const refresh = useCallback(async (id: string) => {
+  const refresh = useCallback(async (id: string): Promise<SessionStatus> => {
     const view = await api<SessionView>(`/api/sessions/${encodeURIComponent(id)}`, {
       cache: "no-store",
     });
@@ -146,6 +146,7 @@ function ChatView(props: ChatViewProps) {
     setLane(laneOf(view.session.lane));
     setSubject(view.session.subject);
     setLoaded("ready");
+    return view.status;
   }, []);
 
   useEffect(() => {
@@ -190,8 +191,18 @@ function ChatView(props: ChatViewProps) {
       if (!controller.signal.aborted) setFailure(asFailure(e));
     } finally {
       abort.current = null;
+      try {
+        let now = await refresh(id);
+        // Stopping drops the stream at once, but the server takes a moment to wind the run down.
+        // Wait for that (up to about 3 s) rather than call the chat busy.
+        for (let i = 0; controller.signal.aborted && now === "running" && i < 20; i++) {
+          await new Promise((r) => setTimeout(r, 150));
+          now = await refresh(id);
+        }
+      } catch (e) {
+        setFailure(asFailure(e));
+      }
       setRunning(false);
-      await refresh(id).catch((e: unknown) => setFailure(asFailure(e)));
     }
   };
 

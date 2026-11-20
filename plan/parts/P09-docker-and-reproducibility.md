@@ -47,12 +47,13 @@ Out: cloud deploy (D-006), Kubernetes, Windows containers.
 
 Planned on 2026-11-19, after P06 and before P08 (the user's order), and T01 to T06 were done the same day. T07 to T09 are the clone tests on their dates.
 
-- Image: three stages on `node:24-trixie-slim`.
+- Image: four stages on `node:24-trixie-slim` (the `web` stage came with P08 step 6).
   - `tools`: the Relate CLI and the model, checked against their pins, with `openssh-client` so the release signature is checked too.
   - `deps`: production dependencies for `@pathfit/server` only, with `onnxruntime-node` pruned to the platform and `onnxruntime-web` dropped.
+  - `web`: the web app's own dependencies and `vite build`; only `apps/web/dist` leaves it.
   - `runtime`: runs as `node`, with a healthcheck.
 - Compose at the root: loopback-only port, optional `.env` (the container's own host, port and store settings can't be overridden from it), a named volume, and `init: true`. The `inspect` profile runs `relate serve --read-only=live` on the same volume, mounted read-only.
-- `tools/docker/smoke.mjs`: a dependency-free check of a running server, with no key. The CI job builds with compose, smoke-tests, then checks `down -v` resets.
+- `tools/docker/smoke.mjs`: a dependency-free check of a running server, with no key, including the UI's start page and script. The CI job builds with compose, smoke-tests, then checks `down -v` resets.
 - README: how to run it, with and without Docker.
 
 ## Notes

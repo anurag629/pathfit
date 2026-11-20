@@ -8,6 +8,8 @@
 node_modules
 **/node_modules
 **/.results
+apps/web/dist
+.playwright-mcp
 data/build
 data/live
 docs/requirements/sources

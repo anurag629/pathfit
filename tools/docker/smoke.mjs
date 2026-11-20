@@ -47,6 +47,28 @@ function assert(condition, message) {
 const checks = [];
 const check = (name, fn) => checks.push({ name, fn });
 
+check("the UI: the start page, its script, and a screen's deep link", async () => {
+  const page = await fetch(`${base}/`);
+  const html = await page.text();
+  assert(page.status === 200, `/ answered ${page.status}`);
+  assert(/text\/html/.test(page.headers.get("content-type") ?? ""), "/ isn't HTML");
+  assert(html.includes('id="root"'), "/ has no #root: is the UI built into the image?");
+  const script = /src="(\/assets\/[^"]+\.js)"/.exec(html)?.[1];
+  assert(script, "/ names no script");
+  const js = await fetch(`${base}${script}`);
+  assert(js.status === 200, `${script} answered ${js.status}`);
+  assert(/javascript/.test(js.headers.get("content-type") ?? ""), `${script} isn't JavaScript`);
+  await js.arrayBuffer();
+  const deep = await fetch(`${base}/explorer?node=Builder:h-ines`);
+  assert(
+    deep.status === 200 && (await deep.text()).includes('id="root"'),
+    "/explorer isn't the app",
+  );
+  const api = await call("GET", "/api/nope");
+  assert(api.status === 404 && api.body.error === "not_found", "an unknown API path isn't JSON");
+  return `${script} served`;
+});
+
 check("health: the committed store, the model and chat are up", async () => {
   const { status, body } = await call("GET", "/api/health");
   assert(status === 200 && body.ok, `health answered ${status}`);

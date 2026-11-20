@@ -28,9 +28,9 @@ Out: authentication, mobile layouts beyond basic responsiveness, the could-tier 
 
 ## Acceptance
 
-- [ ] P08.AC1 With no key, a judge reaches structured search, a match path, a fact's provenance and the replay in 3 clicks or fewer from the start page
-- [ ] P08.AC2 Near misses are visibly different from full matches in the path ribbon
-- [ ] P08.AC3 Every error the server can send shows a readable message, not a blank screen
+- [x] P08.AC1 With no key, a judge reaches structured search, a match path, a fact's provenance and the replay in 3 clicks or fewer from the start page
+- [x] P08.AC2 Near misses are visibly different from full matches in the path ribbon
+- [x] P08.AC3 Every error the server can send shows a readable message, not a blank screen
 - [ ] P08.AC4 The built UI matches the approved Claude Design screens and uses the design system's tokens
 
 ## Tasks
@@ -71,6 +71,14 @@ Server additions the screens need, each built with the step that first uses it:
 - `GET /api/context?session=` (or `?lane=&subject=` before a session exists): the lane's context Cypher and what it returns now.
 
 ## Notes
+
+- Step 6, Docker and tests (2026-11-20):
+  - The image builds the UI in its own stage (only the web app's dependencies, about 50 s) and the runtime copies in `apps/web/dist`. `smoke.mjs` now fetches `/`, its script and a deep link. The image is 786 MB.
+  - AC1, by a browser: `pnpm web:e2e` builds the UI, boots `pnpm serve:scripted` and walks each path from the start page in Chromium with no key. Structured search and a match path take 2 clicks, a fact's provenance 1, the replay 3 (to the step that wrote the facts). It runs in CI as "Browser check".
+  - AC2, by component tests (jsdom, Testing Library): a near miss draws a dashed segment to an open terminus, is labelled "near miss", and carries its sentence; the stylesheet draws it dashed and the held line solid, so it reads without colour.
+  - AC3, by component tests and the browser: every code renders as an alert with its title, next step and code; a crash shows a way out; missing things say so.
+  - The browser check also runs the chat on the scripted model: the first message of a new chat to a confirmed card (it fails when the step 5 remount is put back), a provider failing on cue, and Stop then Pick it up.
+  - AC4 stays open for the user. A test checks the tokens half: no colour or font outside `tokens.css`, which matches the approved design system's tokens line for line, every `var()` defined, both themes complete. The browser check saves the 14 screens at the artboards' widths in both themes (`apps/web/e2e/screens/`, a CI artifact) to set beside the canvas.
 
 - Step 5, the states (2026-11-20):
   - Every code the API can send is listed once in `@pathfit/contracts/errors`, and the server's errors are typed with it, so a Loom or store kind with no entry fails to compile. The UI has a title and a next step for each, 33 in all, and a test checks that none falls back to "Something broke on the server".

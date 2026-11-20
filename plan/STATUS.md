@@ -30,7 +30,7 @@ Tasks: 92 of 114 done (81%), 1 in progress, 0 blocked, 0 cut.
 | [P05](parts/P05-loom-engine.md) | Loom engine | 2026-11-21 to 2026-11-26 | done | n/a | 10/10 | 3/3 | G2 |
 | [P06](parts/P06-server-lanes-tools.md) | Server, lanes and tools | 2026-11-23 to 2026-11-29 | done | n/a | 11/11 | 4/4 | G2 |
 | [P07](parts/P07-matching.md) | Matching and explanations | 2026-11-24 to 2026-12-01 | done | n/a | 9/9 | 3/3 | G2 |
-| [P08](parts/P08-web-ui.md) | Web UI | 2026-11-21 to 2026-12-02 | active | on-track | 11/11 | 0/4 | G3 |
+| [P08](parts/P08-web-ui.md) | Web UI | 2026-11-21 to 2026-12-02 | active | on-track | 11/11 | 3/4 | G3 |
 | [P09](parts/P09-docker-and-reproducibility.md) | Docker and reproducibility | 2026-11-22 to 2026-12-08 | active | on-track | 6/9 | 2/3 | G1, G4 |
 | [P10](parts/P10-docs-and-submission.md) | Docs, compliance and submission | 2026-11-30 to 2026-12-09 | planned | on-track | 0/9 | 0/3 | G4, G5 |
 | [P11](parts/P11-video.md) | Video and recorded session | 2026-12-03 to 2026-12-06 | active | on-track | 0/10 | 0/5 | G4 |

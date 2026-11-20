@@ -22,7 +22,9 @@ cd pathfit
 docker compose up
 ```
 
-The first run builds the image, a few minutes. It downloads the pinned Relate binary and embedding model and checks both against their SHA-256 pins. The server then clones the committed graph into a Docker volume and listens on http://localhost:8787. The web UI comes with P08; until then the API answers there, for example:
+The first run builds the image, a few minutes. It downloads the pinned Relate binary and embedding model and checks both against their SHA-256 pins, and builds the web UI. The server then clones the committed graph into a Docker volume and listens on http://localhost:8787.
+
+Open http://localhost:8787 in a browser. With no key you can search a stored job or write a brief, follow any match's routes down to the project behind each skill, open the graph explorer, and step through the recorded chat in the replay. The same data answers over HTTP, for example:
 
 ```sh
 curl http://localhost:8787/api/jobs/h-j-analytics/matches?limit=3
@@ -42,10 +44,11 @@ corepack enable
 pnpm install
 node tools/relate/install.mjs     # the pinned Relate CLI, into .bin/
 node tools/models/fetch.mjs       # the pinned embedding model, into .models/
+pnpm web:build                    # the web UI, into apps/web/dist
 pnpm serve                        # clones data/pathfit.rl into .data/store, serves on 8787
 ```
 
-`pnpm chat --lane builder --as h-ines` then talks to the builder lane from a terminal (with a key in `.env`).
+`pnpm chat --lane builder --as h-ines` then talks to the builder lane from a terminal (with a key in `.env`). `pnpm serve:scripted` runs the same server with a scripted model and no key, on a throwaway copy of the store, and `pnpm web:e2e` walks the UI in Chromium against it.
 
 ## Where the data lives
 
