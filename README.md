@@ -75,7 +75,7 @@ ORDER BY requirement, since, size(route);
 | "ClickHouse"   | ["ClickHouse"]                                | "Clickstream enrichment"         | "2021-03" |
 | "ClickHouse"   | ["ClickHouse"]                                | "Change data capture from MySQL" | "2022-09" |
 
-More queries to paste, each with its result: [docs/queries.md](docs/queries.md).
+More queries to paste, each with its result: [docs/queries.md](docs/queries.md). How the server, the agent engine and the store fit together: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 ## Setup and run
 

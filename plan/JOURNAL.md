@@ -17,6 +17,7 @@ Done:
 - Reran the live provider matrix before G2 (R08): 27 checks, a Loom turn and the AC1 conversation pass on OpenAI, Gemini and OpenRouter. The fixtures are re-recorded.
 - Planned P10 and started it ten days early. Step 1: `docs/queries.md`, nine paste-ready queries, each printed with its result and checked in CI through the Relate CLI (D-052). One pattern, `-[:IMPLIES]->{0,2}`, returns a builder's direct and implied routes together.
 - P10 step 2: README v1 on the organizer's template (T01, T05, AC3), with the data and tools tables and a draft AI-use statement for the user to approve. The first-result `curl` was unquoted, and zsh, the Mac default, reads its `?` as a glob and fails, so it's quoted now.
+- P10 step 3: `docs/ARCHITECTURE.md` (T03), three Mermaid diagrams checked with the renderer: the components, one chat turn from sentence to confirmed facts, and one match from brief to routes.
 
 Findings:
 
