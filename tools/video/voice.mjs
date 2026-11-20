@@ -78,7 +78,11 @@ const work = mkdtempSync(join(tmpdir(), "pathfit-vo-"));
 const jobFile = join(work, "tts-job.json");
 writeFileSync(
   jobFile,
-  JSON.stringify({ voices: pass.voices, lines: pass.lines.map(({ id, say }) => ({ id, say })) }),
+  JSON.stringify({
+    voices: pass.voices,
+    lines: pass.lines.map(({ id, say }) => ({ id, say })),
+    align: !values.audition,
+  }),
 );
 
 const status = spawnSync("colab", ["--auth=adc", "status", "-s", SESSION], { encoding: "utf8" });

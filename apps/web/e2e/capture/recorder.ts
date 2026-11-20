@@ -5,7 +5,7 @@
 import { spawnSync } from "node:child_process";
 import { mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
-import type { CDPSession, Page } from "@playwright/test";
+import type { CDPSession, Locator, Page } from "@playwright/test";
 
 interface Frame {
   file: string;
@@ -13,16 +13,21 @@ interface Frame {
   at: number;
 }
 
+/** A box in the clip's own pixels (1920x1080): x, y, width, height. */
+export type Box = [number, number, number, number];
+
 export interface Mark {
   label: string;
   /** Seconds from the start of the clip. */
   t: number;
+  /** Where named elements were on screen at that moment, for the edit's zooms and callouts. */
+  boxes?: Record<string, Box>;
 }
 
 export class Recorder {
   private cdp: CDPSession | undefined;
   private frames: Frame[] = [];
-  private marks: { label: string; at: number }[] = [];
+  private marks: { label: string; at: number; boxes?: Record<string, Box> }[] = [];
   private name = "";
   private dir = "";
 
@@ -59,8 +64,17 @@ export class Recorder {
     });
   }
 
-  mark(label: string): void {
-    this.marks.push({ label, at: Date.now() / 1000 });
+  /** Marks a moment, with the on-screen boxes of any elements the edit will point at. */
+  async mark(label: string, elements: Record<string, Locator> = {}): Promise<void> {
+    const at = Date.now() / 1000;
+    const scale = 1920 / (this.page.viewportSize()?.width ?? 1280);
+    const boxes: Record<string, Box> = {};
+    for (const [name, locator] of Object.entries(elements)) {
+      const b = await locator.boundingBox();
+      if (!b) throw new Error(`${this.name}: ${name} isn't on screen at ${label}`);
+      boxes[name] = [b.x, b.y, b.width, b.height].map((v) => Math.round(v * scale)) as Box;
+    }
+    this.marks.push(Object.keys(boxes).length > 0 ? { label, at, boxes } : { label, at });
   }
 
   /** Stops, encodes `<name>.mp4`, writes `<name>.json`, and returns the clip's length. */
@@ -97,6 +111,7 @@ export class Recorder {
     const marks: Mark[] = this.marks.map((m) => ({
       label: m.label,
       t: Math.round((m.at - first.at) * 1000) / 1000,
+      ...(m.boxes ? { boxes: m.boxes } : {}),
     }));
     writeFileSync(
       join(this.out, `${this.name}.json`),

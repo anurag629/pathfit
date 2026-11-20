@@ -1,0 +1,42 @@
+{
+  "note": "Real output, captured by tools/video/terminal.mjs. Compose's progress lines and the Relate CLI's timing and plan-cache lines are left out.",
+  "captured": "2026-11-20",
+  "commands": [
+    {
+      "cmd": "docker compose up",
+      "lines": [
+        " Network pathfit_default Created",
+        " Volume pathfit_pathfit-data Created",
+        " Container pathfit-pathfit-1 Created",
+        "Attaching to pathfit-1",
+        " Container pathfit-pathfit-1 Started",
+        "pathfit-1  | {\"t\":\"2026-11-20T18:01:57.949Z\",\"level\":\"info\",\"msg\":\"cloned the seed store\",\"seed\":\"/app/data/pathfit.rl\",\"store\":\"/data/store\"}",
+        "pathfit-1  | {\"t\":\"2026-11-20T18:01:58.913Z\",\"level\":\"info\",\"msg\":\"store ready\",\"cloned\":true,\"ms\":1917}",
+        "pathfit-1  | {\"t\":\"2026-11-20T18:01:59.862Z\",\"level\":\"info\",\"msg\":\"listening\",\"url\":\"http://0.0.0.0:8787\",\"provider\":\"openai\",\"hasKey\":true}"
+      ],
+      "pace": 0.14
+    },
+    {
+      "cmd": "relate --read-only -d data/pathfit.rl \"MATCH (n) RETURN labels(n)[0] AS label, count(*) AS n\"",
+      "lines": [
+        "rows[15]{label,n}:",
+        "  Source,2",
+        "  Category,14",
+        "  Skill,640",
+        "  Country,152",
+        "  City,2028",
+        "  Industry,14",
+        "  Company,315",
+        "  Builder,2012",
+        "  Role,6157",
+        "  Project,4703",
+        "  Language,31",
+        "  School,68",
+        "  Credential,713",
+        "  Issuer,7",
+        "  Job,604"
+      ],
+      "pace": 0.04
+    }
+  ]
+}

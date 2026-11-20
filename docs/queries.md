@@ -228,3 +228,42 @@ ORDER BY relationships DESC;
 |-----------------|---------------|-----------------------------------------------|-----------|------------------------------------------------------------------------------------------------------------|
 | "seed:v1"       | 127676        | "tools/datagen"                               | "2026-11" | ["O*NET 31.0 Software Skills (CC BY 4.0)", "GeoNames cities15000 (CC BY 4.0)", "data/sources/skills.yaml"] |
 | "seed:personas" | 460           | "data/sources/personas.yaml, written by hand" | "2026-11" | ["data/sources/personas.yaml", "GeoNames cities15000 (CC BY 4.0)"]                                         |
+
+## 10. The recorded session
+
+The chats from the videos are committed as their own store, `data/demo-session.rl` (P11), so these two run against that file instead: `relate --read-only -d data/demo-session.rl`. First, the sessions the agent kept: one per chat, each a chain of entries, with the tool calls the model made.
+
+<!-- store: data/demo-session.rl -->
+```cypher
+MATCH (s:Session)
+RETURN s.lane AS lane,
+       COUNT { MATCH (e:Entry) WHERE e.session = s.id } AS entries,
+       COUNT { MATCH (e:Entry)-[:CALLED]->(:ToolCall) WHERE e.session = s.id } AS model_steps_with_tools
+ORDER BY lane;
+```
+
+| lane        | entries | model_steps_with_tools |
+|-------------|---------|------------------------|
+| "builder"   | 4       | 1                      |
+| "find_work" | 4       | 1                      |
+| "hiring"    | 9       | 3                      |
+
+## 11. From a chat-written fact back to the sentence
+
+Inês's new skills carry `src: exec:<id>`, the tool execution that wrote them. That execution hangs off the tool call, the tool call off the model's entry, and `NEXT` leads back to the user's entry in the same turn. This is the chain the explorer and the hiring lane's explanation follow to quote her.
+
+<!-- store: data/demo-session.rl -->
+```cypher
+MATCH (:Builder {id: 'h-ines'})-[h:HAS_SKILL]->(s:Skill)
+WHERE h.src STARTS WITH 'exec:'
+MATCH (x:ToolExecution {id: substring(h.src, 5)})<-[:EXECUTED_AS]-(c:ToolCall)<-[:CALLED]-(a:Entry)
+MATCH (u:Entry)-[:NEXT*0..]->(a)
+WHERE u.kind = 'user' AND u.session = a.session AND u.turn = a.turn
+RETURN s.name AS skill, h.level AS level, c.name AS tool, u.text AS she_said
+ORDER BY skill;
+```
+
+| skill          | level | tool                      | she_said                                                                                                                |
+|----------------|-------|---------------------------|-------------------------------------------------------------------------------------------------------------------------|
+| "Apache Kafka" | 2     | "propose_profile_changes" | "Since March 2025 I've been building an ad events pipeline: Go services push the events through Kafka into ClickHouse." |
+| "ClickHouse"   | 2     | "propose_profile_changes" | "Since March 2025 I've been building an ad events pipeline: Go services push the events through Kafka into ClickHouse." |

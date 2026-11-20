@@ -99,8 +99,8 @@ To pick in P11.T08. Candidates:
 
 - [docs/media/hero.png](../docs/media/hero.png): two routes to the same job, one through an interchange and one near miss.
 - [docs/media/results.png](../docs/media/results.png): the ranked list with one builder's routes.
-- The builder chat after Confirm, with the routes redrawn (from `pnpm web:live`).
-- The explorer with the session layer on.
+- [docs/media/builder-chat.gif](../docs/media/builder-chat.gif): Inês confirms one card and her routes redraw, Partial 40 to Match 66 (from the capture footage).
+- [docs/media/explorer.png](../docs/media/explorer.png): the explorer on Inês, with the session line and the dotted source edges to her new facts.
 - The components diagram from [docs/ARCHITECTURE.md](../docs/ARCHITECTURE.md), exported as an image.
 
 ## Team members (rules: one submitter lists the others)

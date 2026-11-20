@@ -1,0 +1,117 @@
+{
+  "note": "The Devpost cut's edit (STORYBOARD.md v1), built into index.html by video/build.mjs. Sources are seconds or capture marks ('card', 'card+0.5'); boxes are capture boxes ('card.table'). Segments after the first start on a spoken phrase; 'cut' labels a jump over a wait on the model.",
+  "lead": 0.55,
+  "tail": 0.6,
+  "seam": 1.2,
+  "frames": [
+    { "id": "f01-mark", "kind": "mark", "duration": 2.6 },
+    {
+      "id": "f02-similarity",
+      "kind": "footage",
+      "station": "Similarity",
+      "line": "b1-similarity",
+      "clip": "b1-similarity",
+      "segments": [
+        { "from": 0.4 },
+        { "from": "slope+0.6", "say": "Lena comes first" },
+        { "from": "text+0.8", "say": "She sounds like" },
+        { "from": "further+0.6", "say": "Pathfit ranks her" },
+        { "from": "slope+1.5", "say": "It matches on routes" }
+      ],
+      "camera": [
+        { "say": "Lena comes first", "offset": -0.12, "dur": 0 },
+        { "say": "Lena comes first", "offset": 0.1, "box": "slope.lena", "zoom": 1.55, "dur": 0.9 },
+        { "say": "She sounds like", "offset": -0.12, "box": "text.text", "zoom": 1.25, "dur": 0 },
+        { "say": "Pathfit ranks her", "offset": -0.12, "dur": 0 },
+        { "say": "Pathfit ranks her", "offset": 0.1, "box": "further.lena102", "zoom": 1.5, "dur": 0.9 },
+        { "say": "It matches on routes", "offset": -0.12, "dur": 0 }
+      ],
+      "callouts": [
+        { "say": "Lena comes first", "until": "She sounds like", "box": "slope.lena", "side": "right", "len": 90, "text": "1st by similarity" },
+        { "say": "ranks her", "until": "It matches on routes", "box": "further.lena102", "side": "below", "len": 60, "text": "102nd by route" }
+      ]
+    },
+    {
+      "id": "f03-key",
+      "kind": "footage",
+      "station": "Your key",
+      "line": "b2-key",
+      "clip": "b2-key",
+      "segments": [{ "from": "held-0.4" }],
+      "camera": [{ "say": "It stays", "box": "held.held+held.field", "zoom": 1.45, "dur": 1 }],
+      "callouts": [
+        { "say": "server's memory", "box": "held.held", "side": "above", "len": 60, "text": "from .env, held in server memory" }
+      ]
+    },
+    {
+      "id": "f04-builder",
+      "kind": "footage",
+      "station": "The builder",
+      "line": "b3-builder",
+      "clip": "b3-builder",
+      "segments": [
+        { "from": "start+0.6" },
+        { "from": "typing-0.2", "say": "She tells the builder chat", "early": 0.3 },
+        { "from": "card+0.3", "say": "Pathfit proposes one card", "cut": "model reply" },
+        { "from": "confirmed-1.5", "say": "Nothing is saved until" },
+        { "from": "redrawn-0.3", "say": "Now her routes", "cut": "model reply" }
+      ],
+      "camera": [
+        { "say": "Pathfit proposes one card", "offset": -0.12, "box": "card.card", "zoom": 1.25, "dur": 0 },
+        { "say": "level two", "box": "card.table", "zoom": 1.5, "dur": 0.9 },
+        { "say": "Nothing is saved until", "offset": -0.12, "box": "card.confirm", "zoom": 1.45, "dur": 0 },
+        { "say": "Now her routes", "offset": -0.12, "box": "redrawn.routes", "zoom": 1.15, "dur": 0 },
+        { "say": "and she's a match", "box": "redrawn.label", "zoom": 1.9, "dur": 1.1 }
+      ],
+      "callouts": [
+        { "say": "level two", "until": "Nothing is saved until", "box": "card.table", "side": "below", "len": 56, "text": "levels from her dated work" }
+      ]
+    },
+    {
+      "id": "f05-hiring",
+      "kind": "footage",
+      "station": "The hiring lead",
+      "line": "b4-hiring",
+      "clip": "b4-hiring",
+      "segments": [
+        { "from": 0.6 },
+        { "from": "results+0.2", "say": "and Pathfit builds the brief", "cut": "model reply" },
+        { "from": "asked-2.5", "say": "Why is Inês a match?", "early": 0.4 },
+        { "from": "explained+0.2", "say": "Each route ends", "cut": "model reply" }
+      ],
+      "camera": [
+        { "say": "ranks 313 builders", "box": "results.meta", "zoom": 1.5, "dur": 0.9 },
+        { "say": "Joris leads", "box": "results.first", "zoom": 1.5, "dur": 0.9 },
+        { "say": "Why is Inês a match?", "offset": -0.52, "dur": 0 },
+        { "say": "Each route ends", "offset": -0.12, "box": "explained.explained", "zoom": 1.1, "dur": 0 },
+        { "say": "her own words", "box": "explained.quote", "zoom": 1.55, "dur": 1 }
+      ]
+    },
+    {
+      "id": "f06-graph",
+      "kind": "footage",
+      "station": "The graph",
+      "line": "b5-explorer",
+      "clip": "b5-explorer",
+      "segments": [
+        { "from": "graph+0.3" },
+        { "from": "cypher-1.2", "say": "And this is the Cypher", "early": 0.5 }
+      ],
+      "camera": [
+        { "say": "its session", "box": { "of": "graph.canvas", "x": [0.18, 0.86], "y": [0.12, 0.42] }, "zoom": 1.75, "dur": 1.1 },
+        { "say": "every fact it wrote", "box": { "of": "graph.canvas", "x": [0.2, 0.75], "y": [0.12, 0.62] }, "zoom": 1.45, "dur": 1.1 },
+        { "say": "pointing back to its source", "box": "graph.quote", "zoom": 1.6, "dur": 1.1 },
+        { "say": "And this is the Cypher", "offset": -0.62, "dur": 0 },
+        { "say": "the lane reads", "box": "cypher.fold", "zoom": 1.3, "dur": 1 }
+      ]
+    },
+    {
+      "id": "f07-run-it",
+      "kind": "terminal",
+      "station": "Run it",
+      "line": "b6-run-it",
+      "cues": ["It runs on your machine", "the whole graph is one file"]
+    },
+    { "id": "f08-close", "kind": "close", "line": "b7-close", "lead": 1.3, "hold": 2.4, "captions": false }
+  ]
+}

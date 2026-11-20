@@ -31,22 +31,22 @@ Out: third-party music or footage without a license. Typing any key into the UI.
 ## Acceptance
 
 - [ ] P11.AC1 The final cut is 2:00 or shorter and plays in a private browser window with no login
-- [ ] P11.AC2 `data/demo-session.rl` opens read-only with the Relate CLI and a secret scan finds no API key in it
+- [x] P11.AC2 `data/demo-session.rl` opens read-only with the Relate CLI and a secret scan finds no API key in it
 - [ ] P11.AC3 Every beat in the script shows the running app, captured from it, not a slide. Title and end cards are the only frames that aren't footage
 - [ ] P11.AC4 The walkthrough has chapters, plays with no login, and is linked from the README and the Devpost description
 - [ ] P11.AC5 No frame of either video shows an API key, and no key is typed into the UI during capture
 
 ## Tasks
 
-- [~] P11.T01 Scripts and narration: the Devpost cut timed to 1:55 in third person, `narration.json` with caption and spoken text, and the walkthrough's chapters
-- [~] P11.T02 The beat check (`tools/video/beats.test.ts`), then the storyboard in HyperFrames, approved by the author
+- [x] P11.T01 Scripts and narration: the Devpost cut timed to 1:55 in third person, `narration.json` with caption and spoken text, and the walkthrough's chapters
+- [x] P11.T02 The beat check (`tools/video/beats.test.ts`), then the storyboard in HyperFrames, approved by the author
 - [ ] P11.T03 The voice on Colab: an audition the author hears, then every line, normalized and measured
-- [~] P11.T04 Capture the app on the frozen UI with `capture.spec.ts`, from a reset store, one clip per beat at 1920x1080
-- [ ] P11.T05 Stop the app and `relate clone` the capture run's store to `data/demo-session.rl`; secret scan; the session queries in `docs/queries.md`
-- [ ] P11.T06 Build the cut in HyperFrames: footage cut to the voice, callouts, captions burned in plus an SRT, `hyperframes check`, render, length check
+- [x] P11.T04 Capture the app on the frozen UI with `capture.spec.ts`, from a reset store, one clip per beat at 1920x1080
+- [x] P11.T05 Stop the app and `relate clone` the capture run's store to `data/demo-session.rl`; secret scan; the session queries in `docs/queries.md`
+- [~] P11.T06 Build the cut in HyperFrames: footage cut to the voice, callouts, captions burned in plus an SRT, `hyperframes check`, render, length check
 - [ ] P11.T07 The author uploads it unlisted to YouTube; add the link to the README and Devpost
-- [ ] P11.T08 Screenshots and a short GIF from the footage
-- [ ] P11.T09 The walkthrough (about 8 minutes) through the same pipeline, with chapters, linked from the README and the Devpost description
+- [x] P11.T08 Screenshots and a short GIF from the footage
+- [~] P11.T09 The walkthrough (about 8 minutes) through the same pipeline, with chapters, linked from the README and the Devpost description
 - [ ] P11.T10 Check the frames of both videos for any key: the Settings frames by eye, every frame's text for key prefixes
 
 ## Detailed plan
@@ -72,3 +72,6 @@ Planned on 2026-11-20 (plan mode), after the author changed how the videos are m
 - From G2 (D-051): `pnpm web:live` runs beats 2 to 4 and find work on a real model against the Docker image and saves a screenshot per beat to `apps/web/e2e/screens-live/`. On 2026-11-20 it gave: Inês partial (40) to match (66) on one card; Fernquill's chat ranked 313 and put Joris first; find work ranked Inês's jobs with AWS as the biggest opener (25 jobs).
 - Lena is 102nd only before Inês's chat. Once Inês is a match she's 103rd, so the capture always records beat 1 first, from a reset store.
 - The author signs in to the Colab CLI once (Application Default Credentials with the Colab scopes). The agent can't do that sign-in.
+- 2026-11-20, after the storyboard's approval: `node tools/video/capture-all.mjs` ran every capture in one order (the walkthrough's key-free chapters, the cut, the explorer, the session save, a rebuild, the replay, the terminal) and every assertion passed. `data/demo-session.rl` is that run's store: three sessions, a clean key scan, 8.2 MB. If the UI changes before the Dec 3 freeze, rerun it with `--force`, then rebuild and re-render.
+- `video/build.mjs` builds each video from its `edit.json`, so a new voice or a recapture re-times everything. Until the voice exists it times lines from their word count: the cut came to 107.9 s and the walkthrough to 333.1 s (5:33) that way.
+- The voice (T03) waits on the author signing the Colab CLI in once with `gcloud auth application-default login` and the Colab scopes. Then: `pnpm video:voice --project video/devpost-cut --audition`, pick the voice in `video/voices.json`, `pnpm video:voice --project video/devpost-cut` (and `video/walkthrough`), `node video/build.mjs <project>`, `hyperframes check`, render.

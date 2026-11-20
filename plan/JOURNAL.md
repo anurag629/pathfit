@@ -23,6 +23,9 @@ Done:
 - Planned P11 in plan mode and started it early. The author changed how the videos are made (D-053): footage of the running app captured by Playwright, a generated voice made on Google Colab, and the edit in HyperFrames, in companion flow with a storyboard first. The chat runs on the key from `.env`, so no key is typed on screen.
 - P11 steps 1 and 2: the script moved to the third person for one narrator, with its lines in `video/devpost-cut/narration.json` and a table of every number the voice says. `tools/video/beats.test.ts` pins those numbers on the committed store in CI. `tools/video/tts.py` and `voice.mjs` make the voice on Colab; they wait on the author signing the Colab CLI in.
 - P11 capture tools: `pnpm video:reset` resets the Docker store and checks the state the video starts from, `pnpm video:capture` drives the cut's beats on the real model and records each as a 1920x1080 clip with marks for the edit, and `pnpm video:save` clones the store, scans it for keys and opens it read-only. Two draft captures on today's UI passed all six beats, including the post-chat numbers (Inês at match 66, her four jobs, AWS opening 25). A dry run of the save gave 8.2 MB with three sessions and a clean scan.
+- The author approved the cut's storyboard and asked for everything to be completed. HyperFrames general-video in companion flow: `frame.md` from the app's tokens, `STORYBOARD.md` (8 frames), and `video/build.mjs`, which builds each video from an `edit.json` (D-054). Lint has 0 errors on both, and the snapshots were checked by eye.
+- Every capture ran in one order (`tools/video/capture-all.mjs`) and passed: the walkthrough's key-free chapters on the committed store, the cut's six beats on `gpt-6-luna`, the explorer, the session save, a rebuild, the replay, and the terminal. `data/demo-session.rl` is committed (three sessions, clean key scan, 8.2 MB), with two queries on it in `docs/queries.md` that walk from Inês's new skills back to her sentence.
+- The walkthrough is narrated in eleven chapters (`video/walkthrough/narration.json`), built at 5:33 on estimated timing. The README has a GIF of Confirm redrawing Inês's routes, and the Devpost gallery list has it plus an explorer still, both from the footage.
 
 Findings:
 
@@ -40,11 +43,16 @@ Findings:
 - The script said Fernquill's search left "52 more one skill away". The ranker gives 51 near misses, and no screen shows that number, so the line is gone. Lena is 102nd only before Inês's chat; afterwards she's 103rd, so beat 1 is always captured first from a reset store.
 - Inês isn't recalled for Fernquill's job before her chat (no skill of hers reaches either must-have), so her "partial, 40" comes from scoring her alone, the way her routes panel does.
 - ffmpeg 9 counts the last frame of a concat list twice when it's repeated, so every clip's final hold came out doubled (up to 5 s too long). The recorder now cuts the output to the measured length, and each clip matches its marks to within a frame.
+
+- The landing's "1st / 102nd" stat only shows on phones; on a desktop the 102nd is in the paragraph and at the end of Lena's dotted line, so the cut points there.
+- The explorer's first context fold is open by default, and the first capture clicked it shut on camera. The capture now points at it instead.
+- The voice is the one step left that needs the author: the Colab CLI has no credentials until they run the `gcloud auth application-default login` consent once.
+
 Next:
 
 - The user compares the 28 screenshots with the canvas for P08.AC4.
 - P10 docs ahead of schedule: README v1, `docs/queries.md`, the architecture doc, the tools and AI statement, data licenses.
-- P11: the voice audition once the author signs in to the Colab CLI, the capture spec, then the storyboard. P09 clone test #1 on Dec 3.
+- P11: once the author signs the Colab CLI in, the voice, then the renders of both videos for review, the frame check (T10) and the upload. P09 clone test #1 on Dec 3.
 
 Blocked: nothing.
 

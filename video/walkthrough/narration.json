@@ -1,0 +1,78 @@
+{
+  "source": "plan/video/script.md, Walkthrough. One line per chapter.",
+  "note": "caption is what the captions show; say is what the voice reads, with names respelled (script.md, Spoken names).",
+  "lines": [
+    {
+      "id": "w01-what",
+      "chapter": "What Pathfit is",
+      "caption": "This is Pathfit, a hiring app built on a Relate graph. Builders and companies talk to an agent in plain words, and every fact they confirm lands in one graph: skills, projects, roles, jobs, places, and the agent's own sessions. When Pathfit says someone fits a job, it shows the match as routes: from the requirement, through a skill, to the dated work behind it. Every person and company you'll see is made up.",
+      "say": "This is Pathfit, a hiring app built on a Relate graph. Builders and companies talk to an agent in plain words, and every fact they confirm lands in one graph: skills, projects, roles, jobs, places, and the agent's own sessions. When Pathfit says someone fits a job, it shows the match as routes: from the requirement, through a skill, to the dated work behind it. Every person and company you'll see is made up."
+    },
+    {
+      "id": "w02-similarity",
+      "chapter": "Similarity isn't a skill",
+      "caption": "Start with the problem. Fernquill Analytics needs a senior analytics engineer, with Kafka and ClickHouse as must-haves. Give the job's own description to a vector index over 2,012 builders, and Lena Hoffmann comes first, with a similarity of 0.877. Her summary reads like the job: rollups, materialized views, billions of events from Kafka. All of it runs on PostgreSQL, and there's no ClickHouse in her profile at all. Only 3 of the vector top ten make Pathfit's top ten.",
+      "say": "Start with the problem. FERN-kwill Analytics needs a senior analytics engineer, with Kafka and ClickHouse as must-haves. Give the job's own description to a vector index over two thousand and twelve builders, and LAY-na Hoffmann comes first, with a similarity of zero point eight seven seven. Her summary reads like the job: rollups, materialized views, billions of events from Kafka. All of it runs on Postgres-Q-L, and there's no ClickHouse in her profile at all. Only three of the vector top ten make Pathfit's top ten."
+    },
+    {
+      "id": "w03-routes",
+      "chapter": "Routes, ranked",
+      "caption": "Ranked by route, Joris van Dijk comes first, with a score of 95. Each requirement is drawn as a line. A solid line means a route holds: the skill itself, an alias, or a skill that implies it within two hops. Each route ends at the project or role that proves it, with its dates. Out of a hundred points, sixty are for skills, fifteen for experience, fifteen for place, five for domain and five for working terms. And here is the query behind every route. For this job it returns 82 rows.",
+      "say": "Ranked by route, Joris van Dijk comes first, with a score of ninety-five. Each requirement is drawn as a line. A solid line means a route holds: the skill itself, an alias, or a skill that implies it within two hops. Each route ends at the project or role that proves it, with its dates. Out of a hundred points, sixty are for skills, fifteen for experience, fifteen for place, five for domain, and five for working terms. And here is the query behind every route. For this job it returns eighty-two rows."
+    },
+    {
+      "id": "w04-near-miss",
+      "chapter": "One skill away",
+      "caption": "A near miss is different. Tomasz has Kafka, and he has Apache Druid, which sits right next to ClickHouse. Pathfit draws that as a dashed line and never counts it as a match: a related skill only gets you near the requirement. Agnieszka is the opposite case. She never lists Kafka, but she runs Kafka Connect pipelines, and Kafka Connect implies Kafka. So her route holds, through an interchange.",
+      "say": "A near miss is different. TOM-ash has Kafka, and he has Apache Druid, which sits right next to ClickHouse. Pathfit draws that as a dashed line, and never counts it as a match: a related skill only gets you near the requirement. ag-NYESH-ka is the opposite case. She never lists Kafka, but she runs Kafka Connect pipelines, and Kafka Connect implies Kafka. So her route holds, through an interchange."
+    },
+    {
+      "id": "w05-key",
+      "chapter": "Connect a model",
+      "caption": "Chat needs a model. Pathfit runs on your own key, with OpenAI, Gemini or OpenRouter, and two of the three default models are free. Here the key came from the server's environment. It's held in the server's memory only, never written to the graph, a log or the browser.",
+      "say": "Chat needs a model. Pathfit runs on your own key, with OpenAI, Gemini, or OpenRouter, and two of the three default models are free. Here the key came from the server's environment. It's held in the server's memory only, never written to the graph, a log, or the browser."
+    },
+    {
+      "id": "w06-builder",
+      "chapter": "The builder chat",
+      "caption": "Now the builder lane. Inês Duarte is a backend engineer in Lisbon. Before this chat she's a partial fit for Fernquill's role, at 40, with no Kafka and no ClickHouse. She describes her ad events pipeline in one sentence. The agent proposes one card: the new project, with Kafka and ClickHouse at level two. Levels come from the dates of her work, not from self-rating. Nothing is written until she confirms, and Confirm writes exactly what the card showed. Her routes redraw, each new one marked as from her chat, and she's a match, at 66.",
+      "say": "Now the builder lane. ee-NESH Duarte is a backend engineer in Lisbon. Before this chat she's a partial fit for FERN-kwill's role, at forty, with no Kafka and no ClickHouse. She describes her ad events pipeline in one sentence. The agent proposes one card: the new project, with Kafka and ClickHouse at level two. Levels come from the dates of her work, not from self-rating. Nothing is written until she confirms, and Confirm writes exactly what the card showed. Her routes redraw, each new one marked as from her chat, and she's a match, at sixty-six."
+    },
+    {
+      "id": "w07-find-work",
+      "chapter": "Find work",
+      "caption": "In the find-work lane she asks which jobs fit her, and the ranker runs in reverse, from her to every job. Wendcrest Learning and Skellmere Pay are strong matches, and Emberbrook Shield and Fernquill are matches. It also names the skill that would open the most doors: learning AWS would make her a match for 25 more jobs. The model writes the summary, but the ranking comes from the graph.",
+      "say": "In the find-work lane she asks which jobs fit her, and the ranker runs in reverse, from her to every job. Wendcrest Learning and Skellmere Pay are strong matches, and Emberbrook Shield and FERN-kwill are matches. It also names the skill that would open the most doors: learning A-W-S would make her a match for twenty-five more jobs. The model writes the summary, but the ranking comes from the graph."
+    },
+    {
+      "id": "w08-hiring",
+      "chapter": "The hiring chat",
+      "caption": "On the company side, Fernquill's hiring lead writes one line. The agent turns their job into a brief, stored as a node for this session, and ranks 313 builders by route. Each search run is stored too, with the ranks the agent saw. Asked why Inês is a match, it explains her routes, and both must-haves end at her own sentence from the builder chat.",
+      "say": "On the company side, FERN-kwill's hiring lead writes one line. The agent turns their job into a brief, stored as a node for this session, and ranks three hundred and thirteen builders by route. Each search run is stored too, with the ranks the agent saw. Asked why ee-NESH is a match, it explains her routes, and both must-haves end at her own sentence from the builder chat."
+    },
+    {
+      "id": "w09-graph",
+      "chapter": "The agent in the graph",
+      "caption": "All of this lives in the same graph. The explorer shows any node in three layers: the domain, where each fact came from, and the agent's sessions. Inês's new ClickHouse skill leads back to the tool execution that wrote it, the tool call, and the sentence she typed. And this is the Cypher the builder lane reads to build the agent's context, before every turn.",
+      "say": "All of this lives in the same graph. The explorer shows any node in three layers: the domain, where each fact came from, and the agent's sessions. ee-NESH's new ClickHouse skill leads back to the tool execution that wrote it, the tool call, and the sentence she typed. And this is the Cypher the builder lane reads to build the agent's context, before every turn."
+    },
+    {
+      "id": "w10-replay",
+      "chapter": "Replay",
+      "caption": "The sessions from this video are committed with the repo, as data/demo-session.rl. The replay steps through them turn by turn, with the cards each turn sent and the facts each step wrote, so anyone can check them without a key.",
+      "say": "The sessions from this video are committed with the repo, as data slash demo session dot R-L. The replay steps through them turn by turn, with the cards each turn sent and the facts each step wrote, so anyone can check them without a key."
+    },
+    {
+      "id": "w11-run",
+      "chapter": "Run it yourself",
+      "caption": "To run it yourself, clone the repo and run docker compose up. At first boot the server clones the committed graph, data/pathfit.rl, into a directory store, and never writes the committed file. That one file is the whole graph, and the Relate CLI opens it read-only.",
+      "say": "To run it yourself, clone the repo and run docker compose up. At first boot the server clones the committed graph, data slash pathfit dot R-L, into a directory store, and never writes the committed file. That one file is the whole graph, and the Relate C L I opens it read-only."
+    },
+    {
+      "id": "w12-close",
+      "chapter": null,
+      "caption": "Every match is a route you can check.",
+      "say": "Every match is a route you can check."
+    }
+  ]
+}

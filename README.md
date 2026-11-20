@@ -20,6 +20,8 @@ Both sides also chat. A builder tells the builder lane about their work in plain
 
 ![The ranked list for Fernquill's job, with Agnieszka's routes: Apache Kafka through Kafka Connect, ClickHouse directly, each with the roles and projects behind it](docs/media/results.png)
 
+![Inês confirms one card in the builder chat, and her routes to Fernquill's role redraw: Partial at 40 becomes Match at 66, each new route marked as from her chat](docs/media/builder-chat.gif)
+
 ## How it uses Relate
 
 - Mode: directory at runtime, and a single file committed to the repo.
@@ -140,9 +142,11 @@ curl -sSfL https://relatedb.ai/install.sh | bash
 relate --read-only -d ./data/pathfit.rl "MATCH (n) RETURN labels(n)[0] AS label, count(*) AS n"
 ```
 
-`--read-only` never changes the file. If you've cloned the repo and have Node, `node tools/relate/install.mjs` installs the exact pinned CLI into `.bin/` instead. With the app running, `docker compose exec pathfit relate --read-only -d data/pathfit.rl` opens the Relate shell inside the container with nothing installed. [docs/queries.md](docs/queries.md) has nine queries to paste, each with the result it gives.
+`--read-only` never changes the file. If you've cloned the repo and have Node, `node tools/relate/install.mjs` installs the exact pinned CLI into `.bin/` instead. With the app running, `docker compose exec pathfit relate --read-only -d data/pathfit.rl` opens the Relate shell inside the container with nothing installed. [docs/queries.md](docs/queries.md) has eleven queries to paste, each with the result it gives.
 
 At runtime the server clones the committed file once into a directory store, in the Docker volume or `.data/store`, and writes only there. Chats and confirmed facts land in that store, never in the committed file.
+
+The chats from the demo videos are committed too, as `data/demo-session.rl`: a clone of the store right after they were recorded, with the agent's sessions and the facts each chat wrote. The replay reads it read-only, and the last two queries in docs/queries.md run against it.
 
 How to rebuild it from scratch, with the "Without Docker" setup above:
 

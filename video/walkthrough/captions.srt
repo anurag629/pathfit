@@ -1,0 +1,651 @@
+1
+00:00:03,200 --> 00:00:04,453
+This is Pathfit,
+
+2
+00:00:04,453 --> 00:00:06,739
+a hiring app built on a Relate
+
+3
+00:00:06,739 --> 00:00:07,255
+graph.
+
+4
+00:00:07,255 --> 00:00:10,205
+Builders and companies talk to an agent
+
+5
+00:00:10,205 --> 00:00:11,384
+in plain words,
+
+6
+00:00:11,384 --> 00:00:14,112
+and every fact they confirm lands in
+
+7
+00:00:14,112 --> 00:00:14,923
+one graph:
+
+8
+00:00:14,923 --> 00:00:15,513
+skills,
+
+9
+00:00:15,513 --> 00:00:16,251
+projects,
+
+10
+00:00:16,251 --> 00:00:16,767
+roles,
+
+11
+00:00:16,767 --> 00:00:17,209
+jobs,
+
+12
+00:00:17,209 --> 00:00:17,799
+places,
+
+13
+00:00:17,799 --> 00:00:20,011
+and the agent's own sessions.
+
+14
+00:00:20,011 --> 00:00:22,813
+When Pathfit says someone fits a job,
+
+15
+00:00:22,813 --> 00:00:25,025
+it shows the match as routes:
+
+16
+00:00:25,025 --> 00:00:26,647
+from the requirement,
+
+17
+00:00:26,647 --> 00:00:27,900
+through a skill,
+
+18
+00:00:27,900 --> 00:00:30,039
+to the dated work behind it.
+
+19
+00:00:30,039 --> 00:00:32,914
+Every person and company you'll see is
+
+20
+00:00:32,914 --> 00:00:33,954
+made up.
+
+21
+00:00:35,104 --> 00:00:36,749
+Start with the problem.
+
+22
+00:00:36,749 --> 00:00:40,518
+Fernquill Analytics needs a senior analytics engineer,
+
+23
+00:00:40,518 --> 00:00:43,327
+with Kafka and ClickHouse as must-haves.
+
+24
+00:00:43,327 --> 00:00:45,794
+Give the job's own description to a
+
+25
+00:00:45,794 --> 00:00:48,124
+vector index over 2,012 builders,
+
+26
+00:00:48,124 --> 00:00:50,249
+and Lena Hoffmann comes first,
+
+27
+00:00:50,249 --> 00:00:52,167
+with a similarity of 0.877.
+
+28
+00:00:52,167 --> 00:00:54,360
+Her summary reads like the job:
+
+29
+00:00:54,360 --> 00:00:54,977
+rollups,
+
+30
+00:00:54,977 --> 00:00:56,348
+materialized views,
+
+31
+00:00:56,348 --> 00:00:58,472
+billions of events from Kafka.
+
+32
+00:00:58,472 --> 00:01:00,528
+All of it runs on PostgreSQL,
+
+33
+00:01:00,528 --> 00:01:03,337
+and there's no ClickHouse in her profile
+
+34
+00:01:03,337 --> 00:01:03,886
+at all.
+
+35
+00:01:03,886 --> 00:01:05,873
+Only 3 of the vector top ten
+
+36
+00:01:05,873 --> 00:01:07,899
+make Pathfit's top ten.
+
+37
+00:01:09,049 --> 00:01:10,378
+Ranked by route,
+
+38
+00:01:10,378 --> 00:01:12,566
+Joris van Dijk comes first,
+
+39
+00:01:12,566 --> 00:01:14,129
+with a score of 95.
+
+40
+00:01:14,129 --> 00:01:17,020
+Each requirement is drawn as a line.
+
+41
+00:01:17,020 --> 00:01:19,677
+A solid line means a route holds:
+
+42
+00:01:19,677 --> 00:01:21,084
+the skill itself,
+
+43
+00:01:21,084 --> 00:01:21,866
+an alias,
+
+44
+00:01:21,866 --> 00:01:24,523
+or a skill that implies it within
+
+45
+00:01:24,523 --> 00:01:25,304
+two hops.
+
+46
+00:01:25,304 --> 00:01:27,961
+Each route ends at the project or
+
+47
+00:01:27,961 --> 00:01:29,602
+role that proves it,
+
+48
+00:01:29,602 --> 00:01:30,853
+with its dates.
+
+49
+00:01:30,853 --> 00:01:32,807
+Out of a hundred points,
+
+50
+00:01:32,807 --> 00:01:34,526
+sixty are for skills,
+
+51
+00:01:34,526 --> 00:01:36,401
+fifteen for experience,
+
+52
+00:01:36,401 --> 00:01:37,886
+fifteen for place,
+
+53
+00:01:37,886 --> 00:01:40,778
+five for domain and five for working
+
+54
+00:01:40,778 --> 00:01:41,325
+terms.
+
+55
+00:01:41,325 --> 00:01:44,060
+And here is the query behind every
+
+56
+00:01:44,060 --> 00:01:44,607
+route.
+
+57
+00:01:44,607 --> 00:01:47,558
+For this job it returns 82 rows.
+
+58
+00:01:48,708 --> 00:01:50,568
+A near miss is different.
+
+59
+00:01:50,568 --> 00:01:51,856
+Tomasz has Kafka,
+
+60
+00:01:51,856 --> 00:01:53,645
+and he has Apache Druid,
+
+61
+00:01:53,645 --> 00:01:56,293
+which sits right next to ClickHouse.
+
+62
+00:01:56,293 --> 00:01:58,868
+Pathfit draws that as a dashed line
+
+63
+00:01:58,868 --> 00:02:01,158
+and never counts it as a match:
+
+64
+00:02:01,158 --> 00:02:03,662
+a related skill only gets you near
+
+65
+00:02:03,662 --> 00:02:04,879
+the requirement.
+
+66
+00:02:04,879 --> 00:02:07,168
+Agnieszka is the opposite case.
+
+67
+00:02:07,168 --> 00:02:08,814
+She never lists Kafka,
+
+68
+00:02:08,814 --> 00:02:11,533
+but she runs Kafka Connect pipelines,
+
+69
+00:02:11,533 --> 00:02:13,894
+and Kafka Connect implies Kafka.
+
+70
+00:02:13,894 --> 00:02:15,325
+So her route holds,
+
+71
+00:02:15,325 --> 00:02:17,421
+through an interchange.
+
+72
+00:02:18,571 --> 00:02:20,071
+Chat needs a model.
+
+73
+00:02:20,071 --> 00:02:22,321
+Pathfit runs on your own key,
+
+74
+00:02:22,321 --> 00:02:23,296
+with OpenAI,
+
+75
+00:02:23,296 --> 00:02:24,946
+Gemini or OpenRouter,
+
+76
+00:02:24,946 --> 00:02:27,646
+and two of the three default models
+
+77
+00:02:27,646 --> 00:02:28,396
+are free.
+
+78
+00:02:28,396 --> 00:02:31,096
+Here the key came from the server's
+
+79
+00:02:31,096 --> 00:02:32,071
+environment.
+
+80
+00:02:32,071 --> 00:02:34,996
+It's held in the server's memory only,
+
+81
+00:02:34,996 --> 00:02:37,096
+never written to the graph,
+
+82
+00:02:37,096 --> 00:02:39,121
+a log or the browser.
+
+83
+00:02:40,271 --> 00:02:41,877
+Now the builder lane.
+
+84
+00:02:41,877 --> 00:02:44,579
+Inês Duarte is a backend engineer in
+
+85
+00:02:44,579 --> 00:02:45,163
+Lisbon.
+
+86
+00:02:45,163 --> 00:02:47,865
+Before this chat she's a partial fit
+
+87
+00:02:47,865 --> 00:02:49,471
+for Fernquill's role,
+
+88
+00:02:49,471 --> 00:02:49,982
+at 40,
+
+89
+00:02:49,982 --> 00:02:52,392
+with no Kafka and no ClickHouse.
+
+90
+00:02:52,392 --> 00:02:55,313
+She describes her ad events pipeline in
+
+91
+00:02:55,313 --> 00:02:56,335
+one sentence.
+
+92
+00:02:56,335 --> 00:02:58,453
+The agent proposes one card:
+
+93
+00:02:58,453 --> 00:02:59,694
+the new project,
+
+94
+00:02:59,694 --> 00:03:02,615
+with Kafka and ClickHouse at level two.
+
+95
+00:03:02,615 --> 00:03:05,097
+Levels come from the dates of her
+
+96
+00:03:05,097 --> 00:03:05,535
+work,
+
+97
+00:03:05,535 --> 00:03:07,142
+not from self-rating.
+
+98
+00:03:07,142 --> 00:03:09,990
+Nothing is written until she confirms,
+
+99
+00:03:09,990 --> 00:03:12,983
+and Confirm writes exactly what the card
+
+100
+00:03:12,983 --> 00:03:13,567
+showed.
+
+101
+00:03:13,567 --> 00:03:14,955
+Her routes redraw,
+
+102
+00:03:14,955 --> 00:03:17,291
+each new one marked as from her
+
+103
+00:03:17,291 --> 00:03:17,730
+chat,
+
+104
+00:03:17,730 --> 00:03:19,117
+and she's a match,
+
+105
+00:03:19,117 --> 00:03:20,005
+at 66.
+
+106
+00:03:21,155 --> 00:03:23,882
+In the find-work lane she asks which
+
+107
+00:03:23,882 --> 00:03:24,914
+jobs fit her,
+
+108
+00:03:24,914 --> 00:03:27,272
+and the ranker runs in reverse,
+
+109
+00:03:27,272 --> 00:03:28,968
+from her to every job.
+
+110
+00:03:28,968 --> 00:03:32,505
+Wendcrest Learning and Skellmere Pay are strong
+
+111
+00:03:32,505 --> 00:03:33,169
+matches,
+
+112
+00:03:33,169 --> 00:03:36,780
+and Emberbrook Shield and Fernquill are matches.
+
+113
+00:03:36,780 --> 00:03:39,360
+It also names the skill that would
+
+114
+00:03:39,360 --> 00:03:40,908
+open the most doors:
+
+115
+00:03:40,908 --> 00:03:43,561
+learning AWS would make her a match
+
+116
+00:03:43,561 --> 00:03:44,888
+for 25 more jobs.
+
+117
+00:03:44,888 --> 00:03:47,099
+The model writes the summary,
+
+118
+00:03:47,099 --> 00:03:50,276
+but the ranking comes from the graph.
+
+119
+00:03:51,426 --> 00:03:53,033
+On the company side,
+
+120
+00:03:53,033 --> 00:03:56,171
+Fernquill's hiring lead writes one line.
+
+121
+00:03:56,171 --> 00:03:58,696
+The agent turns their job into a
+
+122
+00:03:58,696 --> 00:03:59,232
+brief,
+
+123
+00:03:59,232 --> 00:04:01,910
+stored as a node for this session,
+
+124
+00:04:01,910 --> 00:04:04,435
+and ranks 313 builders by route.
+
+125
+00:04:04,435 --> 00:04:06,808
+Each search run is stored too,
+
+126
+00:04:06,808 --> 00:04:09,103
+with the ranks the agent saw.
+
+127
+00:04:09,103 --> 00:04:11,170
+Asked why Inês is a match,
+
+128
+00:04:11,170 --> 00:04:13,006
+it explains her routes,
+
+129
+00:04:13,006 --> 00:04:15,685
+and both must-haves end at her own
+
+130
+00:04:15,685 --> 00:04:18,507
+sentence from the builder chat.
+
+131
+00:04:19,657 --> 00:04:21,876
+All of this lives in the same
+
+132
+00:04:21,876 --> 00:04:22,394
+graph.
+
+133
+00:04:22,394 --> 00:04:25,131
+The explorer shows any node in three
+
+134
+00:04:25,131 --> 00:04:25,723
+layers:
+
+135
+00:04:25,723 --> 00:04:26,611
+the domain,
+
+136
+00:04:26,611 --> 00:04:28,608
+where each fact came from,
+
+137
+00:04:28,608 --> 00:04:30,531
+and the agent's sessions.
+
+138
+00:04:30,531 --> 00:04:33,638
+Inês's new ClickHouse skill leads back to
+
+139
+00:04:33,638 --> 00:04:36,153
+the tool execution that wrote it,
+
+140
+00:04:36,153 --> 00:04:37,263
+the tool call,
+
+141
+00:04:37,263 --> 00:04:39,334
+and the sentence she typed.
+
+142
+00:04:39,334 --> 00:04:41,923
+And this is the Cypher the builder
+
+143
+00:04:41,923 --> 00:04:44,956
+lane reads to build the agent's context,
+
+144
+00:04:44,956 --> 00:04:46,738
+before every turn.
+
+145
+00:04:47,888 --> 00:04:51,000
+The sessions from this video are committed
+
+146
+00:04:51,000 --> 00:04:52,085
+with the repo,
+
+147
+00:04:52,085 --> 00:04:53,894
+as data/demo-session.rl.
+
+148
+00:04:53,894 --> 00:04:56,644
+The replay steps through them turn by
+
+149
+00:04:56,644 --> 00:04:57,078
+turn,
+
+150
+00:04:57,078 --> 00:04:59,539
+with the cards each turn sent and
+
+151
+00:04:59,539 --> 00:05:01,493
+the facts each step wrote,
+
+152
+00:05:01,493 --> 00:05:04,026
+so anyone can check them without a
+
+153
+00:05:04,026 --> 00:05:04,765
+key.
+
+154
+00:05:05,915 --> 00:05:07,340
+To run it yourself,
+
+155
+00:05:07,340 --> 00:05:10,046
+clone the repo and run docker compose
+
+156
+00:05:10,046 --> 00:05:10,331
+up.
+
+157
+00:05:10,331 --> 00:05:12,896
+At first boot the server clones the
+
+158
+00:05:12,896 --> 00:05:14,106
+committed graph,
+
+159
+00:05:14,106 --> 00:05:15,317
+data/pathfit.rl,
+
+160
+00:05:15,317 --> 00:05:17,027
+into a directory store,
+
+161
+00:05:17,027 --> 00:05:19,662
+and never writes the committed file.
+
+162
+00:05:19,662 --> 00:05:22,084
+That one file is the whole graph,
+
+163
+00:05:22,084 --> 00:05:25,241
+and the Relate CLI opens it read-only.

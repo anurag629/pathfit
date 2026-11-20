@@ -133,11 +133,34 @@ for voice in job["voices"]:
         made.append({"voice": voice["id"], "line": line["id"], "seconds": round(seconds, 3)})
         print(f"{voice['id']}/{line['id']}: {seconds:.1f} s in {time.time() - started:.1f} s", flush=True)
 
+# Word times for captions and cues: faster-whisper on the same GPU, when the job asks.
+if job.get("align"):
+    pip("faster-whisper")
+    from faster_whisper import WhisperModel
+
+    whisper = WhisperModel(
+        "small.en",
+        device="cuda" if torch.cuda.is_available() else "cpu",
+        compute_type="float16" if torch.cuda.is_available() else "int8",
+    )
+    for item in made:
+        segments, _ = whisper.transcribe(
+            f"{OUT}/{item['voice']}/{item['line']}.wav", language="en", word_timestamps=True
+        )
+        item["words"] = [
+            {"w": w.word.strip(), "start": round(w.start, 3), "end": round(w.end, 3)}
+            for seg in segments
+            for w in seg.words
+        ]
+        print(f"aligned {item['line']}: {len(item['words'])} words", flush=True)
+
 manifest = {
     "gpu": gpu,
     "dtype": str(dtype),
     "models": {e: QWEN.get(e, "hexgrad/Kokoro-82M") for e in sorted(engines)},
-    "versions": {p: version(p) for p in ["qwen-tts", "kokoro", "torch", "transformers"]},
+    "versions": {
+        p: version(p) for p in ["qwen-tts", "kokoro", "torch", "transformers", "faster-whisper"]
+    },
     "voices": [{k: v for k, v in voice.items() if k != "prompt"} for voice in job["voices"]],
     "made": made,
 }

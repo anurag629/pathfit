@@ -1,0 +1,175 @@
+1
+00:00:03,150 --> 00:00:06,320
+Ask vector search for a ClickHouse engineer
+
+2
+00:00:06,320 --> 00:00:07,905
+and Lena comes first.
+
+3
+00:00:07,905 --> 00:00:09,706
+She sounds like the job,
+
+4
+00:00:09,706 --> 00:00:12,732
+but there's no ClickHouse in her profile.
+
+5
+00:00:12,732 --> 00:00:14,533
+Pathfit ranks her 102nd.
+
+6
+00:00:14,533 --> 00:00:17,271
+It matches on routes through a graph,
+
+7
+00:00:17,271 --> 00:00:18,802
+not on wording.
+
+8
+00:00:19,802 --> 00:00:22,444
+Chat runs on your own model key.
+
+9
+00:00:22,444 --> 00:00:25,327
+It stays in the server's memory and
+
+10
+00:00:25,327 --> 00:00:27,699
+never touches the graph.
+
+11
+00:00:28,699 --> 00:00:31,375
+Inês is a backend engineer in Lisbon.
+
+12
+00:00:31,375 --> 00:00:33,981
+She tells the builder chat about her
+
+13
+00:00:33,981 --> 00:00:35,389
+ad events pipeline,
+
+14
+00:00:35,389 --> 00:00:36,516
+in plain words.
+
+15
+00:00:36,516 --> 00:00:38,417
+Pathfit proposes one card:
+
+16
+00:00:38,417 --> 00:00:39,332
+the project,
+
+17
+00:00:39,332 --> 00:00:42,149
+plus Kafka and ClickHouse at level two,
+
+18
+00:00:42,149 --> 00:00:44,051
+worked out from her dates.
+
+19
+00:00:44,051 --> 00:00:46,656
+Nothing is saved until she confirms.
+
+20
+00:00:46,656 --> 00:00:49,825
+Now her routes to Fernquill's analytics role
+
+21
+00:00:49,825 --> 00:00:50,388
+redraw,
+
+22
+00:00:50,388 --> 00:00:52,106
+and she's a match.
+
+23
+00:00:53,106 --> 00:00:54,633
+Now the other side.
+
+24
+00:00:54,633 --> 00:00:56,235
+Fernquill is hiring.
+
+25
+00:00:56,235 --> 00:00:56,999
+One line,
+
+26
+00:00:56,999 --> 00:01:00,052
+and Pathfit builds the brief from their
+
+27
+00:01:00,052 --> 00:01:02,876
+job and ranks 313 builders by route.
+
+28
+00:01:02,876 --> 00:01:03,868
+Joris leads,
+
+29
+00:01:03,868 --> 00:01:06,539
+with both must-haves met directly.
+
+30
+00:01:06,539 --> 00:01:08,142
+Why is Inês a match?
+
+31
+00:01:08,142 --> 00:01:10,737
+Each route ends at her own words,
+
+32
+00:01:10,737 --> 00:01:13,248
+from the chat a minute ago.
+
+33
+00:01:14,248 --> 00:01:16,977
+The agent lives in the same graph.
+
+34
+00:01:16,977 --> 00:01:18,536
+Here's its session:
+
+35
+00:01:18,536 --> 00:01:19,315
+her turn,
+
+36
+00:01:19,315 --> 00:01:20,485
+the tool call,
+
+37
+00:01:20,485 --> 00:01:22,434
+and every fact it wrote,
+
+38
+00:01:22,434 --> 00:01:25,084
+each pointing back to its source.
+
+39
+00:01:25,084 --> 00:01:27,579
+And this is the Cypher the lane
+
+40
+00:01:27,579 --> 00:01:29,900
+reads before every turn.
+
+41
+00:01:30,900 --> 00:01:33,923
+It runs on your machine with docker
+
+42
+00:01:33,923 --> 00:01:34,930
+compose up,
+
+43
+00:01:34,930 --> 00:01:37,617
+and the whole graph is one file
+
+44
+00:01:37,617 --> 00:01:40,838
+you can open with the Relate CLI.

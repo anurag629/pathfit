@@ -51,3 +51,5 @@ video/*/audio/**/*.wav
 video/*/renders/
 video/*/.hyperframes/
 apps/web/e2e/.results-capture/
+video/*/snapshots/
+__pycache__/

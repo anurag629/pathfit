@@ -1,0 +1,168 @@
+{
+  "note": "The walkthrough's edit, built into index.html by video/build.mjs. Same grammar as video/devpost-cut/edit.json; a segment may name its own clip. Each frame with a chapter is a YouTube chapter (chapters.txt).",
+  "lead": 0.6,
+  "tail": 0.7,
+  "seam": 1.2,
+  "stationLabelSize": 24,
+  "frames": [
+    { "id": "f00-mark", "kind": "mark", "duration": 2.6 },
+    {
+      "id": "w01-what",
+      "chapter": "What Pathfit is",
+      "kind": "footage",
+      "station": "Pathfit",
+      "line": "w01-what",
+      "clip": "w-landing",
+      "segments": [{ "from": 0.5 }]
+    },
+    {
+      "id": "w02-similarity",
+      "chapter": "Similarity isn't a skill",
+      "kind": "footage",
+      "station": "Similarity",
+      "line": "w02-similarity",
+      "clip": "w-vector",
+      "segments": [
+        { "clip": "b1-similarity", "from": "text+0.8" },
+        { "from": "list+0.5", "say": "Give the job's own description" },
+        { "from": "aside+0.5", "say": "Her summary reads like the job" },
+        { "clip": "b1-similarity", "from": "further+0.6", "say": "Only 3 of the vector top ten" }
+      ],
+      "camera": [
+        { "say": "Lena Hoffmann comes first", "box": { "of": "list.chart", "x": [0, 0.55], "y": [0, 0.5] }, "zoom": 1.45, "dur": 1 },
+        { "say": "Her summary reads like the job", "offset": -0.12, "box": "aside.aside", "zoom": 1.45, "dur": 0 },
+        { "say": "Only 3 of the vector top ten", "offset": -0.12, "dur": 0 }
+      ]
+    },
+    {
+      "id": "w03-routes",
+      "chapter": "Routes, ranked",
+      "kind": "footage",
+      "station": "Routes",
+      "line": "w03-routes",
+      "clip": "w-routes",
+      "segments": [{ "from": 0.3 }, { "from": "cypher-3.2", "say": "Out of a hundred points" }],
+      "camera": [
+        { "say": "Joris van Dijk comes first", "box": { "of": "list.list", "y": [0, 0.4] }, "zoom": 1.3, "dur": 1 },
+        { "say": "Each requirement is drawn", "box": { "of": "list.detail", "y": [0, 0.55] }, "zoom": 1.25, "dur": 1.1 },
+        { "say": "Out of a hundred points", "offset": -0.12, "dur": 0 },
+        { "say": "And here is the query", "box": "cypher.fold", "zoom": 1.3, "dur": 1 }
+      ]
+    },
+    {
+      "id": "w04-near-miss",
+      "chapter": "One skill away",
+      "kind": "footage",
+      "station": "Near miss",
+      "line": "w04-near-miss",
+      "clip": "w-near-miss",
+      "segments": [{ "from": 0.3 }, { "from": "agnieszka+0.3", "say": "Agnieszka is the opposite case" }],
+      "camera": [
+        { "say": "Apache Druid", "box": { "of": "tomasz.detail", "y": [0.2, 0.62] }, "zoom": 1.4, "dur": 1 },
+        { "say": "Agnieszka is the opposite case", "offset": -0.12, "dur": 0 },
+        { "say": "Kafka Connect implies Kafka", "box": { "of": "agnieszka.detail", "y": [0, 0.3] }, "zoom": 1.5, "dur": 1 }
+      ]
+    },
+    {
+      "id": "w05-key",
+      "chapter": "Connect a model",
+      "kind": "footage",
+      "station": "Your key",
+      "line": "w05-key",
+      "clip": "b2-key",
+      "segments": [{ "from": "held-0.4" }],
+      "camera": [{ "say": "Here the key came from", "box": "held.held+held.field", "zoom": 1.4, "dur": 1 }]
+    },
+    {
+      "id": "w06-builder",
+      "chapter": "The builder chat",
+      "kind": "footage",
+      "station": "Builder",
+      "line": "w06-builder",
+      "clip": "b3-builder",
+      "segments": [
+        { "from": "start+0.6" },
+        { "from": "typing-0.2", "say": "She describes her ad events pipeline", "early": 0.3 },
+        { "from": "card+0.3", "say": "The agent proposes one card", "cut": "model reply" },
+        { "from": "confirmed-1.5", "say": "Nothing is written until" },
+        { "from": "redrawn-0.3", "say": "Her routes redraw", "cut": "model reply" }
+      ],
+      "camera": [
+        { "say": "Before this chat", "box": { "of": "start.routes", "y": [0, 0.3] }, "zoom": 1.35, "dur": 1 },
+        { "say": "She describes her ad events pipeline", "offset": -0.42, "dur": 0 },
+        { "say": "The agent proposes one card", "offset": -0.12, "box": "card.card", "zoom": 1.25, "dur": 0 },
+        { "say": "at level two", "box": "card.table", "zoom": 1.5, "dur": 0.9 },
+        { "say": "Nothing is written until", "offset": -0.12, "box": "card.confirm", "zoom": 1.4, "dur": 0 },
+        { "say": "Her routes redraw", "offset": -0.12, "box": "redrawn.routes", "zoom": 1.15, "dur": 0 },
+        { "say": "and she's a match", "box": "redrawn.label", "zoom": 1.9, "dur": 1.1 }
+      ]
+    },
+    {
+      "id": "w07-find-work",
+      "chapter": "Find work",
+      "kind": "footage",
+      "station": "Find work",
+      "line": "w07-find-work",
+      "clip": "w-find-work",
+      "segments": [{ "from": 0.5 }, { "from": "scrolled+0.2", "say": "Wendcrest Learning", "cut": "model reply" }],
+      "camera": [
+        { "say": "Wendcrest Learning", "offset": -0.12, "box": { "of": "scrolled.jobs", "y": [0, 0.6] }, "zoom": 1.3, "dur": 0 },
+        { "say": "learning AWS", "box": { "of": "scrolled.jobs", "y": [0.55, 1] }, "zoom": 1.4, "dur": 1 },
+        { "say": "The model writes the summary", "dur": 1 }
+      ]
+    },
+    {
+      "id": "w08-hiring",
+      "chapter": "The hiring chat",
+      "kind": "footage",
+      "station": "Hiring",
+      "line": "w08-hiring",
+      "clip": "b4-hiring",
+      "segments": [
+        { "from": 0.6 },
+        { "from": "results+0.2", "say": "The agent turns their job", "cut": "model reply" },
+        { "from": "asked-2.5", "say": "Asked why Inês is a match", "early": 0.4 },
+        { "from": "explained+0.2", "say": "and both must-haves end", "cut": "model reply" }
+      ],
+      "camera": [
+        { "say": "ranks 313 builders", "box": "results.meta", "zoom": 1.5, "dur": 0.9 },
+        { "say": "Each search run is stored", "dur": 1 },
+        { "say": "Asked why Inês is a match", "offset": -0.52, "dur": 0 },
+        { "say": "and both must-haves end", "offset": -0.12, "box": "explained.explained", "zoom": 1.1, "dur": 0 },
+        { "say": "her own sentence", "box": "explained.quote", "zoom": 1.55, "dur": 1 }
+      ]
+    },
+    {
+      "id": "w09-graph",
+      "chapter": "The agent in the graph",
+      "kind": "footage",
+      "station": "The graph",
+      "line": "w09-graph",
+      "clip": "w-explorer",
+      "segments": [{ "from": "graph+0.3" }, { "from": "cypher-1.2", "say": "And this is the Cypher", "early": 0.5 }],
+      "camera": [
+        { "say": "leads back to the tool execution", "box": "graph.quote", "zoom": 1.5, "dur": 1.1 },
+        { "say": "And this is the Cypher", "offset": -0.62, "dur": 0 },
+        { "say": "the builder lane reads", "box": "cypher.fold", "zoom": 1.3, "dur": 1 }
+      ]
+    },
+    {
+      "id": "w10-replay",
+      "chapter": "Replay",
+      "kind": "footage",
+      "station": "Replay",
+      "line": "w10-replay",
+      "clip": "w-replay",
+      "segments": [{ "from": 0.5 }]
+    },
+    {
+      "id": "w11-run",
+      "chapter": "Run it yourself",
+      "kind": "terminal",
+      "station": "Run it",
+      "line": "w11-run",
+      "cues": ["clone the repo and run docker compose up", "That one file is the whole graph"]
+    },
+    { "id": "w12-close", "kind": "close", "line": "w12-close", "lead": 1.3, "hold": 3, "captions": false }
+  ]
+}
