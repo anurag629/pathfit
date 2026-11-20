@@ -28,13 +28,13 @@ Out: marketing pages.
 ## Acceptance
 
 - [ ] P10.AC1 Every Required item in COMPLIANCE.md is done
-- [ ] P10.AC2 Every query in `docs/queries.md` runs as written against `data/pathfit.rl` with the Relate CLI
+- [x] P10.AC2 Every query in `docs/queries.md` runs as written against `data/pathfit.rl` with the Relate CLI
 - [ ] P10.AC3 The README mode statement says: directory store at runtime so a read-only follower can run beside the writer, and a single `.rl` committed so judges get one file to inspect
 
 ## Tasks
 
 - [ ] P10.T01 README v1 following the organizer template (Nov 30), updated after every gate
-- [ ] P10.T02 `docs/queries.md`: about 8 Cypher queries a judge can paste into the Relate CLI
+- [x] P10.T02 `docs/queries.md`: about 8 Cypher queries a judge can paste into the Relate CLI
 - [ ] P10.T03 `docs/ARCHITECTURE.md` with a diagram of the server, Loom, the store and the web app
 - [ ] P10.T04 Statement of the Relate capabilities, third-party tools and AI tools used, AI use in development (from JOURNAL), and the reused-code disclosure (none)
 - [ ] P10.T05 Data licenses and attribution in the README
@@ -45,8 +45,9 @@ Out: marketing pages.
 
 ## Detailed plan
 
-Not planned yet. Run a plan-mode session for this part before starting it.
+Planned on 2026-11-20, ahead of the Nov 30 start, once G2 was met. Four steps, one commit each: `docs/queries.md` and its check (T02, AC2); README v1 on the organizer's template (T01, T05, the T04 statement, AC3); `docs/ARCHITECTURE.md` with Mermaid diagrams (T03); the Devpost draft in `plan/devpost.md` (T06). T07 to T09 stay on their dates. The user approves the AI-use wording before T04 is ticked, and checks the logged-in Devpost form once for custom questions.
 
 ## Notes
 
 - From P09: the README's "Setup and run" and "Where the data lives" sections are written: Docker and native paths, keys, ports, reset and the inspect profile. Update the line that says the web UI comes with P08 once it does.
+- Step 1 (2026-11-20): `docs/queries.md` has nine queries with the result each prints today. `tools/docs/queries.test.ts` pipes every `cypher` block in it and in the README to `relate query --read-only -d data/pathfit.rl --markdown` on stdin and compares the table under it, runs the README's inspection one-liners, and checks relative links. `pnpm docs:results` rewrites the tables after a data change. Session queries against `data/demo-session.rl` go in with P11.T05, marked `<!-- store: data/demo-session.rl -->`.

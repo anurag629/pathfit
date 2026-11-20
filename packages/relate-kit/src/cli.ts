@@ -31,7 +31,13 @@ export interface CliResult {
   stderr: string;
 }
 
-export function runRelate(args: string[], bin = relateBin(), timeoutMs = 300_000): CliResult {
+/** Runs the CLI. `input`, when given, is the script it reads on stdin (`relate query`). */
+export function runRelate(
+  args: string[],
+  bin = relateBin(),
+  timeoutMs = 300_000,
+  input?: string,
+): CliResult {
   if (!bin) {
     throw new Error("The Relate CLI isn't installed. Run: node tools/relate/install.mjs");
   }
@@ -39,6 +45,7 @@ export function runRelate(args: string[], bin = relateBin(), timeoutMs = 300_000
     encoding: "utf8",
     env: { ...process.env, DO_NOT_TRACK: "1" },
     timeout: timeoutMs,
+    ...(input === undefined ? {} : { input }),
   });
   return { code: result.status ?? -1, stdout: result.stdout ?? "", stderr: result.stderr ?? "" };
 }

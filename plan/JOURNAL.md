@@ -15,6 +15,7 @@ Done:
 - G2 met, nine days early (D-051). The builder, find-work and hiring lanes ran end to end in the Docker image on the real key from `.env`. The key appears nowhere in the container's logs, its store or the new fixtures.
 - `pnpm web:live` walks the video's flow in Chromium on a real model, against a server that already holds a key, and saves a screenshot per beat for the storyboard. Two runs from a reset store took 21 and 24 seconds.
 - Reran the live provider matrix before G2 (R08): 27 checks, a Loom turn and the AC1 conversation pass on OpenAI, Gemini and OpenRouter. The fixtures are re-recorded.
+- Planned P10 and started it ten days early. Step 1: `docs/queries.md`, nine paste-ready queries, each printed with its result and checked in CI through the Relate CLI (D-052). One pattern, `-[:IMPLIES]->{0,2}`, returns a builder's direct and implied routes together.
 
 Findings:
 
