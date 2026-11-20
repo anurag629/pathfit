@@ -38,7 +38,7 @@ Out: marketing pages.
 - [x] P10.T03 `docs/ARCHITECTURE.md` with a diagram of the server, Loom, the store and the web app
 - [ ] P10.T04 Statement of the Relate capabilities, third-party tools and AI tools used, AI use in development (from JOURNAL), and the reused-code disclosure (none)
 - [x] P10.T05 Data licenses and attribution in the README
-- [ ] P10.T06 Devpost draft: title, pitch, description, built with, repo link, video link, images
+- [~] P10.T06 Devpost draft: title, pitch, description, built with, repo link, video link, images
 - [ ] P10.T07 Make the repo public on Dec 7 and confirm the topics show on github.com/topics/relate
 - [ ] P10.T08 Final pass through COMPLIANCE.md and submit on Dec 9
 - [ ] P10.T09 Keep the repo public and tagged until winners are announced on Dec 17
@@ -53,3 +53,4 @@ Planned on 2026-11-20, ahead of the Nov 30 start, once G2 was met. Four steps, o
 - Step 1 (2026-11-20): `docs/queries.md` has nine queries with the result each prints today. `tools/docs/queries.test.ts` pipes every `cypher` block in it and in the README to `relate query --read-only -d data/pathfit.rl --markdown` on stdin and compares the table under it, runs the README's inspection one-liners, and checks relative links. `pnpm docs:results` rewrites the tables after a data change. Session queries against `data/demo-session.rl` go in with P11.T05, marked `<!-- store: data/demo-session.rl -->`.
 - Step 2 (2026-11-20): README v1 follows the organizer's template, with the AC3 mode statement, the graph model, the heart query (an `IMPLIES{0,2}` route with its proof, checked by the docs test), the no-key paths, the data table with the O*NET and GeoNames notices, and the tools and AI table. The fonts (OFL 1.1) are added to `data/sources/LICENSES.md`. Two screenshots in `docs/media/` from the scripted server; P11.T08 replaces them. The AI-use paragraph waits for the user's wording approval before T04 is ticked. The video line says "to come" until P11.T07.
 - Step 3 (2026-11-20): `docs/ARCHITECTURE.md` with three Mermaid diagrams (components, one chat turn as a sequence, one match), each validated with the Mermaid renderer, a package table with entry files, and the decisions behind it. The README links it, and the docs test checks its links.
+- Step 4 (2026-11-20): the Devpost draft in `plan/devpost.md`, every text field filled from the README's facts. Open: the video links (P11.T07, T09), the gallery (P11.T08), the AI-use wording approval (T04), the form's custom questions (the author checks once while logged in), and the author's Devpost username.

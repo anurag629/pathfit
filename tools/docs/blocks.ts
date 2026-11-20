@@ -13,6 +13,7 @@ export const LINK_DOCS = [
   "docs/queries.md",
   "docs/ARCHITECTURE.md",
   "data/sources/LICENSES.md",
+  "plan/devpost.md",
 ];
 export const DEFAULT_STORE = "data/pathfit.rl";
 
