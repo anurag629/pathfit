@@ -56,7 +56,7 @@ function EarlierChats({ personas }: { personas: Personas | null }) {
 
 export function ChatStart() {
   const { query } = useLocation();
-  const { settings } = useSettings();
+  const { settings, error: unread } = useSettings();
   const personas = useApi<Personas>("/api/personas");
   const people = personas.state === "ready" ? personas.data : null;
   const [lane, setLane] = useState<LaneId>(laneOf(query.get("lane")));
@@ -68,6 +68,9 @@ export function ChatStart() {
   const subject = who[lane];
   const options = whoOptions(lane, people);
   const held = Boolean(settings?.hasKey);
+  // Until the settings are read, whether a key is held isn't known yet, and a click then would
+  // send someone with a key to Settings. If they can't be read, Settings says why.
+  const known = settings !== null || unread !== null;
   const href = chatHref(lane, subject);
   const start = held ? href : `/settings?next=${encodeURIComponent(href)}`;
 
@@ -147,6 +150,8 @@ export function ChatStart() {
         <button
           type="button"
           className="pf-btn pf-btn--primary chat-who__go"
+          disabled={!known}
+          aria-busy={!known}
           onClick={() => navigate(start)}
         >
           Start chat

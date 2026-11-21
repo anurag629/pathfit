@@ -18,6 +18,7 @@ Findings:
 - Colab's runtime is Python 3.13 on CUDA 13. faster-whisper's GPU backend wants CUDA 12, and its file reader passes an argument Colab's PyAV dropped, so it aligns on the CPU from samples (10 s for a 15 s line). Kokoro's install ran past 5 minutes and left the audition.
 - Colab took the VM back mid-walkthrough after about two hours, which cost eight voiced lines. Batches of four cap the loss.
 - The voice laughed before a line that opened on "ee-NESH", and said "ugh" before the shortest line once. Mid-sentence the respelling reads cleanly. Lines no longer open on a respelled name, and tts.py voices a line again when Whisper's first word isn't in the script. "Postgres-Q-L" came out garbled, so the voice says "Postgres".
+- CI's browser check failed once on a real race: on /chat, Start chat chose its target before the settings had loaded, so a held key looked like none and the click went to Settings. The button now waits until the key state is known, and a test slows the settings read to hold it there (it fails on the old page).
 - The estimated timing had hidden two edit faults in the walkthrough: a "cut -0.6 s" label and a redraw played twice. The build now warns when a segment steps back in its clip.
 
 Next:
