@@ -20,6 +20,7 @@ import {
   resolveBrief,
   type Seniority,
 } from "../match/brief.ts";
+import { loadJobParser, type ParsedJob } from "../match/parse-job.ts";
 import { numOrNull, Q, str, strings, strOrNull } from "../match/queries.ts";
 import { type Embed, explain, search } from "../match/search.ts";
 import type { MatchResult, RequirementMatch } from "../match/types.ts";
@@ -35,6 +36,8 @@ export const COMPANY_SIZES = ["11-50", "51-200", "201-1000", "1000+"] as const;
 export interface HiringDeps {
   embed?: Embed;
   month?: () => string;
+  /** Today as YYYY-MM-DD, for a new post's date; the clock when not given. */
+  today?: () => string;
 }
 
 // The brief ------------------------------------------------------------------------------------
@@ -74,6 +77,68 @@ export function briefInputOf(brief: Brief): BriefInput {
     ...(brief.rate ? { rate: brief.rate } : {}),
     dealBreakers: brief.dealBreakers,
   };
+}
+
+/** One of the company's own posted jobs as brief input, or undefined if it isn't theirs. */
+export async function ownedJobInput(
+  store: Store,
+  company: string,
+  job: string,
+): Promise<BriefInput | undefined> {
+  const owned = await store.read(
+    "MATCH (:Company {id: $company})-[:POSTED]->(j:Job {id: $job}) RETURN count(j) AS n",
+    { company, job },
+  );
+  if (Number(owned.rows[0]?.n ?? 0) === 0) return undefined;
+  const brief = await briefFromJob(store, job);
+  return brief ? briefInputOf(brief) : undefined;
+}
+
+/** Stores a session's draft brief, linked to the job it started from when there is one. */
+export async function saveBrief(
+  store: Store,
+  brief: { session: string; company: string | null; input: BriefInput; src: string; job?: string },
+): Promise<void> {
+  await store.write((tx) =>
+    tx.run(
+      `MERGE (b:Brief {id: $id})
+       SET b.session = $id, b.company = $company, b.input_json = $json, b.src = $src,
+         b.updated_at = $at
+       WITH b
+       OPTIONAL MATCH (j:Job {id: $job})
+       FOREACH (_ IN CASE WHEN j IS NULL THEN [] ELSE [1] END |
+         MERGE (b)-[f:FOR_JOB]->(j) ON CREATE SET f.src = $src)`,
+      {
+        id: brief.session,
+        company: brief.company,
+        json: JSON.stringify(brief.input),
+        src: brief.src,
+        at: new Date().toISOString(),
+        job: brief.job ?? null,
+      },
+    ),
+  );
+}
+
+/**
+ * A hiring session that starts from a posted job (P12): the brief is the job's before the first
+ * turn, so the panel shows the role and the first search uses it. `src` is "start:<session>".
+ */
+export async function seedBriefFromJob(
+  store: Store,
+  session: { id: string; company: string },
+  job: string,
+): Promise<boolean> {
+  const input = await ownedJobInput(store, session.company, job);
+  if (!input) return false;
+  await saveBrief(store, {
+    session: session.id,
+    company: session.company,
+    input,
+    src: `start:${session.id}`,
+    job,
+  });
+  return true;
 }
 
 interface StoredBrief {
@@ -281,6 +346,18 @@ export const ProposeJobInput = z.object({
     })
     .optional()
     .describe("Only for a company that isn't in Pathfit yet"),
+  description: z
+    .string()
+    .trim()
+    .max(8000)
+    .optional()
+    .describe("The full post: the job description the user pasted, or the role written out"),
+  responsibilities: z
+    .array(z.string().trim().min(3).max(300))
+    .max(10)
+    .optional()
+    .describe("What the person will do, one line each"),
+  benefits: z.array(z.string().trim().min(2).max(80)).max(12).optional(),
 });
 
 export interface JobPost {
@@ -297,6 +374,10 @@ export interface JobPost {
     id: string;
     title: string;
     summary: string;
+    description: string | null;
+    responsibilities: string[];
+    benefits: string[];
+    posted_at: string;
     seniority: Seniority;
     engagement: string;
     remote: string;
@@ -356,15 +437,10 @@ export function hiringTools(deps: HiringDeps): Tool[] {
       const stored = await readBrief(store, session.id);
       let base: BriefInput = stored.input ?? { requirements: [] };
       if (args.fromJob) {
-        const owned = await store.read(
-          "MATCH (:Company {id: $company})-[:POSTED]->(j:Job {id: $job}) RETURN count(j) AS n",
-          { company: session.subject ?? "", job: args.fromJob },
-        );
-        const job =
-          Number(owned.rows[0]?.n ?? 0) > 0 ? await briefFromJob(store, args.fromJob) : undefined;
+        const job = await ownedJobInput(store, session.subject ?? "", args.fromJob);
         if (!job)
           return { text: `${args.fromJob} isn't one of this company's jobs.`, isError: true };
-        base = briefInputOf(job);
+        base = job;
       }
       const merged: Record<string, unknown> = { ...base };
       const { fromJob: _, requirements, removeRequirements, clear, ...fields } = args;
@@ -384,25 +460,13 @@ export function hiringTools(deps: HiringDeps): Tool[] {
       }
       const input = merged as BriefInput;
       const { brief, problems } = await resolveBrief(store, input);
-      await ctx.store.write((tx) =>
-        tx.run(
-          `MERGE (b:Brief {id: $id})
-           SET b.session = $id, b.company = $company, b.input_json = $json, b.src = $src,
-             b.updated_at = $at
-           WITH b
-           OPTIONAL MATCH (j:Job {id: $job})
-           FOREACH (_ IN CASE WHEN j IS NULL THEN [] ELSE [1] END |
-             MERGE (b)-[f:FOR_JOB]->(j) ON CREATE SET f.src = $src)`,
-          {
-            id: session.id,
-            company: session.subject ?? null,
-            json: JSON.stringify(input),
-            src: ctx.src,
-            at: new Date().toISOString(),
-            job: args.fromJob ?? null,
-          },
-        ),
-      );
+      await saveBrief(ctx.store, {
+        session: session.id,
+        company: session.subject ?? null,
+        input,
+        src: ctx.src,
+        ...(args.fromJob ? { job: args.fromJob } : {}),
+      });
       ctx.card({ kind: "brief", brief: publicBrief(brief), problems });
       return {
         text: [
@@ -604,6 +668,10 @@ export function hiringTools(deps: HiringDeps): Tool[] {
           id: `j-x-${randomUUID().slice(0, 8)}`,
           title: args.title,
           summary: args.summary,
+          description: args.description ?? null,
+          responsibilities: args.responsibilities ?? [],
+          benefits: args.benefits ?? [],
+          posted_at: deps.today?.() ?? new Date().toISOString().slice(0, 10),
           seniority,
           engagement: brief.engagement ?? "full-time",
           remote: brief.remote,
@@ -631,6 +699,10 @@ export function hiringTools(deps: HiringDeps): Tool[] {
             `Where: ${brief.remote}, ${place.city}, ${place.country}`,
             describeBrief(brief),
             `Summary: ${args.summary}`,
+            args.responsibilities?.length
+              ? `Responsibilities: ${args.responsibilities.length} listed`
+              : "",
+            args.benefits?.length ? `Benefits: ${args.benefits.join(", ")}` : "",
           ].filter(Boolean),
         },
       };
@@ -659,8 +731,10 @@ export function hiringTools(deps: HiringDeps): Tool[] {
         `MATCH (co:Company {id: $company}), (c:City {id: $city})
          CREATE (j:Job {id: $id, title: $title, summary: $summary, seniority: $seniority,
            engagement: $engagement, remote: $remote, tz: $tz, tz_window: $window,
-           min_overlap_hours: $overlap, currency: 'USD', src: $src})
-         SET j.budget_min = $budgetMin, j.budget_max = $budgetMax, j.budget_unit = $budgetUnit
+           min_overlap_hours: $overlap, currency: 'USD', posted_at: $postedAt,
+           responsibilities: $responsibilities, benefits: $benefits, src: $src})
+         SET j.budget_min = $budgetMin, j.budget_max = $budgetMax, j.budget_unit = $budgetUnit,
+           j.description = $description
          CREATE (co)-[:POSTED {src: $src}]->(j)
          CREATE (j)-[:LOCATED_IN {src: $src}]->(c)
          WITH j UNWIND $requirements AS r
@@ -672,6 +746,10 @@ export function hiringTools(deps: HiringDeps): Tool[] {
           id: job.id,
           title: job.title,
           summary: job.summary,
+          description: job.description,
+          responsibilities: job.responsibilities,
+          benefits: job.benefits,
+          postedAt: job.posted_at,
           seniority: job.seniority,
           engagement: job.engagement,
           remote: job.remote,
@@ -702,7 +780,43 @@ export function hiringTools(deps: HiringDeps): Tool[] {
     },
   });
 
-  return [updateBrief, searchCandidates, explainCandidate, proposeJob];
+  let parser: Promise<(text: string) => ParsedJob> | undefined;
+  const parseJobDescription = defineTool({
+    name: "parse_job_description",
+    description:
+      "Read a job description the user pasted: the skills it names (and whether each sits under requirements or nice to have), the title, level, years, remote or office, city, engagement and pay. Changes nothing; put what you keep into the brief with update_brief.",
+    kind: "read",
+    input: z.object({ text: z.string().trim().min(20).max(20_000) }),
+    async execute({ text }, ctx) {
+      parser ??= loadJobParser(ctx.store);
+      return { text: describeParsedJob((await parser)(text)) };
+    },
+  });
+
+  return [updateBrief, searchCandidates, explainCandidate, proposeJob, parseJobDescription];
+}
+
+/** What the parser read, in lines a model can act on. */
+export function describeParsedJob(p: ParsedJob): string {
+  const group = (section: string) =>
+    p.skills
+      .filter((s) => s.section === section)
+      .map((s) => s.name)
+      .join(", ") || "none";
+  const pay = p.pay
+    ? `${p.pay.min ?? "?"} to ${p.pay.max} ${p.pay.currency ?? ""} per ${p.pay.unit}`
+    : "not stated";
+  const years = p.experience
+    ? `${p.experience.min ?? 0}${p.experience.max !== undefined ? ` to ${p.experience.max}` : "+"} years`
+    : "not stated";
+  return [
+    `Title: ${p.title ?? "not stated"}. Level: ${p.seniority ?? "not stated"}. Experience: ${years}.`,
+    `Place: ${p.remote ?? "not stated"}${p.city ? `, ${p.city.name}, ${p.city.country}` : ""}. Engagement: ${p.engagement ?? "not stated"}. Pay: ${pay}.`,
+    `Skills under requirements: ${group("required")}.`,
+    `Skills under nice to have: ${group("nice")}.`,
+    `Other skills it names: ${group("unknown")}.`,
+    `Draft brief (the summary is the pasted text; write a short one instead): ${JSON.stringify({ ...p.brief, summary: undefined })}`,
+  ].join("\n");
 }
 
 async function hiringFacts(
@@ -746,7 +860,13 @@ export function hiringLane(deps: HiringDeps): Lane {
   return defineLane({
     id: "hiring",
     system: () => PROMPT.replace("{month}", deps.month?.() ?? currentMonth()),
-    tools: ["update_brief", "search_candidates", "explain_candidate", "propose_job"],
+    tools: [
+      "parse_job_description",
+      "update_brief",
+      "search_candidates",
+      "explain_candidate",
+      "propose_job",
+    ],
     facts: (store, session) => hiringFacts(store, session),
   });
 }

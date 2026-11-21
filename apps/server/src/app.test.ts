@@ -305,3 +305,58 @@ describe("key-free API (T10)", () => {
     expect(await get("/api/nope")).toMatchObject({ status: 404, body: { error: "not_found" } });
   });
 });
+
+describe("job posts and a pasted job description (P12)", () => {
+  test("the jobs list filters by company, text, skill, city and level, newest first", async () => {
+    const all = await get("/api/jobs?limit=1000");
+    expect(all.status).toBe(200);
+    expect(all.body.total).toBe(all.body.jobs.length);
+
+    const fernquill = await get("/api/jobs?company=h-c-fernquill");
+    expect(fernquill.body.jobs.map((j: Body) => j.id)).toEqual(["h-j-analytics"]);
+
+    const golang = await get("/api/jobs?skill=Golang&limit=1000");
+    expect(golang.body.total).toBeGreaterThan(0);
+    expect(golang.body.jobs.map((j: Body) => j.id)).toContain("h-j-go-backend");
+
+    const payments = await get("/api/jobs?q=payments%20platform");
+    expect(payments.body.jobs.map((j: Body) => j.id)).toContain("h-j-payments");
+
+    const lisbon = await get("/api/jobs?city=lisbon&limit=1000");
+    expect(lisbon.body.total).toBeGreaterThan(0);
+    for (const j of lisbon.body.jobs) expect(j.city).toBe("Lisbon");
+
+    const senior = await get("/api/jobs?seniority=senior&limit=1000");
+    for (const j of senior.body.jobs) expect(j.seniority).toBe("senior");
+
+    const page = await get("/api/jobs?limit=5&offset=5");
+    expect(page.body.jobs).toHaveLength(5);
+    expect(page.body.total).toBe(all.body.total);
+    expect(page.body.jobs[0].id).toBe(all.body.jobs[5].id);
+
+    expect((await get("/api/jobs?skill=no-such-skill")).body).toEqual({ jobs: [], total: 0 });
+    expect((await get("/api/jobs?remote=sometimes")).status).toBe(400);
+  });
+
+  test("a job's post has its company, place and requirements", async () => {
+    const { status, body } = await get("/api/jobs/h-j-analytics");
+    expect(status).toBe(200);
+    expect(body.post.company.name).toBe("Fernquill Analytics");
+    expect(body.post.city.country).toBeTruthy();
+    const musts = body.post.requirements.filter((r: Body) => r.must).map((r: Body) => r.name);
+    expect(musts).toEqual(expect.arrayContaining(["ClickHouse", "Apache Kafka"]));
+    expect((await get("/api/jobs/no-such-job")).status).toBe(404);
+  });
+
+  test("a pasted job description comes back as skills and a draft brief, with no key", async () => {
+    const text = `Senior Data Engineer\n\nRequirements\n- 5+ years\n- ClickHouse and Kafka\n\nNice to have\n- dbt\n\nRemote, full-time.`;
+    const { status, body } = await send("POST", "/api/parse-job", { text });
+    expect(status).toBe(200);
+    expect(body.title).toBe("Senior Data Engineer");
+    expect(body.remote).toBe("remote");
+    const musts = body.brief.requirements.filter((r: Body) => r.must).map((r: Body) => r.skill);
+    expect(musts).toEqual(["ClickHouse", "Apache Kafka"]);
+    expect((await send("POST", "/api/parse-job", { text: " " })).status).toBe(400);
+    expect((await send("POST", "/api/parse-job", { text: "x".repeat(20_001) })).status).toBe(400);
+  });
+});

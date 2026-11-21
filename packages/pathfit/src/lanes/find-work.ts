@@ -11,6 +11,7 @@ import { numOrNull, str } from "../match/queries.ts";
 import { type JobMatch, reverse } from "../match/reverse.ts";
 import { explain } from "../match/search.ts";
 import { compact } from "./hiring.ts";
+import { describeJobPost, readJobPost } from "./job-post.ts";
 import { profileFacts, readProfile } from "./profile.ts";
 import { currentMonth } from "./profile-changes.ts";
 import { LQ } from "./queries.ts";
@@ -198,7 +199,22 @@ export function findWorkTools(_deps: FindWorkDeps): Tool[] {
     },
   });
 
-  return [findJobs, applyToJob];
+  const readJob = defineTool({
+    name: "read_job",
+    description:
+      "One job post in full: the company, place, pay, when it was posted, the role, its responsibilities, must-haves and benefits. Use it to answer questions about a post.",
+    kind: "read",
+    input: z.object({
+      job: z.string().trim().min(1).max(80).describe("The job's id, like j-0123"),
+    }),
+    async execute({ job }, ctx) {
+      const post = await readJobPost(ctx.store, job);
+      if (!post) return { text: `There's no job ${job}.`, isError: true };
+      return { text: describeJobPost(post) };
+    },
+  });
+
+  return [findJobs, readJob, applyToJob];
 }
 
 async function findWorkFacts(store: Store, subject: string): Promise<string> {
@@ -222,7 +238,7 @@ export function findWorkLane(deps: FindWorkDeps): Lane {
   return defineLane({
     id: "find_work",
     system: () => PROMPT.replace("{month}", deps.month?.() ?? currentMonth()),
-    tools: ["read_profile", "find_jobs", "apply_to_job"],
+    tools: ["read_profile", "find_jobs", "read_job", "apply_to_job"],
     facts: (store, session) => findWorkFacts(store, session.subject ?? ""),
   });
 }

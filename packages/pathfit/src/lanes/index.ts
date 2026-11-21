@@ -36,10 +36,14 @@ export {
   hiringLane,
   hiringTools,
   type JobPost,
+  ownedJobInput,
   ProposeJobInput,
   resultLine,
+  saveBrief,
+  seedBriefFromJob,
   UpdateBriefInput,
 } from "./hiring.ts";
+export { describeJobPost, type JobPostRecord, readJobPost } from "./job-post.ts";
 export { type Profile, profileFacts, readProfile } from "./profile.ts";
 export {
   AVAILABILITY,

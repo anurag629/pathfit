@@ -9,6 +9,7 @@ import {
   SendMessageBody,
   type ServerEvent,
 } from "@pathfit/contracts";
+import { seedBriefFromJob } from "@pathfit/core";
 import type { Loom, RunOptions, RunResult } from "@pathfit/loom";
 import { redact } from "@pathfit/loom-openai";
 import type { Context, Hono } from "hono";
@@ -95,8 +96,25 @@ export function sessionRoutes(app: Hono, deps: AppDeps): void {
         throw new HttpError(404, "not_found", `No ${label.toLowerCase()} ${subject}.`);
       }
     }
+    if (body.job !== undefined) {
+      if (lane.id !== "hiring" || !body.subject) {
+        throw new HttpError(
+          400,
+          "bad_request",
+          "A job can start only a hiring chat for its company.",
+        );
+      }
+      const owned = await store.read(
+        "MATCH (:Company {id: $company})-[:POSTED]->(j:Job {id: $job}) RETURN count(j) AS n",
+        { company: subject, job: body.job },
+      );
+      if (Number(owned.rows[0]?.n ?? 0) === 0) {
+        throw new HttpError(404, "not_found", `${body.job} isn't one of ${subject}'s jobs.`);
+      }
+    }
     const id = await loom().createSession({ lane: lane.id, subject });
-    return c.json({ id, lane: lane.id, subject }, 201);
+    if (body.job !== undefined) await seedBriefFromJob(store, { id, company: subject }, body.job);
+    return c.json({ id, lane: lane.id, subject, ...(body.job ? { job: body.job } : {}) }, 201);
   });
 
   app.get("/api/sessions", async (c) =>

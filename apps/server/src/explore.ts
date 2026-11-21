@@ -5,11 +5,14 @@
 import type {
   GraphEdge,
   GraphNode,
+  JobList,
+  JobListItem,
+  JobPostView,
   Neighbourhood,
   NodeHit,
   ProvenanceView,
 } from "@pathfit/contracts";
-import { LABELS, RUNTIME_LABELS } from "@pathfit/core";
+import { LABELS, RUNTIME_LABELS, readJobPost } from "@pathfit/core";
 import { provenanceOf, SESSION_LABELS } from "@pathfit/loom";
 import type { Store } from "@pathfit/relate-kit";
 import { HttpError } from "./errors.ts";
@@ -462,39 +465,102 @@ export async function findNodes(store: Store, query: string, limit = 8): Promise
   return hits;
 }
 
-/** The hand-written personas the UI offers to act as (D-034). */
+/**
+ * Who the UI offers to act as: the hand-written personas (D-034), then people and companies made in
+ * chat on this store (P12), newest first, so someone new can come back to their own profile or
+ * jobs. Seeded companies without a posted job are left out; a new company shows once it exists.
+ */
 export async function personas(store: Store) {
   const [builders, companies] = await Promise.all([
     store.read(
-      `MATCH (b:Builder)-[:LIVES_IN]->(c:City)-[:IN]->(k:Country)
-       WHERE b.src = 'seed:personas'
-       RETURN b.id AS id, b.name AS name, b.headline AS headline, c.name AS city, k.code AS country
-       ORDER BY name`,
+      `MATCH (b:Builder)
+       WHERE b.src = 'seed:personas' OR b.src STARTS WITH 'exec:'
+       OPTIONAL MATCH (b)-[:LIVES_IN]->(c:City)-[:IN]->(k:Country)
+       RETURN b.id AS id, b.name AS name, b.headline AS headline, c.name AS city, k.code AS country,
+         b.src STARTS WITH 'exec:' AS added
+       ORDER BY added, name`,
     ),
     store.read(
-      `MATCH (co:Company)-[:POSTED]->(j:Job)
-       WHERE co.src = 'seed:personas'
+      `MATCH (co:Company)
+       WHERE co.src = 'seed:personas' OR co.src STARTS WITH 'exec:'
        OPTIONAL MATCH (co)-[:BASED_IN]->(c:City)
-       WITH co, c, j ORDER BY j.id
-       RETURN co.id AS id, co.name AS name, c.name AS city,
-         collect({id: j.id, title: j.title}) AS jobs
-       ORDER BY name`,
+       OPTIONAL MATCH (co)-[:POSTED]->(j:Job)
+       WITH co, c, j ORDER BY coalesce(j.posted_at, '') DESC, j.id
+       WITH co, c, [x IN collect({id: j.id, title: j.title}) WHERE x.id IS NOT NULL] AS jobs
+       WHERE size(jobs) > 0 OR co.src STARTS WITH 'exec:'
+       RETURN co.id AS id, co.name AS name, c.name AS city, jobs, co.src STARTS WITH 'exec:' AS added
+       ORDER BY added, name`,
     ),
   ]);
   return { builders: builders.rows, companies: companies.rows };
 }
 
-export async function jobs(store: Store, options: { company?: string; limit: number }) {
-  const rows = await store.read(
+export interface JobFilters {
+  company?: string;
+  /** Words that must all appear in the title, the company or the summary. */
+  q?: string;
+  /** A canonical skill key the job requires. */
+  skill?: string;
+  /** A GeoNames id or a city name. */
+  city?: string;
+  remote?: string;
+  seniority?: string;
+  limit: number;
+  offset?: number;
+}
+
+/** Posts on Pathfit, newest first (P12): every filter narrows, and `total` counts all matches. */
+export async function jobs(store: Store, filters: JobFilters): Promise<JobList> {
+  const words = (filters.q ?? "")
+    .toLowerCase()
+    .split(/\s+/)
+    .map((w) => w.trim())
+    .filter(Boolean)
+    .slice(0, 8);
+  const city = filters.city?.trim() ?? "";
+  const result = await store.read(
     `MATCH (co:Company)-[:POSTED]->(j:Job)
-     WHERE $company IS NULL OR co.id = $company
-     OPTIONAL MATCH (j)-[:LOCATED_IN]->(c:City)
-     RETURN j.id AS id, j.title AS title, co.id AS company_id, co.name AS company,
-       c.name AS city, j.seniority AS seniority, j.remote AS remote,
-       [(j)-[r:REQUIRES]->(s:Skill) WHERE r.must_have | s.name] AS must
-     ORDER BY id
-     LIMIT $limit`,
-    { company: options.company ?? null, limit: options.limit },
+     WHERE ($company IS NULL OR co.id = $company)
+       AND ($seniority IS NULL OR j.seniority = $seniority)
+       AND ($remote IS NULL OR j.remote = $remote)
+       AND ($skill IS NULL OR size([(j)-[:REQUIRES]->(s:Skill) WHERE s.key = $skill | 1]) > 0)
+     WITH co, j, toLower(j.title + ' ' + co.name + ' ' + coalesce(j.summary, '')) AS hay
+     WHERE all(w IN $words WHERE hay CONTAINS w)
+     OPTIONAL MATCH (j)-[:LOCATED_IN]->(c:City)-[:IN]->(k:Country)
+     WITH co, j, c, k
+     WHERE $city IS NULL OR c.id = $cityId OR toLower(c.name) = $city
+     WITH co, j, c, k ORDER BY coalesce(j.posted_at, '') DESC, j.id
+     WITH collect({
+       id: j.id, title: j.title, company_id: co.id, company: co.name, city: c.name,
+       country: k.code, seniority: j.seniority, remote: j.remote, engagement: j.engagement,
+       posted_at: j.posted_at, budget_min: j.budget_min, budget_max: j.budget_max,
+       budget_unit: j.budget_unit, currency: j.currency, src: j.src,
+       must: [(j)-[r:REQUIRES]->(s:Skill) WHERE r.must_have | s.name]
+     }) AS rows
+     RETURN size(rows) AS total, rows[$offset..$end] AS page`,
+    {
+      company: filters.company ?? null,
+      seniority: filters.seniority ?? null,
+      remote: filters.remote ?? null,
+      skill: filters.skill ?? null,
+      words,
+      city: city ? city.toLowerCase() : null,
+      cityId: /^\d+$/.test(city) ? Number(city) : -1,
+      offset: filters.offset ?? 0,
+      end: (filters.offset ?? 0) + filters.limit,
+    },
   );
-  return rows.rows;
+  const row = result.rows[0];
+  return {
+    total: Number(row?.total ?? 0),
+    jobs: ((row?.page as JobListItem[] | undefined) ?? []).map((j) => ({
+      ...j,
+      must: [...(j.must ?? [])].sort(),
+    })),
+  };
+}
+
+/** One post with everything a reader needs, or undefined for an unknown id. */
+export async function jobPost(store: Store, id: string): Promise<JobPostView | undefined> {
+  return readJobPost(store, id);
 }

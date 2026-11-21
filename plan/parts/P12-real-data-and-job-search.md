@@ -61,12 +61,12 @@ Out:
   - full bodies for the hero jobs
   - the store rebuilt and every pin updated
 - [ ] P12.T06 Claude Design screens for `/jobs`, `/jobs/:id`, the hiring start and the brief paste box, approved by the author (D-018)
-- [ ] P12.T07 Server:
+- [x] P12.T07 Server:
   - job list filters and a job detail endpoint
   - a hiring session seeded from a posted job
   - `/api/parse-job`
   - runtime people and companies in `/api/personas`
-- [ ] P12.T08 Lanes:
+- [x] P12.T08 Lanes:
   - `parse_job_description` and the paste flow in hiring
   - `propose_job` carrying the post body
   - `read_job` in find work
@@ -98,3 +98,12 @@ Planned on 2026-11-21 in plan mode, after the author asked for real data and job
 5. **Videos.** The renders made on 2026-11-21 show v1 numbers. They are recaptured after the freeze (P11.T11).
 
 ## Notes
+
+- 2026-11-21:
+  - The server and lanes landed before the data, because both work on the v1 store.
+  - `POST /api/sessions` with `job` seeds the brief with `src: start:<session>`.
+  - `GET /api/jobs` filters and pages newest first.
+  - `GET /api/jobs/:id` carries the post, and `POST /api/parse-job` runs the parser.
+  - `/api/personas` lists people and companies made in chat.
+  - The lanes gained `parse_job_description`, `read_job` and the post body on `propose_job`.
+  - The scripted model plays both new hiring flows. I checked them through the API on a scratch server: a started job searches at once, and a pasted JD is read, briefed and searched.

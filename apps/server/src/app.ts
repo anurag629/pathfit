@@ -20,10 +20,15 @@ import {
   type Embed,
   explain,
   type Label,
+  loadJobParser,
+  type ParsedJob,
   type Position,
+  REMOTE,
   readProfile,
   resolveBrief,
+  resolveSkills,
   reverse,
+  SENIORITY,
   search,
   vectorOnly,
 } from "@pathfit/core";
@@ -31,7 +36,15 @@ import { type Loom, readSession, type SessionInfo } from "@pathfit/loom";
 import { health, namedQuery, type Store, traced } from "@pathfit/relate-kit";
 import { type Context, Hono } from "hono";
 import { HttpError, toApiError } from "./errors.ts";
-import { findNodes, jobs, type Layer, neighbourhood, personas, provenance } from "./explore.ts";
+import {
+  findNodes,
+  jobPost,
+  jobs,
+  type Layer,
+  neighbourhood,
+  personas,
+  provenance,
+} from "./explore.ts";
 import type { AppLog } from "./log.ts";
 import { sessionRoutes } from "./sessions.ts";
 import type { ProviderSettings } from "./settings.ts";
@@ -101,6 +114,19 @@ function intParam(value: string | undefined, fallback: number, max: number): num
   return Number.isInteger(n) && n > 0 ? Math.min(n, max) : fallback;
 }
 
+/** A query value that must be one of a few words, or nothing. */
+function oneOf<T extends string>(value: string | undefined, allowed: readonly T[], name: string) {
+  if (value === undefined || value === "") return undefined;
+  if ((allowed as readonly string[]).includes(value)) return value as T;
+  throw new HttpError(
+    400,
+    "bad_request",
+    `Unknown ${name} ${value}; use one of: ${allowed.join(", ")}.`,
+  );
+}
+
+const MAX_JOB_TEXT = 20_000;
+
 export function createApp(deps: AppDeps): Hono {
   const { store, settings, log } = deps;
   const app = new Hono();
@@ -169,14 +195,50 @@ export function createApp(deps: AppDeps): Hono {
 
   app.get("/api/personas", async (c) => c.json(await personas(store)));
 
+  // Posts on Pathfit, newest first, with filters (P12). A skill can be a name or an alias.
   app.get("/api/jobs", async (c) => {
-    const company = c.req.query("company");
-    return c.json({
-      jobs: await jobs(store, {
+    const q = (name: string) => c.req.query(name)?.trim() || undefined;
+    const company = q("company");
+    const text = q("q");
+    const city = q("city");
+    const skillName = q("skill");
+    let skill: string | undefined;
+    if (skillName) {
+      skill = (await resolveSkills(store, [skillName])).values().next().value?.key;
+      if (!skill) return c.json({ jobs: [], total: 0 });
+    }
+    const remote = oneOf(q("remote"), REMOTE, "remote");
+    const seniority = oneOf(q("seniority"), SENIORITY, "seniority");
+    return c.json(
+      await jobs(store, {
         ...(company ? { company } : {}),
+        ...(text ? { q: text } : {}),
+        ...(skill ? { skill } : {}),
+        ...(city ? { city } : {}),
+        ...(remote ? { remote } : {}),
+        ...(seniority ? { seniority } : {}),
         limit: intParam(c.req.query("limit"), 50, 1000),
+        offset: Math.min(Math.max(Number(c.req.query("offset") ?? 0) || 0, 0), 5000),
       }),
-    });
+    );
+  });
+
+  // A pasted job description read without a model: the skills, place, level and pay, and a draft
+  // brief the form starts from (P12).
+  let parser: Promise<(text: string) => ParsedJob> | undefined;
+  app.post("/api/parse-job", async (c) => {
+    const body = (await c.req.json().catch(() => null)) as { text?: unknown } | null;
+    const text = typeof body?.text === "string" ? body.text.trim() : "";
+    if (!text) throw new HttpError(400, "bad_request", "Send the job description as {text}.");
+    if (text.length > MAX_JOB_TEXT) {
+      throw new HttpError(
+        400,
+        "bad_request",
+        `Keep the description under ${MAX_JOB_TEXT} characters.`,
+      );
+    }
+    parser ??= loadJobParser(store);
+    return c.json((await parser)(text));
   });
 
   const jobBrief = async (id: string) => {
@@ -223,7 +285,10 @@ export function createApp(deps: AppDeps): Hono {
   });
 
   app.get("/api/jobs/:id", async (c) => {
-    const view: JobView = { brief: publicBrief(await jobBrief(c.req.param("id"))) };
+    const id = c.req.param("id");
+    const [brief, post] = await Promise.all([jobBrief(id), jobPost(store, id)]);
+    if (!post) throw new HttpError(404, "not_found", `No job ${id}.`);
+    const view: JobView = { brief: publicBrief(brief), post };
     return c.json(view);
   });
 

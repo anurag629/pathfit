@@ -746,3 +746,102 @@ describe("explain_candidate names", () => {
     );
   });
 });
+
+describe("a hiring chat that starts from a posted job, and new people in the pickers (P12)", () => {
+  test("the brief is the job's before the first turn; another company's job is refused", async () => {
+    const h = harness([]);
+    const created = await h.json("POST", "/api/sessions", {
+      lane: "hiring",
+      subject: "h-c-fernquill",
+      job: "h-j-analytics",
+    });
+    expect(created.status).toBe(201);
+    const brief = await store.read(
+      `MATCH (b:Brief {id: $id})-[:FOR_JOB]->(j:Job) RETURN b.input_json AS input, b.src AS src, j.id AS job`,
+      { id: created.body.id },
+    );
+    const row = brief.rows[0] as Body;
+    expect(row.job).toBe("h-j-analytics");
+    expect(row.src).toBe(`start:${created.body.id}`);
+    const musts = JSON.parse(row.input)
+      .requirements.filter((r: Body) => r.must)
+      .map((r: Body) => r.skill);
+    expect(musts).toEqual(expect.arrayContaining(["ClickHouse", "Apache Kafka"]));
+
+    expect(
+      (
+        await h.json("POST", "/api/sessions", {
+          lane: "hiring",
+          subject: "h-c-fernquill",
+          job: "h-j-payments",
+        })
+      ).status,
+    ).toBe(404);
+    expect(
+      (
+        await h.json("POST", "/api/sessions", {
+          lane: "builder",
+          subject: "h-ines",
+          job: "h-j-analytics",
+        })
+      ).status,
+    ).toBe(400);
+  });
+
+  test("a pasted job description is read, then searched; a started job searches with no fromJob", async () => {
+    const JD = `Senior Analytics Engineer\n\nRequirements\n- ClickHouse and Kafka in production\n\nNice to have\n- dbt\n\nRemote, full-time.`;
+    const h = harness([
+      callTools([["parse_job_description", { text: JD }]]),
+      reply("You need ClickHouse and Kafka, with dbt as a plus. Shall I search?"),
+      callTools([["search_candidates", { limit: 5 }]]),
+      reply("Joris leads."),
+    ]);
+    const { id } = (
+      await h.json("POST", "/api/sessions", {
+        lane: "hiring",
+        subject: "h-c-fernquill",
+        job: "h-j-analytics",
+      })
+    ).body;
+    const first = await h.events(`/api/sessions/${id}/messages`, { text: JD });
+    const parsed = first.list.find(
+      (e) => e.type === "tool_done" && e.name === "parse_job_description",
+    ) as { text: string };
+    expect(parsed.text).toContain("Skills under requirements: ClickHouse, Apache Kafka.");
+    expect(parsed.text).toContain("Skills under nice to have: dbt.");
+    expect(parsed.text).toContain("Place: remote.");
+
+    // The session started from job A, so the search runs on its brief with no update_brief.
+    const second = await h.events(`/api/sessions/${id}/messages`, { text: "Yes, search." });
+    const cards = second.list.flatMap((e) => (e.type === "card" ? [e.card] : []));
+    // biome-ignore lint/suspicious/noExplicitAny: card fields
+    const results = cards.find((c) => c.kind === "results") as any;
+    expect(results.results[0].builder.id).toBe("h-joris");
+  });
+
+  test("find work reads one post in full", async () => {
+    const h = harness([
+      callTools([["read_job", { job: "h-j-payments" }]]),
+      reply("It's at Skellmere Pay."),
+    ]);
+    const { id } = (await h.json("POST", "/api/sessions", { lane: "find_work", subject: "h-ines" }))
+      .body;
+    const run = await h.events(`/api/sessions/${id}/messages`, {
+      text: "Tell me about h-j-payments",
+    });
+    const read = run.list.find((e) => e.type === "tool_done" && e.name === "read_job") as {
+      text: string;
+    };
+    expect(read.text).toContain("at Skellmere Pay (h-j-payments)");
+    expect(read.text).toMatch(/Must-haves: .*Kubernetes/);
+  });
+
+  test("people and companies made in chat show up to act as", async () => {
+    const h = harness([]);
+    const { body } = await h.json("GET", "/api/personas");
+    const added = body.builders.filter((b: Body) => b.added);
+    expect(added.map((b: Body) => b.name)).toContain("Rui Costa");
+    expect(body.builders.find((b: Body) => b.id === "h-ines")?.added).toBe(false);
+    expect(body.companies.some((c: Body) => c.added)).toBe(true);
+  });
+});

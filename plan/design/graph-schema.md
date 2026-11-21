@@ -15,7 +15,7 @@ The schema behind `data/pathfit.rl` and the runtime store. The DDL is in [packag
 | `Industry` | `name` | |
 | `City` | `id` (GeoNames id) | `name`, `location` (WGS-84 point), `tz` (IANA), `population` |
 | `Country` | `code` (ISO 3166 alpha-2) | `name` |
-| `Job` | `id` | `title`, `summary`, `seniority`, `engagement`, `remote` (`remote`, `hybrid`, `onsite`), `tz_window` (start and end hour in `tz`), `tz`, `budget_min`, `budget_max`, `currency`, `embedding` |
+| `Job` | `id` | `title`, `summary`, `description`, `responsibilities` (list), `benefits` (list), `posted_at` (YYYY-MM-DD), `seniority`, `engagement`, `remote` (`remote`, `hybrid`, `onsite`), `tz_window` (start and end hour in `tz`), `tz`, `budget_min`, `budget_max`, `currency`, `embedding`. The post's text and date were added in P12 (D-056) |
 | `School` | `id` | `name` |
 | `Credential` | `id` | `title`, `kind`, `year` |
 | `Issuer` | `name` | |
@@ -52,6 +52,7 @@ Every node and relationship has a `src` property:
 - `seed:<version>` for generated data. The matching `(:Source {id})` node names the generator, its seed, the as-of date and the datasets with their versions.
 - `seed:personas` for the hand-written hero personas in `data/sources/personas.yaml` (D-034). Their ids start with `h-` (`h-ines`, `h-j-analytics`), and everything hanging off them (roles, projects, claims) carries the same source.
 - `exec:<id>` for anything written by a chat tool (P05). The id is the tool execution, which links back to the model response and the user message.
+- `start:<session>` for a hiring chat's draft brief when the chat starts from one of the company's posted jobs (P12). No tool ran; the session id says which chat it belongs to.
 
 One property on everything, rather than a provenance edge per fact, keeps the store small and makes "where did this come from" a property lookup.
 

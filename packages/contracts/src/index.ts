@@ -48,6 +48,8 @@ export const CreateSessionBody = z.object({
   lane: z.string().min(1).max(40),
   /** A builder id (builder, find work) or company id (hiring); omitted for someone new. */
   subject: z.string().min(1).max(80).optional(),
+  /** Hiring only: one of the company's posted jobs; the draft brief starts as that job (P12). */
+  job: z.string().min(1).max(80).optional(),
 });
 
 export const SendMessageBody = z.object({ text: z.string().trim().min(1).max(20_000) });
@@ -124,9 +126,62 @@ export type ComparedHit = VectorHit & {
   why: string | null;
 };
 
-/** `GET /api/jobs/:id`: a stored job's brief. */
+/** A job post as people read it: the company, the place, the pay and the post's text (P12). */
+export interface JobPostView {
+  id: string;
+  title: string;
+  summary: string;
+  description: string | null;
+  responsibilities: string[];
+  benefits: string[];
+  posted_at: string | null;
+  seniority: string | null;
+  engagement: string | null;
+  remote: string | null;
+  budget: { min: number | null; max: number | null; unit: string | null; currency: string | null };
+  company: {
+    id: string;
+    name: string;
+    summary: string | null;
+    size: string | null;
+    industry: string | null;
+  };
+  city: { id: number; name: string; country: string } | null;
+  requirements: { key: string; name: string; must: boolean; weight: number; minLevel: number }[];
+  /** "seed:..." for the committed data, "exec:..." for a post made in chat. */
+  src: string;
+}
+
+/** `GET /api/jobs/:id`: a stored job's brief and its post. */
 export interface JobView {
   brief: PublicBrief;
+  post: JobPostView;
+}
+
+/** One row of `GET /api/jobs`. */
+export interface JobListItem {
+  id: string;
+  title: string;
+  company_id: string;
+  company: string;
+  city: string | null;
+  country: string | null;
+  seniority: string | null;
+  remote: string | null;
+  engagement: string | null;
+  posted_at: string | null;
+  budget_min: number | null;
+  budget_max: number | null;
+  budget_unit: string | null;
+  currency: string | null;
+  must: string[];
+  src: string;
+}
+
+/** `GET /api/jobs`: a page of posts, newest first, and how many match the filters. */
+export interface JobList {
+  jobs: JobListItem[];
+  total: number;
 }
 
 /** `POST /api/search`: a typed brief's results, what it couldn't resolve, and the comparison. */

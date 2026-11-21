@@ -17,8 +17,8 @@ There is no login: one user per machine (D-006). A session has a `lane` and a `s
 | Lane | Subject | Tools |
 |---|---|---|
 | `builder` | a builder id | `read_profile`, `propose_profile_changes` |
-| `hiring` | a company id | `update_brief`, `search_candidates`, `explain_candidate`, `propose_job` |
-| `find_work` | a builder id | `read_profile`, `find_jobs`, `apply_to_job` |
+| `hiring` | a company id | `parse_job_description`, `update_brief`, `search_candidates`, `explain_candidate`, `propose_job` |
+| `find_work` | a builder id | `read_profile`, `find_jobs`, `read_job`, `apply_to_job` |
 
 The UI, and `pnpm chat --as`, picks a seeded persona or someone new. A new subject gets a fresh id (`u-…` for a builder, `uc-…` for a company), and its node is created by its first confirmed card. So even a new builder's name and city carry an `exec:` source. Creating a session for a subject that isn't in the graph is a 404, unless its id has one of those prefixes. An unknown lane is a 400 from the registry, never a fallback (P06.AC3).
 
@@ -78,16 +78,18 @@ One draft `:Brief` per hiring session is the only place requirements are collect
 
 | Tool | Kind | What it does |
 |---|---|---|
+| `parse_job_description` | read | Reads a pasted job description without a model (P12, `packages/pathfit/src/match/parse-job.ts`): the skills it names and whether each sits under requirements or nice to have, the title, level, years, remote or office, city, engagement and pay, and a draft brief. Writes nothing; the model puts what it keeps into the brief with `update_brief` |
 | `update_brief` | write, no card | Adds or changes requirements by skill, sets the other brief fields, clears fields, or starts over from one of the company's posted jobs (`fromJob`). Stores the brief as typed, resolves it, and returns any problems (unknown skill, city) for the model to fix. Card: `brief` |
 | `search_candidates` | write | Runs `search()` on the resolved brief and stores a `:SearchRun` with the brief, the top 20 results, and `RANKED {rank, score, label}` edges to those builders. Card: `results` (top results, compact). The model reads one line per result |
 | `explain_candidate` | read | `explain()` for one builder, named by id, full name (case and accents ignored; several matches come back as a question with ids) or by run and rank, against the run's brief or the draft. The model reads each requirement's path and evidence, marked when it came from the builder's own chat. Card: `explanation` (the full result) |
-| `propose_job` | confirm | Posts a `:Job` built from the brief plus a title, a summary and a budget, creating the company when the subject is new (name, industry, city, size). The job is `LOCATED_IN` the brief's city or the company's, and the brief links to it with `FOR_JOB`. Card: `job_posted` |
+| `propose_job` | confirm | Posts a `:Job` built from the brief plus a title, a summary, a budget and, when there is one, the post's text (`description`, `responsibilities`, `benefits`; P12), dated `posted_at`, creating the company when the subject is new (name, industry, city, size). The job is `LOCATED_IN` the brief's city or the company's, and the brief links to it with `FOR_JOB`. Card: `job_posted` |
 
 ## Find-work lane
 
 | Tool | Kind | What it does |
 |---|---|---|
 | `find_jobs` | read | `reverse()` for the builder. Card: `jobs` (compact results and openers) |
+| `read_job` | read | One post in full (P12): company, place, pay, posting date, the role, responsibilities, must-haves and benefits |
 | `apply_to_job` | confirm | The card shows the fit as it stands now. On confirm, an `:Application {score, label, fit_json}` is saved with `SUBMITTED` and `FOR`, so later profile changes don't rewrite what the company saw (X1). Applying twice is refused |
 
 ## Runtime graph

@@ -2,7 +2,9 @@
 // a throwaway copy of data/pathfit.rl, so nothing it writes outlives the process, and starts with
 // no key: any key pasted in Settings selects the script. The script plays the hero scenes
 // (D-034): Inês adds her ad events pipeline, Fernquill searches for job A and asks about Inês,
-// and Inês looks for work. It never calls a real provider. A message with "slow" streams for a
+// and Inês looks for work. In hiring, a pasted job description is read, put into the brief and
+// searched, and a chat started from a posted job searches with it (P12). It never calls a real
+// provider. A message with "slow" streams for a
 // while (for Stop), and "fail with auth" (or rate_limit, server, network, bad_request) makes the
 // provider fail on cue. The replay reads this same throwaway
 // store, so the replay viewer can be built and tested before P11 records the real session.
@@ -57,6 +59,18 @@ function scriptedStep(request: ChatRequest): ChatResult {
     if (/nothing was saved|rejected|not run/i.test(said)) return reply("Okay, nothing was saved.");
     if (lane === "builder") return reply("Saved. What else have you built with Kafka?");
     if (lane === "hiring") {
+      // After reading a pasted job description: put its draft into the brief, then search.
+      const draft = /^Draft brief \([^)]*\): (\{.*\})$/m.exec(said)?.[1];
+      if (draft) {
+        const brief = JSON.parse(draft) as Record<string, unknown>;
+        return callTools(
+          [
+            ["update_brief", { ...brief, summary: "A role from a pasted job description." }],
+            ["search_candidates", { limit: 5 }],
+          ],
+          { step },
+        );
+      }
       return /^Search /m.test(said)
         ? reply("That's the ranking for the brief. Ask why anyone ranks where they do.")
         : reply("Those are the routes, with the project behind each fact and where it came from.");
@@ -94,6 +108,14 @@ function scriptedStep(request: ChatRequest): ChatResult {
     if (/why|explain/i.test(text)) {
       const builder = /in[eê]s/i.test(text) ? "h-ines" : "h-joris";
       return callTools([["explain_candidate", { builder }]], { step });
+    }
+    // A pasted job description: several lines, or a requirements heading.
+    if (text.length > 160 && (/\n.*\n/.test(text) || /requirements|must[- ]have/i.test(text))) {
+      return callTools([["parse_job_description", { text }]], { step });
+    }
+    // A chat started from a posted job already has its brief.
+    if (/^The brief is for job /m.test(system)) {
+      return callTools([["search_candidates", { limit: 5 }]], { step });
     }
     const job = /\bh-j-[\w-]+/.exec(system)?.[0] ?? "h-j-analytics";
     return callTools(
