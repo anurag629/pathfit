@@ -21,6 +21,13 @@
       "sha256": "79f8f59ea01cbb40438bf1856dd6c2ff201f03f8fc72d0530b2646aaf603ef04",
       "bytes": 32112,
       "retrieved": "2026-11-18"
+    },
+    "hipo-universities": {
+      "url": "https://raw.githubusercontent.com/Hipo/university-domains-list/a8fb652f5032801de7125a814aedf213b262a1a4/world_universities_and_domains.json",
+      "dataset": "university-domains-list by Hipo, commit a8fb652 (MIT)",
+      "sha256": "a65be79426569fbcdd8437939a2cb71370e53d7832a4534facf6b6d04270bed8",
+      "bytes": 2253579,
+      "retrieved": "2026-11-21"
     }
   }
 }

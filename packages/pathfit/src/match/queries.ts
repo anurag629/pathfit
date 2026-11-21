@@ -13,6 +13,7 @@ const NAMES = [
   "industries",
   "job_briefs",
   "job_distances",
+  "parse_cities",
   "places",
   "reach",
   "reach_out",
@@ -22,6 +23,7 @@ const NAMES = [
   "recall_text",
   "recall_vector",
   "resolve_skills",
+  "skill_vocab",
   "suggest_skills",
 ] as const;
 

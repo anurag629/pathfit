@@ -14,7 +14,7 @@ Start every day with [STATUS.md](STATUS.md). It's generated from the other files
 | [DECISIONS.md](DECISIONS.md) | Every decision that changes scope, stack or data, with the reason and what was rejected | By hand, when a decision is made |
 | [RISKS.md](RISKS.md) | Risk register with triggers, mitigations and state | By hand, checked at every gate |
 | [COMPLIANCE.md](COMPLIANCE.md) | Every hackathon requirement mapped to the task that satisfies it | By hand. Its state is derived from the tasks. |
-| [parts/](parts/) | One file per workstream, P00 to P11: goal, scope, deliverables, acceptance criteria, tasks | By hand |
+| [parts/](parts/) | One file per workstream, P00 to P12: goal, scope, deliverables, acceptance criteria, tasks | By hand |
 | [design/](design/) | Design notes in our own words. Each part's plan session adds the detailed design for that part here. | By hand |
 | [spikes/](spikes/) | Results of the P01 and P02 spikes: what works, what doesn't, the fallback | By hand |
 | [video/](video/) | Script and shot list for the demo video | By hand |

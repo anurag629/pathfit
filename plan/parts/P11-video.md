@@ -48,6 +48,7 @@ Out: third-party music or footage without a license. Typing any key into the UI.
 - [x] P11.T08 Screenshots and a short GIF from the footage
 - [~] P11.T09 The walkthrough (about 8 minutes) through the same pipeline, with chapters, linked from the README and the Devpost description
 - [x] P11.T10 Check the frames of both videos for any key: the Settings frames by eye, every frame's text for key prefixes
+- [ ] P11.T11 After the freeze, recapture and re-render both videos on the P12 store and UI: the hiring beat opens by picking the posted job, the narration numbers follow beats.test, only changed lines are voiced again, and `data/demo-session.rl` is saved again
 
 ## Detailed plan
 

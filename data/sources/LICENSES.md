@@ -30,6 +30,14 @@ Used for: cities with coordinates, population and IANA time zone, and country na
 
 Source: <https://download.geonames.org/export/dump/>. License: <https://creativecommons.org/licenses/by/4.0/>.
 
+### university-domains-list (Hipo)
+
+Used for: real university names by country, so a builder's school is one that exists in their country (P12, D-056). Derived file: `universities.json`, reduced to the name and the country code. Universities are named only as places someone studied.
+
+> university-domains-list by Hipo, <https://github.com/Hipo/university-domains-list>, licensed under the MIT License. Copyright (c) 2014-2025 Hipo. Modified: reduced to name and country, for the countries in `cities.json`.
+
+Source: commit `a8fb652` of the repository above. License: <https://github.com/Hipo/university-domains-list/blob/master/LICENSE.txt>.
+
 ### Skill ontology (`skills.yaml`)
 
 Written for Pathfit: technology names, categories, release years, and ALIAS_OF, IMPLIES, PART_OF and RELATED_TO links. Technology names are used only to identify the technologies. Released with the rest of the repository under the MIT license.

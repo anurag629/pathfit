@@ -1,16 +1,28 @@
-// P04.T02, T03: fetch the raw public datasets and derive the small files the generator reads.
+// P04.T02, T03, P12.T01: fetch the raw public datasets and derive the small files the generator
+// reads.
 //
 //   node tools/datagen/src/sources/fetch.ts            check pins, derive
 //   node tools/datagen/src/sources/fetch.ts --update   accept new upstream files and re-pin
 //
 // Raw files go to data/sources/raw/ (gitignored). Each one's SHA-256 is pinned in
 // data/sources/sources.json, so a changed upstream file is noticed, not silently used. The
-// derived files (cities.json, onet-tech.json) are committed: the build never needs the network.
+// derived files (cities.json, onet-tech.json, universities.json, job-roles.json, careers.json)
+// are committed: the build never needs the network or the raw files.
+//
+// The two Kaggle files need a Kaggle sign-in, so they are never downloaded here. Put them in
+// data/sources/raw/kaggle/ by hand; without them, the committed job-roles.json and careers.json
+// stay as they are.
 import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { createReadStream, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { SkillMatcher } from "@pathfit/core";
+import { loadOntology } from "../ontology.ts";
 import { RAW, SOURCES } from "../paths.ts";
+import { cleanroomAllows } from "./cleanroom.ts";
+import { deriveJobRoles } from "./jobs-kaggle.ts";
+import { checkCareersFile, deriveCareers } from "./linkedin.ts";
+import { deriveUniversities } from "./universities.ts";
 
 const update = process.argv.includes("--update");
 
@@ -29,6 +41,26 @@ const DOWNLOADS = {
     url: "https://download.geonames.org/export/dump/countryInfo.txt",
     file: "countryInfo.txt",
     dataset: "GeoNames countryInfo (CC BY 4.0)",
+  },
+  "hipo-universities": {
+    url: "https://raw.githubusercontent.com/Hipo/university-domains-list/a8fb652f5032801de7125a814aedf213b262a1a4/world_universities_and_domains.json",
+    file: "world_universities_and_domains.json",
+    dataset: "university-domains-list by Hipo, commit a8fb652 (MIT)",
+  },
+} as const;
+
+/** Files placed by hand (they need a Kaggle sign-in). Checked against their pin, never fetched. */
+const LOCAL = {
+  "kaggle-job-descriptions": {
+    url: "https://www.kaggle.com/datasets/ravindrasinghrana/job-description-dataset",
+    file: "kaggle/job_descriptions.csv",
+    dataset: "Job Description Dataset by Ravender Singh Rana, Kaggle (CC0 1.0)",
+  },
+  "kaggle-linkedin-people": {
+    url: "https://www.kaggle.com/datasets/manishkumar7432698/linkedinuserprofiles",
+    file: "kaggle/LinkedIn people profiles datasets.csv",
+    dataset:
+      "LinkedIn Professional Profiles Dataset by Manish Kumar, Kaggle (no license stated; counts only, see LICENSES.md)",
   },
 } as const;
 
@@ -66,6 +98,41 @@ async function fetchPinned(key: keyof typeof DOWNLOADS): Promise<Buffer> {
     retrieved: pin && pin.sha256 === hash ? pin.retrieved : new Date().toISOString().slice(0, 10),
   };
   return data;
+}
+
+async function sha256File(path: string): Promise<{ hash: string; bytes: number }> {
+  const hash = createHash("sha256");
+  let bytes = 0;
+  for await (const chunk of createReadStream(path)) {
+    hash.update(chunk as Buffer);
+    bytes += (chunk as Buffer).length;
+  }
+  return { hash: hash.digest("hex"), bytes };
+}
+
+/** A hand-placed file's path once its SHA-256 matches the pin (or is pinned now); null if absent. */
+async function checkLocal(key: keyof typeof LOCAL): Promise<string | null> {
+  const spec = LOCAL[key];
+  const target = join(RAW, spec.file);
+  if (!existsSync(target)) {
+    console.log(`${key}: not in data/sources/raw/${spec.file}, keeping the committed derived file`);
+    return null;
+  }
+  const { hash, bytes } = await sha256File(target);
+  const pin = pins.files[key];
+  if (pin && pin.sha256 !== hash && !update) {
+    throw new Error(
+      `data/sources/raw/${spec.file} isn't the pinned file (SHA-256 ${hash}, pinned ${pin.sha256}). Rerun with --update to accept it, then rebuild and review the diff.`,
+    );
+  }
+  pins.files[key] = {
+    url: spec.url,
+    dataset: spec.dataset,
+    sha256: hash,
+    bytes,
+    retrieved: pin && pin.sha256 === hash ? pin.retrieved : new Date().toISOString().slice(0, 10),
+  };
+  return target;
 }
 
 // ---------- GeoNames: a city subset with points, IANA time zones and countries ----------
@@ -226,6 +293,44 @@ function deriveOnet(csv: Buffer): void {
 const onet = await fetchPinned("onet-software-skills");
 await fetchPinned("geonames-cities15000");
 const countryInfo = (await fetchPinned("geonames-countryinfo")).toString("utf8");
+const hipo = (await fetchPinned("hipo-universities")).toString("utf8");
 deriveOnet(onet);
 deriveCities(countryInfo);
+
+const writeJson = (name: string, value: unknown) =>
+  writeFileSync(join(SOURCES, name), `${JSON.stringify(value)}\n`);
+
+const countries = new Set<string>(
+  Object.keys(JSON.parse(readFileSync(join(SOURCES, "cities.json"), "utf8")).countries),
+);
+const allows = cleanroomAllows();
+const universities = deriveUniversities(hipo, countries, allows);
+writeJson("universities.json", universities);
+console.log(
+  `universities.json: ${Object.values(universities.byCountry).flat().length} universities in ${Object.keys(universities.byCountry).length} countries`,
+);
+
+const ontology = loadOntology();
+const matcher = new SkillMatcher(
+  ontology.skills.map((s) => ({ key: s.key, name: s.name, names: s.aliases })),
+);
+const jobsCsv = await checkLocal("kaggle-job-descriptions");
+if (jobsCsv) {
+  const roles = await deriveJobRoles(jobsCsv, matcher, allows);
+  writeJson("job-roles.json", roles);
+  const unmatched = roles.roles.reduce((n, r) => n + r.unmatched.length, 0);
+  console.log(
+    `job-roles.json: ${roles.roles.length} roles, ${roles.benefits.length} benefit bundles, ${roles.employers.length} employers, ${unmatched} skill phrases with no known skill`,
+  );
+}
+const peopleCsv = await checkLocal("kaggle-linkedin-people");
+if (peopleCsv) {
+  const careers = await deriveCareers(peopleCsv, matcher);
+  const problems = checkCareersFile(careers);
+  if (problems.length > 0) throw new Error(`careers.json fails its checks: ${problems.join("; ")}`);
+  writeJson("careers.json", careers);
+  console.log(
+    `careers.json: ${careers.people.tech} of ${careers.people.rows} profiles in software; kept ${careers.titles.length} titles, ${careers.degrees.length} degrees, ${careers.certifications.length} certifications, ${careers.languages.length} languages, ${careers.skill_pairs.length} skill pairs (each shared by ${careers.k}+ people)`,
+  );
+}
 writeFileSync(pinsPath, `${JSON.stringify(pins, null, 2)}\n`);
