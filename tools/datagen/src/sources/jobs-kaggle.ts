@@ -147,6 +147,7 @@ export function roleFrom(row: Record<string, string>, matcher: SkillMatcher): Jo
 export async function deriveJobRoles(
   csvPath: string,
   matcher: SkillMatcher,
+  allows: (name: string) => boolean = () => true,
 ): Promise<JobRolesFile> {
   const roles = new Map<string, JobRole>();
   const benefits = new Map<string, string[]>();
