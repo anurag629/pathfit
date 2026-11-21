@@ -1,11 +1,11 @@
 0:00 What Pathfit is
-0:34 Similarity isn't a skill
-1:08 Routes, ranked
-1:48 One skill away
-2:17 Connect a model
-2:39 The builder chat
-3:20 Find work
-3:50 The hiring chat
-4:19 The agent in the graph
-4:47 Replay
-5:05 Run it yourself
+0:32 Similarity isn't a skill
+1:12 Routes, ranked
+1:51 One skill away
+2:25 Connect a model
+2:47 The builder chat
+3:30 Find work
+4:03 The hiring chat
+4:29 The agent in the graph
+4:56 Replay
+5:14 Run it yourself

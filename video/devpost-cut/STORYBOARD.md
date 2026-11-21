@@ -1,6 +1,6 @@
 ---
 format: 1920x1080
-duration: 115s
+duration: 104s
 message: "Every match is a route you can check"
 arc: Hook (similarity misleads) → Turn (routes) → Proof (builder, hiring lead, the graph) → Run it → Close
 audience: hackathon judges who may not run the app
@@ -79,7 +79,7 @@ Scene 2 (2.5–7 s): on "server's memory", punch in to the key panel; the callou
 - duration: 30s
 - transition_in: route sweep, station "The builder"
 - status: outline
-- voiceover: "Inês is a backend engineer in Lisbon. She tells the builder chat about her ad events pipeline, in plain words. Pathfit proposes one card: the project, plus Kafka and ClickHouse at level two, worked out from her dates. Nothing is saved until she confirms. Now her routes to Fernquill's analytics role redraw, and she's a match."
+- voiceover: "Meet Inês, a backend engineer in Lisbon. She tells the builder chat about her ad events pipeline, in plain words. Pathfit proposes one card: the project, plus Kafka and ClickHouse at level two, worked out from her dates. Nothing is saved until she confirms. Now her routes to Fernquill's analytics role redraw, and she's a match."
 - src: compositions/04-builder.html
 - footage: footage/b3-builder.mp4 (marks: typing 2.0, sent 7.1, card 10.5, confirmed 16.2, redrawn 18.0)
 - blueprint: cursor-ui-demo (Adapt: the real app and its real pointer, the camera chasing each interaction with punch-ins on the footage)

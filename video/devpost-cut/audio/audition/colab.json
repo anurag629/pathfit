@@ -1,0 +1,1524 @@
+{
+  "gpu": "Tesla T4",
+  "dtype": "torch.float32",
+  "models": {
+    "qwen-custom": "Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice",
+    "qwen-design": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign"
+  },
+  "versions": {
+    "qwen-tts": "0.1.1",
+    "kokoro": null,
+    "torch": "2.14.1+cu130",
+    "transformers": "4.57.3",
+    "faster-whisper": "1.2.1"
+  },
+  "voices": [
+    {
+      "id": "ryan",
+      "engine": "qwen-custom",
+      "speaker": "Ryan",
+      "instruct": "Calm, clear narration for a software product demo. Measured pace, warm and confident, never salesy."
+    },
+    {
+      "id": "aiden",
+      "engine": "qwen-custom",
+      "speaker": "Aiden",
+      "instruct": "Calm, clear narration for a software product demo. Measured pace, warm and confident, never salesy."
+    },
+    {
+      "id": "designed",
+      "engine": "qwen-design",
+      "instruct": "A woman in her thirties narrating a software product demo. Neutral international English accent, clear diction, warm and calm, measured pace, quietly confident, never salesy."
+    }
+  ],
+  "skipped": [],
+  "made": [
+    {
+      "voice": "ryan",
+      "line": "b1-similarity",
+      "seconds": 14.48,
+      "words": [
+        {
+          "w": "Ask",
+          "start": 0.0,
+          "end": 0.38
+        },
+        {
+          "w": "Vector",
+          "start": 0.38,
+          "end": 0.74
+        },
+        {
+          "w": "Search",
+          "start": 0.74,
+          "end": 1.04
+        },
+        {
+          "w": "for",
+          "start": 1.04,
+          "end": 1.4
+        },
+        {
+          "w": "Clickhouse",
+          "start": 1.4,
+          "end": 1.92
+        },
+        {
+          "w": "Engineer,",
+          "start": 1.92,
+          "end": 2.4
+        },
+        {
+          "w": "and",
+          "start": 2.66,
+          "end": 3.1
+        },
+        {
+          "w": "Laina",
+          "start": 3.1,
+          "end": 3.6
+        },
+        {
+          "w": "comes",
+          "start": 3.6,
+          "end": 3.88
+        },
+        {
+          "w": "first.",
+          "start": 3.88,
+          "end": 4.32
+        },
+        {
+          "w": "She",
+          "start": 4.78,
+          "end": 4.86
+        },
+        {
+          "w": "sounds",
+          "start": 4.86,
+          "end": 5.12
+        },
+        {
+          "w": "like",
+          "start": 5.12,
+          "end": 5.32
+        },
+        {
+          "w": "the",
+          "start": 5.32,
+          "end": 5.46
+        },
+        {
+          "w": "job,",
+          "start": 5.46,
+          "end": 5.76
+        },
+        {
+          "w": "but",
+          "start": 6.0,
+          "end": 6.22
+        },
+        {
+          "w": "there's",
+          "start": 6.22,
+          "end": 6.84
+        },
+        {
+          "w": "no",
+          "start": 6.84,
+          "end": 7.02
+        },
+        {
+          "w": "clickhouse",
+          "start": 7.02,
+          "end": 7.46
+        },
+        {
+          "w": "in",
+          "start": 7.46,
+          "end": 7.64
+        },
+        {
+          "w": "her",
+          "start": 7.64,
+          "end": 7.76
+        },
+        {
+          "w": "profile.",
+          "start": 7.76,
+          "end": 8.16
+        },
+        {
+          "w": "Pathfit",
+          "start": 8.86,
+          "end": 9.12
+        },
+        {
+          "w": "ranks",
+          "start": 9.12,
+          "end": 9.42
+        },
+        {
+          "w": "her",
+          "start": 9.42,
+          "end": 9.58
+        },
+        {
+          "w": "a",
+          "start": 9.58,
+          "end": 9.7
+        },
+        {
+          "w": "hundred",
+          "start": 9.7,
+          "end": 9.9
+        },
+        {
+          "w": "and",
+          "start": 9.9,
+          "end": 10.12
+        },
+        {
+          "w": "second.",
+          "start": 10.12,
+          "end": 10.42
+        },
+        {
+          "w": "It",
+          "start": 10.78,
+          "end": 10.92
+        },
+        {
+          "w": "matches",
+          "start": 10.92,
+          "end": 11.34
+        },
+        {
+          "w": "on",
+          "start": 11.34,
+          "end": 11.62
+        },
+        {
+          "w": "routes",
+          "start": 11.62,
+          "end": 11.92
+        },
+        {
+          "w": "through",
+          "start": 11.92,
+          "end": 12.2
+        },
+        {
+          "w": "a",
+          "start": 12.2,
+          "end": 12.34
+        },
+        {
+          "w": "graph,",
+          "start": 12.34,
+          "end": 12.64
+        },
+        {
+          "w": "not",
+          "start": 12.96,
+          "end": 13.24
+        },
+        {
+          "w": "on",
+          "start": 13.24,
+          "end": 13.72
+        },
+        {
+          "w": "wording.",
+          "start": 13.72,
+          "end": 14.3
+        }
+      ]
+    },
+    {
+      "voice": "ryan",
+      "line": "b3-builder",
+      "seconds": 24.16,
+      "words": [
+        {
+          "w": "Nesh",
+          "start": 1.0,
+          "end": 1.6
+        },
+        {
+          "w": "is",
+          "start": 1.6,
+          "end": 1.84
+        },
+        {
+          "w": "a",
+          "start": 1.84,
+          "end": 2.0
+        },
+        {
+          "w": "backend",
+          "start": 2.0,
+          "end": 2.32
+        },
+        {
+          "w": "engineer",
+          "start": 2.32,
+          "end": 2.82
+        },
+        {
+          "w": "in",
+          "start": 2.82,
+          "end": 3.08
+        },
+        {
+          "w": "Lisbon.",
+          "start": 3.08,
+          "end": 3.32
+        },
+        {
+          "w": "She",
+          "start": 4.3,
+          "end": 4.4
+        },
+        {
+          "w": "tells",
+          "start": 4.4,
+          "end": 4.64
+        },
+        {
+          "w": "the",
+          "start": 4.64,
+          "end": 4.86
+        },
+        {
+          "w": "builder",
+          "start": 4.86,
+          "end": 5.12
+        },
+        {
+          "w": "chat",
+          "start": 5.12,
+          "end": 5.42
+        },
+        {
+          "w": "about",
+          "start": 5.42,
+          "end": 5.72
+        },
+        {
+          "w": "her",
+          "start": 5.72,
+          "end": 5.9
+        },
+        {
+          "w": "ad",
+          "start": 5.9,
+          "end": 6.12
+        },
+        {
+          "w": "events",
+          "start": 6.12,
+          "end": 6.38
+        },
+        {
+          "w": "pipeline",
+          "start": 6.38,
+          "end": 6.94
+        },
+        {
+          "w": "in",
+          "start": 6.94,
+          "end": 7.6
+        },
+        {
+          "w": "plain",
+          "start": 7.6,
+          "end": 7.9
+        },
+        {
+          "w": "words.",
+          "start": 7.9,
+          "end": 8.52
+        },
+        {
+          "w": "Pathfit",
+          "start": 9.3,
+          "end": 9.6
+        },
+        {
+          "w": "proposes",
+          "start": 9.6,
+          "end": 10.14
+        },
+        {
+          "w": "one",
+          "start": 10.14,
+          "end": 10.52
+        },
+        {
+          "w": "card.",
+          "start": 10.52,
+          "end": 10.9
+        },
+        {
+          "w": "The",
+          "start": 11.28,
+          "end": 11.36
+        },
+        {
+          "w": "project,",
+          "start": 11.36,
+          "end": 11.86
+        },
+        {
+          "w": "plus",
+          "start": 12.36,
+          "end": 12.42
+        },
+        {
+          "w": "Kafka",
+          "start": 12.42,
+          "end": 12.82
+        },
+        {
+          "w": "and",
+          "start": 12.82,
+          "end": 13.08
+        },
+        {
+          "w": "Clickhouse",
+          "start": 13.08,
+          "end": 13.48
+        },
+        {
+          "w": "at",
+          "start": 13.48,
+          "end": 13.7
+        },
+        {
+          "w": "level",
+          "start": 13.7,
+          "end": 13.9
+        },
+        {
+          "w": "2,",
+          "start": 13.9,
+          "end": 14.3
+        },
+        {
+          "w": "worked",
+          "start": 14.62,
+          "end": 14.96
+        },
+        {
+          "w": "out",
+          "start": 14.96,
+          "end": 15.22
+        },
+        {
+          "w": "from",
+          "start": 15.22,
+          "end": 15.44
+        },
+        {
+          "w": "her",
+          "start": 15.44,
+          "end": 15.6
+        },
+        {
+          "w": "dates.",
+          "start": 15.6,
+          "end": 15.9
+        },
+        {
+          "w": "Nothing",
+          "start": 16.6,
+          "end": 16.82
+        },
+        {
+          "w": "is",
+          "start": 16.82,
+          "end": 17.02
+        },
+        {
+          "w": "saved",
+          "start": 17.02,
+          "end": 17.36
+        },
+        {
+          "w": "until",
+          "start": 17.36,
+          "end": 17.74
+        },
+        {
+          "w": "she",
+          "start": 17.74,
+          "end": 17.98
+        },
+        {
+          "w": "confirms.",
+          "start": 17.98,
+          "end": 18.46
+        },
+        {
+          "w": "Now",
+          "start": 19.28,
+          "end": 19.44
+        },
+        {
+          "w": "her",
+          "start": 19.44,
+          "end": 19.7
+        },
+        {
+          "w": "roots",
+          "start": 19.7,
+          "end": 20.02
+        },
+        {
+          "w": "to",
+          "start": 20.02,
+          "end": 20.26
+        },
+        {
+          "w": "Fern",
+          "start": 20.26,
+          "end": 20.52
+        },
+        {
+          "w": "Quill's",
+          "start": 20.52,
+          "end": 20.94
+        },
+        {
+          "w": "analytics",
+          "start": 20.94,
+          "end": 21.28
+        },
+        {
+          "w": "role",
+          "start": 21.28,
+          "end": 21.68
+        },
+        {
+          "w": "redraw",
+          "start": 21.68,
+          "end": 22.24
+        },
+        {
+          "w": "and",
+          "start": 22.24,
+          "end": 23.02
+        },
+        {
+          "w": "she's",
+          "start": 23.02,
+          "end": 23.44
+        },
+        {
+          "w": "a",
+          "start": 23.44,
+          "end": 23.54
+        },
+        {
+          "w": "match.",
+          "start": 23.54,
+          "end": 23.9
+        }
+      ]
+    },
+    {
+      "voice": "aiden",
+      "line": "b1-similarity",
+      "seconds": 13.76,
+      "words": [
+        {
+          "w": "Ask",
+          "start": 0.0,
+          "end": 0.34
+        },
+        {
+          "w": "vector",
+          "start": 0.34,
+          "end": 0.64
+        },
+        {
+          "w": "search",
+          "start": 0.64,
+          "end": 0.98
+        },
+        {
+          "w": "for",
+          "start": 0.98,
+          "end": 1.32
+        },
+        {
+          "w": "a",
+          "start": 1.32,
+          "end": 1.54
+        },
+        {
+          "w": "clickhouse",
+          "start": 1.54,
+          "end": 1.88
+        },
+        {
+          "w": "engineer,",
+          "start": 1.88,
+          "end": 2.4
+        },
+        {
+          "w": "and",
+          "start": 3.04,
+          "end": 3.18
+        },
+        {
+          "w": "Laina",
+          "start": 3.18,
+          "end": 3.36
+        },
+        {
+          "w": "comes",
+          "start": 3.36,
+          "end": 3.64
+        },
+        {
+          "w": "first.",
+          "start": 3.64,
+          "end": 4.08
+        },
+        {
+          "w": "She",
+          "start": 4.68,
+          "end": 4.78
+        },
+        {
+          "w": "sounds",
+          "start": 4.78,
+          "end": 4.98
+        },
+        {
+          "w": "like",
+          "start": 4.98,
+          "end": 5.16
+        },
+        {
+          "w": "the",
+          "start": 5.16,
+          "end": 5.34
+        },
+        {
+          "w": "job,",
+          "start": 5.34,
+          "end": 5.62
+        },
+        {
+          "w": "but",
+          "start": 5.82,
+          "end": 6.02
+        },
+        {
+          "w": "there's",
+          "start": 6.02,
+          "end": 6.5
+        },
+        {
+          "w": "no",
+          "start": 6.5,
+          "end": 6.66
+        },
+        {
+          "w": "clickhouse",
+          "start": 6.66,
+          "end": 7.14
+        },
+        {
+          "w": "in",
+          "start": 7.14,
+          "end": 7.32
+        },
+        {
+          "w": "her",
+          "start": 7.32,
+          "end": 7.44
+        },
+        {
+          "w": "profile.",
+          "start": 7.44,
+          "end": 7.86
+        },
+        {
+          "w": "Pathfit",
+          "start": 8.74,
+          "end": 9.02
+        },
+        {
+          "w": "ranks",
+          "start": 9.02,
+          "end": 9.32
+        },
+        {
+          "w": "her",
+          "start": 9.32,
+          "end": 9.54
+        },
+        {
+          "w": "a",
+          "start": 9.54,
+          "end": 9.68
+        },
+        {
+          "w": "hundred",
+          "start": 9.68,
+          "end": 9.92
+        },
+        {
+          "w": "and",
+          "start": 9.92,
+          "end": 10.14
+        },
+        {
+          "w": "second.",
+          "start": 10.14,
+          "end": 10.42
+        },
+        {
+          "w": "It",
+          "start": 10.98,
+          "end": 11.12
+        },
+        {
+          "w": "matches",
+          "start": 11.12,
+          "end": 11.4
+        },
+        {
+          "w": "on",
+          "start": 11.4,
+          "end": 11.68
+        },
+        {
+          "w": "routes",
+          "start": 11.68,
+          "end": 11.92
+        },
+        {
+          "w": "through",
+          "start": 11.92,
+          "end": 12.2
+        },
+        {
+          "w": "a",
+          "start": 12.2,
+          "end": 12.34
+        },
+        {
+          "w": "graph,",
+          "start": 12.34,
+          "end": 12.62
+        },
+        {
+          "w": "not",
+          "start": 12.94,
+          "end": 13.06
+        },
+        {
+          "w": "on",
+          "start": 13.06,
+          "end": 13.26
+        },
+        {
+          "w": "wording.",
+          "start": 13.26,
+          "end": 13.48
+        }
+      ]
+    },
+    {
+      "voice": "aiden",
+      "line": "b3-builder",
+      "seconds": 24.24,
+      "words": [
+        {
+          "w": "eNash",
+          "start": 0.0,
+          "end": 0.84
+        },
+        {
+          "w": "is",
+          "start": 0.84,
+          "end": 1.18
+        },
+        {
+          "w": "a",
+          "start": 1.18,
+          "end": 1.36
+        },
+        {
+          "w": "backend",
+          "start": 1.36,
+          "end": 1.72
+        },
+        {
+          "w": "engineer",
+          "start": 1.72,
+          "end": 2.32
+        },
+        {
+          "w": "in",
+          "start": 2.32,
+          "end": 2.8
+        },
+        {
+          "w": "Lisbon.",
+          "start": 2.8,
+          "end": 3.14
+        },
+        {
+          "w": "She",
+          "start": 4.2,
+          "end": 4.22
+        },
+        {
+          "w": "tells",
+          "start": 4.22,
+          "end": 4.5
+        },
+        {
+          "w": "the",
+          "start": 4.5,
+          "end": 4.78
+        },
+        {
+          "w": "builder",
+          "start": 4.78,
+          "end": 5.0
+        },
+        {
+          "w": "chat",
+          "start": 5.0,
+          "end": 5.36
+        },
+        {
+          "w": "about",
+          "start": 5.36,
+          "end": 5.8
+        },
+        {
+          "w": "her",
+          "start": 5.8,
+          "end": 6.02
+        },
+        {
+          "w": "at",
+          "start": 6.02,
+          "end": 6.24
+        },
+        {
+          "w": "events",
+          "start": 6.24,
+          "end": 6.54
+        },
+        {
+          "w": "pipeline",
+          "start": 6.54,
+          "end": 7.06
+        },
+        {
+          "w": "in",
+          "start": 7.06,
+          "end": 7.58
+        },
+        {
+          "w": "plain",
+          "start": 7.58,
+          "end": 7.88
+        },
+        {
+          "w": "words.",
+          "start": 7.88,
+          "end": 8.38
+        },
+        {
+          "w": "Pathfit",
+          "start": 9.26,
+          "end": 9.58
+        },
+        {
+          "w": "proposes",
+          "start": 9.58,
+          "end": 10.12
+        },
+        {
+          "w": "one",
+          "start": 10.12,
+          "end": 10.52
+        },
+        {
+          "w": "card.",
+          "start": 10.52,
+          "end": 10.9
+        },
+        {
+          "w": "The",
+          "start": 11.5,
+          "end": 11.62
+        },
+        {
+          "w": "project",
+          "start": 11.62,
+          "end": 12.02
+        },
+        {
+          "w": "plus",
+          "start": 12.02,
+          "end": 12.48
+        },
+        {
+          "w": "Kafka",
+          "start": 12.48,
+          "end": 12.9
+        },
+        {
+          "w": "and",
+          "start": 12.9,
+          "end": 13.42
+        },
+        {
+          "w": "Clickhouse",
+          "start": 13.42,
+          "end": 13.86
+        },
+        {
+          "w": "at",
+          "start": 13.86,
+          "end": 14.2
+        },
+        {
+          "w": "level",
+          "start": 14.2,
+          "end": 14.48
+        },
+        {
+          "w": "2",
+          "start": 14.48,
+          "end": 14.88
+        },
+        {
+          "w": "worked",
+          "start": 14.88,
+          "end": 15.58
+        },
+        {
+          "w": "out",
+          "start": 15.58,
+          "end": 15.86
+        },
+        {
+          "w": "from",
+          "start": 15.86,
+          "end": 16.06
+        },
+        {
+          "w": "her",
+          "start": 16.06,
+          "end": 16.24
+        },
+        {
+          "w": "dates.",
+          "start": 16.24,
+          "end": 16.56
+        },
+        {
+          "w": "Nothing",
+          "start": 17.0,
+          "end": 17.22
+        },
+        {
+          "w": "is",
+          "start": 17.22,
+          "end": 17.5
+        },
+        {
+          "w": "saved",
+          "start": 17.5,
+          "end": 17.88
+        },
+        {
+          "w": "until",
+          "start": 17.88,
+          "end": 18.32
+        },
+        {
+          "w": "she",
+          "start": 18.32,
+          "end": 18.54
+        },
+        {
+          "w": "confirms",
+          "start": 18.54,
+          "end": 19.08
+        },
+        {
+          "w": "now",
+          "start": 19.08,
+          "end": 19.68
+        },
+        {
+          "w": "her",
+          "start": 19.68,
+          "end": 19.88
+        },
+        {
+          "w": "roots",
+          "start": 19.88,
+          "end": 20.24
+        },
+        {
+          "w": "to",
+          "start": 20.24,
+          "end": 20.5
+        },
+        {
+          "w": "Fern",
+          "start": 20.5,
+          "end": 20.88
+        },
+        {
+          "w": "Quill's",
+          "start": 20.88,
+          "end": 21.46
+        },
+        {
+          "w": "analytics",
+          "start": 21.46,
+          "end": 21.82
+        },
+        {
+          "w": "role",
+          "start": 21.82,
+          "end": 22.18
+        },
+        {
+          "w": "redraw,",
+          "start": 22.18,
+          "end": 22.72
+        },
+        {
+          "w": "and",
+          "start": 23.08,
+          "end": 23.34
+        },
+        {
+          "w": "she's",
+          "start": 23.34,
+          "end": 23.62
+        },
+        {
+          "w": "a",
+          "start": 23.62,
+          "end": 23.72
+        },
+        {
+          "w": "match.",
+          "start": 23.72,
+          "end": 24.0
+        }
+      ]
+    },
+    {
+      "voice": "designed",
+      "line": "b1-similarity",
+      "seconds": 16.32,
+      "words": [
+        {
+          "w": "Ask",
+          "start": 0.0,
+          "end": 0.32
+        },
+        {
+          "w": "Vector",
+          "start": 0.32,
+          "end": 0.66
+        },
+        {
+          "w": "Search",
+          "start": 0.66,
+          "end": 0.96
+        },
+        {
+          "w": "for",
+          "start": 0.96,
+          "end": 1.28
+        },
+        {
+          "w": "a",
+          "start": 1.28,
+          "end": 1.5
+        },
+        {
+          "w": "click",
+          "start": 1.5,
+          "end": 1.62
+        },
+        {
+          "w": "house",
+          "start": 1.62,
+          "end": 1.88
+        },
+        {
+          "w": "engineer,",
+          "start": 1.88,
+          "end": 2.44
+        },
+        {
+          "w": "and",
+          "start": 3.0,
+          "end": 3.24
+        },
+        {
+          "w": "Laina",
+          "start": 3.24,
+          "end": 3.56
+        },
+        {
+          "w": "comes",
+          "start": 3.56,
+          "end": 3.98
+        },
+        {
+          "w": "first.",
+          "start": 3.98,
+          "end": 4.44
+        },
+        {
+          "w": "She",
+          "start": 5.38,
+          "end": 5.52
+        },
+        {
+          "w": "sounds",
+          "start": 5.52,
+          "end": 5.82
+        },
+        {
+          "w": "like",
+          "start": 5.82,
+          "end": 6.06
+        },
+        {
+          "w": "the",
+          "start": 6.06,
+          "end": 6.24
+        },
+        {
+          "w": "job,",
+          "start": 6.24,
+          "end": 6.5
+        },
+        {
+          "w": "but",
+          "start": 6.82,
+          "end": 7.06
+        },
+        {
+          "w": "there's",
+          "start": 7.06,
+          "end": 7.34
+        },
+        {
+          "w": "no",
+          "start": 7.34,
+          "end": 7.52
+        },
+        {
+          "w": "click",
+          "start": 7.52,
+          "end": 7.78
+        },
+        {
+          "w": "house",
+          "start": 7.78,
+          "end": 8.06
+        },
+        {
+          "w": "in",
+          "start": 8.06,
+          "end": 8.24
+        },
+        {
+          "w": "her",
+          "start": 8.24,
+          "end": 8.38
+        },
+        {
+          "w": "profile.",
+          "start": 8.38,
+          "end": 8.86
+        },
+        {
+          "w": "PathFit",
+          "start": 9.9,
+          "end": 10.12
+        },
+        {
+          "w": "ranks",
+          "start": 10.12,
+          "end": 10.46
+        },
+        {
+          "w": "her",
+          "start": 10.46,
+          "end": 10.76
+        },
+        {
+          "w": "102nd.",
+          "start": 10.76,
+          "end": 12.18
+        },
+        {
+          "w": "It",
+          "start": 12.58,
+          "end": 12.8
+        },
+        {
+          "w": "matches",
+          "start": 12.8,
+          "end": 13.16
+        },
+        {
+          "w": "on",
+          "start": 13.16,
+          "end": 13.4
+        },
+        {
+          "w": "routes",
+          "start": 13.4,
+          "end": 13.66
+        },
+        {
+          "w": "through",
+          "start": 13.66,
+          "end": 13.96
+        },
+        {
+          "w": "a",
+          "start": 13.96,
+          "end": 14.12
+        },
+        {
+          "w": "graph,",
+          "start": 14.12,
+          "end": 14.5
+        },
+        {
+          "w": "not",
+          "start": 15.08,
+          "end": 15.48
+        },
+        {
+          "w": "on",
+          "start": 15.48,
+          "end": 15.68
+        },
+        {
+          "w": "wording.",
+          "start": 15.68,
+          "end": 15.9
+        }
+      ]
+    },
+    {
+      "voice": "designed",
+      "line": "b3-builder",
+      "seconds": 26.16,
+      "words": [
+        {
+          "w": "Yee,",
+          "start": 0.0,
+          "end": 0.56
+        },
+        {
+          "w": "Nish",
+          "start": 1.04,
+          "end": 1.36
+        },
+        {
+          "w": "is",
+          "start": 1.36,
+          "end": 1.84
+        },
+        {
+          "w": "a",
+          "start": 1.84,
+          "end": 2.02
+        },
+        {
+          "w": "backend",
+          "start": 2.02,
+          "end": 2.38
+        },
+        {
+          "w": "engineer",
+          "start": 2.38,
+          "end": 3.08
+        },
+        {
+          "w": "in",
+          "start": 3.08,
+          "end": 3.44
+        },
+        {
+          "w": "Lisbon.",
+          "start": 3.44,
+          "end": 3.7
+        },
+        {
+          "w": "She",
+          "start": 4.52,
+          "end": 4.64
+        },
+        {
+          "w": "tells",
+          "start": 4.64,
+          "end": 4.82
+        },
+        {
+          "w": "the",
+          "start": 4.82,
+          "end": 5.04
+        },
+        {
+          "w": "builder",
+          "start": 5.04,
+          "end": 5.32
+        },
+        {
+          "w": "chat",
+          "start": 5.32,
+          "end": 5.68
+        },
+        {
+          "w": "about",
+          "start": 5.68,
+          "end": 5.96
+        },
+        {
+          "w": "her",
+          "start": 5.96,
+          "end": 6.16
+        },
+        {
+          "w": "ad",
+          "start": 6.16,
+          "end": 6.4
+        },
+        {
+          "w": "events",
+          "start": 6.4,
+          "end": 6.7
+        },
+        {
+          "w": "pipeline",
+          "start": 6.7,
+          "end": 7.24
+        },
+        {
+          "w": "in",
+          "start": 7.24,
+          "end": 7.72
+        },
+        {
+          "w": "plain",
+          "start": 7.72,
+          "end": 8.14
+        },
+        {
+          "w": "words.",
+          "start": 8.14,
+          "end": 8.74
+        },
+        {
+          "w": "PathFit",
+          "start": 9.96,
+          "end": 10.58
+        },
+        {
+          "w": "proposes",
+          "start": 10.58,
+          "end": 11.18
+        },
+        {
+          "w": "one",
+          "start": 11.18,
+          "end": 11.48
+        },
+        {
+          "w": "card.",
+          "start": 11.48,
+          "end": 11.86
+        },
+        {
+          "w": "The",
+          "start": 12.46,
+          "end": 12.6
+        },
+        {
+          "w": "project",
+          "start": 12.6,
+          "end": 13.04
+        },
+        {
+          "w": "plus",
+          "start": 13.04,
+          "end": 13.6
+        },
+        {
+          "w": "Kafka",
+          "start": 13.6,
+          "end": 14.02
+        },
+        {
+          "w": "and",
+          "start": 14.02,
+          "end": 14.36
+        },
+        {
+          "w": "Clickhouse",
+          "start": 14.36,
+          "end": 14.78
+        },
+        {
+          "w": "at",
+          "start": 14.78,
+          "end": 15.02
+        },
+        {
+          "w": "level",
+          "start": 15.02,
+          "end": 15.22
+        },
+        {
+          "w": "two",
+          "start": 15.22,
+          "end": 15.64
+        },
+        {
+          "w": "worked",
+          "start": 15.64,
+          "end": 16.22
+        },
+        {
+          "w": "out",
+          "start": 16.22,
+          "end": 16.46
+        },
+        {
+          "w": "from",
+          "start": 16.46,
+          "end": 16.68
+        },
+        {
+          "w": "her",
+          "start": 16.68,
+          "end": 16.86
+        },
+        {
+          "w": "dates.",
+          "start": 16.86,
+          "end": 17.1
+        },
+        {
+          "w": "Nothing",
+          "start": 17.98,
+          "end": 18.12
+        },
+        {
+          "w": "is",
+          "start": 18.12,
+          "end": 18.34
+        },
+        {
+          "w": "saved",
+          "start": 18.34,
+          "end": 18.74
+        },
+        {
+          "w": "until",
+          "start": 18.74,
+          "end": 19.04
+        },
+        {
+          "w": "she",
+          "start": 19.04,
+          "end": 19.24
+        },
+        {
+          "w": "confirms.",
+          "start": 19.24,
+          "end": 19.7
+        },
+        {
+          "w": "Now",
+          "start": 20.98,
+          "end": 21.22
+        },
+        {
+          "w": "her",
+          "start": 21.22,
+          "end": 21.44
+        },
+        {
+          "w": "roots",
+          "start": 21.44,
+          "end": 21.66
+        },
+        {
+          "w": "to",
+          "start": 21.66,
+          "end": 21.92
+        },
+        {
+          "w": "Fernquill's",
+          "start": 21.92,
+          "end": 22.62
+        },
+        {
+          "w": "analytics",
+          "start": 22.62,
+          "end": 23.06
+        },
+        {
+          "w": "role",
+          "start": 23.06,
+          "end": 23.52
+        },
+        {
+          "w": "redraw",
+          "start": 23.52,
+          "end": 24.2
+        },
+        {
+          "w": "and",
+          "start": 24.66,
+          "end": 25.02
+        },
+        {
+          "w": "she's",
+          "start": 25.02,
+          "end": 25.46
+        },
+        {
+          "w": "a",
+          "start": 25.46,
+          "end": 25.54
+        },
+        {
+          "w": "match.",
+          "start": 25.54,
+          "end": 25.8
+        }
+      ]
+    }
+  ]
+}

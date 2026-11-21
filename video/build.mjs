@@ -201,8 +201,10 @@ for (const f of frames) {
       const b = co.until ? r3(f.voStart + sayAt(f.l, co.until)) : r3(T + f.duration);
       const [x, y, w, h] = box(co.clip ?? c, co.box);
       const side = co.side ?? "right";
-      const ax = side === "right" ? x + w : side === "left" ? x : x + w / 2;
-      const ay = side === "below" ? y + h : side === "above" ? y : y + h / 2;
+      // gap: pixels between the box and the dot, so the dot doesn't sit on the text it marks.
+      const gap = co.gap ?? 0;
+      const ax = side === "right" ? x + w + gap : side === "left" ? x - gap : x + w / 2;
+      const ay = side === "below" ? y + h + gap : side === "above" ? y - gap : y + h / 2;
       const len = co.len ?? 70;
       html.push(`<div id="${id}-co${i}" class="clip co co-${side}${co.tone ? ` co-${co.tone}` : ""}" style="left:${ax}px;top:${ay}px;--len:${len}px" data-start="${a}" data-duration="${r3(b - a)}" data-track-index="4"><i class="co-dot"></i><i class="co-lead"></i><span class="co-pill">${esc(co.text)}</span></div>`);
       tl.push(`tl.fromTo("#${id}-co${i} .co-pill",{opacity:0,scale:0.9},{opacity:1,scale:1,duration:0.4,ease:"power3.out"},${a + 0.12});`);
@@ -213,6 +215,9 @@ for (const f of frames) {
     segs.forEach((g, i) => {
       if (!g.cutBefore || i === 0) return;
       const skipped = r3(g.from - (segs[i - 1].from + segs[i - 1].dur));
+      // Under half a second isn't a cut worth saying; below zero the footage steps back.
+      if (skipped < 0) console.warn(`${id}: segment ${i} steps back ${-skipped} s in its clip`);
+      if (skipped < 0.5) return;
       html.push(`<div id="${id}-cut${i}" class="clip cut" data-start="${g.at}" data-duration="1.6" data-track-index="5">${esc(g.cutBefore)} · cut ${skipped.toFixed(1)} s</div>`);
       tl.push(`tl.fromTo("#${id}-cut${i}",{opacity:0,x:12},{opacity:1,x:0,duration:0.25,ease:"power3.out"},${g.at});`);
       tl.push(`tl.to("#${id}-cut${i}",{opacity:0,duration:0.3,ease:"power2.in"},${g.at + 1.25});`);

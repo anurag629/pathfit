@@ -5,6 +5,8 @@
 //
 //   pnpm video:finish                 audition, pick, voice, build, check, render
 //   pnpm video:finish --skip-audition keep the voice already chosen in video/voices.json
+//   pnpm video:finish --skip-voice    build, check and render from the audio already made (after
+//                                     re-voicing single lines with tools/video/voice.mjs --lines)
 import { spawnSync } from "node:child_process";
 import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
@@ -21,7 +23,8 @@ function run(what, cmd, args, cwd = ROOT) {
 }
 const json = (f) => JSON.parse(readFileSync(join(ROOT, f), "utf8"));
 
-if (!process.argv.includes("--skip-audition")) {
+const skipVoice = process.argv.includes("--skip-voice");
+if (!skipVoice && !process.argv.includes("--skip-audition")) {
   run("audition", "node", [
     "tools/video/voice.mjs",
     "--project",
@@ -47,12 +50,22 @@ if (!process.argv.includes("--skip-audition")) {
   console.log(`voice: ${picked}`);
 }
 
-PROJECTS.forEach((p, i) => {
-  const last = i === PROJECTS.length - 1;
-  run(`voice for ${p}`, "node", [
+// Four lines at a time: Colab's free tier can take the VM back mid-pass, and then only the
+// batch in flight is lost. Each batch merges into the project's audio/manifest.json.
+const BATCH = 4;
+const batches = [];
+for (const p of skipVoice ? [] : PROJECTS) {
+  const ids = json(`${p}/narration.json`).lines.map((l) => l.id);
+  for (let i = 0; i < ids.length; i += BATCH) batches.push([p, ids.slice(i, i + BATCH).join(",")]);
+}
+batches.forEach(([p, ids], i) => {
+  const last = i === batches.length - 1;
+  run(`voice for ${p}: ${ids}`, "node", [
     "tools/video/voice.mjs",
     "--project",
     p,
+    "--lines",
+    ids,
     ...(last ? [] : ["--keep"]),
   ]);
 });
@@ -81,3 +94,12 @@ console.log(
   `\nDevpost cut: ${cut.toFixed(1)} s (limit 120). Walkthrough: ${(walk / 60).toFixed(1)} min.`,
 );
 if (cut > 120) throw new Error("the Devpost cut is over 2:00: tighten edit.json and render again");
+
+// P11.T10: no frame may show a key. The OCR is macOS's own; elsewhere, run it on a Mac.
+if (process.platform === "darwin") {
+  run("key scan of every frame", "node", [
+    "tools/video/keyscan.mjs",
+    join(PROJECTS[0], "renders", "pathfit-devpost-cut.mp4"),
+    join(PROJECTS[1], "renders", "pathfit-walkthrough.mp4"),
+  ]);
+} else console.log("key scan skipped: tools/video/keyscan.mjs needs macOS");

@@ -17,7 +17,7 @@ About 230 spoken words. The voice sets each beat's length, and waits on the mode
 |---|---|---|
 | 0:00 to 0:15 | Landing page, then scroll to the vector-versus-route chart. Lena's line drops from 1st to 102nd. | "Ask vector search for a ClickHouse engineer and Lena comes first. She sounds like the job, but there's no ClickHouse in her profile. Pathfit ranks her 102nd. It matches on routes through a graph, not on wording." |
 | 0:15 to 0:23 | Settings: OpenAI selected, the key already held. | "Chat runs on your own model key. It stays in the server's memory and never touches the graph." |
-| 0:23 to 0:53 | Builder chat as Inês. Her sentence is typed. The card with her new stations. Confirm. Her routes to Fernquill's role draw in, and Partial becomes Match. | "Inês is a backend engineer in Lisbon. She tells the builder chat about her ad events pipeline, in plain words. Pathfit proposes one card: the project, plus Kafka and ClickHouse at level two, worked out from her dates. Nothing is saved until she confirms. Now her routes to Fernquill's analytics role redraw, and she's a match." |
+| 0:23 to 0:53 | Builder chat as Inês. Her sentence is typed. The card with her new stations. Confirm. Her routes to Fernquill's role draw in, and Partial becomes Match. | "Meet Inês, a backend engineer in Lisbon. She tells the builder chat about her ad events pipeline, in plain words. Pathfit proposes one card: the project, plus Kafka and ClickHouse at level two, worked out from her dates. Nothing is saved until she confirms. Now her routes to Fernquill's analytics role redraw, and she's a match." |
 | 0:53 to 1:23 | Hiring chat as Fernquill: "Let's find people for our Senior Analytics Engineer role." The results card. Then "Why is Inês Duarte a match?" and the explanation card ending at her sentence. | "Now the other side. Fernquill is hiring. One line, and Pathfit builds the brief from their job and ranks 313 builders by route. Joris leads, with both must-haves met directly. Why is Inês a match? Each route ends at her own words, from the chat a minute ago." |
 | 1:23 to 1:41 | Explorer on Inês with the session layer on: her turn, the tool call, the execution, and dotted source edges to her new facts. Open the Cypher fold. | "The agent lives in the same graph. Here's its session: her turn, the tool call, and every fact it wrote, each pointing back to its source. And this is the Cypher the lane reads before every turn." |
 | 1:41 to 1:55 | Terminal: `docker compose up`, then `relate --read-only -d data/pathfit.rl` with a count query. Back to the landing hero. | "It runs on your machine with docker compose up, and the whole graph is one file you can open with the Relate CLI. Every match is a route you can check." |
@@ -71,6 +71,9 @@ The voice reads `say` in `narration.json`, and captions use `caption`. Names the
 | 102nd | a hundred and second |
 | 313 | three hundred and thirteen |
 | CLI | C L I |
+| PostgreSQL | Postgres ("Postgres-Q-L" came out garbled) |
+
+Don't open a line on a respelled name. On 2026-11-21 the cut's builder line began "ee-NESH is..." and the voice laughed before the name (Whisper heard "Hehehe"), so it now opens "Meet Inês, ...". Mid-sentence the respelling reads cleanly.
 
 ## The key on screen
 

@@ -12,7 +12,7 @@
       "id": "w02-similarity",
       "chapter": "Similarity isn't a skill",
       "caption": "Start with the problem. Fernquill Analytics needs a senior analytics engineer, with Kafka and ClickHouse as must-haves. Give the job's own description to a vector index over 2,012 builders, and Lena Hoffmann comes first, with a similarity of 0.877. Her summary reads like the job: rollups, materialized views, billions of events from Kafka. All of it runs on PostgreSQL, and there's no ClickHouse in her profile at all. Only 3 of the vector top ten make Pathfit's top ten.",
-      "say": "Start with the problem. FERN-kwill Analytics needs a senior analytics engineer, with Kafka and ClickHouse as must-haves. Give the job's own description to a vector index over two thousand and twelve builders, and LAY-na Hoffmann comes first, with a similarity of zero point eight seven seven. Her summary reads like the job: rollups, materialized views, billions of events from Kafka. All of it runs on Postgres-Q-L, and there's no ClickHouse in her profile at all. Only three of the vector top ten make Pathfit's top ten."
+      "say": "Start with the problem. FERN-kwill Analytics needs a senior analytics engineer, with Kafka and ClickHouse as must-haves. Give the job's own description to a vector index over two thousand and twelve builders, and LAY-na Hoffmann comes first, with a similarity of zero point eight seven seven. Her summary reads like the job: rollups, materialized views, billions of events from Kafka. All of it runs on Postgres, and there's no ClickHouse in her profile at all. Only three of the vector top ten make Pathfit's top ten."
     },
     {
       "id": "w03-routes",

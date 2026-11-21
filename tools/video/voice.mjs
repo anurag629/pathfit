@@ -6,8 +6,10 @@
 //   node tools/video/voice.mjs --project video/devpost-cut              the chosen voice reads
 //        every line of <project>/narration.json, into <project>/audio/<line>.wav, with
 //        <project>/audio/manifest.json giving each line's length
+//   ... --lines b3-builder,b4-hiring                                     only those lines
 //
-// Add --keep to leave the Colab session running for another pass (stop it with
+// The VM runs tools/video/tts.py as its own process and this polls it, so a dropped connection
+// costs one poll. Add --keep to leave the Colab session running for another pass (stop it with
 // `colab --auth=adc stop -s pathfit-vo`). The CLI must be signed in through Application Default
 // Credentials (see plan/video/script.md). Only the narration text and, for a designed voice, its
 // reference clip are sent to Colab.
@@ -33,12 +35,21 @@ const { values } = parseArgs({
     audition: { type: "boolean", default: false },
     keep: { type: "boolean", default: false },
     gpu: { type: "string", default: "T4" },
+    // Comma-separated line ids: voice only these and keep the rest of the manifest.
+    lines: { type: "string" },
+    // How long the VM may take for the whole pass, in seconds.
+    timeout: { type: "string", default: "5400" },
   },
 });
 if (!values.project) throw new Error("give --project, such as video/devpost-cut");
 const project = resolve(ROOT, values.project);
 const voices = JSON.parse(readFileSync(join(ROOT, "video", "voices.json"), "utf8"));
 const narration = JSON.parse(readFileSync(join(project, "narration.json"), "utf8"));
+const only = values.lines?.split(",").map((id) => id.trim());
+for (const id of only ?? []) {
+  if (!narration.lines.some((l) => l.id === id)) throw new Error(`no line ${id} in narration.json`);
+}
+const toVoice = only ? narration.lines.filter((l) => only.includes(l.id)) : narration.lines;
 
 function run(cmd, args, { quiet = false } = {}) {
   const result = spawnSync(cmd, args, { encoding: "utf8", stdio: quiet ? "pipe" : "inherit" });
@@ -59,8 +70,7 @@ function plan() {
   }
   const chosen = voices.audition.find((v) => v.id === voices.chosen);
   if (!chosen) throw new Error("video/voices.json has no chosen voice yet: run --audition first");
-  if (chosen.engine !== "qwen-design")
-    return { voices: [chosen], lines: narration.lines, uploads: [] };
+  if (chosen.engine !== "qwen-design") return { voices: [chosen], lines: toVoice, uploads: [] };
   // A designed voice drifts between calls, so every line clones the approved audition clip.
   const ref = join(ROOT, "video", "voice", "ref.wav");
   if (!existsSync(ref)) throw new Error(`${ref} is missing: copy the approved audition clip there`);
@@ -70,7 +80,7 @@ function plan() {
     ref_audio: "/content/ref.wav",
     ref_text: voices.refText,
   };
-  return { voices: [voice], lines: narration.lines, uploads: [[ref, "/content/ref.wav"]] };
+  return { voices: [voice], lines: toVoice, uploads: [[ref, "/content/ref.wav"]] };
 }
 
 const pass = plan();
@@ -85,15 +95,81 @@ writeFileSync(
   }),
 );
 
+// `colab status` exits 0 even for a session that doesn't exist (CLI 0.7.5), so read what it says.
 const status = spawnSync("colab", ["--auth=adc", "status", "-s", SESSION], { encoding: "utf8" });
-if (status.status !== 0) colab("new", "-s", SESSION, "--gpu", values.gpu);
+const said = `${status.stdout}${status.stderr}`;
+if (status.status !== 0 || /not found|No active sessions/i.test(said)) {
+  colab("new", "-s", SESSION, "--gpu", values.gpu);
+}
+// The Colab CLI can hang after its websocket drops, so every call here has a deadline.
+const call = (args, input) =>
+  spawnSync("colab", ["--auth=adc", ...args], { input, encoding: "utf8", timeout: 150_000 });
+/** Copies a file off the VM through the file API; false if it isn't there (yet). */
+function fetchFile(remote, local) {
+  rmSync(local, { force: true });
+  return call(["download", "-s", SESSION, remote, local]).status === 0 && existsSync(local);
+}
+
+// tts.py runs as its own process on the VM. Only starting it uses the kernel; the polls read its
+// log and exit file through the file API. A long `colab exec` holds one kernel websocket for the
+// whole pass, and Colab drops those ("Connection was lost"). Starting a pass stops any earlier
+// one still running.
+const START = `
+import os, signal, subprocess, sys
+try:
+    os.killpg(int(open("/content/tts.pid").read()), signal.SIGTERM)
+except Exception:
+    pass
+p = subprocess.Popen(["bash", "-c", f"{sys.executable} -u /content/tts.py > /content/tts.log 2>&1; echo $? > /content/tts.exit"], start_new_session=True)
+open("/content/tts.pid", "w").write(str(p.pid))
+print("started", p.pid)
+`;
+// Download progress bars only fill the terminal.
+const noise = /B\/s\]|it\/s\]|^\s*$/;
+
 try {
   colab("upload", "-s", SESSION, jobFile, "/content/tts-job.json");
+  colab("upload", "-s", SESSION, join(ROOT, "tools", "video", "tts.py"), "/content/tts.py");
   for (const [local, remote] of pass.uploads) colab("upload", "-s", SESSION, local, remote);
-  colab("exec", "-s", SESSION, "-f", join(ROOT, "tools", "video", "tts.py"));
+  for (const old of ["/content/tts-out.zip", "/content/tts.exit", "/content/tts.log"]) {
+    call(["rm", "-s", SESSION, old]);
+  }
+  let started = false;
+  for (let i = 0; i < 3 && !started; i++) {
+    // A kernel whose websocket dropped can stay wedged; a restart clears it.
+    if (i > 0) call(["restart-kernel", "-s", SESSION]);
+    started = /started/.test(call(["exec", "-s", SESSION, "--timeout", "60"], START).stdout ?? "");
+  }
+  if (!started) throw new Error("tts.py didn't start on the VM");
+
+  const deadline = Date.now() + Number(values.timeout) * 1000;
+  const logFile = join(work, "tts.log");
+  const exitFile = join(work, "tts.exit");
+  let shown = 0;
+  let misses = 0;
+  let log = "";
+  let state = "running";
+  while (state === "running") {
+    if (Date.now() > deadline) throw new Error(`the VM took over ${values.timeout} s`);
+    await new Promise((wake) => setTimeout(wake, 20_000));
+    // The exit file first: once it exists, the log is complete.
+    const finished = fetchFile("/content/tts.exit", exitFile);
+    if (!fetchFile("/content/tts.log", logFile)) {
+      if (++misses > 15) throw new Error("lost the VM: its log can't be read");
+      continue;
+    }
+    misses = 0;
+    log = readFileSync(logFile, "utf8");
+    for (const line of log.slice(shown).split(/[\r\n]+/)) if (!noise.test(line)) console.log(line);
+    shown = log.length;
+    if (finished) state = readFileSync(exitFile, "utf8").trim();
+  }
+  if (state !== "0")
+    throw new Error(`tts.py failed on the VM (exit ${state}):\n${log.slice(-3000)}`);
   colab("download", "-s", SESSION, "/content/tts-out.zip", join(work, "tts-out.zip"));
 } finally {
-  if (!values.keep) colab("stop", "-s", SESSION);
+  // Colab may already have taken the VM back; that mustn't hide what went wrong above.
+  if (!values.keep) call(["stop", "-s", SESSION]);
 }
 
 const raw = join(work, "out");
@@ -187,22 +263,28 @@ if (values.audition) {
   );
 } else {
   mkdirSync(audio, { recursive: true });
-  for (const { voice, line, words } of made.made) {
+  for (const { voice, line, words, tries } of made.made) {
     const seconds = finish(join(raw, voice, `${line}.wav`), join(audio, `${line}.wav`));
-    lines.push({ line, seconds, words: words ?? [] });
+    lines.push({ line, seconds, tries, words: words ?? [] });
   }
+  // With --lines, the other lines keep what the last full pass measured, in narration order.
+  const old = join(audio, "manifest.json");
+  const before = only && existsSync(old) ? JSON.parse(readFileSync(old, "utf8")).lines : [];
+  const all = narration.lines
+    .map((n) => lines.find((l) => l.line === n.id) ?? before.find((l) => l.line === n.id))
+    .filter(Boolean);
   const manifest = {
     ...made,
     made: undefined,
-    lines,
-    total: lines.reduce((s, l) => s + l.seconds, 0),
+    lines: all,
+    total: all.reduce((s, l) => s + l.seconds, 0),
   };
   writeFileSync(join(audio, "manifest.json"), `${JSON.stringify(manifest, null, 2)}\n`);
 }
-copyFileSync(
-  join(raw, "manifest.json"),
-  join(audio, values.audition ? "audition/colab.json" : "colab.json"),
-);
+// The audition keeps the VM's raw manifest (every voice's words); a voice pass's is already in
+// audio/manifest.json.
+if (values.audition)
+  copyFileSync(join(raw, "manifest.json"), join(audio, "audition", "colab.json"));
 rmSync(work, { recursive: true, force: true });
 for (const l of lines) {
   console.log(`${l.voice ? `${l.voice}/` : ""}${l.line}: ${l.seconds.toFixed(1)} s`);

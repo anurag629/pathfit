@@ -2,6 +2,35 @@
 
 One entry per working day, newest first. Keep it short. The "AI used" lines are what the README and the Devpost form draw on for the AI-use statement the rules require, so record every AI tool and what it did.
 
+## 2026-11-21 (Sat)
+
+Done:
+
+- The author signed the Colab CLI in, and the voice ran on a Colab T4. Whisper scored the audition: Qwen3-TTS's "Ryan" 7.1% of words misheard, Aiden 7.6%, the designed voice 16.5%. Ryan voiced all 19 lines (91.4 s for the cut, 318.7 s for the walkthrough), and the audition went to the author to veto (D-055).
+- Both videos rendered. The Devpost cut is 1:43.9, under the 2:00 limit, at -13.9 LUFS. The walkthrough is 5:39 with eleven chapters. Both lint with 0 errors.
+- P11.T10: `tools/video/keyscan.mjs` reads every frame's text with macOS's OCR (`tools/video/ocr.swift`) and found no key in 886 frames. The Settings frames were checked by eye. AC5 is met.
+- `pnpm video:finish` now voices in batches of four lines, takes `--skip-voice`, and `voice.mjs --lines` re-voices single lines.
+
+Findings:
+
+- `colab status` exits 0 for a session that doesn't exist, and `colab exec` gives up after 30 s unless told otherwise. Long execs lost their websocket ("Connection was lost"), and the CLI then hung. tts.py now runs as its own process, polled through the file API.
+- torch says a T4 supports bf16, but it only emulates it. fp32 was faster (2.4 s against 3.2 s of compute per second of audio). Two fp32 models at once ran the T4 out of memory, so tts.py keeps one.
+- Colab's runtime is Python 3.13 on CUDA 13. faster-whisper's GPU backend wants CUDA 12, and its file reader passes an argument Colab's PyAV dropped, so it aligns on the CPU from samples (10 s for a 15 s line). Kokoro's install ran past 5 minutes and left the audition.
+- Colab took the VM back mid-walkthrough after about two hours, which cost eight voiced lines. Batches of four cap the loss.
+- The voice laughed before a line that opened on "ee-NESH", and said "ugh" before the shortest line once. Mid-sentence the respelling reads cleanly. Lines no longer open on a respelled name, and tts.py voices a line again when Whisper's first word isn't in the script. "Postgres-Q-L" came out garbled, so the voice says "Postgres".
+- The estimated timing had hidden two edit faults in the walkthrough: a "cut -0.6 s" label and a redraw played twice. The build now warns when a segment steps back in its clip.
+
+Next:
+
+- The author listens to both videos and uploads them unlisted to YouTube (P11.T07). Then the links and chapters go into the README and `plan/devpost.md`.
+- P11.AC3 is the author's call on the review pass.
+
+Blocked: nothing.
+
+AI used: Claude Code (Claude Opus 5.5) fixed the Colab voice pipeline, reviewed the renders frame by frame, and wrote the key scan. Qwen3-TTS 12Hz 1.7B CustomVoice generated the narration, and faster-whisper small.en aligned it.
+
+Hours:
+
 ## 2026-11-20 (Fri)
 
 Done:

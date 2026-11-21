@@ -1,0 +1,1233 @@
+{
+  "gpu": "Tesla T4",
+  "dtype": "torch.float32",
+  "models": {
+    "qwen-custom": "Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice"
+  },
+  "versions": {
+    "qwen-tts": "0.1.1",
+    "kokoro": null,
+    "torch": "2.14.1+cu130",
+    "transformers": "4.57.3",
+    "faster-whisper": "1.2.1"
+  },
+  "voices": [
+    {
+      "id": "ryan",
+      "engine": "qwen-custom",
+      "speaker": "Ryan",
+      "instruct": "Calm, clear narration for a software product demo. Measured pace, warm and confident, never salesy."
+    }
+  ],
+  "skipped": [],
+  "lines": [
+    {
+      "line": "b1-similarity",
+      "seconds": 14.16,
+      "words": [
+        {
+          "w": "Ask",
+          "start": 0,
+          "end": 0.38
+        },
+        {
+          "w": "Vector",
+          "start": 0.38,
+          "end": 0.8
+        },
+        {
+          "w": "Search",
+          "start": 0.8,
+          "end": 1.1
+        },
+        {
+          "w": "for",
+          "start": 1.1,
+          "end": 1.44
+        },
+        {
+          "w": "a",
+          "start": 1.44,
+          "end": 1.64
+        },
+        {
+          "w": "clickhouse",
+          "start": 1.64,
+          "end": 1.96
+        },
+        {
+          "w": "engineer,",
+          "start": 1.96,
+          "end": 2.52
+        },
+        {
+          "w": "and",
+          "start": 2.88,
+          "end": 3
+        },
+        {
+          "w": "Laina",
+          "start": 3,
+          "end": 3.26
+        },
+        {
+          "w": "comes",
+          "start": 3.26,
+          "end": 3.58
+        },
+        {
+          "w": "first.",
+          "start": 3.58,
+          "end": 4
+        },
+        {
+          "w": "She",
+          "start": 4.5,
+          "end": 4.66
+        },
+        {
+          "w": "sounds",
+          "start": 4.66,
+          "end": 5.04
+        },
+        {
+          "w": "like",
+          "start": 5.04,
+          "end": 5.3
+        },
+        {
+          "w": "the",
+          "start": 5.3,
+          "end": 5.48
+        },
+        {
+          "w": "job,",
+          "start": 5.48,
+          "end": 5.84
+        },
+        {
+          "w": "but",
+          "start": 6.16,
+          "end": 6.32
+        },
+        {
+          "w": "there's",
+          "start": 6.32,
+          "end": 6.56
+        },
+        {
+          "w": "no",
+          "start": 6.56,
+          "end": 6.78
+        },
+        {
+          "w": "clickhouse",
+          "start": 6.78,
+          "end": 7.32
+        },
+        {
+          "w": "in",
+          "start": 7.32,
+          "end": 7.5
+        },
+        {
+          "w": "her",
+          "start": 7.5,
+          "end": 7.6
+        },
+        {
+          "w": "profile.",
+          "start": 7.6,
+          "end": 8.08
+        },
+        {
+          "w": "PathFit",
+          "start": 8.84,
+          "end": 9.08
+        },
+        {
+          "w": "ranks",
+          "start": 9.08,
+          "end": 9.42
+        },
+        {
+          "w": "her",
+          "start": 9.42,
+          "end": 9.62
+        },
+        {
+          "w": "a",
+          "start": 9.62,
+          "end": 9.76
+        },
+        {
+          "w": "hundred",
+          "start": 9.76,
+          "end": 10.08
+        },
+        {
+          "w": "and",
+          "start": 10.08,
+          "end": 10.34
+        },
+        {
+          "w": "second.",
+          "start": 10.34,
+          "end": 10.74
+        },
+        {
+          "w": "It",
+          "start": 11.12,
+          "end": 11.28
+        },
+        {
+          "w": "matches",
+          "start": 11.28,
+          "end": 11.68
+        },
+        {
+          "w": "on",
+          "start": 11.68,
+          "end": 11.94
+        },
+        {
+          "w": "roots",
+          "start": 11.94,
+          "end": 12.2
+        },
+        {
+          "w": "through",
+          "start": 12.2,
+          "end": 12.48
+        },
+        {
+          "w": "a",
+          "start": 12.48,
+          "end": 12.6
+        },
+        {
+          "w": "graph,",
+          "start": 12.6,
+          "end": 12.94
+        },
+        {
+          "w": "not",
+          "start": 13.18,
+          "end": 13.46
+        },
+        {
+          "w": "on",
+          "start": 13.46,
+          "end": 13.68
+        },
+        {
+          "w": "wording.",
+          "start": 13.68,
+          "end": 13.92
+        }
+      ]
+    },
+    {
+      "line": "b2-key",
+      "seconds": 6,
+      "words": [
+        {
+          "w": "Chat",
+          "start": 0,
+          "end": 0.38
+        },
+        {
+          "w": "runs",
+          "start": 0.38,
+          "end": 0.78
+        },
+        {
+          "w": "on",
+          "start": 0.78,
+          "end": 1.02
+        },
+        {
+          "w": "your",
+          "start": 1.02,
+          "end": 1.16
+        },
+        {
+          "w": "own",
+          "start": 1.16,
+          "end": 1.42
+        },
+        {
+          "w": "model",
+          "start": 1.42,
+          "end": 1.76
+        },
+        {
+          "w": "key,",
+          "start": 1.76,
+          "end": 2.08
+        },
+        {
+          "w": "it",
+          "start": 2.48,
+          "end": 2.54
+        },
+        {
+          "w": "stays",
+          "start": 2.54,
+          "end": 2.86
+        },
+        {
+          "w": "in",
+          "start": 2.86,
+          "end": 3.12
+        },
+        {
+          "w": "the",
+          "start": 3.12,
+          "end": 3.26
+        },
+        {
+          "w": "server's",
+          "start": 3.26,
+          "end": 3.68
+        },
+        {
+          "w": "memory",
+          "start": 3.68,
+          "end": 4.02
+        },
+        {
+          "w": "and",
+          "start": 4.02,
+          "end": 4.48
+        },
+        {
+          "w": "never",
+          "start": 4.48,
+          "end": 4.84
+        },
+        {
+          "w": "touches",
+          "start": 4.84,
+          "end": 5.32
+        },
+        {
+          "w": "the",
+          "start": 5.32,
+          "end": 5.54
+        },
+        {
+          "w": "graph.",
+          "start": 5.54,
+          "end": 5.8
+        }
+      ]
+    },
+    {
+      "line": "b3-builder",
+      "seconds": 25.2,
+      "words": [
+        {
+          "w": "Meet",
+          "start": 0,
+          "end": 0.36
+        },
+        {
+          "w": "E",
+          "start": 0.36,
+          "end": 0.66
+        },
+        {
+          "w": "-Nesh,",
+          "start": 0.66,
+          "end": 1.12
+        },
+        {
+          "w": "a",
+          "start": 1.5,
+          "end": 1.72
+        },
+        {
+          "w": "backend",
+          "start": 1.72,
+          "end": 2.08
+        },
+        {
+          "w": "engineer",
+          "start": 2.08,
+          "end": 2.52
+        },
+        {
+          "w": "in",
+          "start": 2.52,
+          "end": 2.88
+        },
+        {
+          "w": "Lisbon.",
+          "start": 2.88,
+          "end": 3.18
+        },
+        {
+          "w": "She",
+          "start": 3.9,
+          "end": 4.04
+        },
+        {
+          "w": "tells",
+          "start": 4.04,
+          "end": 4.4
+        },
+        {
+          "w": "the",
+          "start": 4.4,
+          "end": 4.66
+        },
+        {
+          "w": "builder",
+          "start": 4.66,
+          "end": 4.92
+        },
+        {
+          "w": "chat",
+          "start": 4.92,
+          "end": 5.28
+        },
+        {
+          "w": "about",
+          "start": 5.28,
+          "end": 5.64
+        },
+        {
+          "w": "her",
+          "start": 5.64,
+          "end": 5.88
+        },
+        {
+          "w": "ad",
+          "start": 5.88,
+          "end": 6.16
+        },
+        {
+          "w": "events",
+          "start": 6.16,
+          "end": 6.46
+        },
+        {
+          "w": "pipeline",
+          "start": 6.46,
+          "end": 6.9
+        },
+        {
+          "w": "in",
+          "start": 6.9,
+          "end": 7.5
+        },
+        {
+          "w": "plain",
+          "start": 7.5,
+          "end": 7.88
+        },
+        {
+          "w": "words.",
+          "start": 7.88,
+          "end": 8.56
+        },
+        {
+          "w": "Pathfit",
+          "start": 9.36,
+          "end": 9.66
+        },
+        {
+          "w": "proposes",
+          "start": 9.66,
+          "end": 10.22
+        },
+        {
+          "w": "one",
+          "start": 10.22,
+          "end": 10.62
+        },
+        {
+          "w": "card.",
+          "start": 10.62,
+          "end": 11.06
+        },
+        {
+          "w": "The",
+          "start": 11.58,
+          "end": 11.7
+        },
+        {
+          "w": "project,",
+          "start": 11.7,
+          "end": 12.2
+        },
+        {
+          "w": "plus",
+          "start": 12.66,
+          "end": 12.96
+        },
+        {
+          "w": "Kafka",
+          "start": 12.96,
+          "end": 13.42
+        },
+        {
+          "w": "and",
+          "start": 13.42,
+          "end": 13.8
+        },
+        {
+          "w": "Clickhouse",
+          "start": 13.8,
+          "end": 14.26
+        },
+        {
+          "w": "at",
+          "start": 14.26,
+          "end": 14.52
+        },
+        {
+          "w": "level",
+          "start": 14.52,
+          "end": 14.72
+        },
+        {
+          "w": "2,",
+          "start": 14.72,
+          "end": 15.16
+        },
+        {
+          "w": "worked",
+          "start": 15.4,
+          "end": 15.78
+        },
+        {
+          "w": "out",
+          "start": 15.78,
+          "end": 16.06
+        },
+        {
+          "w": "from",
+          "start": 16.06,
+          "end": 16.26
+        },
+        {
+          "w": "her",
+          "start": 16.26,
+          "end": 16.44
+        },
+        {
+          "w": "dates.",
+          "start": 16.44,
+          "end": 16.74
+        },
+        {
+          "w": "Nothing",
+          "start": 17.46,
+          "end": 17.66
+        },
+        {
+          "w": "is",
+          "start": 17.66,
+          "end": 17.86
+        },
+        {
+          "w": "saved",
+          "start": 17.86,
+          "end": 18.28
+        },
+        {
+          "w": "until",
+          "start": 18.28,
+          "end": 18.66
+        },
+        {
+          "w": "she",
+          "start": 18.66,
+          "end": 18.96
+        },
+        {
+          "w": "confirms.",
+          "start": 18.96,
+          "end": 19.5
+        },
+        {
+          "w": "Now",
+          "start": 20.34,
+          "end": 20.48
+        },
+        {
+          "w": "her",
+          "start": 20.48,
+          "end": 20.7
+        },
+        {
+          "w": "routes",
+          "start": 20.7,
+          "end": 20.98
+        },
+        {
+          "w": "to",
+          "start": 20.98,
+          "end": 21.22
+        },
+        {
+          "w": "Fernquill's",
+          "start": 21.22,
+          "end": 21.92
+        },
+        {
+          "w": "analytics",
+          "start": 21.92,
+          "end": 22.24
+        },
+        {
+          "w": "role",
+          "start": 22.24,
+          "end": 22.66
+        },
+        {
+          "w": "redraw,",
+          "start": 22.66,
+          "end": 23.22
+        },
+        {
+          "w": "and",
+          "start": 23.7,
+          "end": 24.04
+        },
+        {
+          "w": "she's",
+          "start": 24.04,
+          "end": 24.46
+        },
+        {
+          "w": "a",
+          "start": 24.46,
+          "end": 24.58
+        },
+        {
+          "w": "match.",
+          "start": 24.58,
+          "end": 24.92
+        }
+      ]
+    },
+    {
+      "line": "b4-hiring",
+      "seconds": 17.36,
+      "words": [
+        {
+          "w": "Now",
+          "start": 0,
+          "end": 0.24
+        },
+        {
+          "w": "the",
+          "start": 0.24,
+          "end": 0.4
+        },
+        {
+          "w": "other",
+          "start": 0.4,
+          "end": 0.6
+        },
+        {
+          "w": "side.",
+          "start": 0.6,
+          "end": 0.9
+        },
+        {
+          "w": "Fernquill",
+          "start": 1.6,
+          "end": 1.9
+        },
+        {
+          "w": "is",
+          "start": 1.9,
+          "end": 2.02
+        },
+        {
+          "w": "hiring.",
+          "start": 2.02,
+          "end": 2.38
+        },
+        {
+          "w": "One",
+          "start": 2.96,
+          "end": 3.04
+        },
+        {
+          "w": "line",
+          "start": 3.04,
+          "end": 3.32
+        },
+        {
+          "w": "and",
+          "start": 3.32,
+          "end": 3.62
+        },
+        {
+          "w": "Pathfit",
+          "start": 3.62,
+          "end": 4.06
+        },
+        {
+          "w": "builds",
+          "start": 4.06,
+          "end": 4.4
+        },
+        {
+          "w": "the",
+          "start": 4.4,
+          "end": 4.62
+        },
+        {
+          "w": "brief",
+          "start": 4.62,
+          "end": 4.84
+        },
+        {
+          "w": "from",
+          "start": 4.84,
+          "end": 5.04
+        },
+        {
+          "w": "their",
+          "start": 5.04,
+          "end": 5.22
+        },
+        {
+          "w": "job",
+          "start": 5.22,
+          "end": 5.52
+        },
+        {
+          "w": "and",
+          "start": 5.52,
+          "end": 5.72
+        },
+        {
+          "w": "ranks",
+          "start": 5.72,
+          "end": 5.94
+        },
+        {
+          "w": "313",
+          "start": 5.94,
+          "end": 6.88
+        },
+        {
+          "w": "builders",
+          "start": 6.88,
+          "end": 7.48
+        },
+        {
+          "w": "by",
+          "start": 7.48,
+          "end": 7.8
+        },
+        {
+          "w": "route.",
+          "start": 7.8,
+          "end": 8.14
+        },
+        {
+          "w": "Joris",
+          "start": 9.08,
+          "end": 9.18
+        },
+        {
+          "w": "leads",
+          "start": 9.18,
+          "end": 9.56
+        },
+        {
+          "w": "with",
+          "start": 9.56,
+          "end": 9.88
+        },
+        {
+          "w": "both",
+          "start": 9.88,
+          "end": 10.16
+        },
+        {
+          "w": "must",
+          "start": 10.16,
+          "end": 10.44
+        },
+        {
+          "w": "-haves",
+          "start": 10.44,
+          "end": 10.72
+        },
+        {
+          "w": "met",
+          "start": 10.72,
+          "end": 10.94
+        },
+        {
+          "w": "directly.",
+          "start": 10.94,
+          "end": 11.44
+        },
+        {
+          "w": "Why",
+          "start": 12.08,
+          "end": 12.22
+        },
+        {
+          "w": "is",
+          "start": 12.22,
+          "end": 12.44
+        },
+        {
+          "w": "E",
+          "start": 12.44,
+          "end": 12.6
+        },
+        {
+          "w": "-Nesh",
+          "start": 12.6,
+          "end": 12.96
+        },
+        {
+          "w": "a",
+          "start": 12.96,
+          "end": 13.14
+        },
+        {
+          "w": "match?",
+          "start": 13.14,
+          "end": 13.46
+        },
+        {
+          "w": "Each",
+          "start": 14.14,
+          "end": 14.34
+        },
+        {
+          "w": "route",
+          "start": 14.34,
+          "end": 14.64
+        },
+        {
+          "w": "ends",
+          "start": 14.64,
+          "end": 14.98
+        },
+        {
+          "w": "at",
+          "start": 14.98,
+          "end": 15.14
+        },
+        {
+          "w": "her",
+          "start": 15.14,
+          "end": 15.28
+        },
+        {
+          "w": "own",
+          "start": 15.28,
+          "end": 15.48
+        },
+        {
+          "w": "words",
+          "start": 15.48,
+          "end": 15.9
+        },
+        {
+          "w": "from",
+          "start": 15.9,
+          "end": 16.12
+        },
+        {
+          "w": "the",
+          "start": 16.12,
+          "end": 16.28
+        },
+        {
+          "w": "chat",
+          "start": 16.28,
+          "end": 16.52
+        },
+        {
+          "w": "a",
+          "start": 16.52,
+          "end": 16.74
+        },
+        {
+          "w": "minute",
+          "start": 16.74,
+          "end": 16.92
+        },
+        {
+          "w": "ago.",
+          "start": 16.92,
+          "end": 17.24
+        }
+      ]
+    },
+    {
+      "line": "b5-explorer",
+      "seconds": 18.48,
+      "words": [
+        {
+          "w": "The",
+          "start": 0,
+          "end": 0.18
+        },
+        {
+          "w": "agent",
+          "start": 0.18,
+          "end": 0.54
+        },
+        {
+          "w": "lives",
+          "start": 0.54,
+          "end": 0.92
+        },
+        {
+          "w": "in",
+          "start": 0.92,
+          "end": 1.36
+        },
+        {
+          "w": "the",
+          "start": 1.36,
+          "end": 1.52
+        },
+        {
+          "w": "same",
+          "start": 1.52,
+          "end": 1.78
+        },
+        {
+          "w": "graph.",
+          "start": 1.78,
+          "end": 2.22
+        },
+        {
+          "w": "Here's",
+          "start": 3.36,
+          "end": 3.6
+        },
+        {
+          "w": "its",
+          "start": 3.6,
+          "end": 3.74
+        },
+        {
+          "w": "session.",
+          "start": 3.74,
+          "end": 4.26
+        },
+        {
+          "w": "Her",
+          "start": 5.26,
+          "end": 5.36
+        },
+        {
+          "w": "turn,",
+          "start": 5.36,
+          "end": 5.78
+        },
+        {
+          "w": "the",
+          "start": 6.54,
+          "end": 6.62
+        },
+        {
+          "w": "tool",
+          "start": 6.62,
+          "end": 6.96
+        },
+        {
+          "w": "call,",
+          "start": 6.96,
+          "end": 7.28
+        },
+        {
+          "w": "and",
+          "start": 8.1,
+          "end": 8.46
+        },
+        {
+          "w": "every",
+          "start": 8.46,
+          "end": 8.94
+        },
+        {
+          "w": "fact",
+          "start": 8.94,
+          "end": 9.4
+        },
+        {
+          "w": "it",
+          "start": 9.4,
+          "end": 9.62
+        },
+        {
+          "w": "wrote,",
+          "start": 9.62,
+          "end": 10
+        },
+        {
+          "w": "each",
+          "start": 10.7,
+          "end": 11.16
+        },
+        {
+          "w": "pointing",
+          "start": 11.16,
+          "end": 11.66
+        },
+        {
+          "w": "back",
+          "start": 11.66,
+          "end": 12.12
+        },
+        {
+          "w": "to",
+          "start": 12.12,
+          "end": 12.46
+        },
+        {
+          "w": "its",
+          "start": 12.46,
+          "end": 12.6
+        },
+        {
+          "w": "source.",
+          "start": 12.6,
+          "end": 13.04
+        },
+        {
+          "w": "And",
+          "start": 14.32,
+          "end": 14.52
+        },
+        {
+          "w": "this",
+          "start": 14.52,
+          "end": 14.78
+        },
+        {
+          "w": "is",
+          "start": 14.78,
+          "end": 14.94
+        },
+        {
+          "w": "the",
+          "start": 14.94,
+          "end": 15.14
+        },
+        {
+          "w": "cipher",
+          "start": 15.14,
+          "end": 15.5
+        },
+        {
+          "w": "the",
+          "start": 15.5,
+          "end": 15.74
+        },
+        {
+          "w": "lane",
+          "start": 15.74,
+          "end": 16.06
+        },
+        {
+          "w": "reads",
+          "start": 16.06,
+          "end": 16.58
+        },
+        {
+          "w": "before",
+          "start": 16.58,
+          "end": 17.28
+        },
+        {
+          "w": "every",
+          "start": 17.28,
+          "end": 17.94
+        },
+        {
+          "w": "turn.",
+          "start": 17.94,
+          "end": 18.36
+        }
+      ]
+    },
+    {
+      "line": "b6-run-it",
+      "seconds": 8.32,
+      "words": [
+        {
+          "w": "It",
+          "start": 0,
+          "end": 0.26
+        },
+        {
+          "w": "runs",
+          "start": 0.26,
+          "end": 0.58
+        },
+        {
+          "w": "on",
+          "start": 0.58,
+          "end": 0.82
+        },
+        {
+          "w": "your",
+          "start": 0.82,
+          "end": 0.94
+        },
+        {
+          "w": "machine",
+          "start": 0.94,
+          "end": 1.36
+        },
+        {
+          "w": "with",
+          "start": 1.36,
+          "end": 1.78
+        },
+        {
+          "w": "Docker",
+          "start": 1.78,
+          "end": 2.2
+        },
+        {
+          "w": "Compose",
+          "start": 2.2,
+          "end": 2.74
+        },
+        {
+          "w": "Up,",
+          "start": 2.74,
+          "end": 2.98
+        },
+        {
+          "w": "and",
+          "start": 3.38,
+          "end": 3.48
+        },
+        {
+          "w": "the",
+          "start": 3.48,
+          "end": 3.6
+        },
+        {
+          "w": "whole",
+          "start": 3.6,
+          "end": 3.88
+        },
+        {
+          "w": "graph",
+          "start": 3.88,
+          "end": 4.28
+        },
+        {
+          "w": "is",
+          "start": 4.28,
+          "end": 4.56
+        },
+        {
+          "w": "one",
+          "start": 4.56,
+          "end": 4.82
+        },
+        {
+          "w": "file",
+          "start": 4.82,
+          "end": 5.2
+        },
+        {
+          "w": "you",
+          "start": 5.2,
+          "end": 5.44
+        },
+        {
+          "w": "can",
+          "start": 5.44,
+          "end": 5.6
+        },
+        {
+          "w": "open",
+          "start": 5.6,
+          "end": 6.02
+        },
+        {
+          "w": "with",
+          "start": 6.02,
+          "end": 6.52
+        },
+        {
+          "w": "the",
+          "start": 6.52,
+          "end": 6.7
+        },
+        {
+          "w": "Relate",
+          "start": 6.7,
+          "end": 7.28
+        },
+        {
+          "w": "CLI.",
+          "start": 7.28,
+          "end": 7.82
+        }
+      ]
+    },
+    {
+      "line": "b7-close",
+      "seconds": 1.92,
+      "words": [
+        {
+          "w": "Every",
+          "start": 0,
+          "end": 0.36
+        },
+        {
+          "w": "match",
+          "start": 0.36,
+          "end": 0.64
+        },
+        {
+          "w": "is",
+          "start": 0.64,
+          "end": 0.88
+        },
+        {
+          "w": "a",
+          "start": 0.88,
+          "end": 1.02
+        },
+        {
+          "w": "route",
+          "start": 1.02,
+          "end": 1.22
+        },
+        {
+          "w": "you",
+          "start": 1.22,
+          "end": 1.44
+        },
+        {
+          "w": "can",
+          "start": 1.44,
+          "end": 1.58
+        },
+        {
+          "w": "check.",
+          "start": 1.58,
+          "end": 1.86
+        }
+      ]
+    }
+  ],
+  "total": 91.44000000000001
+}

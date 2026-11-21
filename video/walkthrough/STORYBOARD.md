@@ -1,6 +1,6 @@
 ---
 format: 1920x1080
-duration: 420s
+duration: 339s
 message: "Every match is a route you can check"
 arc: What it is → Similarity misleads → Routes → Near misses → Key → Builder → Find work → Hiring → The graph → Replay → Run it → Close
 audience: hackathon judges who want the whole tour

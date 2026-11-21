@@ -25,6 +25,7 @@
     "video:voice": "node tools/video/voice.mjs",
     "video:save": "node tools/video/save-session.ts",
     "video:finish": "node tools/video/finish.mjs",
+    "video:keyscan": "node tools/video/keyscan.mjs",
     "match": "node packages/pathfit/src/match/cli.ts",
     "serve": "node apps/server/src/main.ts",
     "serve:scripted": "node apps/server/src/scripted.ts",

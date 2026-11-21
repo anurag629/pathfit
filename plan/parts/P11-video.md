@@ -34,20 +34,20 @@ Out: third-party music or footage without a license. Typing any key into the UI.
 - [x] P11.AC2 `data/demo-session.rl` opens read-only with the Relate CLI and a secret scan finds no API key in it
 - [ ] P11.AC3 Every beat in the script shows the running app, captured from it, not a slide. Title and end cards are the only frames that aren't footage
 - [ ] P11.AC4 The walkthrough has chapters, plays with no login, and is linked from the README and the Devpost description
-- [ ] P11.AC5 No frame of either video shows an API key, and no key is typed into the UI during capture
+- [x] P11.AC5 No frame of either video shows an API key, and no key is typed into the UI during capture
 
 ## Tasks
 
 - [x] P11.T01 Scripts and narration: the Devpost cut timed to 1:55 in third person, `narration.json` with caption and spoken text, and the walkthrough's chapters
 - [x] P11.T02 The beat check (`tools/video/beats.test.ts`), then the storyboard in HyperFrames, approved by the author
-- [ ] P11.T03 The voice on Colab: an audition the author hears, then every line, normalized and measured
+- [x] P11.T03 The voice on Colab: an audition the author hears, then every line, normalized and measured
 - [x] P11.T04 Capture the app on the frozen UI with `capture.spec.ts`, from a reset store, one clip per beat at 1920x1080
 - [x] P11.T05 Stop the app and `relate clone` the capture run's store to `data/demo-session.rl`; secret scan; the session queries in `docs/queries.md`
-- [~] P11.T06 Build the cut in HyperFrames: footage cut to the voice, callouts, captions burned in plus an SRT, `hyperframes check`, render, length check
+- [x] P11.T06 Build the cut in HyperFrames: footage cut to the voice, callouts, captions burned in plus an SRT, `hyperframes check`, render, length check
 - [ ] P11.T07 The author uploads it unlisted to YouTube; add the link to the README and Devpost
 - [x] P11.T08 Screenshots and a short GIF from the footage
 - [~] P11.T09 The walkthrough (about 8 minutes) through the same pipeline, with chapters, linked from the README and the Devpost description
-- [ ] P11.T10 Check the frames of both videos for any key: the Settings frames by eye, every frame's text for key prefixes
+- [x] P11.T10 Check the frames of both videos for any key: the Settings frames by eye, every frame's text for key prefixes
 
 ## Detailed plan
 
@@ -75,3 +75,7 @@ Planned on 2026-11-20 (plan mode), after the author changed how the videos are m
 - 2026-11-20, after the storyboard's approval: `node tools/video/capture-all.mjs` ran every capture in one order (the walkthrough's key-free chapters, the cut, the explorer, the session save, a rebuild, the replay, the terminal) and every assertion passed. `data/demo-session.rl` is that run's store: three sessions, a clean key scan, 8.2 MB. If the UI changes before the Dec 3 freeze, rerun it with `--force`, then rebuild and re-render.
 - `video/build.mjs` builds each video from its `edit.json`, so a new voice or a recapture re-times everything. Until the voice exists it times lines from their word count: the cut came to 107.9 s and the walkthrough to 333.1 s (5:33) that way.
 - The voice (T03) waits on the author signing the Colab CLI in once with `gcloud auth application-default login` and the Colab scopes. Then `pnpm video:finish` does the rest: the audition (four voices; Whisper transcribes each, and the voice with the fewest misheard words at 2.1 to 3.0 words a second is picked, which the author can veto in `video/voices.json`), the voice for both videos with word times, the rebuild, lint, both renders, and the 2:00 check.
+- 2026-11-21, the voice and both renders (D-055). The author signed the Colab CLI in. Whisper picked Qwen3-TTS's "Ryan" (7.1% of words misheard, against Aiden's 7.6% and the designed voice's 16.5%), and the audition went to the author to veto. The Devpost cut renders at 1:43.9 and the walkthrough at 5:39 with eleven chapters, shorter than the 8 minutes planned, because the voice sets the length.
+- T10: `tools/video/keyscan.mjs` reads every frame's text at two frames a second with macOS's own OCR and looks for key shapes and the start of each `.env` key. It found 0 hits in the cut's 208 frames and the walkthrough's 678. It catches a made-up key drawn into a test clip. The Settings frames were checked by eye: "Key held for OpenAI · gpt-6-luna (from the server's environment)" and an empty key field.
+- Review fixes before the author's pass: the cut's "1st by similarity" dot sat on the last letter of "Hoffmann" (callouts take a `gap` now); the walkthrough's find-work chapter showed "cut -0.6 s" and its builder chapter played the redraw twice, both from the estimated timing. Both chapters now play straight through, and the build warns when a segment steps back in its clip.
+- AC1 and AC4 wait on the YouTube upload (T07). AC3 waits on the author's review: every beat is captured footage, and the frames that aren't are the title, the station seams, the terminal scene (real command output played back) and the close.
