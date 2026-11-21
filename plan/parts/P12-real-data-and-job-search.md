@@ -58,6 +58,7 @@ Out:
 - [ ] P12.T05 Generator v2:
   - post bodies, `posted_at` and round budgets
   - career ladders from the CC0 role titles and our tracks, real universities, and at most one real earlier employer
+  - the two aliases from the 2026-11-22 note, then `job-roles.json` derived again
   - full bodies for the hero jobs
   - the store rebuilt and every pin updated
 - [ ] P12.T06 Claude Design screens for `/jobs`, `/jobs/:id`, the hiring start and the brief paste box, approved by the author (D-018)
@@ -109,5 +110,5 @@ Planned on 2026-11-21 in plan mode, after the author asked for real data and job
   - The scripted model plays both new hiring flows. I checked them through the API on a scratch server: a started job searches at once, and a pasted JD is read, briefed and searched.
 - 2026-11-22:
   - The author signed in to Kaggle, and both files were downloaded through their browser into `data/sources/raw/kaggle/` (gitignored). The job CSV is 1,743,166,140 bytes, the same as the mirror checked on 2026-11-21, and is pinned in `sources.json`.
-  - `job-roles.json` has 31 software roles across seven tracks, 11 benefit bundles and 884 company names with sector and industry. 64 skill phrases match no skill, and nearly all are generic ("Database management", "Problem-solving skills"). Two aliases were added to `skills.yaml`: Structured Query Language for SQL, and Oracle for Oracle Database. Data Architect, System Administrator and Full-Stack Developer match no skill, so T05 gives them their track's skills.
+  - `job-roles.json` has 31 software roles across seven tracks, 11 benefit bundles and 884 company names with sector and industry. 66 skill phrases match no skill, and nearly all are generic ("Database management", "Problem-solving skills"). Two aliases belong in `skills.yaml`: Structured Query Language for SQL, and Oracle for Oracle Database. They change the store, and `pnpm data:check` fails until it is rebuilt, so they land with T05's rebuild and `job-roles.json` is derived again then. Data Architect, System Administrator and Full-Stack Developer match no skill, so T05 gives them their track's skills.
   - The LinkedIn gate failed. 85 of the 1,000 profiles are in software, and only two titles reach five people. The sample is dropped (D-057), R12 is closed, and the extractor, its test and its pin are removed.
