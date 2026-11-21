@@ -3,7 +3,6 @@ import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, test } from "vitest";
 import { SOURCES } from "../paths.ts";
-import { type CareersFile, checkCareersFile } from "./linkedin.ts";
 
 const cities = JSON.parse(readFileSync(join(SOURCES, "cities.json"), "utf8"));
 const onet = JSON.parse(readFileSync(join(SOURCES, "onet-tech.json"), "utf8"));
@@ -81,13 +80,5 @@ describe.skipIf(!existsSync(jobRolesPath))("job-roles.json", () => {
     for (const e of file.employers)
       expect(Object.keys(e).sort()).toEqual(["industry", "name", "sector"]);
     expect(JSON.stringify(file)).not.toMatch(/CEO|Preference|Contact|@|https?:/i);
-  });
-});
-
-const careersPath = join(SOURCES, "careers.json");
-describe.skipIf(!existsSync(careersPath))("careers.json", () => {
-  test("only counts that five or more people share, and nothing that names anyone", () => {
-    const file = JSON.parse(readFileSync(careersPath, "utf8")) as CareersFile;
-    expect(checkCareersFile(file)).toEqual([]);
   });
 });

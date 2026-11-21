@@ -28,6 +28,13 @@
       "sha256": "a65be79426569fbcdd8437939a2cb71370e53d7832a4534facf6b6d04270bed8",
       "bytes": 2253579,
       "retrieved": "2026-11-21"
+    },
+    "kaggle-job-descriptions": {
+      "url": "https://www.kaggle.com/datasets/ravindrasinghrana/job-description-dataset",
+      "dataset": "Job Description Dataset by Ravender Singh Rana, Kaggle (CC0 1.0)",
+      "sha256": "2e262894743d2b3906e2b9ddcb87e2a5754aa2ad6416595f14f8f5ff2e4c303e",
+      "bytes": 1743166140,
+      "retrieved": "2026-11-21"
     }
   }
 }

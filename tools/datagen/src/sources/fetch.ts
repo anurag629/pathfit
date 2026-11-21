@@ -6,12 +6,11 @@
 //
 // Raw files go to data/sources/raw/ (gitignored). Each one's SHA-256 is pinned in
 // data/sources/sources.json, so a changed upstream file is noticed, not silently used. The
-// derived files (cities.json, onet-tech.json, universities.json, job-roles.json, careers.json)
+// derived files (cities.json, onet-tech.json, universities.json, job-roles.json)
 // are committed: the build never needs the network or the raw files.
 //
-// The two Kaggle files need a Kaggle sign-in, so they are never downloaded here. Put them in
-// data/sources/raw/kaggle/ by hand; without them, the committed job-roles.json and careers.json
-// stay as they are.
+// The Kaggle job file needs a Kaggle sign-in, so it is never downloaded here. Put it in
+// data/sources/raw/kaggle/ by hand; without it, the committed job-roles.json stays as it is.
 import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { createReadStream, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -21,7 +20,6 @@ import { loadOntology } from "../ontology.ts";
 import { RAW, SOURCES } from "../paths.ts";
 import { cleanroomAllows } from "./cleanroom.ts";
 import { deriveJobRoles } from "./jobs-kaggle.ts";
-import { checkCareersFile, deriveCareers } from "./linkedin.ts";
 import { deriveUniversities } from "./universities.ts";
 
 const update = process.argv.includes("--update");
@@ -55,12 +53,6 @@ const LOCAL = {
     url: "https://www.kaggle.com/datasets/ravindrasinghrana/job-description-dataset",
     file: "kaggle/job_descriptions.csv",
     dataset: "Job Description Dataset by Ravender Singh Rana, Kaggle (CC0 1.0)",
-  },
-  "kaggle-linkedin-people": {
-    url: "https://www.kaggle.com/datasets/manishkumar7432698/linkedinuserprofiles",
-    file: "kaggle/LinkedIn people profiles datasets.csv",
-    dataset:
-      "LinkedIn Professional Profiles Dataset by Manish Kumar, Kaggle (no license stated; counts only, see LICENSES.md)",
   },
 } as const;
 
@@ -321,16 +313,6 @@ if (jobsCsv) {
   const unmatched = roles.roles.reduce((n, r) => n + r.unmatched.length, 0);
   console.log(
     `job-roles.json: ${roles.roles.length} roles, ${roles.benefits.length} benefit bundles, ${roles.employers.length} employers, ${unmatched} skill phrases with no known skill`,
-  );
-}
-const peopleCsv = await checkLocal("kaggle-linkedin-people");
-if (peopleCsv) {
-  const careers = await deriveCareers(peopleCsv, matcher);
-  const problems = checkCareersFile(careers);
-  if (problems.length > 0) throw new Error(`careers.json fails its checks: ${problems.join("; ")}`);
-  writeJson("careers.json", careers);
-  console.log(
-    `careers.json: ${careers.people.tech} of ${careers.people.rows} profiles in software; kept ${careers.titles.length} titles, ${careers.degrees.length} degrees, ${careers.certifications.length} certifications, ${careers.languages.length} languages, ${careers.skill_pairs.length} skill pairs (each shared by ${careers.k}+ people)`,
   );
 }
 writeFileSync(pinsPath, `${JSON.stringify(pins, null, 2)}\n`);

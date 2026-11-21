@@ -11,12 +11,12 @@ gate: G3
 
 ## Goal
 
-Profiles and job posts that read like real ones in chat and on screen, built from two public Kaggle datasets without copying anything about a real person (D-056). Search that starts from what is on Pathfit: a candidate finds the posts that exist, and a recruiter starts from one of their posted jobs or from a pasted job description.
+Profiles and job posts that read like real ones in chat and on screen, built from a CC0 Kaggle job dataset and a public list of universities, with no data about any real person (D-056, D-057). Search that starts from what is on Pathfit: a candidate finds the posts that exist, and a recruiter starts from one of their posted jobs or from a pasted job description.
 
 ## Scope
 
 In:
-- Counts from the LinkedIn profile sample (shared by five or more people).
+- Career ladders from the CC0 role titles and our own tracks. The LinkedIn profile sample was measured and dropped at its gate (D-057).
 - Role texts and benefits from the CC0 job dataset.
 - Real universities from Hipo's list (MIT).
 - Generator v2 and the rebuilt store.
@@ -27,7 +27,7 @@ In:
 - The records the rules ask for.
 
 Out:
-- Any row, name, photo, school, company, URL or sentence from the LinkedIn file.
+- Anything from the LinkedIn profile sample (D-057).
 - Real companies as job posters.
 - The job dataset's gender preference, contacts, CEOs and random columns.
 - Accounts or logins.
@@ -35,7 +35,7 @@ Out:
 
 ## Deliverables
 
-- `data/sources/job-roles.json`, `data/sources/careers.json` and `data/sources/universities.json`, with the extractors in `tools/datagen/src/sources/`
+- `data/sources/job-roles.json` and `data/sources/universities.json`, with the extractors in `tools/datagen/src/sources/`
 - `packages/pathfit/src/match/mentions.ts` (one skill matcher for the import and the server) and `parse-job.ts`
 - `data/pathfit.rl` v2 and its manifest
 - `apps/web/src/pages/jobs.tsx` and `job.tsx`, the hiring start's job picker and paste box, and the brief form's paste box
@@ -43,7 +43,7 @@ Out:
 
 ## Acceptance
 
-- [ ] P12.AC1 No record of a real person reaches the repo or the store. `careers.json` holds only counts shared by five or more people and passes the leak check against the raw file. Every company that posts a job is fictional. The job dataset's gender preference, contacts and CEO names are never read.
+- [ ] P12.AC1 No record of a real person reaches the repo or the store, and nothing from the LinkedIn sample is used (D-057). Every company that posts a job is fictional. The job dataset's gender preference, contacts and CEO names are never read.
 - [ ] P12.AC2 A recruiter can start a search from one of their posted jobs, or from a pasted job description. The brief shows the role before any search runs.
 - [ ] P12.AC3 Without a key, a candidate can see every post on Pathfit at `/jobs`, ranked for them when acting as a builder. The find-work chat can answer questions about a post.
 - [ ] P12.AC4 A post or profile created in chat appears in `/jobs`, in search and in the pickers without a restart. `docker compose down -v` returns to the committed seed.
@@ -52,12 +52,12 @@ Out:
 ## Tasks
 
 - [x] P12.T01 Sources: a streaming CSV reader, the Kaggle files checked by pin and never downloaded, Hipo's universities fetched and pinned, and one skill matcher shared with the server
-- [ ] P12.T02 `job-roles.json` from the CC0 job dataset: software roles only, a column allowlist, skills matched to the ontology
-- [ ] P12.T03 `careers.json` from the LinkedIn sample: counts shared by five or more people, the leak check, the CI check, and a count report to the author before the generator uses it
+- [x] P12.T02 `job-roles.json` from the CC0 job dataset: software roles only, a column allowlist, skills matched to the ontology
+- [x] P12.T03 The LinkedIn sample's gate: counts shared by five or more people, reported to the author before the generator uses them. It gave two titles against about 25, so the sample is dropped (D-057)
 - [x] P12.T04 `universities.json`: name and country only, for the countries in `cities.json`
 - [ ] P12.T05 Generator v2:
   - post bodies, `posted_at` and round budgets
-  - careers drawn from the counts, real universities, and at most one real earlier employer
+  - career ladders from the CC0 role titles and our tracks, real universities, and at most one real earlier employer
   - full bodies for the hero jobs
   - the store rebuilt and every pin updated
 - [ ] P12.T06 Claude Design screens for `/jobs`, `/jobs/:id`, the hiring start and the brief paste box, approved by the author (D-018)
@@ -107,3 +107,7 @@ Planned on 2026-11-21 in plan mode, after the author asked for real data and job
   - `/api/personas` lists people and companies made in chat.
   - The lanes gained `parse_job_description`, `read_job` and the post body on `propose_job`.
   - The scripted model plays both new hiring flows. I checked them through the API on a scratch server: a started job searches at once, and a pasted JD is read, briefed and searched.
+- 2026-11-22:
+  - The author signed in to Kaggle, and both files were downloaded through their browser into `data/sources/raw/kaggle/` (gitignored). The job CSV is 1,743,166,140 bytes, the same as the mirror checked on 2026-11-21, and is pinned in `sources.json`.
+  - `job-roles.json` has 31 software roles across seven tracks, 11 benefit bundles and 884 company names with sector and industry. 64 skill phrases match no skill, and nearly all are generic ("Database management", "Problem-solving skills"). Two aliases were added to `skills.yaml`: Structured Query Language for SQL, and Oracle for Oracle Database. Data Architect, System Administrator and Full-Stack Developer match no skill, so T05 gives them their track's skills.
+  - The LinkedIn gate failed. 85 of the 1,000 profiles are in software, and only two titles reach five people. The sample is dropped (D-057), R12 is closed, and the extractor, its test and its pin are removed.
