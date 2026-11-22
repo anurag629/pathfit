@@ -5,9 +5,9 @@ The text for the Devpost form (P10.T06), from [docs/requirements/templates/devpo
 Still open:
 
 - [ ] The video link (P11.T07) and the gallery images (P11.T08).
-- [ ] The author's wording approval of "AI tools used during development" (P10.T04).
+- [x] The author's wording approval of "AI tools used during development" (P10.T04), 2026-11-22.
 - [ ] Any custom questions on the form. Devpost shows them only to a logged-in entrant at <https://devpost.com/submit-to/32024-relate-by-neo4j-hackathon/manage/submissions>, so the author checks once and they're added here.
-- [ ] The author's Devpost username in the team table.
+- [x] The author's Devpost username in the team table.
 
 ## Project name (rules)
 
@@ -107,7 +107,7 @@ To pick in P11.T08. Candidates:
 
 | Name | Devpost username | Role |
 |---|---|---|
-| Anurag Verma | (the author fills this in) | everything, with the AI tools listed above |
+| Anurag Verma | [anurag629](https://devpost.com/anurag629) | everything, with the AI tools listed above |
 
 Solo entry.
 

@@ -12,6 +12,7 @@ Done:
   - `job-roles.json`: 31 software roles, 11 benefit bundles and 884 company names from the CC0 dataset, through a column allowlist.
   - Generator v2: every post has a body adapted from the dataset role that fits its stack, careers take dataset titles and role descriptions, schools are real universities, and some earlier roles are at real companies in the same industry, which never post. New fields come from forked streams, so every embedded text is unchanged and the video's numbers hold (0.877, 313, Inês 40 to 66).
   - The author approved the four screens as drawn. `/jobs`, `/jobs/:id`, the hiring start (a post, a pasted JD or the chat), the brief form's paste box and the career panel are built, with an e2e spec on the scripted model.
+- The author approved the built screens against the canvas (P08.AC4) and the README's tools and AI statement (P10.T04), and gave the Devpost username for the team table.
 - The organizer thread still has no replies.
 
 Findings:
