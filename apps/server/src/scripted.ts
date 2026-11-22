@@ -37,6 +37,21 @@ const INES_PROJECT = {
   skills: ["Go", "Kafka", "ClickHouse"],
 };
 
+/** The post the scripted hiring chat makes when told "post it". */
+const SCRIPTED_POST = {
+  title: "Senior Data Engineer, Grocery Analytics",
+  summary:
+    "Own the ClickHouse cluster and the Kafka pipelines behind the analytics of a grocery delivery app. Hybrid from Berlin.",
+  description:
+    "You'll run the analytics behind a grocery delivery app: Kafka pipelines into ClickHouse, and the Python jobs around them.",
+  responsibilities: [
+    "Build and run the Kafka pipelines that feed ClickHouse.",
+    "Keep dashboard queries fast as order volume grows.",
+    "Write the Python jobs and dbt models the analysts use.",
+  ],
+  benefits: ["Health insurance", "30 days of paid leave", "Learning budget"],
+};
+
 let step = 0;
 
 /** One model step, decided from the lane's tools and the last message. */
@@ -71,6 +86,7 @@ function scriptedStep(request: ChatRequest): ChatResult {
           { step },
         );
       }
+      if (/^Posted /m.test(said)) return reply("Posted. It's on the Jobs page now.");
       return /^Search /m.test(said)
         ? reply("That's the ranking for the brief. Ask why anyone ranks where they do.")
         : reply("Those are the routes, with the project behind each fact and where it came from.");
@@ -108,6 +124,10 @@ function scriptedStep(request: ChatRequest): ChatResult {
     if (/why|explain/i.test(text)) {
       const builder = /in[eê]s/i.test(text) ? "h-ines" : "h-joris";
       return callTools([["explain_candidate", { builder }]], { step });
+    }
+    // "Post it": the brief becomes a post on Pathfit, after the confirm card (P12.AC4).
+    if (/\bpost (it|the role|this)\b/i.test(text)) {
+      return callTools([["propose_job", SCRIPTED_POST]], { step });
     }
     // A pasted job description: several lines, or a requirements heading.
     if (text.length > 160 && (/\n.*\n/.test(text) || /requirements|must[- ]have/i.test(text))) {

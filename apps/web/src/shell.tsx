@@ -30,6 +30,7 @@ export function useChatEntry(): string {
 
 const NAV = [
   { to: "/search", label: "Search", match: ["/search", "/results"] },
+  { to: "/jobs", label: "Jobs", match: ["/jobs"] },
   { to: "/chat", label: "Chat", match: ["/chat"] },
   { to: "/explorer", label: "Explorer", match: ["/explorer"] },
   { to: "/replay", label: "Replay", match: ["/replay"] },

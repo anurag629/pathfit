@@ -9,8 +9,8 @@ import {
   SendMessageBody,
   type ServerEvent,
 } from "@pathfit/contracts";
-import { seedBriefFromJob } from "@pathfit/core";
-import type { Loom, RunOptions, RunResult } from "@pathfit/loom";
+import { seedBriefFromJob, sessionBrief } from "@pathfit/core";
+import { type Loom, type RunOptions, type RunResult, readSession } from "@pathfit/loom";
 import { redact } from "@pathfit/loom-openai";
 import type { Context, Hono } from "hono";
 import { streamSSE } from "hono/streaming";
@@ -129,6 +129,13 @@ export function sessionRoutes(app: Hono, deps: AppDeps): void {
   app.get("/api/sessions", async (c) =>
     c.json({ sessions: await listSessions(store, c.req.query("subject")) }),
   );
+
+  // The brief a hiring session holds (P12), for the chat's side panel; null before there is one.
+  app.get("/api/sessions/:id/brief", async (c) => {
+    const id = c.req.param("id");
+    await readSession(store, id);
+    return c.json((await sessionBrief(store, id)) ?? { brief: null, problems: [] });
+  });
 
   app.get("/api/sessions/:id", async (c) =>
     c.json(await sessionView(store, c.req.param("id"), loom())),

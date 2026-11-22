@@ -775,6 +775,21 @@ describe("a hiring chat that starts from a posted job, and new people in the pic
       .map((r: Body) => r.skill);
     expect(musts).toEqual(expect.arrayContaining(["ClickHouse", "Apache Kafka"]));
 
+    // The chat's side panel reads the held brief before any update_brief card.
+    const held = await h.json("GET", `/api/sessions/${created.body.id}/brief`);
+    expect(held.status).toBe(200);
+    expect(held.body.brief).toMatchObject({ title: "Senior Analytics Engineer" });
+    expect(held.body.brief.vector).toBeUndefined();
+    const fresh = await h.json("POST", "/api/sessions", {
+      lane: "hiring",
+      subject: "h-c-fernquill",
+    });
+    expect((await h.json("GET", `/api/sessions/${fresh.body.id}/brief`)).body).toEqual({
+      brief: null,
+      problems: [],
+    });
+    expect((await h.json("GET", "/api/sessions/nope/brief")).status).toBe(404);
+
     expect(
       (
         await h.json("POST", "/api/sessions", {

@@ -43,11 +43,11 @@ Out:
 
 ## Acceptance
 
-- [ ] P12.AC1 No record of a real person reaches the repo or the store, and nothing from the LinkedIn sample is used (D-057). Every company that posts a job is fictional. The job dataset's gender preference, contacts and CEO names are never read.
-- [ ] P12.AC2 A recruiter can start a search from one of their posted jobs, or from a pasted job description. The brief shows the role before any search runs.
-- [ ] P12.AC3 Without a key, a candidate can see every post on Pathfit at `/jobs`, ranked for them when acting as a builder. The find-work chat can answer questions about a post.
-- [ ] P12.AC4 A post or profile created in chat appears in `/jobs`, in search and in the pickers without a restart. `docker compose down -v` returns to the committed seed.
-- [ ] P12.AC5 The rebuilt store is deterministic and under 25 MB, and every golden, beat and docs test passes on it.
+- [x] P12.AC1 No record of a real person reaches the repo or the store, and nothing from the LinkedIn sample is used (D-057). Every company that posts a job is fictional. The job dataset's gender preference, contacts and CEO names are never read.
+- [x] P12.AC2 A recruiter can start a search from one of their posted jobs, or from a pasted job description. The brief shows the role before any search runs.
+- [x] P12.AC3 Without a key, a candidate can see every post on Pathfit at `/jobs`, ranked for them when acting as a builder. The find-work chat can answer questions about a post.
+- [x] P12.AC4 A post or profile created in chat appears in `/jobs`, in search and in the pickers without a restart. `docker compose down -v` returns to the committed seed.
+- [x] P12.AC5 The rebuilt store is deterministic and under 25 MB, and every golden, beat and docs test passes on it.
 
 ## Tasks
 
@@ -72,8 +72,8 @@ Out:
   - `propose_job` carrying the post body
   - `read_job` in find work
   - scripted model scripts for both new flows
-- [ ] P12.T09 Web: `/jobs` and `/jobs/:id`, the hiring job picker and paste box, the brief paste box, and the fuller builder panel, with e2e on the scripted model
-- [ ] P12.T10 Records:
+- [x] P12.T09 Web: `/jobs` and `/jobs/:id`, the hiring job picker and paste box, the brief paste box, and the fuller builder panel, with e2e on the scripted model
+- [x] P12.T10 Records:
   - LICENSES data policy and sources
   - README data section and numbers
   - ARCHITECTURE
@@ -120,3 +120,15 @@ Planned on 2026-11-21 in plan mode, after the author asked for real data and job
     - Schools are real universities in the builder's country, more often in their city, with art, music, medical and theology schools left out. Every hero now has a hand-picked one, a description per role, and the four hero jobs have full posts (Fernquill's from the approved screen).
     - New fields are drawn from forked streams after each career. Summaries, headlines, titles of posts and every embedded text are unchanged, so the ranker's numbers hold: the beat checks (0.877, 313, Inês 40 to 66, Wendcrest 94) and the golden tests pass on the new store, and only the docs tables changed. The plan's 3 to 4 sentence "about" was dropped for that reason: the summary is in the vector and full-text indexes.
     - The store is 8.59 MB with 18,773 nodes (571 companies, 1,123 schools).
+  - Web (T09), from the approved screens:
+    - `/jobs` lists every post with no key. Acting as a builder, the posts their skills reach are ranked, each must-have drawn in its line colour with how it's reached, plus the skills that would open the most jobs. Newest first and five filters work for anyone. `/jobs/:id` is the post in full, with the builder's fit and their place in the ranking.
+    - The hiring start offers one of the company's posts (the chat opens with the post's brief and searches), a pasted job description (read, briefed and searched), or the chat. The first message reaches the new chat through a small handoff that survives a reload.
+    - The brief form gained the paste box, "What Pathfit read", and fields for level and pay. The builder panel on the results page shows the career with role descriptions and the school.
+    - `GET /api/sessions/:id/brief` lets the chat's side panel show a brief seeded from a post before any `update_brief` card.
+    - The scripted model can post a job ("post it"), so e2e covers P12.AC4 without a key.
+  - Records (T10): README (Jobs page, data sources, data policy, store size), ARCHITECTURE (the parser, D-056 and D-057), COMPLIANCE C20 and C21, the endpoint table, and `pnpm docs:results`.
+  - Acceptance:
+    - AC1: `job-roles.json` is read through a column allowlist and checked in `sources.test.ts`; no real company posts (a store query finds 0); nothing from the LinkedIn sample is committed.
+    - AC2 and AC4: `apps/web/e2e/jobs.spec.ts` starts a hiring chat from Fernquill's post and from a pasted description, posts the pasted role, and finds it first on `/jobs` and counted in the hiring picker. A profile made in chat showing in the pickers is in `chat.test.ts`; the `down -v` reset is CI's Docker job (P09.AC3).
+    - AC3: the same spec walks `/jobs` and a post with no key; `read_job` is in `chat.test.ts`.
+    - AC5: `pnpm data:check` (two builds match), the golden, beat and docs tests on the new store.

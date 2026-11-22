@@ -2,10 +2,18 @@
 // turn back up each stream Loom's events over SSE; when the stream ends the chat reloads what the
 // graph stored, so the screen always matches it. The builder lane redraws the builder's routes
 // after every saved card; the hiring lane shows the brief the session holds.
-import type { LaneId, SessionStatus, SessionView } from "@pathfit/contracts";
+import type {
+  BriefProblem,
+  Card,
+  LaneId,
+  PublicBrief,
+  SessionStatus,
+  SessionView,
+} from "@pathfit/contracts";
 import { type KeyboardEvent, useCallback, useEffect, useId, useRef, useState } from "react";
 import { ApiFailure, api, useApi } from "../api.ts";
 import { BriefPanel, FitPanel } from "../chat/cards.tsx";
+import { draftKeyOf, takeFirst } from "../chat/handoff.ts";
 import {
   DEFAULT_SUBJECT,
   LANE_INFO,
@@ -110,6 +118,8 @@ interface ChatViewProps {
   /** The lane and persona of a new chat, and this view's own key. */
   draftKey: string;
   instance: string;
+  /** A posted job the new hiring chat starts from (P12): the server seeds the brief from it. */
+  job: string | null;
 }
 
 function ChatView(props: ChatViewProps) {
@@ -153,6 +163,19 @@ function ChatView(props: ChatViewProps) {
     if (!props.initial || props.initial === own.current) return;
     refresh(props.initial).catch((e: unknown) => setLoaded(asFailure(e)));
   }, [props.initial, refresh]);
+
+  // A chat opened with its first message already written (a picked job, a pasted description)
+  // sends it once the key is known to be held; without a key it waits in the composer.
+  const firstTaken = useRef(false);
+  // biome-ignore lint/correctness/useExhaustiveDependencies: runs once, when the settings arrive
+  useEffect(() => {
+    if (props.initial || firstTaken.current || settings === null) return;
+    firstTaken.current = true;
+    const first = takeFirst(props.draftKey);
+    if (!first) return;
+    if (settings.hasKey) void send(first);
+    else setDraft(first);
+  }, [settings]);
 
   // Follow the conversation while the reader is at the bottom; leave them be if they scrolled up.
   useEffect(() => {
@@ -219,7 +242,11 @@ function ChatView(props: ChatViewProps) {
       try {
         const created = await api<{ id: string; lane: string; subject: string }>("/api/sessions", {
           method: "POST",
-          body: JSON.stringify({ lane, ...(subject ? { subject } : {}) }),
+          body: JSON.stringify({
+            lane,
+            ...(subject ? { subject } : {}),
+            ...(props.job && lane === "hiring" && subject ? { job: props.job } : {}),
+          }),
         });
         id = created.id;
         own.current = id;
@@ -253,6 +280,19 @@ function ChatView(props: ChatViewProps) {
     if (session) void go(session, `/api/sessions/${encodeURIComponent(session)}/run`, {});
   };
 
+  const briefCard = latestCard(items, "brief");
+  // A chat started from a posted job holds that job's brief before any update_brief card (P12).
+  const held = useApi<{ brief: PublicBrief | null; problems: BriefProblem[] }>(
+    lane === "hiring" && session && !briefCard
+      ? `/api/sessions/${encodeURIComponent(session)}/brief`
+      : null,
+  );
+  const shownBrief =
+    briefCard ??
+    (held.state === "ready" && held.data.brief
+      ? ({ kind: "brief", brief: held.data.brief, problems: held.data.problems } as Card)
+      : undefined);
+
   const onKey = (e: KeyboardEvent<HTMLTextAreaElement>) => {
     if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) {
       e.preventDefault();
@@ -280,7 +320,6 @@ function ChatView(props: ChatViewProps) {
   }
 
   const waiting = waitingCard(items);
-  const briefCard = latestCard(items, "brief");
   const noKey = settings !== null && !settings.hasKey;
   const settingsHref = `/settings?next=${encodeURIComponent(
     session ? `/chat/${session}` : chatHref(lane, subject ?? ""),
@@ -291,7 +330,7 @@ function ChatView(props: ChatViewProps) {
     lane === "builder" ? (
       <FitPanel builder={subject} version={savedCount(items)} personas={people} />
     ) : lane === "hiring" ? (
-      <BriefPanel card={briefCard} session={session} company={company} />
+      <BriefPanel card={shownBrief} session={session} company={company} />
     ) : null;
 
   return (
@@ -436,7 +475,8 @@ export function Chat() {
   const id = decodeURIComponent(path.slice("/chat/".length));
   const lane = laneOf(query.get("lane"));
   const subject = query.get("as") ?? DEFAULT_SUBJECT[lane];
-  const draftKey = `new:${lane}:${subject}`;
+  const job = query.get("job");
+  const draftKey = draftKeyOf(lane, subject, job);
   const instance =
     id === "new" ? `${draftKey}#${GENERATION.get(draftKey) ?? 0}` : (CREATED.get(id) ?? id);
   return (
@@ -447,6 +487,7 @@ export function Chat() {
       lane={lane}
       subject={subject}
       draftKey={draftKey}
+      job={job}
     />
   );
 }

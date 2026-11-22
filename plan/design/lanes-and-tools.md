@@ -130,7 +130,9 @@ All JSON, with errors as `{error, message, details?}`. Every `error` code is lis
 | `GET /api/health` | no | Store health, embedder, chat, provider (never the key) |
 | `GET /api/settings`, `PUT /api/settings/provider`, `DELETE /api/settings/provider` | no | Provider, model and whether a key is held; set or clear the key (memory only) |
 | `GET /api/personas` | no | Hero builders and companies with their jobs |
-| `GET /api/jobs?company=` | no | Jobs with their must-haves |
+| `GET /api/jobs?company=&q=&skill=&city=&remote=&seniority=&limit=&offset=` | no | Posts newest first with their must-haves, pay and posting date, and the total that match (P12) |
+| `GET /api/jobs/:id` | no | One post in full (description, responsibilities, benefits, requirements) and its brief |
+| `POST /api/parse-job` | no | A pasted job description read without a model: skills by section, level, years, place, pay, and a draft brief |
 | `POST /api/search` | no | A typed brief: resolved brief, problems, results, and with `compare: true` the vector-only top 10 |
 | `GET /api/jobs/:id/matches`, `GET /api/jobs/:id/vector` | no | A stored job's ranked builders; what vector search alone returns |
 | `GET /api/builders/:id`, `GET /api/builders/:id/jobs` | no | A profile; its reverse match and openers |
@@ -141,6 +143,7 @@ All JSON, with errors as `{error, message, details?}`. Every `error` code is lis
 | `GET /api/context?session=`, `GET /api/context?lane=&subject=` | no | What a lane reads before every model step, as it reads now: the facts block and the named queries behind it (503 without chat) |
 | `GET /api/replay`, `GET /api/replay/:id` | no | The recording's name and its sessions, read-only (404 `no_recording` until P11 records `data/demo-session.rl`; `PATHFIT_REPLAY` points elsewhere) |
 | `POST /api/sessions`, `GET /api/sessions?subject=`, `GET /api/sessions/:id` | no | Create, list, and reload a session: turns, tool calls, results, cards, confirmation states |
+| `GET /api/sessions/:id/brief` | no | The brief a hiring session holds, resolved, or `null` before there is one; a chat started from a posted job (`POST /api/sessions` with `job`) holds its brief before the first turn |
 | `POST /api/sessions/:id/messages` | yes | Send a message (SSE) |
 | `POST /api/sessions/:id/confirmations/:cid` | yes | Confirm (with `payloadHash`) or reject a card, then continue (SSE) |
 | `POST /api/sessions/:id/run`, `POST /api/sessions/:id/cancel` | run: yes | Resume a turn a dropped connection left open (SSE); cancel the current turn |

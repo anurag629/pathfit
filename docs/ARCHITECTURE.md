@@ -92,7 +92,7 @@ The same pipeline serves the key-free search, the hiring lane's `search_candidat
 
 ```mermaid
 flowchart TD
-  brief["A brief: a stored job, a typed brief, or the hiring chat's draft"]
+  brief["A brief: a stored job, a typed brief, a pasted job description,<br/>or the hiring chat's draft"]
   resolve["resolve_skills: names and aliases to canonical skills"]
   reach["reach: for each requirement, every skill that reaches it<br/>itself, ALIAS_OF, IMPLIES 1 or 2 hops, RELATED_TO as a near miss"]
   subgraph recall [Recall, three legs]
@@ -106,7 +106,7 @@ flowchart TD
   brief --> resolve --> reach --> recall --> facts --> score --> routes
 ```
 
-Every query starts from the selective side (skills, an index, an industry) and narrows builders with `b.id IN $ids`. Where a query starts changed its time by 10 to 100 times on this data (D-037). A stored job ranks 313 candidates in about 100 ms on a laptop. The scoring rules are in [plan/design/matching.md](../plan/design/matching.md).
+A pasted job description becomes a brief before any of this: [parse-job.ts](../packages/pathfit/src/match/parse-job.ts) finds skills with the same name and alias matcher the data import uses, plus the level, years, place and pay, with no model. Every query starts from the selective side (skills, an index, an industry) and narrows builders with `b.id IN $ids`. Where a query starts changed its time by 10 to 100 times on this data (D-037). A stored job ranks 313 candidates in about 100 ms on a laptop. The scoring rules are in [plan/design/matching.md](../plan/design/matching.md).
 
 ## Decisions that shaped this
 
@@ -118,3 +118,4 @@ All in [plan/DECISIONS.md](../plan/DECISIONS.md):
 - D-037: Cypher returns facts and paths, and TypeScript scores them.
 - D-042: provider keys live in server memory only and are redacted from errors and logs.
 - D-048: a scripted model server for UI work and tests, so CI never needs a key.
+- D-056 and D-057: posts and careers that read as real without describing anyone real. Post texts come from a CC0 synthetic dataset under fictional companies, schools are real universities, and some earlier roles are at real large companies named only as places. A LinkedIn profile sample was measured and dropped.

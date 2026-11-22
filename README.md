@@ -16,6 +16,8 @@ Hiring for a technical role usually starts with a keyword filter or, lately, a s
 
 An example from the committed data. For Fernquill Analytics' Senior Analytics Engineer (must-haves: Apache Kafka at level 2, ClickHouse at level 3), vector search alone puts Lena Hoffmann first. She has no ClickHouse. Pathfit ranks her 102nd of 313, and only 3 of the vector top 10 are in Pathfit's top 10. Agnieszka Wróbel never lists Kafka, but her Kafka Connect and Kafka Streams work reaches it through `IMPLIES`, so she matches. Tomasz Lis has Apache Druid instead of ClickHouse, so he's a near miss, one skill away.
 
+Without a key, the Jobs page lists every post on Pathfit, ranked for the builder you pick, with each must-have drawn as the line that reaches it. A hiring lead can start a search from one of their posts, or paste a job description: Pathfit reads it without a model, shows what it found, and searches once they agree.
+
 Both sides also chat. A builder tells the builder lane about their work in plain words. The agent proposes one card of profile changes, and only what the builder confirms is written. Every fact it writes points at the tool execution that wrote it, which points back to the builder's sentence. A hiring lead describes a role in the hiring lane, and the agent writes the brief, ranks builders and explains any match down to the builder's own words.
 
 ![The ranked list for Fernquill's job, with Agnieszka's routes: Apache Kafka through Kafka Connect, ClickHouse directly, each with the roles and projects behind it](docs/media/results.png)
@@ -133,7 +135,7 @@ pnpm serve                        # clones data/pathfit.rl into .data/store, ser
 
 ## Where the data lives
 
-Path to the persistent store in this repo: `data/pathfit.rl` (8.5 MB, one compact Relate store).
+Path to the persistent store in this repo: `data/pathfit.rl` (8.6 MB, one compact Relate store).
 
 Inspect it without running the app:
 
@@ -144,14 +146,14 @@ relate --read-only -d ./data/pathfit.rl "MATCH (n) RETURN labels(n)[0] AS label,
 
 `--read-only` never changes the file. If you've cloned the repo and have Node, `node tools/relate/install.mjs` installs the exact pinned CLI into `.bin/` instead. With the app running, `docker compose exec pathfit relate --read-only -d data/pathfit.rl` opens the Relate shell inside the container with nothing installed. [docs/queries.md](docs/queries.md) has eleven queries to paste, each with the result it gives.
 
-At runtime the server clones the committed file once into a directory store, in the Docker volume or `.data/store`, and writes only there. Chats and confirmed facts land in that store, never in the committed file.
+At runtime the server clones the committed file once into a directory store, in the Docker volume or `.data/store`, and writes only there. Chats and confirmed facts land in that store, never in the committed file. A job posted or a profile made in chat shows on the Jobs page, in search and in the pickers at once, and `docker compose down -v` goes back to the committed data.
 
 The chats from the demo videos are committed too, as `data/demo-session.rl`: a clone of the store right after they were recorded, with the agent's sessions and the facts each chat wrote. The replay reads it read-only, and the last two queries in docs/queries.md run against it.
 
 How to rebuild it from scratch, with the "Without Docker" setup above:
 
 ```sh
-pnpm data:sources    # the pinned O*NET and GeoNames downloads, checked by SHA-256
+pnpm data:sources    # the pinned O*NET, GeoNames and university downloads, checked by SHA-256
 pnpm data:build      # generates the graph from data/sources and writes data/pathfit.rl
 pnpm data:check      # two builds match, the committed store is current and under 25 MB
 ```
@@ -162,6 +164,8 @@ pnpm data:check      # two builds match, the committed store is current and unde
 |---|---|---|
 | O\*NET 31.0 Database, software skills of computer and mathematical occupations | [USDOL/ETA](https://www.onetcenter.org/database.html) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | GeoNames cities and country info | [GeoNames](https://www.geonames.org/) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| Job Description Dataset (synthetic postings): role texts, responsibilities, benefit bundles and company names, reduced to [data/sources/job-roles.json](data/sources/job-roles.json) | [Kaggle, Ravender Singh Rana](https://www.kaggle.com/datasets/ravindrasinghrana/job-description-dataset) | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| university-domains-list: university names by country | [Hipo](https://github.com/Hipo/university-domains-list) | [MIT](https://github.com/Hipo/university-domains-list/blob/master/LICENSE.txt) |
 | Skill ontology, [data/sources/skills.yaml](data/sources/skills.yaml) | written for Pathfit | MIT (this repo) |
 | Hero personas, [data/sources/personas.yaml](data/sources/personas.yaml): invented people, companies and jobs | written for Pathfit | MIT (this repo) |
 | all-MiniLM-L6-v2, ONNX export by Xenova | [Hugging Face](https://huggingface.co/Xenova/all-MiniLM-L6-v2) | [Apache-2.0](https://www.apache.org/licenses/LICENSE-2.0) |
@@ -169,7 +173,7 @@ pnpm data:check      # two builds match, the committed store is current and unde
 
 This product includes information from the O\*NET 31.0 Database by the U.S. Department of Labor, Employment and Training Administration (USDOL/ETA). Used under the CC BY 4.0 license. O\*NET® is a trademark of USDOL/ETA. Pathfit has modified all or some of this information. USDOL/ETA has not approved, endorsed, or tested these modifications. City and country data from GeoNames, licensed under CC BY 4.0, filtered and reduced to the fields Pathfit uses.
 
-No sensitive, regulated or production data is included. Every builder, company and job is fictional and generated from a fixed seed. Only the places and the technologies are real. The data policy and every modification are in [data/sources/LICENSES.md](data/sources/LICENSES.md).
+No sensitive, regulated or production data is included, and nothing describes a real person. Every builder and every company that posts a job is fictional and generated from a fixed seed. Post texts are adapted from the CC0 dataset's synthetic role texts. Places, technologies and universities are real, and one earlier role in some careers is at a real large company from the CC0 company list, named only as a place someone worked. The data policy and every modification are in [data/sources/LICENSES.md](data/sources/LICENSES.md).
 
 ## Tools and AI used
 

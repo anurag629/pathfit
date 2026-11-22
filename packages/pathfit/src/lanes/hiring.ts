@@ -12,6 +12,7 @@ import {
   type Brief,
   type BriefInput,
   BriefInputSchema,
+  type BriefProblem,
   briefFromJob,
   DEAL_BREAKERS,
   findCity,
@@ -163,6 +164,21 @@ async function readBrief(store: Store, session: string): Promise<StoredBrief> {
         }
       : null,
   };
+}
+
+/**
+ * The brief a hiring session holds, resolved like the brief card, or null before there is one
+ * (P12): a chat started from a posted job holds its brief before any update_brief call.
+ */
+export async function sessionBrief(
+  store: Store,
+  session: string,
+): Promise<{ brief: Omit<Brief, "vector">; problems: BriefProblem[] } | null> {
+  const { input } = await readBrief(store, session);
+  if (!input) return null;
+  const { brief, problems } = await resolveBrief(store, input);
+  const { vector: _, ...rest } = brief;
+  return { brief: rest, problems };
 }
 
 const levelWord = (level: number) => (level > 1 ? ` level ${level}+` : "");

@@ -78,6 +78,40 @@ function ReachFold({ queries, brief }: { queries: QueryTrace[]; brief: PublicBri
   );
 }
 
+/** The builder's roles, newest first, with what they did, and where they studied (P12). */
+function Career({ id }: { id: string }) {
+  const profile = useApi<Profile>(`/api/builders/${encodeURIComponent(id)}`);
+  if (profile.state !== "ready") return null;
+  const { roles, education } = profile.data;
+  if (roles.length === 0 && education.length === 0) return null;
+  return (
+    <section className="results-career" aria-label="Career">
+      <span className="pf-eyebrow">Career</span>
+      <ol className="results-career__list">
+        {roles.slice(0, 4).map((r) => (
+          <li key={r.id}>
+            <span className="results-career__role">
+              <strong>{r.title}</strong>, {r.company}
+              <span className="results-career__when">
+                {" "}
+                {r.from} to {r.to ?? "now"}
+              </span>
+            </span>
+            {r.description ? <span className="results-career__text">{r.description}</span> : null}
+          </li>
+        ))}
+      </ol>
+      {education.map((e) => (
+        <p key={e.school} className="results-career__school">
+          {[e.degree, e.field].filter(Boolean).join(" in ")}
+          {e.degree || e.field ? ", " : ""}
+          {e.school}
+        </p>
+      ))}
+    </section>
+  );
+}
+
 function Detail({ match, data }: { match: MatchResult; data: Loaded }) {
   return (
     <section className="results-detail" aria-label={`${match.builder.name}'s routes`}>
@@ -121,6 +155,7 @@ function Detail({ match, data }: { match: MatchResult; data: Loaded }) {
             {match.builder.name.split(" ")[0]} ranks after every full match.
           </p>
         ) : null}
+        <Career id={match.builder.id} />
         <ReachFold queries={data.queries} brief={data.brief} />
         <Link to={`/explorer?node=${encodeURIComponent(`Builder:${match.builder.id}`)}`}>
           Open {match.builder.name} in the explorer

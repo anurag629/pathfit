@@ -37,8 +37,8 @@ Sources in the last column: O is the overview page, R the official rules, F the 
 | C17 | Meaningful use of Relate | Required | P07.T03, P05.T01 | Matches are traversals; the agent's state is in the graph | R |
 | C18 | Persistent Relate store judges can inspect | Required | P04.T07 | `relate --read-only -d ./data/pathfit.rl "MATCH (n) RETURN labels(n), count(*)"` | O |
 | C19 | Store committed to the repo, or shown in the demo | Required | P04.T07, P11.T05 | `data/pathfit.rl` and `data/demo-session.rl` in `git ls-files` | O |
-| C20 | No sensitive, regulated or production data | Required | P04.T09, P11.T05 | Data policy in `data/sources/LICENSES.md`; secret scan of the session store | R |
-| C21 | Third-party datasets, models and assets used within their licenses | Required | P04.T09, P10.T05 | `data/sources/LICENSES.md` and README attribution | R |
+| C20 | No sensitive, regulated or production data | Required | P04.T09, P11.T05, P12.T03 | Data policy in `data/sources/LICENSES.md`; secret scan of the session store; the LinkedIn sample dropped at its gate, nothing from it in the repo (D-057) | R |
+| C21 | Third-party datasets, models and assets used within their licenses | Required | P04.T09, P10.T05, P12.T10 | `data/sources/LICENSES.md` and README attribution, including the CC0 job dataset and Hipo's list (MIT), pinned in `sources.json` | R |
 
 ## Devpost submission form
 

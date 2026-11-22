@@ -41,6 +41,7 @@ export {
   resultLine,
   saveBrief,
   seedBriefFromJob,
+  sessionBrief,
   UpdateBriefInput,
 } from "./hiring.ts";
 export { describeJobPost, type JobPostRecord, readJobPost } from "./job-post.ts";
