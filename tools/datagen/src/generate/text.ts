@@ -372,7 +372,8 @@ export interface JobText {
   overlap: number;
 }
 
-export function jobSummary(rng: Rng, track: Track, job: JobText): string {
+/** The post's summary, and the thing it says the team builds (the post body names the same one). */
+export function jobSummary(rng: Rng, track: Track, job: JobText): { text: string; thing: string } {
   const thing = rng.pick(THINGS[track]);
   const opener = [
     `${job.company} is hiring to build and run ${thing}.`,
@@ -390,5 +391,11 @@ export function jobSummary(rng: Rng, track: Track, job: JobText): string {
       : job.remote === "hybrid"
         ? ` Hybrid, from our ${job.city} office.`
         : ` On site in ${job.city}.`;
-  return `${opener}${need}${plus}${where}`;
+  return { text: `${opener}${need}${plus}${where}`, thing };
+}
+
+/** A thing someone in this track builds, for a role description (drawn by kind, not at random). */
+export function thingFor(track: Track, kind: number): string {
+  const things = THINGS[track];
+  return things[kind % things.length] as string;
 }

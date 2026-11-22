@@ -10,13 +10,13 @@ The schema behind `data/pathfit.rl` and the runtime store. The DDL is in [packag
 | `Skill` | `key` (lowercase name) | `name`, `description`, `since` (first release year), `popularity`, `alias` (true for alias nodes), `embedding` |
 | `Category` | `name` | |
 | `Project` | `id` | `title`, `description`, `from`, `to` |
-| `Role` | `id` | `title`, `type` (employment), `from`, `to` |
-| `Company` | `id` | `name`, `size`, `summary` |
+| `Role` | `id` | `title`, `type` (employment), `from`, `to`, `description` (what the person did, P12) |
+| `Company` | `id` | `name`, `size`, `summary`. A real company named only as someone's earlier employer also has `real: true` and `sector`, has no `BASED_IN`, and never posts a job (D-056) |
 | `Industry` | `name` | |
 | `City` | `id` (GeoNames id) | `name`, `location` (WGS-84 point), `tz` (IANA), `population` |
 | `Country` | `code` (ISO 3166 alpha-2) | `name` |
 | `Job` | `id` | `title`, `summary`, `description`, `responsibilities` (list), `benefits` (list), `posted_at` (YYYY-MM-DD), `seniority`, `engagement`, `remote` (`remote`, `hybrid`, `onsite`), `tz_window` (start and end hour in `tz`), `tz`, `budget_min`, `budget_max`, `currency`, `embedding`. The post's text and date were added in P12 (D-056) |
-| `School` | `id` | `name` |
+| `School` | `id` (`s-<country>-<name>`) | `name` (a real university from Hipo's list, P12), `country` |
 | `Credential` | `id` | `title`, `kind`, `year` |
 | `Issuer` | `name` | |
 | `Language` | `code` (ISO 639-1) | `name` |

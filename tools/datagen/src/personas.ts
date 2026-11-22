@@ -49,7 +49,7 @@ export interface HeroBuilder {
   rate: number;
   relocate: boolean;
   languages: Record<string, string>;
-  education?: { degree: string; field: string; from: string; to: string };
+  education?: { school: string; degree: string; field: string; from: string; to: string };
   career: Career;
 }
 
@@ -65,6 +65,12 @@ export interface HeroJob {
   minOverlapHours: number;
   budget: { min: number; max: number; unit: "year" | "hour" };
   summary: string;
+  /** The post as people read it (P12): "The role", "What you'll do" and the benefits. */
+  description: string;
+  responsibilities: string[];
+  benefits: string[];
+  /** YYYY-MM-DD */
+  postedAt: string;
   requires: { skill: string; must: boolean; weight: number; minLevel: number }[];
   expect: ExpectRow[];
   absent: { builder: string; skill: string; tier?: Tier }[];
@@ -161,6 +167,7 @@ export function loadPersonas(
         companyId: r.company,
         seniority: "mid",
         skills: (r.skills ?? []).map((s: string) => skill(s, owner, r.from)),
+        ...(r.description ? { description: String(r.description) } : {}),
       };
     });
     const projects: ProjectRec[] = (b.projects ?? []).map((p: Raw, i: number) => {
@@ -202,7 +209,10 @@ export function loadPersonas(
       years,
       seniority: seniorityFor(years),
     };
-    if (b.education) dates(`${b.id} education`, b.education.from, b.education.to);
+    if (b.education) {
+      dates(`${b.id} education`, b.education.from, b.education.to);
+      if (!b.education.school) errors.push(`${b.id}: education needs a school`);
+    }
     return {
       id: b.id,
       name: b.name,
@@ -252,6 +262,17 @@ export function loadPersonas(
     for (const id of j.outliers ?? []) {
       if (!builderIds.has(id)) errors.push(`${j.id}: unknown outlier ${id}`);
     }
+    const texts = (value: Raw) => (Array.isArray(value) ? value.map(String) : []);
+    const post = {
+      description: String(j.description ?? ""),
+      responsibilities: texts(j.responsibilities),
+      benefits: texts(j.benefits),
+      postedAt: String(j.posted ?? ""),
+    };
+    if (!post.description) errors.push(`${j.id}: needs a description`);
+    if (post.responsibilities.length < 3) errors.push(`${j.id}: needs 3 or more responsibilities`);
+    if (post.benefits.length === 0) errors.push(`${j.id}: needs benefits`);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(post.postedAt)) errors.push(`${j.id}: posted isn't YYYY-MM-DD`);
     return {
       id: j.id,
       company: j.company,
@@ -264,6 +285,10 @@ export function loadPersonas(
       minOverlapHours: j.min_overlap_hours,
       budget: j.budget,
       summary: j.summary,
+      description: post.description,
+      responsibilities: post.responsibilities,
+      benefits: post.benefits,
+      postedAt: post.postedAt,
       requires,
       expect: j.expect ?? [],
       absent: j.absent ?? [],

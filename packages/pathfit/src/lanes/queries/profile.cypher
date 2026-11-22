@@ -8,7 +8,7 @@ RETURN b {.id, .name, .headline, .summary, .years, .seniority, .availability, .w
   [(b)-[h:HAS_SKILL]->(s:Skill) | {key: s.key, name: s.name, level: h.level, years: h.years,
     lastUsed: h.last_used, basis: h.basis, src: h.src}] AS skills,
   [(b)-[:WORKED_AS]->(r:Role)-[:AT]->(co:Company) | {id: r.id, title: r.title, type: r.type,
-    from: r.from, to: r.to, company: co.name, src: r.src,
+    from: r.from, to: r.to, company: co.name, description: r.description, src: r.src,
     skills: [(r)-[:USED]->(s:Skill) | s.name]}] AS roles,
   [(b)-[bt:BUILT]->(p:Project) | {id: p.id, title: p.title, description: p.description,
     role: bt.role, from: p.from, to: p.to, src: p.src,

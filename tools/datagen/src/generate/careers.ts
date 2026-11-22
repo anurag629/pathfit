@@ -147,6 +147,8 @@ export interface RoleRec {
   companyId: string;
   seniority: Seniority;
   skills: string[];
+  /** What the person did there (P12); filled in after the career is drawn. */
+  description?: string;
 }
 
 export interface ProjectRec {

@@ -49,11 +49,11 @@ builders:
     rate: 75
     relocate: false
     languages: { en: professional, pt: native }
-    education: { degree: MSc, field: Software Engineering, from: 2015-09, to: 2020-07 }
+    education: { school: "Universidade de Lisboa", degree: MSc, field: Software Engineering, from: 2015-09, to: 2020-07 }
     roles:
-      - { title: Junior Backend Engineer, company: h-c-olvhaven, type: full-time, from: 2020-09, to: 2021-08, skills: [Go, PostgreSQL, Docker, REST APIs, Git] }
-      - { title: Backend Engineer, company: h-c-olvhaven, type: full-time, from: 2021-08, to: 2024-03, skills: [Go, PostgreSQL, RabbitMQ, Docker, Helm, gRPC, Git] }
-      - { title: Senior Backend Engineer, company: h-c-corvline, type: contract, from: 2024-04, to: null, skills: [Go, PostgreSQL, RabbitMQ, Redis, Helm, Prometheus, Git] }
+      - { title: Junior Backend Engineer, company: h-c-olvhaven, type: full-time, from: 2020-09, to: 2021-08, skills: [Go, PostgreSQL, Docker, REST APIs, Git], description: "Wrote Go REST endpoints for the warehouse team's tools and learned the PostgreSQL schema behind every shipment." }
+      - { title: Backend Engineer, company: h-c-olvhaven, type: full-time, from: 2021-08, to: 2024-03, skills: [Go, PostgreSQL, RabbitMQ, Docker, Helm, gRPC, Git], description: "Owned the shipment events service: RabbitMQ consumers in Go writing to PostgreSQL, deployed with Helm." }
+      - { title: Senior Backend Engineer, company: h-c-corvline, type: contract, from: 2024-04, to: null, skills: [Go, PostgreSQL, RabbitMQ, Redis, Helm, Prometheus, Git], description: "Work on the marketplace's order services: the fan-out worker, carrier rate quotes and the dashboards that watch them." }
     projects:
       - { title: Shipment events service, role: author, from: 2021-10, to: 2022-12, skills: [Go, RabbitMQ, PostgreSQL], description: "Built the service that turns scanner events from 40 warehouses into shipment updates. Go consumers read from RabbitMQ and write to PostgreSQL, about three million events a day." }
       - { title: Order fan-out worker, role: author, from: 2024-05, to: 2025-04, skills: [Go, RabbitMQ, PostgreSQL, Helm], description: "Wrote the worker that fans out order changes to billing, search and email over RabbitMQ, with retries and a dead-letter queue. Deployed with Helm." }
@@ -74,9 +74,10 @@ builders:
     rate: 95
     relocate: false
     languages: { en: professional, nl: native }
+    education: { school: "Vrije Universiteit Amsterdam", degree: BSc, field: Computer Science, from: 2014-09, to: 2017-07 }
     roles:
-      - { title: Data Engineer, company: h-c-thalmere, type: full-time, from: 2018-05, to: 2021-08, skills: [Python, Apache Kafka, PostgreSQL, Apache Airflow, SQL] }
-      - { title: Senior Data Engineer, company: h-c-thalmere, type: full-time, from: 2021-08, to: null, skills: [Python, ClickHouse, Apache Kafka, dbt, Apache Airflow, SQL, Kubernetes] }
+      - { title: Data Engineer, company: h-c-thalmere, type: full-time, from: 2018-05, to: 2021-08, skills: [Python, Apache Kafka, PostgreSQL, Apache Airflow, SQL], description: "Built the Kafka pipelines that bring viewing and ad events into PostgreSQL, scheduled with Airflow." }
+      - { title: Senior Data Engineer, company: h-c-thalmere, type: full-time, from: 2021-08, to: null, skills: [Python, ClickHouse, Apache Kafka, dbt, Apache Airflow, SQL, Kubernetes], description: "Run the ClickHouse cluster and the Kafka pipelines that feed it, and write most of the dbt models for ad reporting." }
     projects:
       - { title: Viewing events warehouse, role: lead, from: 2021-10, to: 2023-04, skills: [ClickHouse, Apache Kafka, SQL], description: "Moved 14 months of viewing events from PostgreSQL to ClickHouse and rebuilt the hourly rollups as materialized views. Dashboards went from 40 seconds to under one." }
       - { title: Ad reporting models, role: author, from: 2023-06, to: null, skills: [dbt, ClickHouse, Apache Airflow, Python], description: "Writing the dbt models behind advertiser reporting, scheduled in Airflow and tested on every change." }
@@ -95,9 +96,10 @@ builders:
     rate: 70
     relocate: true
     languages: { en: professional, pl: native }
+    education: { school: "AGH University of Science and Technology", degree: MSc, field: Computer Science, from: 2012-10, to: 2017-06 }
     roles:
-      - { title: Java Developer, company: h-c-corvline, type: full-time, from: 2017-10, to: 2020-12, skills: [Java, Spring Boot, MySQL, Git] }
-      - { title: Data Engineer, company: h-c-corvline, type: full-time, from: 2021-01, to: null, skills: [Java, Kafka Streams, Kafka Connect, ClickHouse, SQL, Python] }
+      - { title: Java Developer, company: h-c-corvline, type: full-time, from: 2017-10, to: 2020-12, skills: [Java, Spring Boot, MySQL, Git], description: "Wrote Spring Boot services for the marketplace's seller accounts and orders, on MySQL." }
+      - { title: Data Engineer, company: h-c-corvline, type: full-time, from: 2021-01, to: null, skills: [Java, Kafka Streams, Kafka Connect, ClickHouse, SQL, Python], description: "Run the Kafka Connect pipelines from MySQL into ClickHouse and write the Kafka Streams jobs that enrich clickstream events." }
     projects:
       - { title: Clickstream enrichment, role: author, from: 2021-03, to: 2022-06, skills: [Kafka Streams, Java, ClickHouse], description: "Wrote Kafka Streams jobs that join clickstream events with the product catalogue and sessionize them before they land in ClickHouse." }
       - { title: Change data capture from MySQL, role: author, from: 2022-09, to: 2023-05, skills: [Kafka Connect, Debezium, MySQL, ClickHouse], description: "Set up Kafka Connect with Debezium to stream order changes from MySQL into ClickHouse within seconds." }
@@ -116,9 +118,10 @@ builders:
     rate: 75
     relocate: false
     languages: { en: professional, pl: native }
+    education: { school: "Warsaw University of Technology", degree: MSc, field: Computer Science, from: 2013-10, to: 2018-07 }
     roles:
-      - { title: Data Engineer, company: h-c-pellridge, type: full-time, from: 2019-03, to: 2022-06, skills: [Scala, Apache Kafka, Apache Spark, SQL] }
-      - { title: Senior Data Engineer, company: h-c-pellridge, type: full-time, from: 2022-06, to: null, skills: [Scala, Apache Kafka, Apache Druid, Apache Spark, SQL] }
+      - { title: Data Engineer, company: h-c-pellridge, type: full-time, from: 2019-03, to: 2022-06, skills: [Scala, Apache Kafka, Apache Spark, SQL], description: "Wrote the Spark jobs behind the weekly player reports and moved game events onto Kafka." }
+      - { title: Senior Data Engineer, company: h-c-pellridge, type: full-time, from: 2022-06, to: null, skills: [Scala, Apache Kafka, Apache Druid, Apache Spark, SQL], description: "Lead the real-time player analytics on Apache Druid, fed from Kafka and used by designers during live events." }
     projects:
       - { title: Live player analytics, role: lead, from: 2020-05, to: 2022-11, skills: [Apache Druid, Apache Kafka, Scala], description: "Real-time player metrics in Apache Druid, fed from Kafka, so designers can tune a live event while it runs." }
       - { title: Matchmaking telemetry, role: author, from: 2023-02, to: null, skills: [Apache Kafka, Apache Druid, Apache Spark], description: "Building matchmaking telemetry: Kafka topics, Druid tables for the live view and Spark jobs for the weekly reports." }
@@ -137,9 +140,10 @@ builders:
     rate: 120
     relocate: false
     languages: { en: native }
+    education: { school: "University of California, Berkeley", degree: BSc, field: Statistics, from: 2013-08, to: 2017-05 }
     roles:
-      - { title: Analytics Engineer, company: h-c-rundvale, type: full-time, from: 2018-01, to: 2022-06, skills: [Python, dbt, Snowflake, SQL, Apache Airflow] }
-      - { title: Senior Data Engineer, company: h-c-rundvale, type: full-time, from: 2022-06, to: null, skills: [ClickHouse, Apache Kafka, dbt, Python, SQL] }
+      - { title: Analytics Engineer, company: h-c-rundvale, type: full-time, from: 2018-01, to: 2022-06, skills: [Python, dbt, Snowflake, SQL, Apache Airflow], description: "Wrote the dbt models on Snowflake that product and finance report from, scheduled in Airflow." }
+      - { title: Senior Data Engineer, company: h-c-rundvale, type: full-time, from: 2022-06, to: null, skills: [ClickHouse, Apache Kafka, dbt, Python, SQL], description: "Own search and booking analytics on ClickHouse, with Kafka in front and dbt on top." }
     projects:
       - { title: Booking funnel models, role: author, from: 2019-04, to: 2021-10, skills: [dbt, Snowflake, SQL], description: "Wrote the dbt models for the booking funnel that product and finance both report from." }
       - { title: Search analytics on ClickHouse, role: lead, from: 2022-08, to: 2024-02, skills: [ClickHouse, Apache Kafka, dbt], description: "Led the move of search analytics from Snowflake to ClickHouse, streaming events in from Kafka. Query costs fell by two thirds." }
@@ -158,9 +162,10 @@ builders:
     rate: 80
     relocate: false
     languages: { en: professional, de: native }
+    education: { school: "Ludwig-Maximilians-Universität München", degree: MSc, field: Mathematics, from: 2016-10, to: 2019-07 }
     roles:
-      - { title: Analytics Engineer, company: h-c-halcwick, type: full-time, from: 2019-09, to: 2022-10, skills: [PostgreSQL, SQL, Python, Metabase, Apache Airflow] }
-      - { title: Senior Analytics Engineer, company: h-c-halcwick, type: full-time, from: 2022-10, to: null, skills: [PostgreSQL, SQL, Apache Kafka, dbt, Python, Apache Airflow] }
+      - { title: Analytics Engineer, company: h-c-halcwick, type: full-time, from: 2019-09, to: 2022-10, skills: [PostgreSQL, SQL, Python, Metabase, Apache Airflow], description: "Built the fleet analytics database on PostgreSQL and the Metabase dashboards on top of it." }
+      - { title: Senior Analytics Engineer, company: h-c-halcwick, type: full-time, from: 2022-10, to: null, skills: [PostgreSQL, SQL, Apache Kafka, dbt, Python, Apache Airflow], description: "Own the trip event rollups in PostgreSQL, fed from Kafka and modelled in dbt, and the self-serve metrics built on them." }
     projects:
       - { title: Fleet analytics database, role: author, from: 2020-02, to: 2022-12, skills: [PostgreSQL, SQL, Apache Kafka], description: "Built the analytics database behind our fleet dashboards: trip events from Kafka into partitioned PostgreSQL tables, with rollups and materialized views for sub-second aggregations over billions of rows." }
       - { title: Self-serve metrics, role: lead, from: 2023-03, to: null, skills: [Metabase, PostgreSQL, Python], description: "Leading self-serve metrics for operations teams, with Metabase dashboards on the PostgreSQL rollups." }
@@ -180,9 +185,10 @@ builders:
     rate: 105
     relocate: false
     languages: { en: native }
+    education: { school: "University of Edinburgh", degree: BSc, field: Computer Science, from: 2012-09, to: 2016-06 }
     roles:
-      - { title: Software Engineer, company: h-c-zellgate, type: full-time, from: 2016-06, to: 2020-02, skills: [Java, Spring Boot, PostgreSQL, Apache Kafka] }
-      - { title: Senior Backend Engineer, company: h-c-zellgate, type: full-time, from: 2020-02, to: null, skills: [Go, Apache Kafka, Kubernetes, PostgreSQL, gRPC, Terraform] }
+      - { title: Software Engineer, company: h-c-zellgate, type: full-time, from: 2016-06, to: 2020-02, skills: [Java, Spring Boot, PostgreSQL, Apache Kafka], description: "Wrote Spring Boot services for the ledger and the first Kafka consumers that kept balances in PostgreSQL." }
+      - { title: Senior Backend Engineer, company: h-c-zellgate, type: full-time, from: 2020-02, to: null, skills: [Go, Apache Kafka, Kubernetes, PostgreSQL, gRPC, Terraform], description: "Lead the Go services on the payments ledger, which run on Kubernetes and talk over gRPC." }
     projects:
       - { title: Ledger event stream, role: lead, from: 2020-06, to: 2022-03, skills: [Go, Apache Kafka, PostgreSQL], description: "Led the move of the ledger to an append-only event stream on Kafka, with Go consumers keeping PostgreSQL balances in step." }
       - { title: Payment routing service, role: author, from: 2022-05, to: null, skills: [Go, gRPC, Kubernetes], description: "Building the service that picks the cheapest working route for each payment, in Go with gRPC on Kubernetes." }
@@ -201,9 +207,10 @@ builders:
     rate: 80
     relocate: false
     languages: { en: professional, it: native }
+    education: { school: "Polytechnic Institute of Milan", degree: MSc, field: Computer Engineering, from: 2016-09, to: 2018-07 }
     roles:
-      - { title: Backend Engineer, company: h-c-sorrfield, type: full-time, from: 2018-09, to: 2022-01, skills: [Go, Apache Kafka, PostgreSQL, Google Cloud] }
-      - { title: Senior Backend Engineer, company: h-c-sorrfield, type: full-time, from: 2022-01, to: null, skills: [Go, Apache Kafka, Google Cloud, Google Kubernetes Engine, PostgreSQL] }
+      - { title: Backend Engineer, company: h-c-sorrfield, type: full-time, from: 2018-09, to: 2022-01, skills: [Go, Apache Kafka, PostgreSQL, Google Cloud], description: "Wrote Go services for the marketplace's catalogue and orders, with Kafka between them, on Google Cloud." }
+      - { title: Senior Backend Engineer, company: h-c-sorrfield, type: full-time, from: 2022-01, to: null, skills: [Go, Apache Kafka, Google Cloud, Google Kubernetes Engine, PostgreSQL], description: "Own the order and inventory services in Go on Google Kubernetes Engine, and the Kafka topics between them." }
     projects:
       - { title: Inventory sync, role: author, from: 2019-05, to: 2021-02, skills: [Go, Apache Kafka, PostgreSQL], description: "Built inventory sync between 300 brand warehouses and the storefront, with stock changes flowing through Kafka." }
       - { title: Checkout services on GKE, role: lead, from: 2022-03, to: null, skills: [Go, Google Kubernetes Engine, Google Cloud], description: "Leading the move of checkout to Go services on Google Kubernetes Engine." }
@@ -223,9 +230,10 @@ builders:
     rate: 110
     relocate: false
     languages: { en: native }
+    education: { school: "The University of Texas at Austin", degree: BSc, field: Computer Science, from: 2014-08, to: 2018-05 }
     roles:
-      - { title: Frontend Engineer, company: h-c-nimcrest, type: full-time, from: 2019-01, to: 2022-03, skills: [TypeScript, Next.js, Tailwind CSS, Jest] }
-      - { title: Senior Frontend Engineer, company: h-c-nimcrest, type: full-time, from: 2022-03, to: null, skills: [TypeScript, Remix, Next.js, Tailwind CSS, Playwright] }
+      - { title: Frontend Engineer, company: h-c-nimcrest, type: full-time, from: 2019-01, to: 2022-03, skills: [TypeScript, Next.js, Tailwind CSS, Jest], description: "Built the patient intake forms in Next.js and TypeScript, styled with Tailwind CSS." }
+      - { title: Senior Frontend Engineer, company: h-c-nimcrest, type: full-time, from: 2022-03, to: null, skills: [TypeScript, Remix, Next.js, Tailwind CSS, Playwright], description: "Lead the scheduling app's frontend, moved part of it to Remix, and wrote the Playwright suite that guards it." }
     projects:
       - { title: Patient intake app, role: author, from: 2019-06, to: 2021-01, skills: [Next.js, TypeScript], description: "Built the patient intake app clinics send before a first visit, in Next.js." }
       - { title: Clinic scheduling app, role: lead, from: 2022-06, to: null, skills: [Remix, TypeScript, Playwright], description: "Leading the clinic scheduling app, rebuilt in Remix with Playwright tests for every booking path." }
@@ -244,9 +252,10 @@ builders:
     rate: 85
     relocate: false
     languages: { en: professional, fr: native }
+    education: { school: "McGill University", degree: BSc, field: Computer Science, from: 2014-09, to: 2018-05 }
     roles:
-      - { title: Frontend Developer, company: h-c-pennwick, type: full-time, from: 2018-08, to: 2021-12, skills: [TypeScript, Vue.js, Nuxt, Vuex, Jest] }
-      - { title: Senior Frontend Developer, company: h-c-pennwick, type: full-time, from: 2022-01, to: null, skills: [TypeScript, Vue.js, Nuxt, Pinia, Vitest] }
+      - { title: Frontend Developer, company: h-c-pennwick, type: full-time, from: 2018-08, to: 2021-12, skills: [TypeScript, Vue.js, Nuxt, Vuex, Jest], description: "Built the teacher dashboard in Vue.js and Nuxt, with its state in Vuex." }
+      - { title: Senior Frontend Developer, company: h-c-pennwick, type: full-time, from: 2022-01, to: null, skills: [TypeScript, Vue.js, Nuxt, Pinia, Vitest], description: "Own the classroom tools' frontend in Vue.js and Nuxt, and moved its state from Vuex to Pinia." }
     projects:
       - { title: Quiz builder, role: author, from: 2019-02, to: 2020-11, skills: [Vue.js, Nuxt, TypeScript], description: "Built the quiz builder teachers use to make weekly tests, in Nuxt." }
       - { title: Gradebook, role: lead, from: 2022-04, to: null, skills: [Vue.js, Pinia, Vitest], description: "Leading the new gradebook, with state in Pinia and tests in Vitest." }
@@ -265,9 +274,10 @@ builders:
     rate: 55
     relocate: false
     languages: { en: professional, hi: native }
+    education: { school: "International Institute of Information Technology, Bangalore", degree: MSc, field: Computer Science, from: 2015-08, to: 2017-06 }
     roles:
-      - { title: Frontend Engineer, company: h-c-torvagate, type: full-time, from: 2017-07, to: 2021-05, skills: [JavaScript, React, Redux, Jest] }
-      - { title: Senior Frontend Engineer, company: h-c-torvagate, type: full-time, from: 2021-05, to: null, skills: [TypeScript, React, Next.js, Tailwind CSS, Playwright] }
+      - { title: Frontend Engineer, company: h-c-torvagate, type: full-time, from: 2017-07, to: 2021-05, skills: [JavaScript, React, Redux, Jest], description: "Built the API test editor in React with Redux, and its Jest test suite." }
+      - { title: Senior Frontend Engineer, company: h-c-torvagate, type: full-time, from: 2021-05, to: null, skills: [TypeScript, React, Next.js, Tailwind CSS, Playwright], description: "Lead the monitoring dashboard's frontend in React and Next.js, and moved the codebase to TypeScript." }
     projects:
       - { title: Request builder, role: author, from: 2018-03, to: 2020-08, skills: [React, Redux, JavaScript], description: "Built the request builder at the centre of the product, in React and Redux." }
       - { title: Monitoring dashboard, role: lead, from: 2021-09, to: null, skills: [Next.js, React, TypeScript, Playwright], description: "Leading the monitoring dashboard rebuild in Next.js, with Playwright tests." }
@@ -286,9 +296,10 @@ builders:
     rate: 115
     relocate: false
     languages: { en: native }
+    education: { school: "DePaul University", degree: BSc, field: Computer Science, from: 2013-09, to: 2017-06 }
     roles:
-      - { title: Software Engineer, company: h-c-brighstone, type: full-time, from: 2018-02, to: 2022-09, skills: [JavaScript, React, Node.js, PostgreSQL] }
-      - { title: Senior Frontend Engineer, company: h-c-brighstone, type: full-time, from: 2022-09, to: null, skills: [TypeScript, React, Playwright, GraphQL] }
+      - { title: Software Engineer, company: h-c-brighstone, type: full-time, from: 2018-02, to: 2022-09, skills: [JavaScript, React, Node.js, PostgreSQL], description: "Worked across the patient portal, from React screens to the Node.js API and its PostgreSQL tables." }
+      - { title: Senior Frontend Engineer, company: h-c-brighstone, type: full-time, from: 2022-09, to: null, skills: [TypeScript, React, Playwright, GraphQL], description: "Own the patient portal's React frontend and its GraphQL client, with Playwright tests on every release." }
     projects:
       - { title: Patient portal, role: author, from: 2018-06, to: 2022-08, skills: [React, JavaScript, Node.js], description: "Built most of the patient portal's appointment and results pages in React." }
       - { title: Portal accessibility rebuild, role: lead, from: 2023-01, to: null, skills: [React, TypeScript, Playwright], description: "Leading the rebuild of the portal in TypeScript to meet WCAG AA, with Playwright tests." }
@@ -305,6 +316,15 @@ jobs:
     min_overlap_hours: 4
     budget: { min: 85000, max: 105000, unit: year }
     summary: "Fernquill Analytics is hiring a senior analytics engineer to own the ClickHouse cluster behind our customer dashboards. Events arrive through Kafka, about two billion a day, and you'll design the tables, materialized views and rollups that keep queries under a second. You'll need ClickHouse and Kafka. dbt, Python and Airflow are a plus. Remote within Europe, with at least 4 hours of overlap with Berlin working hours."
+    description: "You'll own the ClickHouse cluster behind the customer dashboards. Events arrive through Kafka, and you'll design the tables, materialized views and rollups that keep queries under a second."
+    responsibilities:
+      - "Design ClickHouse tables, materialized views and rollups for the customer dashboards."
+      - "Keep dashboard queries under a second as event volume grows."
+      - "Own the Kafka topics and consumers that feed the cluster."
+      - "Write the dbt models the analysts build on."
+      - "Review query plans with product teams before a new dashboard ships."
+    benefits: ["Health insurance", "Retirement plan", "Paid time off", "Flexible hours", "Employee assistance programme"]
+    posted: "2026-11-14"
     requires:
       - { skill: ClickHouse, must: true, weight: 3, min_level: 3 }
       - { skill: Apache Kafka, must: true, weight: 3, min_level: 2 }
@@ -338,6 +358,15 @@ jobs:
     min_overlap_hours: 4
     budget: { min: 90000, max: 115000, unit: year }
     summary: "Skellmere Pay is hiring a backend engineer for the platform that moves card and bank payments for 12,000 European merchants. Payment events flow through Kafka into Go services on Kubernetes. You'll need Go, Kafka and Kubernetes. PostgreSQL, gRPC and Terraform are a plus. Remote, with at least 4 hours of overlap with Dublin working hours."
+    description: "You'll work on the platform that moves card and bank payments for 12,000 European merchants. Payment events flow through Kafka into Go services on Kubernetes, and you'll build and run the services that authorize, route and settle them."
+    responsibilities:
+      - "Build and run the Go services that authorize, route and settle payments."
+      - "Design Kafka topics and consumers that never lose or double-count a payment."
+      - "Deploy to Kubernetes and keep the services observable."
+      - "Plan PostgreSQL schema changes that ship without downtime."
+      - "Share the on-call rotation for the payments platform."
+    benefits: ["Health insurance", "Pension contribution", "25 days of paid leave", "Learning budget", "Remote work allowance"]
+    posted: "2026-11-03"
     requires:
       - { skill: Go, must: true, weight: 3, min_level: 3 }
       - { skill: Apache Kafka, must: true, weight: 3, min_level: 2 }
@@ -369,6 +398,15 @@ jobs:
     min_overlap_hours: 4
     budget: { min: 140000, max: 170000, unit: year }
     summary: "Wendcrest Learning is hiring a senior product engineer to build the course player and the instructor tools that 400 community colleges use every day. You'll need React and TypeScript. Next.js, Tailwind CSS and Playwright are a plus. Remote in the US, with at least 4 hours of overlap with New York working hours."
+    description: "You'll build the course player and the instructor tools that 400 community colleges use every day. The frontend is React and TypeScript, and you'll work with design and with instructors on what to build next."
+    responsibilities:
+      - "Build the course player and instructor tools in React and TypeScript."
+      - "Work with design and instructors on new features, from sketch to release."
+      - "Keep the player fast and accessible on school laptops and phones."
+      - "Write Playwright tests for the flows students depend on."
+      - "Review pull requests and help keep the component library tidy."
+    benefits: ["Health, dental and vision insurance", "401(k) with a company match", "Paid time off", "Home office budget", "Parental leave"]
+    posted: "2026-11-10"
     requires:
       - { skill: React, must: true, weight: 3, min_level: 3 }
       - { skill: TypeScript, must: true, weight: 3, min_level: 2 }
@@ -399,6 +437,15 @@ jobs:
     min_overlap_hours: 3
     budget: { min: 130000, max: 155000, unit: year }
     summary: "Wendcrest Learning needs a backend engineer for the Go services behind course enrollment and grading. You'll need Go and PostgreSQL. RabbitMQ, Docker and REST APIs are a plus. Remote, with at least 3 hours of overlap with New York working hours."
+    description: "You'll work on the Go services behind course enrollment and grading. Enrollment spikes at the start of every term, so you'll care about queues, retries and a PostgreSQL schema that holds up under load."
+    responsibilities:
+      - "Build and run the Go services behind enrollment and grading."
+      - "Design PostgreSQL schemas and queries that hold up at the start of term."
+      - "Move slow work onto RabbitMQ queues with retries."
+      - "Keep the REST APIs the course player calls fast and documented."
+      - "Share the on-call rotation during enrollment weeks."
+    benefits: ["Health, dental and vision insurance", "401(k) with a company match", "Paid time off", "Home office budget", "Parental leave"]
+    posted: "2026-11-17"
     requires:
       - { skill: Go, must: true, weight: 3, min_level: 2 }
       - { skill: PostgreSQL, must: true, weight: 3, min_level: 2 }

@@ -167,6 +167,9 @@ describe("builder lane over SSE", () => {
     expect(kafka.src).toMatch(/^exec:/);
     expect(profile.src).toBe("seed:personas");
     expect(profile.lastSrc).toBe(kafka.src);
+    // P12: her roles say what she did, and her school is a real university.
+    expect(profile.education[0]).toMatchObject({ school: "Universidade de Lisboa", degree: "MSc" });
+    expect(profile.roles[0].description).toMatch(/order services/);
     const go = profile.skills.find((s: { key: string }) => s.key === "go");
     expect(go.src).toBe("seed:personas");
 
@@ -462,6 +465,10 @@ describe("builder lane over SSE", () => {
     expect(
       (await h.json("POST", "/api/sessions", { lane: "builder", subject: "b-nobody" })).status,
     ).toBe(404);
+    // A real company is only ever someone's earlier employer (D-056): it can't hire.
+    const real = await h.json("POST", "/api/sessions", { lane: "hiring", subject: "c-e-3i-group" });
+    expect(real.status).toBe(400);
+    expect(real.body.message).toMatch(/real company/);
     expect((await h.json("GET", "/api/sessions/nope")).status).toBe(404);
     const { id } = (await h.json("POST", "/api/sessions", { lane: "builder", subject: "h-ines" }))
       .body;

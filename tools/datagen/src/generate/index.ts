@@ -4,8 +4,29 @@ import { skillKey } from "@pathfit/core";
 import { loadOnet, loadOntology, type Ontology, onetPopularity, onetRelated } from "../ontology.ts";
 import { loadPersonas, PERSONAS_SRC, type Personas } from "../personas.ts";
 import { type Career, generateCareer, pickStack } from "./careers.ts";
+import {
+  employerSummary,
+  loadUniversities,
+  pickSchool,
+  type RealEmployer,
+  realEmployers,
+  schoolId,
+  type Universities,
+} from "./employers.ts";
 import type { Dataset, NodeRec, Props, RelRec } from "./model.ts";
 import { type City, loadPlaces, localeFor, type Places, rateFactor } from "./places.ts";
+import {
+  DEFAULT_ROLE,
+  type JobRole,
+  type JobRolesFile,
+  jobPost,
+  ladderTitle,
+  loadJobRoles,
+  ontologyMatcher,
+  roleDescription,
+  rolesFor,
+  stackKeys,
+} from "./posts.ts";
 import { Rng } from "./random.ts";
 import {
   companyName,
@@ -16,6 +37,7 @@ import {
   jobSummary,
   projectText,
   summary,
+  thingFor,
 } from "./text.ts";
 import {
   GENERIC_SLOTS,
@@ -139,12 +161,37 @@ export function generate(config: GenerateConfig): Dataset {
     datasets: [
       "O*NET 31.0 Software Skills (CC BY 4.0)",
       "GeoNames cities15000 (CC BY 4.0)",
+      "Job Description Dataset by Ravender Singh Rana, Kaggle (CC0 1.0)",
+      "university-domains-list by Hipo (MIT)",
       "data/sources/skills.yaml",
     ],
   });
 
   writeOntology(out, ontology, onet);
   writePlaces(out, places);
+
+  // P12: post bodies and role texts from the CC0 job dataset, real schools and past employers.
+  // Each is drawn from its own forked stream, so careers, skills and every embedded text are the
+  // same as before and the ranker's numbers don't move.
+  const jobRoles = loadJobRoles();
+  const matcher = ontologyMatcher(ontology);
+  const universities = loadUniversities();
+  const anchor = `${config.asOf}-20`;
+  const employers = realEmployers(jobRoles.employers, new Set());
+  const employersWritten = new Set<string>();
+  const writeEmployer = (e: RealEmployer) => {
+    if (employersWritten.has(e.id)) return;
+    employersWritten.add(e.id);
+    out.node("Company", e.id, {
+      id: e.id,
+      name: e.name,
+      size: "1000+",
+      sector: e.sector,
+      real: true,
+      summary: employerSummary(e),
+    });
+    out.rel("IN_INDUSTRY", ["Company", e.id], ["Industry", e.industry]);
+  };
 
   // ---------- Companies ----------
   const companies: {
@@ -271,8 +318,13 @@ export function generate(config: GenerateConfig): Dataset {
     });
     out.embed.push({ label: "Builder", key: id, text: `${head}. ${text}` });
     out.rel("LIVES_IN", ["Builder", id], ["City", city.id]);
+    dressCareer(rng, ontology, matcher, jobRoles, career, (role) => {
+      // One earlier role may move to a real company in the same industry (D-056).
+      const industry = companyById.get(role.companyId)?.industry.name ?? "";
+      return employers.get(industry) ?? [];
+    }).forEach(writeEmployer);
     writeCareer(out, ontology, id, career);
-    writeBuilderExtras(out, rng, id, city, places, career);
+    writeBuilderExtras(out, rng, id, city, places, career, universities);
   }
 
   // ---------- Jobs ----------
@@ -322,7 +374,7 @@ export function generate(config: GenerateConfig): Dataset {
     const hourly = engagement === "contract";
     const mid = hourly ? annual / 1800 : annual;
     const overlap = remote === "remote" ? rng.pick([3, 4, 4, 5]) : 6;
-    const text = jobSummary(rng, track, {
+    const { text, thing } = jobSummary(rng, track, {
       company: company.name,
       title,
       must: [...must],
@@ -331,10 +383,31 @@ export function generate(config: GenerateConfig): Dataset {
       city: company.city.name,
       overlap,
     });
+    const post = jobPost(rng.fork("post"), ontology, matcher, jobRoles, {
+      track,
+      title,
+      company: company.name,
+      thing,
+      must: [...must],
+      stack: stack.skills,
+      remote,
+      engagement,
+      city: company.city.name,
+      overlap,
+      anchor,
+    });
+    // A salary reads in round thousands; an hourly rate stays to the dollar.
+    const round = (x: number) => (hourly ? Math.round(x) : Math.round(x / 5000) * 5000);
+    const budgetMin = round(mid * 0.88);
+    const budgetMax = hourly ? round(mid * 1.12) : Math.max(round(mid * 1.12), budgetMin + 5000);
     out.node("Job", id, {
       id,
       title,
       summary: text,
+      description: post.description,
+      responsibilities: post.responsibilities,
+      benefits: post.benefits,
+      posted_at: post.posted_at,
       track,
       seniority,
       engagement,
@@ -342,8 +415,8 @@ export function generate(config: GenerateConfig): Dataset {
       tz: company.city.tz,
       tz_window: [9, 17],
       min_overlap_hours: overlap,
-      budget_min: Math.round(mid * 0.88),
-      budget_max: Math.round(mid * 1.12),
+      budget_min: budgetMin,
+      budget_max: budgetMax,
       budget_unit: hourly ? "hour" : "year",
       currency: "USD",
     });
@@ -368,7 +441,14 @@ export function generate(config: GenerateConfig): Dataset {
   }
 
   // ---------- Hero personas (D-034), hand-written, with their own source ----------
-  writePersonas(out, ontology, loadPersonas(ontology, places, config.asOf), config, usedNames);
+  writePersonas(
+    out,
+    ontology,
+    loadPersonas(ontology, places, config.asOf),
+    config,
+    usedNames,
+    universities,
+  );
 
   return {
     version: config.version,
@@ -439,6 +519,61 @@ function writePlaces(out: Collector, places: Places): void {
   }
 }
 
+/**
+ * P12: about half the builders take their titles from one dataset role that fits their stack
+ * ("Senior ETL Developer"), every role gets a description, and in about a third of the careers
+ * with an earlier role, that role moves to a real company in the same industry. All of it is
+ * drawn from forks of the builder's stream, after the career, so nothing the ranker reads moves.
+ * Returns the real companies used, for the caller to write once.
+ */
+function dressCareer(
+  rng: Rng,
+  o: Ontology,
+  matcher: ReturnType<typeof ontologyMatcher>,
+  file: JobRolesFile,
+  career: Career,
+  realFor: (role: Career["roles"][number]) => RealEmployer[],
+): RealEmployer[] {
+  const ladder = rng.fork("ladder");
+  const fits = rolesFor(
+    o,
+    file.roles,
+    career.track,
+    stackKeys(
+      o,
+      career.claims.map((c) => c.skill),
+    ),
+  );
+  const family =
+    fits.length > 0 && ladder.chance(0.5) ? ladder.weighted(fits, (f) => f.weight).role : undefined;
+  const describedAs =
+    family ?? (file.roles.find((r) => r.role === DEFAULT_ROLE[career.track]) as JobRole);
+  const generic = (name: string) =>
+    (o.byName.get(name)?.slots ?? []).some((slot) => GENERIC_SLOTS.has(slot));
+  career.roles.forEach((role, i) => {
+    if (family) role.title = ladderTitle(family, role.seniority) ?? role.title;
+    const text = rng.fork(`role-text:${i}`);
+    const named = role.skills.filter((s) => !generic(s)).slice(0, 3);
+    const description = roleDescription(
+      text,
+      matcher,
+      describedAs,
+      stackKeys(o, role.skills),
+      role.to === null,
+      thingFor(career.track, text.int(0, 1000)),
+      named,
+    );
+    if (description) role.description = description;
+  });
+  const pick = rng.fork("employer");
+  const earlier = career.roles.slice(0, -1).filter((r) => realFor(r).length > 0);
+  if (earlier.length === 0 || !pick.chance(0.35)) return [];
+  const role = pick.pick(earlier);
+  const employer = pick.pick(realFor(role));
+  role.companyId = employer.id;
+  return [employer];
+}
+
 function writeCareer(out: Collector, o: Ontology, builderId: string, career: Career): void {
   for (const role of career.roles) {
     out.node("Role", role.id, {
@@ -447,6 +582,7 @@ function writeCareer(out: Collector, o: Ontology, builderId: string, career: Car
       type: role.type,
       from: role.from,
       to: role.to,
+      ...(role.description ? { description: role.description } : {}),
     });
     out.rel("WORKED_AS", ["Builder", builderId], ["Role", role.id]);
     out.rel("AT", ["Role", role.id], ["Company", role.companyId]);
@@ -499,6 +635,7 @@ function writeBuilderExtras(
   city: City,
   places: Places,
   career: Career,
+  universities: Universities,
 ): void {
   const country = places.countries[city.country];
   const local = country?.languages[0];
@@ -512,10 +649,14 @@ function writeBuilderExtras(
     out.rel("SPEAKS", ["Builder", id], ["Language", local], { fluency: "native" });
   }
   if (rng.chance(0.75)) {
-    const schoolId = `s-${city.id}`;
-    out.node("School", schoolId, { id: schoolId, name: `University of ${city.name}` });
+    // A real university in the builder's country (P12), drawn from its own stream.
+    const name =
+      pickSchool(rng.fork("school"), universities, city.country, city.name) ??
+      `University of ${city.name}`;
+    const school = schoolId(city.country, name);
+    out.node("School", school, { id: school, name, country: city.country });
     const startYear = Number(career.start.slice(0, 4)) - rng.int(3, 5);
-    out.rel("STUDIED", ["Builder", id], ["School", schoolId], {
+    out.rel("STUDIED", ["Builder", id], ["School", school], {
       degree: rng.weighted(["BSc", "MSc", "PhD"], (d) => (d === "BSc" ? 6 : d === "MSc" ? 3 : 0.5)),
       field: rng.pick(FIELDS),
       from: `${startYear}-09`,
@@ -581,6 +722,7 @@ function writePersonas(
   personas: Personas,
   config: GenerateConfig,
   generatedNames: Set<string>,
+  universities: Universities,
 ): void {
   out.src = PERSONAS_SRC;
   out.node("Source", PERSONAS_SRC, {
@@ -588,7 +730,11 @@ function writePersonas(
     generator: "data/sources/personas.yaml, written by hand",
     version: config.version,
     as_of: config.asOf,
-    datasets: ["data/sources/personas.yaml", "GeoNames cities15000 (CC BY 4.0)"],
+    datasets: [
+      "data/sources/personas.yaml",
+      "GeoNames cities15000 (CC BY 4.0)",
+      "university-domains-list by Hipo (MIT)",
+    ],
   });
   const companyCity = new Map<string, City>();
   for (const c of personas.companies) {
@@ -632,9 +778,14 @@ function writePersonas(
       out.rel("SPEAKS", ["Builder", b.id], ["Language", code], { fluency });
     }
     if (b.education) {
-      const schoolId = `s-${b.city.id}`;
-      out.node("School", schoolId, { id: schoolId, name: `University of ${b.city.name}` });
-      out.rel("STUDIED", ["Builder", b.id], ["School", schoolId], { ...b.education });
+      const { school: name, ...studied } = b.education;
+      const country = b.city.country;
+      if (!universities.byCountry[country]?.includes(name)) {
+        throw new Error(`${b.id}: ${name} isn't a university in ${country} (universities.json)`);
+      }
+      const school = schoolId(country, name);
+      out.node("School", school, { id: school, name, country });
+      out.rel("STUDIED", ["Builder", b.id], ["School", school], studied);
     }
   }
   for (const j of personas.jobs) {
@@ -643,6 +794,10 @@ function writePersonas(
       id: j.id,
       title: j.title,
       summary: j.summary,
+      description: j.description,
+      responsibilities: j.responsibilities,
+      benefits: j.benefits,
+      posted_at: j.postedAt,
       track: j.track,
       seniority: j.seniority,
       engagement: j.engagement,

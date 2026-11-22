@@ -89,11 +89,20 @@ export function sessionRoutes(app: Hono, deps: AppDeps): void {
       subject = `${lane.id === "hiring" ? "uc" : "u"}-${randomUUID().slice(0, 8)}`;
     } else if (!/^uc?-/.test(subject)) {
       const label = SUBJECT_LABEL[lane.id] ?? "Builder";
-      const found = await store.read(`MATCH (n:${label} {id: $id}) RETURN count(n) AS n`, {
-        id: subject,
-      });
+      const found = await store.read(
+        `MATCH (n:${label} {id: $id}) RETURN count(n) AS n, collect(n.real)[0] AS real`,
+        { id: subject },
+      );
       if (Number(found.rows[0]?.n ?? 0) === 0) {
         throw new HttpError(404, "not_found", `No ${label.toLowerCase()} ${subject}.`);
+      }
+      // A real company is in the data only as someone's earlier employer (D-056); it never hires.
+      if (found.rows[0]?.real === true) {
+        throw new HttpError(
+          400,
+          "bad_request",
+          `${subject} is a real company, named only as a past employer. It can't hire on Pathfit.`,
+        );
       }
     }
     if (body.job !== undefined) {

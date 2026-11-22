@@ -49,7 +49,7 @@ skills:
   - { name: Elixir, category: Language, since: 2012, weight: 1, slots: [lang-backend], description: "Functional language on the Erlang VM for fault-tolerant concurrent systems." }
   - { name: C++, category: Language, since: 1985, weight: 2, slots: [lang-backend], onet: C++, related: { C: 0.7 }, description: "Systems and performance-critical programming language." }
   - { name: C, category: Language, since: 1972, weight: 1, slots: [], onet: C, description: "Low-level systems programming language." }
-  - { name: SQL, category: Language, since: 1974, weight: 5, slots: [lang-data], onet_related: false, onet: Structured query language SQL, description: "The language for querying and changing relational data." }
+  - { name: SQL, category: Language, since: 1974, weight: 5, slots: [lang-data], aliases: [Structured Query Language], onet_related: false, onet: Structured query language SQL, description: "The language for querying and changing relational data." }
   - { name: Bash, category: Language, since: 1989, weight: 3, slots: [lang-devops], aliases: [Shell scripting], onet: Bash, description: "Unix shell and scripting language for automation." }
   - { name: Dart, category: Language, since: 2011, weight: 2, slots: [lang-mobile], related: { Kotlin: 0.4 }, description: "Google's language behind the Flutter UI toolkit." }
   - { name: R, category: Language, since: 1993, weight: 1, slots: [lang-data], onet: R, description: "Language for statistics and data analysis." }
@@ -185,7 +185,7 @@ skills:
   - { name: MariaDB, category: Database, since: 2009, weight: 1, slots: [sql-db], implies: [SQL], description: "Community fork of MySQL." }
   - { name: SQLite, category: Database, since: 2000, weight: 2, slots: [sql-db], implies: [SQL], related: { DuckDB: 0.5 }, description: "Embedded relational database in a single file." }
   - { name: SQL Server, category: Database, since: 1989, weight: 3, slots: [sql-db], aliases: [Microsoft SQL Server, MSSQL], implies: [SQL], onet: Microsoft SQL Server, description: "Microsoft's relational database." }
-  - { name: Oracle Database, category: Database, since: 1979, weight: 2, slots: [sql-db], aliases: [Oracle DB], implies: [SQL], onet: Oracle Database, description: "Commercial relational database common in large enterprises." }
+  - { name: Oracle Database, category: Database, since: 1979, weight: 2, slots: [sql-db], aliases: [Oracle DB, Oracle], implies: [SQL], onet: Oracle Database, description: "Commercial relational database common in large enterprises." }
   - { name: CockroachDB, category: Database, since: 2017, weight: 1, slots: [sql-db], implies: [SQL], related: { PostgreSQL: 0.6 }, description: "Distributed SQL database compatible with PostgreSQL." }
   - { name: TimescaleDB, category: Database, since: 2017, weight: 1, slots: [sql-db], implies: [PostgreSQL], description: "PostgreSQL extension for time-series data." }
   - { name: MongoDB, category: Database, since: 2009, weight: 4, slots: [nosql-db], aliases: [Mongo], onet: MongoDB, related: { DynamoDB: 0.6, Cassandra: 0.5 }, description: "Document database storing JSON-like records." }

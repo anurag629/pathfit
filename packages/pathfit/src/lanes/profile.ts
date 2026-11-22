@@ -42,7 +42,7 @@ export interface Profile {
   /** The tool execution that last changed the profile's own fields, for seeded builders. */
   lastSrc: string | null;
   skills: ProfileSkill[];
-  roles: (ProfileItem & { type: string; company: string })[];
+  roles: (ProfileItem & { type: string; company: string; description: string | null })[];
   projects: (ProfileItem & { description: string | null; role: string | null })[];
   education: {
     school: string;
@@ -111,7 +111,12 @@ export async function readProfile(store: Store, id: string): Promise<Profile | u
       }))
       .sort((x, y) => y.level - x.level || y.years - x.years || x.name.localeCompare(y.name)),
     roles: rows(row.roles)
-      .map((r) => ({ ...item(r), type: str(r.type), company: str(r.company) }))
+      .map((r) => ({
+        ...item(r),
+        type: str(r.type),
+        company: str(r.company),
+        description: strOrNull(r.description),
+      }))
       .sort(newestFirst),
     projects: rows(row.projects)
       .map((p) => ({ ...item(p), description: strOrNull(p.description), role: strOrNull(p.role) }))

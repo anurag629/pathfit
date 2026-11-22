@@ -55,13 +55,13 @@ Out:
 - [x] P12.T02 `job-roles.json` from the CC0 job dataset: software roles only, a column allowlist, skills matched to the ontology
 - [x] P12.T03 The LinkedIn sample's gate: counts shared by five or more people, reported to the author before the generator uses them. It gave two titles against about 25, so the sample is dropped (D-057)
 - [x] P12.T04 `universities.json`: name and country only, for the countries in `cities.json`
-- [ ] P12.T05 Generator v2:
+- [x] P12.T05 Generator v2:
   - post bodies, `posted_at` and round budgets
   - career ladders from the CC0 role titles and our tracks, real universities, and at most one real earlier employer
   - the two aliases from the 2026-11-22 note, then `job-roles.json` derived again
   - full bodies for the hero jobs
   - the store rebuilt and every pin updated
-- [ ] P12.T06 Claude Design screens for `/jobs`, `/jobs/:id`, the hiring start and the brief paste box, approved by the author (D-018)
+- [x] P12.T06 Claude Design screens for `/jobs`, `/jobs/:id`, the hiring start and the brief paste box, approved by the author (D-018)
 - [x] P12.T07 Server:
   - job list filters and a job detail endpoint
   - a hiring session seeded from a posted job
@@ -112,3 +112,11 @@ Planned on 2026-11-21 in plan mode, after the author asked for real data and job
   - The author signed in to Kaggle, and both files were downloaded through their browser into `data/sources/raw/kaggle/` (gitignored). The job CSV is 1,743,166,140 bytes, the same as the mirror checked on 2026-11-21, and is pinned in `sources.json`.
   - `job-roles.json` has 31 software roles across seven tracks, 11 benefit bundles and 884 company names with sector and industry. 66 skill phrases match no skill, and nearly all are generic ("Database management", "Problem-solving skills"). Two aliases belong in `skills.yaml`: Structured Query Language for SQL, and Oracle for Oracle Database. They change the store, and `pnpm data:check` fails until it is rebuilt, so they land with T05's rebuild and `job-roles.json` is derived again then. Data Architect, System Administrator and Full-Stack Developer match no skill, so T05 gives them their track's skills.
   - The LinkedIn gate failed. 85 of the 1,000 profiles are in software, and only two titles reach five people. The sample is dropped (D-057), R12 is closed, and the extractor, its test and its pin are removed.
+  - The author approved the four screens as drawn (T06).
+  - Generator v2 (T05):
+    - Every generated post has a body: "The role" in the second person, adapted from the dataset role that fits its stack, 3 to 6 bullets for "What you'll do", a benefit bundle, and `posted_at` within 45 days of 2026-11-20. A sentence or bullet that names a skill outside the post's stack is dropped. Salaries are rounded to 5,000.
+    - Half the builders take their titles from a dataset role that fits their stack ("Senior ETL Developer"). Every role has a description, in the past tense once it ended.
+    - In about a third of the careers, one earlier role moves to a real company in the same industry, so domain experience is unchanged. 256 real companies appear. They carry `real: true`, never post, and the server refuses them as a hiring subject.
+    - Schools are real universities in the builder's country, more often in their city, with art, music, medical and theology schools left out. Every hero now has a hand-picked one, a description per role, and the four hero jobs have full posts (Fernquill's from the approved screen).
+    - New fields are drawn from forked streams after each career. Summaries, headlines, titles of posts and every embedded text are unchanged, so the ranker's numbers hold: the beat checks (0.877, 313, Inês 40 to 66, Wendcrest 94) and the golden tests pass on the new store, and only the docs tables changed. The plan's 3 to 4 sentence "about" was dropped for that reason: the summary is in the vector and full-text indexes.
+    - The store is 8.59 MB with 18,773 nodes (571 companies, 1,123 schools).
