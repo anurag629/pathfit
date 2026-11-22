@@ -2,6 +2,35 @@
 
 One entry per working day, newest first. Keep it short. The "AI used" lines are what the README and the Devpost form draw on for the AI-use statement the rules require, so record every AI tool and what it did.
 
+## 2026-11-22 (Sun)
+
+Done:
+
+- P12, data that reads as real and job-first search, from plan to acceptance:
+  - The author signed in to Kaggle, and Claude Code downloaded both datasets through the author's browser into the gitignored raw folder. The job CSV is pinned by SHA-256.
+  - The LinkedIn sample failed its gate: 85 of 1,000 profiles in software, two titles shared by five people, against about 25. It's dropped (D-057), and the raw files went to the Trash at the author's word.
+  - `job-roles.json`: 31 software roles, 11 benefit bundles and 884 company names from the CC0 dataset, through a column allowlist.
+  - Generator v2: every post has a body adapted from the dataset role that fits its stack, careers take dataset titles and role descriptions, schools are real universities, and some earlier roles are at real companies in the same industry, which never post. New fields come from forked streams, so every embedded text is unchanged and the video's numbers hold (0.877, 313, Inês 40 to 66).
+  - The author approved the four screens as drawn. `/jobs`, `/jobs/:id`, the hiring start (a post, a pasted JD or the chat), the brief form's paste box and the career panel are built, with an e2e spec on the scripted model.
+- The organizer thread still has no replies.
+
+Findings:
+
+- Opening the committed `.rl` with the relate CLI without `--read-only` rewrote the bundle, and the golden sha check caught it. The build is deterministic, so a rebuild fixed it; the store is only ever opened read-only now.
+- New aliases in `skills.yaml` change the store, so `pnpm data:check` failed in CI until the store was rebuilt with them.
+- An e2e test that sent a second message while the first turn still streamed lost it now and then; the chat ignores a send during a run. The test waits for the turn to end.
+
+Next:
+
+- P11.T11 after the freeze: recapture both videos on the new UI. The narration's numbers didn't move.
+- Clone test #1 on Dec 3.
+
+Blocked: nothing.
+
+AI used: Claude Code (Claude Opus 5.5) analysed both datasets, downloaded them in the author's signed-in browser, wrote the extractors, generator v2, the JD parser's UI, the Jobs pages and the tests, and kept the records. Claude Design held the four approved screens.
+
+Hours:
+
 ## 2026-11-21 (Sat)
 
 Done:
