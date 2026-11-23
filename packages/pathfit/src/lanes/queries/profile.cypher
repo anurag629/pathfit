@@ -16,4 +16,6 @@ RETURN b {.id, .name, .headline, .summary, .years, .seniority, .availability, .w
   [(b)-[st:STUDIED]->(sc:School) | {school: sc.name, degree: st.degree, field: st.field,
     from: st.from, to: st.to, src: st.src}] AS education,
   [(b)-[sp:SPEAKS]->(l:Language) | {code: l.code, name: l.name, fluency: sp.fluency,
-    src: sp.src}] AS languages
+    src: sp.src}] AS languages,
+  [(b)-[:HOLDS]->(cr:Credential) | {title: cr.title, year: cr.year,
+    issuers: [(cr)-[:ISSUED_BY]->(i:Issuer) | i.name]}] AS credentials

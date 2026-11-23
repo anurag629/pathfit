@@ -53,6 +53,8 @@ export interface Profile {
     src: string;
   }[];
   languages: { code: string; name: string; fluency: string; src: string }[];
+  /** Certifications, newest first. */
+  credentials: { title: string; issuer: string | null; year: number | null }[];
 }
 
 type Row = Record<string, unknown>;
@@ -135,6 +137,13 @@ export async function readProfile(store: Store, id: string): Promise<Profile | u
       fluency: str(l.fluency),
       src: str(l.src),
     })),
+    credentials: rows(row.credentials)
+      .map((c) => ({
+        title: str(c.title),
+        issuer: strOrNull(Array.isArray(c.issuers) ? c.issuers[0] : null),
+        year: numOrNull(c.year),
+      }))
+      .sort((a, b) => (b.year ?? 0) - (a.year ?? 0) || a.title.localeCompare(b.title)),
   };
 }
 
@@ -168,6 +177,11 @@ export function profileFacts(profile: Profile | undefined, subject: string): str
   ];
   if (p.languages.length > 0) {
     lines.push(`Languages: ${p.languages.map((l) => `${l.name} (${l.fluency})`).join(", ")}.`);
+  }
+  if (p.credentials.length > 0) {
+    lines.push(
+      `Certifications: ${p.credentials.map((c) => `${c.title}${c.year ? ` (${c.year})` : ""}`).join(", ")}.`,
+    );
   }
   return lines.join("\n");
 }

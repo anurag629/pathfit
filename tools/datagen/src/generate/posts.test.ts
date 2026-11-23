@@ -17,6 +17,7 @@ import {
   offStack,
   ontologyMatcher,
   pastTense,
+  presentTense,
   secondPerson,
   sentences,
   stackKeys,
@@ -51,6 +52,24 @@ describe("the dataset's role texts", () => {
     expect(pastTense("Design, build, and maintain data pipelines.")).toBe(
       "Designed, built, and maintained data pipelines.",
     );
+  });
+
+  test("every bullet turns to the present tense for a current role", () => {
+    for (const r of file.roles) {
+      for (const b of r.responsibilities) {
+        const out = presentTense(b);
+        expect(out, `${r.role}: ${b}`).not.toBeNull();
+        expect(out).not.toContain("undefined");
+        expect(out).not.toMatch(/ and (optimize|iterate|fine-tune|integrate) /);
+      }
+    }
+    expect(presentTense("Extract, transform, and load (ETL) data into data warehouses.")).toBe(
+      "Extracts, transforms, and loads (ETL) data into data warehouses.",
+    );
+    expect(presentTense("Debug and resolve issues and optimize queries.")).toBe(
+      "Debugs and resolves issues and optimizes queries.",
+    );
+    expect(presentTense("Backup and restore databases.")).toBe("Backs up and restores databases.");
   });
 
   test("a sentence naming a skill outside the stack is caught", () => {

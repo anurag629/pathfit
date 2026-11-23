@@ -200,6 +200,32 @@ export function pastTense(bullet: string): string | null {
   return past.charAt(0).toUpperCase() + past.slice(1) + rest;
 }
 
+/** "optimize" to "optimizes", "deploy" to "deploys", "fix" to "fixes", "apply" to "applies". */
+function thirdPerson(verb: string): string {
+  if (verb === "backup") return "backs up";
+  if (/[^aeiou]y$/.test(verb)) return `${verb.slice(0, -1)}ies`;
+  if (/(s|sh|ch|x|z|o)$/.test(verb)) return `${verb}es`;
+  return `${verb}s`;
+}
+
+/**
+ * "Design, build, and maintain pipelines." to "Designs, builds, and maintains pipelines.": how a
+ * current role reads on a profile, rather than as a line from a job ad.
+ */
+export function presentTense(bullet: string): string | null {
+  const m = bullet.match(/^[A-Z][a-z]+(?:(?:, and | and |, )[a-z]+)*/);
+  if (!m) return null;
+  const words = m[0].toLowerCase().split(/, and | and |, /);
+  if (!words.every((w) => w in PAST)) return null;
+  const present = m[0].replace(/[A-Za-z]+/g, (w) =>
+    w.toLowerCase() === "and" ? w : thirdPerson(w.toLowerCase()),
+  );
+  const rest = bullet
+    .slice(m[0].length)
+    .replace(/ and ([a-z-]+) /g, (all, w: string) => (LATER[w] ? ` and ${thirdPerson(w)} ` : all));
+  return present.charAt(0).toUpperCase() + present.slice(1) + rest;
+}
+
 // ---------- which dataset role a post or a career follows ----------
 
 /** Roles that only fit later in a career; earlier roles keep the track's own title. */
@@ -382,7 +408,8 @@ export function jobPost(
 }
 
 /**
- * What someone did in a role: one bullet from the dataset role (past tense once the role ended)
+ * What someone does or did in a role: one bullet from the dataset role (present tense while the
+ * role goes on, past tense once it ended)
  * and one sentence of our own about the thing they worked on, or null when nothing fits.
  */
 export function roleDescription(
@@ -396,7 +423,7 @@ export function roleDescription(
 ): string | null {
   const bullets = family.responsibilities
     .filter((b) => !offStack(b, keys, matcher))
-    .map((b) => (ongoing ? b : pastTense(b)))
+    .map((b) => (ongoing ? presentTense(b) : pastTense(b)))
     .filter((b): b is string => b !== null);
   const parts: string[] = [];
   if (bullets.length > 0) parts.push(rng.pick(bullets));

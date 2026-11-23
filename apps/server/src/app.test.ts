@@ -101,6 +101,18 @@ describe("key-free API (T10)", () => {
     ]);
   });
 
+  test("a builder's profile carries the about text and certifications (Q-008)", async () => {
+    const { status, body } = await get("/api/builders/b-0001");
+    expect(status).toBe(200);
+    expect(body.summary.length).toBeGreaterThan(40);
+    expect(body.credentials).toContainEqual({
+      title: "Microsoft Certified: Azure Developer Associate",
+      issuer: "Microsoft",
+      year: 2023,
+    });
+    expect((await get("/api/builders/h-ines")).body.credentials).toEqual([]);
+  });
+
   test("matches for a stored job, its vector-only comparison, and a 404", async () => {
     const { status, body } = await get("/api/jobs/h-j-analytics/matches?limit=5");
     expect(status).toBe(200);

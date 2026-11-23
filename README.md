@@ -116,6 +116,7 @@ Notes:
 - The chat lanes need a model key. Put `OPENAI_API_KEY` (or `GEMINI_API_KEY`, `OPENROUTER_API_KEY`) in a `.env` file next to `compose.yaml`, or paste one in the app's settings. The key stays in the server's memory.
 - To use another port, run `PATHFIT_PORT=9000 docker compose up`. Every port binds to this machine only.
 - To start over, `docker compose down -v` deletes the volume, and the next `up` clones the committed graph again.
+- After pulling changes, run `docker compose up --build`. Compose tags the image `pathfit:local`, so a plain `up` keeps using an image it built before.
 - To inspect the live graph, `docker compose --profile inspect up` also runs `relate serve` read-only beside the server: Relate's HTTP API on 7474, Bolt on 7687 (Neo4j Browser connects at bolt://localhost:7687) and MCP on 7475. The login is `pathfit` / `pathfit-local`, or set `PATHFIT_INSPECT_AUTH=user:password`.
 
 ### Without Docker
