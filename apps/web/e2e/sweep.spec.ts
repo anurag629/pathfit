@@ -93,6 +93,8 @@ for (const theme of ["light", "dark"] as const) {
 }
 
 test("every route survives a reload, and back and forward", async ({ page }) => {
+  // About 47 navigations, each waiting for the network to settle: over a minute on a CI runner.
+  test.setTimeout(240_000);
   const problems = watch(page);
   for (const route of ROUTES) {
     await page.goto(route.path());

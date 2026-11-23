@@ -49,7 +49,7 @@ Out:
   - no serious or critical axe finding
   - each route survives a reload and back and forward
   - runs in CI with the rest of the e2e
-- [~] P13.T03 The clone-test workflow:
+- [x] P13.T03 The clone-test workflow:
   - started by hand, with a `public` input
   - clones with the job's token while the repo is private, anonymously once it is public
   - follows the README word for word, then runs the smoke check with no key
@@ -84,5 +84,7 @@ Planned on 2026-11-23 in plan mode, after the author asked to post and submit no
     - Q-001: the Cypher blocks scroll sideways but couldn't take focus. They take focus now. Biome's noNoninteractiveTabindex disagrees with axe here, so the line carries a biome-ignore with the reason.
     - Q-002: the replay's next-step preview, at 75% opacity, put its small text at about 3.5:1 in light mode. At 90% it is 4.9:1.
   - `@axe-core/playwright` 4.14.0 is a dev dependency of the web app.
-  - The clone-test workflow is written and passes actionlint. T03 is done once it passes on the runner.
+  - The clone-test workflow passes actionlint, and its first run passed on a fresh ubuntu-latest runner at da60712: 65 s from `git clone` to the first match, with no key.
+  - The same on this Mac, in a fresh folder with its own compose project (`pathfit-qa`) and a no-cache build: 280 s. The project name matters on a machine that ran Pathfit before: `compose.yaml` names the project `pathfit` and the image `pathfit:local`, so a plain `docker compose up` in a new folder would reuse the old volume, and the old image if one exists.
+  - In CI the sweep's reload and history walk took over a minute (about 47 navigations), past the 60 s default, so that one test has 240 s. Locally it takes about 40 s.
 
