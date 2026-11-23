@@ -55,7 +55,7 @@ Out:
   - follows the README word for word, then runs the smoke check with no key
   - fails past 10 minutes
 - [~] P13.T04 Round 1 in Chrome on the Docker build: every key-free area in the checklist
-- [ ] P13.T05 Round 1 live: every chat lane and tool on each provider with a key in `.env`
+- [~] P13.T05 Round 1 live: every chat lane and tool on each provider with a key in `.env`
 - [ ] P13.T06 Round 1 cross-page checks and the docs walk. The findings and an improvement list go to the author
 - [ ] P13.T07 The fix window to Dec 2: S1 and S2 first, each with a test, then the improvements the author picked, each checked again in Chrome
 - [ ] P13.T08 Firefox and WebKit smoke of the key-free path
@@ -88,3 +88,10 @@ Planned on 2026-11-23 in plan mode, after the author asked to post and submit no
   - The same on this Mac, in a fresh folder with its own compose project (`pathfit-qa`) and a no-cache build: 280 s. The project name matters on a machine that ran Pathfit before: `compose.yaml` names the project `pathfit` and the image `pathfit:local`, so a plain `docker compose up` in a new folder would reuse the old volume, and the old image if one exists.
   - In CI the sweep's reload and history walk took over a minute (about 47 navigations), past the 60 s default, so that one test has 240 s. Locally it takes about 40 s.
   - The author's review of round 1 (D-059): no form anywhere, matching only through the hiring chat, the Jobs list without filters, and I-01, I-03, I-04 and I-05 picked. Three commits fixed the faults that don't change a screen (a120f75, c03ea07, 0b2ce89). The changed screens were drawn on the Claude Design canvas (version 21) and approved, then built: `/search` and the forms are gone, the hiring start shows each post as a card, the chat start shows adding a key as step 1, the results page links back to its chat and shows the about text and certifications, and the landing sample card's buttons are drawn, not live. Every finding from round 1 is fixed.
+  - The live pass on the Docker build at f29fc91, with `.env` linked into the test clone and the provider picked by a compose override that stays out of the repo. Four chats on each provider, driven through the API: a recruiter from a post (search, then explain the second), a pasted staff JD with one pay figure and "8+ years" (then post it), Inês asking for Go jobs in Berlin or remote in Europe (then about the first), and a builder from nothing.
+    - OpenAI (gpt-6-luna) found Q-012, Q-013 and Q-014, fixed in f29fc91, and then passed all four. The pasted JD read as "Staff Platform Engineer", 8+ years, up to 130000 EUR a year.
+    - Gemini (gemini-3.5-flash-lite) was overloaded on the first run: one 60 s timeout, one "high demand" error from Gemini, and three replies that stopped after one or two tokens, which Gemini's own usage counts confirm. A second run passed all four, at up to 51 s a turn.
+    - OpenRouter (the free Nemotron) passed all four.
+    - Gemini and OpenRouter skipped parse_job_description on the paste (Q-015).
+    - In Chrome on OpenAI: the landing page's hiring chat link searched, "Open all 313 with their routes" opened the ranking, "Back to the chat" returned to it, and a find-work question drew "Jobs that fit · Go, Europe, remote".
+    - Not yet run live: apply_to_job and read_profile.

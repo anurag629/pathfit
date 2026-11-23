@@ -6,7 +6,7 @@ The checklist for P13 (D-058). Each round runs the whole list in Chrome against 
 
 | Round | Date | Commit | Build | Result |
 |---|---|---|---|---|
-| R1 | 2026-11-23 to 25 | da60712 | Docker, fresh clone as `pathfit-qa`, no key | key-free areas in progress |
+| R1 | 2026-11-23 to 25 | da60712, then 2065523 and f29fc91 | Docker, fresh clone as `pathfit-qa`, no key; then `.env` linked in for the live pass | key-free areas checked in Chrome; live pass on OpenAI, Gemini and OpenRouter through the API, and on OpenAI in Chrome. apply_to_job and read_profile still to run live |
 | R2 | 2026-12-03 | | Docker, clone test #1 build | |
 | R3 | 2026-12-08 | | Docker, release candidate | |
 
@@ -170,6 +170,7 @@ Severity: S1 means a judge can't run it or a demo beat fails. S2 is visibly wron
 | Q-012 | S2 | CH05 | find_jobs took only a limit, so "Go jobs in Berlin or remote in Europe" got the builder's top 20 unfiltered, and the reply said there was no Berlin job. With the Jobs filters gone (D-059), the chat is the only way to narrow | Live, OpenAI: find-work as Inês, ask for Go jobs in Berlin or remote in Europe | fixed | the live-pass commit: find_jobs takes skill, city, region and remote over every job the builder reaches, and the card says what it kept |
 | Q-013 | S2 | CH02 | After a new builder confirmed the first card and it was saved, the reply said "Please confirm the profile card to save these changes." | Live, OpenAI: builder lane from nothing, confirm the card | fixed | the live-pass commit: Loom's history tells the model "The user confirmed the card." before a confirmed call's result, and the builder prompt says what to do then |
 | Q-014 | S3 | CH04 | The hiring reply said Ciarán Byrne "ranks highest" when he was 2nd: it read the scores, and the far rule (I-01) puts him behind Brenda Blick, who scores lower but will relocate | Live, OpenAI: paste a hybrid Amsterdam JD | fixed | the live-pass commit: the hiring prompt summarizes in rank order, not by score |
+| Q-015 | S3 | CH04 | Given a pasted JD, Gemini 3.5 Flash Lite and OpenRouter's Nemotron wrote the brief themselves instead of calling parse_job_description, which the hiring prompt asks for. Their briefs were right in this run (8+ years, the pay, hybrid in Amsterdam), so nothing was wrong on screen, but the parser's reading wasn't used | Live, Gemini and OpenRouter: paste the staff JD into the hiring chat | open | |
 
 ## Improvements
 

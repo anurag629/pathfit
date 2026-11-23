@@ -14,9 +14,11 @@ Done:
 - The organizer thread still has no replies.
 - After round 1 the author asked for no form at all: candidates and recruiters both go through the AI chat, and nothing is matched without a key (D-059). The search page, its brief form and paste box, the hiring start's paste box, the Jobs filters and `POST /api/parse-job` are gone. Every round 1 finding is fixed, with the four ideas the author picked (I-01, I-03, I-04, I-05).
 
+- Round 1's live pass ran on OpenAI, Gemini and OpenRouter on a fresh Docker build. It found three faults, all fixed in f29fc91: find_jobs couldn't filter (with the Jobs filters gone, that left no way to narrow), a model asked for a confirm that was already given, and a hiring reply read the scores as the ranking. Gemini was overloaded for a while and cut some replies short; a second run passed.
+
 Next:
 
-- Round 1's live pass on each provider with a key in `.env`, on a fresh Docker build of the chat-only screens, and the clone-test workflow on the final commit.
+- The live rows still open (apply_to_job, read_profile), the cross-page checks and the docs walk (P13.T06), and the clone-test workflow on the final commit.
 
 Blocked: nothing.
 
