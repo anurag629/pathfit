@@ -2,6 +2,26 @@
 
 One entry per working day, newest first. Keep it short. The "AI used" lines are what the README and the Devpost form draw on for the AI-use statement the rules require, so record every AI tool and what it did.
 
+## 2026-11-23 (Mon)
+
+Done:
+
+- The author set the release dates: nothing is posted before Dec 9, the repo and the unlisted videos go public on Dec 9, and the entry is submitted on Dec 10 (D-058). G4 and G5 moved, and the release tasks in P09, P10 and P11 carry the new dates.
+- P13 planned: test every screen and flow until then, by hand in Chrome on the Docker build and by an automated sweep. `plan/QA.md` holds the checklist (79 rows, three rounds) and the findings.
+- The sweep spec checks every route at 375 and 1280 px in both themes for console errors, failed requests, sideways scroll and serious axe findings, and walks them all with reloads and back and forward. Its first run found two accessibility faults, both fixed (Q-001, Q-002).
+- The clone-test workflow: a fresh GitHub runner clones the repo as the README says and must reach a match within 10 minutes, with no key.
+- The organizer thread still has no replies.
+
+Next:
+
+- Round 1 in Chrome on the Docker build: the key-free areas, then live chat on each provider with a key.
+
+Blocked: nothing.
+
+AI used: Claude Code (Claude Opus 5.5) planned P13 with the author, wrote the checklist, the sweep spec, the clone-test workflow and both fixes, and kept the records.
+
+Hours:
+
 ## 2026-11-22 (Sun)
 
 Done:

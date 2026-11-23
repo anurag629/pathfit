@@ -54,7 +54,7 @@ Sources in the last column: O is the overview page, R the official rules, F the 
 | C29 | Description of any significant AI use in development | Required | P10.T04 | Built from JOURNAL.md | R |
 | C30 | Disclosure of reused earlier code | Required if any | P10.T04 | Statement says none | R |
 | C31 | All team members listed | Not applicable (solo entry) | P10.T06 | Solo entry | R |
-| C32 | Submitted before Fri Dec 11, 2026, 6:00 PM PST | Required | P10.T08 | Devpost shows "Submitted" by Dec 9 | R |
+| C32 | Submitted before Fri Dec 11, 2026, 6:00 PM PST | Required | P10.T08 | Devpost shows "Submitted" by Dec 10 | R |
 
 ## Demo video
 

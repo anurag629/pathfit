@@ -44,7 +44,7 @@ Out: third-party music or footage without a license. Typing any key into the UI.
 - [x] P11.T04 Capture the app on the frozen UI with `capture.spec.ts`, from a reset store, one clip per beat at 1920x1080
 - [x] P11.T05 Stop the app and `relate clone` the capture run's store to `data/demo-session.rl`; secret scan; the session queries in `docs/queries.md`
 - [x] P11.T06 Build the cut in HyperFrames: footage cut to the voice, callouts, captions burned in plus an SRT, `hyperframes check`, render, length check
-- [ ] P11.T07 The author uploads it unlisted to YouTube; add the link to the README and Devpost
+- [ ] P11.T07 The author uploads both videos unlisted to YouTube on Dec 9, not before (D-058); add the links to the README and `plan/devpost.md`
 - [x] P11.T08 Screenshots and a short GIF from the footage
 - [~] P11.T09 The walkthrough (about 8 minutes) through the same pipeline, with chapters, linked from the README and the Devpost description
 - [x] P11.T10 Check the frames of both videos for any key: the Settings frames by eye, every frame's text for key prefixes

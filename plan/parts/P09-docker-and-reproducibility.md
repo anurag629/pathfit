@@ -39,8 +39,8 @@ Out: cloud deploy (D-006), Kubernetes, Windows containers.
 - [x] P09.T04 `inspect` profile: `relate serve --read-only=live` sidecar for Neo4j Browser, Bolt and MCP (cut X2)
 - [x] P09.T05 Native run path without Docker, documented
 - [x] P09.T06 CI: amd64 image build and smoke test
-- [ ] P09.T07 Clone test #1 on Dec 3 (Linux x64 and a second Mac), following the README word for word
-- [ ] P09.T08 Clone test #2 on Dec 7 from the public URL, plus `relate --load` of the committed store from its GitHub blob URL
+- [ ] P09.T07 Clone test #1 on Dec 3 on a fresh GitHub ubuntu-latest x64 runner (`.github/workflows/clone-test.yml`) and in a fresh folder on the author's Mac with its own compose project and a no-cache build, following the README word for word (D-058)
+- [ ] P09.T08 Clone test #2 on Dec 7 on the runner and a fresh Mac folder at the release candidate commit; then on Dec 9, once the repo is public, an anonymous clone from the public URL on the runner, plus `relate --load` of the committed store from its GitHub blob URL
 - [ ] P09.T09 Fixes from the clone tests
 
 ## Detailed plan

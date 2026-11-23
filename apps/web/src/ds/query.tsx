@@ -72,7 +72,8 @@ export function QueryFold(props: QueryFoldProps) {
       </summary>
       <div className="pf-query__body">
         {props.note ? <p className="pf-query__note">{props.note}</p> : null}
-        <pre className="pf-query__code">
+        {/* biome-ignore lint/a11y/noNoninteractiveTabindex: a long query scrolls sideways, and a keyboard can only scroll a block that takes focus (WCAG 2.1.1, axe scrollable-region-focusable) */}
+        <pre className="pf-query__code" tabIndex={0}>
           <code>{highlight(props.cypher)}</code>
         </pre>
         {props.params ? (

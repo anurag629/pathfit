@@ -1,0 +1,88 @@
+---
+id: P13
+name: Test everything, then release
+start: 2026-11-23
+due: 2026-12-10
+depends: [P08, P09, P12]
+gate: [G3, G5]
+---
+
+# P13 Test everything, then release
+
+## Goal
+
+Every screen and flow a judge can reach works on the build we submit, checked by hand in Chrome on the Docker build and by an automated sweep in CI. Nothing is posted before Dec 9, and the entry is submitted on Dec 10 (D-058).
+
+## Scope
+
+In:
+- A checklist of every screen, flow and doc, run three times: round 1 now, round 2 at the freeze, round 3 on the release candidate.
+- An automated sweep of every route in CI.
+- A clone test on a fresh GitHub runner, started by hand.
+- Fixes for what the rounds find, and improvements the author picks before the freeze.
+
+Out:
+- Posting anything before Dec 9: no Devpost save, forum post or video upload, and the repo stays private.
+- New features after the Dec 3 freeze.
+- Typing a live key into any field. Live chats use the keys the server reads from `.env`.
+
+## Deliverables
+
+- `plan/QA.md`: the checklist and the findings
+- `apps/web/e2e/sweep.spec.ts`
+- `.github/workflows/clone-test.yml`
+- Fixes, each with a test that would have caught it
+
+## Acceptance
+
+- [ ] P13.AC1 Every row in `plan/QA.md` passes on the commit that is submitted
+- [ ] P13.AC2 No S1 or S2 finding is open on Dec 8
+- [ ] P13.AC3 The sweep spec passes in CI on every commit from its first
+
+## Tasks
+
+- [x] P13.T01 `plan/QA.md`: one row per check with its result, the commit and a finding link, and the findings list with severities
+- [x] P13.T02 The sweep spec:
+  - every route at 375 and 1280 px, in light and dark
+  - no console error or failed request
+  - no horizontal scroll at 375 px
+  - no serious or critical axe finding
+  - each route survives a reload and back and forward
+  - runs in CI with the rest of the e2e
+- [~] P13.T03 The clone-test workflow:
+  - started by hand, with a `public` input
+  - clones with the job's token while the repo is private, anonymously once it is public
+  - follows the README word for word, then runs the smoke check with no key
+  - fails past 10 minutes
+- [ ] P13.T04 Round 1 in Chrome on the Docker build: every key-free area in the checklist
+- [ ] P13.T05 Round 1 live: every chat lane and tool on each provider with a key in `.env`
+- [ ] P13.T06 Round 1 cross-page checks and the docs walk. The findings and an improvement list go to the author
+- [ ] P13.T07 The fix window to Dec 2: S1 and S2 first, each with a test, then the improvements the author picked, each checked again in Chrome
+- [ ] P13.T08 Firefox and WebKit smoke of the key-free path
+- [ ] P13.T09 Round 2 on Dec 3: the whole checklist on the clone test #1 build
+- [ ] P13.T10 Round 3 on Dec 8: the whole checklist on the release candidate commit
+
+## Detailed plan
+
+Planned on 2026-11-23 in plan mode, after the author asked to post and submit nothing until the end, and to test every part in Chrome until then.
+
+1. **Two layers.** The sweep spec catches what a machine sees on every route (console errors, layout at phone width, accessibility, reloads) on every commit. The Chrome pass is the judge's path, `docker compose up` from a clean clone, with a person's eye on each flow.
+2. **Live chats.** The server reads the keys in `.env` at boot, so the Chrome pass never types one. Each provider with a key gets one pass, switched with `PATHFIT_PROVIDER` and a restart, on the cheap default models. The settings page's paste-a-key flow is tested on the scripted server with the made-up e2e key, since that server never calls a provider.
+3. **Findings.** Each gets an ID (Q-001 and on), steps to reproduce and a severity:
+   - S1: a judge can't run it, or a demo beat fails
+   - S2: visibly wrong (a wrong number, a broken link, a console error, a broken layout)
+   - S3: polish
+
+   S1 and S2 are fixed. S3 items and ideas go on an improvement list the author chooses from. A fix that changes how a screen looks goes through Claude Design first (D-018).
+4. **After the freeze.** Only S1 and S2 fixes, before the Dec 4 recapture when they change a screen. After the repo goes public on Dec 9, only S1 fixes.
+
+## Notes
+
+- 2026-11-23:
+  - `plan/QA.md` has 79 rows in 11 sections, a column per round, and the findings and improvement tables.
+  - The sweep spec runs 65 checks against the scripted server in about 1.7 minutes. Axe runs at 1280 px only, since contrast and names don't change with width. Its first run failed five checks on two faults:
+    - Q-001: the Cypher blocks scroll sideways but couldn't take focus. They take focus now. Biome's noNoninteractiveTabindex disagrees with axe here, so the line carries a biome-ignore with the reason.
+    - Q-002: the replay's next-step preview, at 75% opacity, put its small text at about 3.5:1 in light mode. At 90% it is 4.9:1.
+  - `@axe-core/playwright` 4.14.0 is a dev dependency of the web app.
+  - The clone-test workflow is written and passes actionlint. T03 is done once it passes on the runner.
+

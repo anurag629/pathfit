@@ -1,0 +1,92 @@
+name: Clone test
+
+# P13.T03 and P09.T07, T08 (D-058): a judge's first run on a machine that has never seen Pathfit.
+# A fresh runner clones the repo the way the README says, with nothing checked out first and no
+# key, starts it with `docker compose up`, and must reach a match within 10 minutes of the clone.
+# Started by hand. While the repo is private the clone uses this job's token; once it is public,
+# `public: true` clones anonymously from the public URL.
+
+on:
+  workflow_dispatch:
+    inputs:
+      public:
+        description: "Clone anonymously from the public URL (only once the repo is public)"
+        type: boolean
+        default: false
+      ref:
+        description: "Branch, tag or commit to test after the clone (empty for the default branch)"
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  clone:
+    name: Fresh clone, docker compose up, first match (amd64)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      REPO_URL: https://github.com/${{ github.repository }}.git
+    steps:
+      - name: Start the clock
+        run: echo "STARTED=$(date +%s)" >> "$GITHUB_ENV"
+
+      - name: git clone (anonymous, from the public URL)
+        if: inputs.public
+        run: git clone "$REPO_URL"
+
+      - name: git clone (with this job's token, while the repo is private)
+        if: ${{ !inputs.public }}
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          auth=$(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)
+          git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic $auth" clone "$REPO_URL"
+
+      - name: Check out the ref under test
+        if: inputs.ref != ''
+        working-directory: pathfit
+        env:
+          REF: ${{ inputs.ref }}
+        run: |
+          git checkout --quiet "$REF"
+          git log -1 --format='Testing %h %s'
+
+      - name: No key anywhere
+        working-directory: pathfit
+        run: test ! -e .env && echo "no .env, so no key"
+
+      - name: docker compose up (detached, so the next steps can run)
+        working-directory: pathfit
+        run: docker compose up -d --wait --wait-timeout 600
+
+      - name: The README's first result
+        run: |
+          curl -fsS "http://localhost:8787/api/jobs/h-j-analytics/matches?limit=3" -o matches.json
+          node -e '
+            const r = JSON.parse(require("fs").readFileSync("matches.json", "utf8")).result;
+            if (r.results.length !== 3) throw new Error("expected 3 results, got " + r.results.length);
+            for (const m of r.results) console.log(m.builder.name, m.label, m.score);
+          '
+
+      - name: Smoke test with no key
+        working-directory: pathfit
+        run: node tools/docker/smoke.mjs --no-key
+
+      - name: Under 10 minutes from the clone to a match
+        run: |
+          took=$(( $(date +%s) - STARTED ))
+          echo "Clone to first match: ${took} s"
+          echo "Clone to first match: ${took} s" >> "$GITHUB_STEP_SUMMARY"
+          test "$took" -lt 600
+
+      - name: Server logs
+        if: failure()
+        working-directory: pathfit
+        run: docker compose logs
+
+      - name: Clean up
+        if: always()
+        working-directory: pathfit
+        run: docker compose down -v

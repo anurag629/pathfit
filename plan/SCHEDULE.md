@@ -1,6 +1,6 @@
 # Schedule
 
-Deadline: Fri Dec 11, 2026, 6:00 PM PST (Sat Dec 12, 02:00 UTC). We submit on Wed Dec 9 and keep Dec 10 and 11 as buffer with no code changes.
+Deadline: Fri Dec 11, 2026, 6:00 PM PST (Sat Dec 12, 02:00 UTC). Nothing is posted before Wed Dec 9, when the repo goes public and the videos go up unlisted. We submit on Thu Dec 10 and keep Dec 11 as buffer with no code changes (D-058).
 
 Solo build, 8+ hours a day, with AI coding agents doing most of the typing. The plan front-loads everything that could make Relate unusable for us (G0), gets a thin version of the whole path running early (G1), and freezes features two days before recording the video (G3).
 
@@ -14,10 +14,10 @@ The generator reads this table. Set the state by hand on the gate's date (see th
 | G1 | 2026-11-24 | met | Walking skeleton: compose boots and clones the store, a structured search returns a path, and one fake-provider chat turn writes a fact with provenance |
 | G2 | 2026-11-29 | met | Core complete: builder lane and hiring lane work end to end in Docker with a real key |
 | G3 | 2026-12-03 | pending | Feature freeze and clone test #1 on a clean machine |
-| G4 | 2026-12-07 | pending | Repo public with topics, Devpost draft submitted, clone test #2 from the public URL |
-| G5 | 2026-12-09 | pending | Final submission on Devpost |
+| G4 | 2026-12-09 | pending | Repo public with topics, both videos up unlisted, clone and `relate --load` from the public URL pass |
+| G5 | 2026-12-10 | pending | Final submission on Devpost |
 
-Gates G3, G4 and G5 never move. If G0 fails, Relate is reached through `relate serve --http` as the single writer (the P03 HTTP adapter) instead of the embedded Node binding.
+Gates G3, G4 and G5 don't move. They moved once, on 2026-11-23, at the author's word (D-058). If G0 fails, Relate is reached through `relate serve --http` as the single writer (the P03 HTTP adapter) instead of the embedded Node binding.
 
 ## Day by day
 
@@ -28,25 +28,25 @@ Gates G3, G4 and G5 never move. If G0 fails, Relate is reached through `relate s
 | Fri Nov 20 | P01 T08 to T10. P02 T05 to T07. G0 review. | | G0 |
 | Sat Nov 21 | P03 T01 to T05. P04 T01, T02. P05 planning session. P08 T01 design system in Claude Design. | | |
 | Sun Nov 22 | P03 done. P04 v0 committed (about 200 builders). P05 T01. P09 T01. P08 T02 screen designs, user review. | | |
-| Mon Nov 23 | P05 T02 to T04, T06. P06 T01. P09 T02, T03. | | |
-| Tue Nov 24 | P07 T01 to T03. P08 T03, T04, T06 stub. Compose boots. G1 review. | | G1 |
-| Wed Nov 25 | P05 T05, T07. P06 T02 to T04. | | |
-| Thu Nov 26 | P05 T08 to T10 (P05 hard due). P06 T05, T08. | | |
-| Fri Nov 27 | P07 T04 to T07. Golden tests. | | |
-| Sat Nov 28 | P06 T06, T07. P04 v1 (about 400 skills, 2k builders). | | |
-| Sun Nov 29 | P08 T05, T06. Both lanes end to end in Docker with a real key. G2 review. | | G2 |
-| Mon Nov 30 | P08 T07, T08. P10 T01 (README v1). P06 T11 if G2 met. | | |
-| Tue Dec 1 | P08 T09. P07 T08. P09 T04. | | |
-| Wed Dec 2 | P04 final data and hero personas. Performance pass. P10 T02. | | |
-| Thu Dec 3 | Feature freeze. Clone test #1 (Linux x64 and a second Mac). Bug bash. G3 review. | | G3 |
-| Fri Dec 4 | P11 T01 to T03. P10 T03 to T05. | | |
-| Sat Dec 5 | P11 T04, T05. Check the replay against the recording. | | |
-| Sun Dec 6 | P11 T06 to T08. P10 T06. | | |
-| Mon Dec 7 | Repo public, topics checked, clone test #2, `--load` blob test, Devpost draft. G4 review. | | G4 |
-| Tue Dec 8 | Fixes from clone test #2 only. Version pins. Full compliance pass. | | |
-| Wed Dec 9 | Final Devpost submission. G5 review. | | G5 |
-| Thu Dec 10 | Buffer. No code. Check everything again in a private browser window. | | |
-| Fri Dec 11 | Buffer until 6:00 PM PST. Confirm the entry is visible in the gallery. | | |
+| Mon Nov 23 | P13 records, the `plan/QA.md` checklist, the sweep spec and the clone-test workflow (P13 T01 to T03). | | |
+| Tue Nov 24 | Round 1 in Chrome on the Docker build, key-free areas (P13.T04). | | |
+| Wed Nov 25 | Round 1, live chat on each provider with a key, the cross-page checks and the docs walk (P13 T05, T06). Findings and the improvement list go to the author. | | |
+| Thu Nov 26 | S1 and S2 fixes (P13.T07), each checked again in Chrome. | | |
+| Fri Nov 27 | Fixes, then the improvements the author picked. Changed screens go through Claude Design first. | | |
+| Sat Nov 28 | Improvements. | | |
+| Sun Nov 29 | Improvements. Firefox and WebKit smoke (P13.T08). | | |
+| Mon Nov 30 | Improvements. Read the Devpost form's custom questions without saving, and draft the answers in `plan/devpost.md`. | | |
+| Tue Dec 1 | Improvements, the last ones that change a screen. | | |
+| Wed Dec 2 | Performance pass and docs numbers. Everything for the freeze is in. | | |
+| Thu Dec 3 | Feature freeze. Clone test #1 on the runner and a fresh Mac folder (P09.T07). Round 2: the whole checklist on that build (P13.T09). G3 review. | | G3 |
+| Fri Dec 4 | Round 2 S1 and S2 fixes, then P11.T11: recapture both videos. | | |
+| Sat Dec 5 | P11.T11: voice the changed lines, rebuild and render, `data/demo-session.rl` again. P11.T09 walkthrough. | | |
+| Sun Dec 6 | The author approves both cuts. Gallery images from the new footage. | | |
+| Mon Dec 7 | Clone test #2 on the runner and a fresh Mac folder at the release candidate commit (P09.T08). Devpost text and gallery final in the repo. | | |
+| Tue Dec 8 | Fixes from clone test #2 only (P09.T09). Version pins. Full compliance pass. Round 3 in Chrome (P13.T10). | | |
+| Wed Dec 9 | The author uploads both videos unlisted (P11.T07); the links go into the README and `plan/devpost.md`. With the author's yes, the repo goes public and the topics are checked (P10.T07). Clone from the public URL on the runner, `relate --load` from the blob URL, the README and both videos in a logged-out browser (P09.T08). S1 fixes only after this. G4 review. | | G4 |
+| Thu Dec 10 | The Devpost form filled from `plan/devpost.md` with the author's go-ahead; the author checks it and presses Submit (P10.T08). G5 review. | | G5 |
+| Fri Dec 11 | Buffer until 6:00 PM PST. Confirm the entry is visible in the gallery. No changes. | | |
 
 Critical path: P01 T08 (the Node binding works in Linux Docker), then P03, P04 v0, P07, P08 path view and structured search, clone test #1, P11, P10 submit. Loom (P05, P06) runs in parallel and is critical only for video beats 2 and 4 and for the replay.
 

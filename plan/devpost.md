@@ -85,7 +85,7 @@ relate, cypher, typescript, node.js, hono, react, vite, cytoscape.js, openai, ge
 
 ## Try it out (rules)
 
-- GitHub repo (public from Dec 7, topics `relate`, `relate-neo4j-hackathon`, `relatedb`): https://github.com/anurag629/pathfit
+- GitHub repo (public from Dec 9, topics `relate`, `relate-neo4j-hackathon`, `relatedb`): https://github.com/anurag629/pathfit
 - Live demo: none. It runs locally with `docker compose up`.
 
 ## Video demo link (rules, overview)
@@ -118,4 +118,4 @@ Solo entry.
 - [ ] Persistent store committed and its path is in the README
 - [ ] Video plays in a private window with no login
 - [ ] Every (rules) item above is filled in
-- [ ] Submitted before Fri Dec 11, 2026, 6:00 PM PST
+- [ ] Submitted on Thu Dec 10, before the Fri Dec 11, 2026, 6:00 PM PST deadline. Until Dec 10 this draft lives only here: nothing is saved on Devpost (D-058).

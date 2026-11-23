@@ -2,7 +2,7 @@
 id: P10
 name: Docs, compliance and submission
 start: 2026-11-30
-due: 2026-12-09
+due: 2026-12-10
 depends: [P04, P06, P07, P08, P09]
 gate: [G4, G5]
 ---
@@ -11,7 +11,7 @@ gate: [G4, G5]
 
 ## Goal
 
-No disqualification risk and full marks on documentation: the README answers the organizer's questions in their template, a judge can explore the graph with copy-paste queries, and the Devpost entry is in on Dec 9.
+No disqualification risk and full marks on documentation: the README answers the organizer's questions in their template, a judge can explore the graph with copy-paste queries, and the Devpost entry is in on Dec 10, a day before the deadline (D-058).
 
 ## Scope
 
@@ -39,8 +39,8 @@ Out: marketing pages.
 - [x] P10.T04 Statement of the Relate capabilities, third-party tools and AI tools used, AI use in development (from JOURNAL), and the reused-code disclosure (none)
 - [x] P10.T05 Data licenses and attribution in the README
 - [~] P10.T06 Devpost draft: title, pitch, description, built with, repo link, video link, images
-- [ ] P10.T07 Make the repo public on Dec 7 and confirm the topics show on github.com/topics/relate
-- [ ] P10.T08 Final pass through COMPLIANCE.md and submit on Dec 9
+- [ ] P10.T07 Make the repo public on Dec 9, with the author's yes that day, and confirm the topics show on github.com/topics/relate
+- [ ] P10.T08 Final pass through COMPLIANCE.md, then on Dec 10 fill the Devpost form from `plan/devpost.md` with the author's go-ahead; the author checks it and presses Submit
 - [ ] P10.T09 Keep the repo public and tagged until winners are announced on Dec 17
 
 ## Detailed plan

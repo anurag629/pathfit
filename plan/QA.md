@@ -1,0 +1,163 @@
+# QA checklist
+
+The checklist for P13 (D-058). Each round runs the whole list in Chrome against the Docker build at http://localhost:8787, started from a fresh clone with `docker compose up`, unless a row says otherwise. A row is `pass`, `fail Q-nnn` (with its finding below) or `n/a` with a reason. Live rows use the keys the server reads from `.env`; no key is ever typed into a field. The settings rows that paste a key run on the scripted server (`pnpm serve:scripted`) with the made-up e2e key.
+
+## Rounds
+
+| Round | Date | Commit | Build | Result |
+|---|---|---|---|---|
+| R1 | 2026-11-24 to 25 | | Docker, fresh clone | |
+| R2 | 2026-12-03 | | Docker, clone test #1 build | |
+| R3 | 2026-12-08 | | Docker, release candidate | |
+
+## Checklist
+
+### Docker and first run
+
+| ID | Check | R1 | R2 | R3 |
+|---|---|---|---|---|
+| DK01 | The README's "Setup and run" steps, word for word, from a fresh clone with no `.env`. Time from `git clone` to the first match, under 10 minutes | | | |
+| DK02 | The README's curl prints Fernquill's job with three ranked builders and their routes | | | |
+| DK03 | `PATHFIT_PORT=9000 docker compose up` serves on 9000, and nothing listens beyond 127.0.0.1 | | | |
+| DK04 | `docker compose restart` keeps a fact written in chat | | | |
+| DK05 | `docker compose down -v` then `up` brings back the committed store: the chat's fact is gone and Inês is at 40 again | | | |
+| DK06 | `docker compose --profile inspect up`: Relate's HTTP API on 7474 and MCP on 7475 answer with the README login, and Neo4j Browser connects at bolt://localhost:7687 and runs a README query | | | |
+| DK07 | `docker compose logs` after a live chat holds no key and no key prefix | | | |
+| DK08 | The "Without Docker" steps on this Mac reach the same first match | | | |
+
+### Landing
+
+| ID | Check | R1 | R2 | R3 |
+|---|---|---|---|---|
+| LD01 | Every link and button on `/` goes where its label says | | | |
+| LD02 | The README's four no-key paths (search, near misses and the vector comparison, a fact's source, the replay) are each three clicks or fewer from `/` | | | |
+| LD03 | The run commands on the page match the README, and the sample cards match what the app shows | | | |
+
+### Search and results
+
+| ID | Check | R1 | R2 | R3 |
+|---|---|---|---|---|
+| SR01 | Pick a stored job, then "Search": the job is ranked and the top builder's routes are drawn requirement by requirement | | | |
+| SR02 | "Write a brief": every field, a must-have and a nice-to-have, a minimum level, place and remote, then "Search" | | | |
+| SR03 | The paste box: a Kaggle style job description and a hand-written one each fill the form through `/api/parse-job`, and the form shows what was read before any search | | | |
+| SR04 | "Edit the brief" and "Back to search" keep what was typed | | | |
+| RS01 | Ranked by route against "Vector search alone": both lists load, and Lena is first by vector (0.877) and 102nd by route | | | |
+| RS02 | The near-miss filter shows only near misses, and each names the one missing skill | | | |
+| RS03 | Each route is drawn per requirement: direct, through an interchange, near miss, missing | | | |
+| RS04 | The builder panel: about, roles with descriptions, school, certifications, and the evidence under each must-have | | | |
+| RS05 | "See the comparison for yourself" and "Read the live graph instead" land where they say | | | |
+| RS06 | `/results` with an unknown job id, and with no job, shows a clear notice | | | |
+
+### Jobs and a job post
+
+| ID | Check | R1 | R2 | R3 |
+|---|---|---|---|---|
+| JB01 | `/jobs` opens ranked for Inês, with the count line and the openers line | | | |
+| JB02 | "You are": each builder, a builder made in chat, and "Someone else (no ranking)" | | | |
+| JB03 | "Ranked for" against "Newest first": order, count line, and the tab state | | | |
+| JB04 | Each filter alone and together (words, skill, city, where, level), the count line for each, and clearing them | | | |
+| JB05 | "Show more posts" adds 20 at a time and ends at the last post | | | |
+| JB06 | Both empty states: no post reaches the skills, and no post matches the filters | | | |
+| JB07 | A filtered URL pasted into a new tab shows the same list | | | |
+| JP01 | A post: company line, title, meta line, pay, about, the role, what you'll do, benefits, requirement chips | | | |
+| JP02 | The fit panel: label, score, rank line, and a note per requirement with the right ink | | | |
+| JP03 | "Ask about this job" opens the find-work chat with the question, or Settings first when no key is held | | | |
+| JP04 | "Find builders for it" ranks builders for that post on `/results` | | | |
+| JP05 | "Apply in chat" opens the find-work chat with the application line | | | |
+| JP06 | "All jobs" goes back with the same "You are" | | | |
+| JP07 | `/jobs/no-such-id` shows a clear notice and a way back | | | |
+
+### Settings
+
+| ID | Check | R1 | R2 | R3 |
+|---|---|---|---|---|
+| ST01 | With a key in `.env`: the provider and model show, and the header shows a key is held. The key itself is never shown | | | |
+| ST02 | Scripted server: paste the made-up e2e key, save, and the header changes; remove it, and it changes back | | | |
+| ST03 | `next=` sends you on to the chat after a key is saved | | | |
+| ST04 | Scripted server: an empty or malformed key gives a clear error | | | |
+
+### Chat start
+
+| ID | Check | R1 | R2 | R3 |
+|---|---|---|---|---|
+| CS01 | All three lanes (Builder, Hiring, Find work) start a chat as the chosen subject | | | |
+| CS02 | The pickers list the heroes, then "A new builder, from nothing" or "A new company", and people and companies made in chat | | | |
+| CS03 | Hiring: the chosen company's posts, "Search with this job" starts a chat with the brief seeded | | | |
+| CS04 | Hiring: "Paste a job description" sends it as the first message | | | |
+| CS05 | Hiring: "Describe it in chat" starts an empty chat | | | |
+| CS06 | With no key, starting a chat sends you to Settings and back | | | |
+
+### Chat, live (each provider with a key in `.env`)
+
+| ID | Check | R1 | R2 | R3 |
+|---|---|---|---|---|
+| CH01 | Builder lane as Inês: read_profile, then propose_profile_changes; confirm one card and decline another. The routes redraw, Partial 40 to Match 66 | | | |
+| CH02 | Builder lane, a new builder from nothing: the profile is built in chat and appears in the pickers and on `/jobs` at once | | | |
+| CH03 | Hiring lane from a posted job: update_brief, search_candidates, explain_candidate | | | |
+| CH04 | Hiring lane from a pasted job description: parse_job_description, the brief shown before the search, then propose_job; the new post shows on `/jobs` at once | | | |
+| CH05 | Find work as Inês: find_jobs, read_job about a post, apply_to_job after a confirm card | | | |
+| CH06 | Streaming text, tool steps shown as they run, and the provenance links from a fact to its chat turn | | | |
+| CH07 | Cancel mid-turn stops the turn and the chat can go on | | | |
+| CH08 | Reload mid-turn, then reopen the chat: the history is there and nothing ran twice | | | |
+| CH09 | A provider error (stop the network, or a scripted failure) shows a clear notice, not a stuck spinner | | | |
+| CH10 | A long chat (20 turns) stays readable and the input keeps working | | | |
+
+### Explorer and replay
+
+| ID | Check | R1 | R2 | R3 |
+|---|---|---|---|---|
+| EX01 | The explorer opens on Inês, and the panel follows a selected fact back to where it came from | | | |
+| EX02 | Every toggle changes the graph as its label says | | | |
+| EX03 | After CH01, Inês's new facts show with the session line and dotted source edges | | | |
+| RP01 | The replay steps through `data/demo-session.rl` from start to end, forward and back | | | |
+| RP02 | The replay's numbers match the video's | | | |
+
+### Across every page
+
+| ID | Check | R1 | R2 | R3 |
+|---|---|---|---|---|
+| AX01 | Keyboard only: every control reachable, focus always visible, no trap | | | |
+| AX02 | Screen reader names on every control and landmark (Chrome's accessibility tree) | | | |
+| AX03 | 375 px wide: no horizontal scroll, nothing cut off, every control usable | | | |
+| AX04 | Dark mode on every page | | | |
+| AX05 | No console error and no failed request on any page | | | |
+| AX06 | Reload, back and forward on every route | | | |
+| AX07 | UI copy: no em dashes, no pronouns for people, straight quotes, sentence case | | | |
+| AX08 | Every number in the README, the video script and docs/queries.md matches the app | | | |
+| AX09 | Stop the server mid-use: each page shows a clear error, and recovers once it is back | | | |
+| AX10 | Search p95 under 300 ms over 50 searches, and each page loads in under 2 s | | | |
+| AX11 | Firefox and WebKit: the key-free paths (Playwright smoke) | | | |
+
+### Data
+
+| ID | Check | R1 | R2 | R3 |
+|---|---|---|---|---|
+| DT01 | 20 random posts read as real posts from a fictional company, with round pay and a recent date | | | |
+| DT02 | 20 random profiles read as real people: careers, schools, roles that fit | | | |
+| DT03 | No real person anywhere, and no company that posts a job is real | | | |
+| DT04 | The clean-room scan passes over the UI strings, the store and the docs | | | |
+
+### Docs
+
+| ID | Check | R1 | R2 | R3 |
+|---|---|---|---|---|
+| DC01 | README read in full: every step works as written, every link opens | | | |
+| DC02 | docs/ARCHITECTURE.md: every diagram renders and matches the code | | | |
+| DC03 | docs/queries.md: each query runs in the Relate CLI as written | | | |
+| DC04 | data/sources/LICENSES.md names every source in the store | | | |
+
+## Findings
+
+Severity: S1 means a judge can't run it or a demo beat fails. S2 is visibly wrong: a wrong number, a broken link, a console error, a broken layout. S3 is polish.
+
+| ID | Sev | Row | What happens | Steps | State | Fix |
+|---|---|---|---|---|---|---|
+| Q-001 | S2 | AX01 | The Cypher blocks on the landing page and in the explorer scroll sideways but can't take focus, so a keyboard can't scroll them (axe scrollable-region-focusable) | The sweep spec: `/` and `/explorer` at 1280 px | fixed | the sweep commit, 2026-11-23 |
+| Q-002 | S2 | AX04 | The replay's "not played yet" preview is drawn at 75% opacity, which puts its small text at about 3.5:1 on the light ground (axe color-contrast). At 90% it is 4.9:1 | The sweep spec: `/replay` at 1280 px, light | fixed | the sweep commit, 2026-11-23 |
+
+## Improvements
+
+Ideas and S3 items for the author to choose from. The chosen ones are done by Dec 2.
+
+| ID | Idea | Where | Picked |
+|---|---|---|---|
