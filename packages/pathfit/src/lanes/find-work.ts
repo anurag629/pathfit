@@ -6,7 +6,7 @@ import { join } from "node:path";
 import { defineLane, defineTool, type Lane, type Tool } from "@pathfit/loom";
 import type { Store } from "@pathfit/relate-kit";
 import { z } from "zod";
-import { briefFromJob } from "../match/brief.ts";
+import { briefFromJob, resolveSkills } from "../match/brief.ts";
 import { numOrNull, str } from "../match/queries.ts";
 import { type JobMatch, reverse } from "../match/reverse.ts";
 import { explain } from "../match/search.ts";
@@ -97,31 +97,81 @@ export interface Application {
   fit: ReturnType<typeof compact>;
 }
 
+/** Where a job is, as the first part of its time zone: Europe/Berlin is in Europe. */
+export const REGIONS = ["Europe", "America", "Asia", "Africa", "Australia", "Pacific"] as const;
+
+export const FindJobsInput = z.object({
+  limit: z.number().int().min(1).max(20).default(10),
+  skill: z
+    .string()
+    .trim()
+    .min(1)
+    .max(80)
+    .optional()
+    .describe("Only jobs that ask for this skill, as a must-have or a nice-to-have"),
+  city: z.string().trim().min(1).max(80).optional().describe("Only jobs based in this city"),
+  region: z
+    .enum(REGIONS)
+    .optional()
+    .describe("Only jobs based in this part of the world, by the job's time zone"),
+  remote: z.enum(["remote", "hybrid", "onsite"]).optional().describe("Only jobs worked this way"),
+});
+export type FindJobsFilters = Omit<z.infer<typeof FindJobsInput>, "limit">;
+
+/** The jobs a filter keeps, best first, ranked again from 1; `skill` is a canonical key. */
+export function filterJobs(results: JobMatch[], f: FindJobsFilters): JobMatch[] {
+  const city = f.city?.toLowerCase();
+  return results
+    .filter(
+      (r) =>
+        (!f.skill || r.requirements.some((q) => q.key === f.skill)) &&
+        (!city || r.job.city.toLowerCase() === city) &&
+        (!f.region || r.job.tz.startsWith(`${f.region}/`)) &&
+        (!f.remote || r.job.remote === f.remote),
+    )
+    .map((r, i) => ({ ...r, rank: i + 1 }));
+}
+
 export function findWorkTools(_deps: FindWorkDeps): Tool[] {
   const findJobs = defineTool({
     name: "find_jobs",
     description:
-      "The jobs that fit this builder, best first, with how each must-have is met, near misses and flags, plus the skills that would make them a match for more jobs.",
+      "The jobs that fit this builder, best first, with how each must-have is met, near misses and flags, plus the skills that would make them a match for more jobs. Narrow them by a skill, a city, a region or how the job is worked when the user asks for that.",
     kind: "read",
-    input: z.object({ limit: z.number().int().min(1).max(20).default(10) }),
-    async execute({ limit }, ctx) {
+    input: FindJobsInput,
+    async execute({ limit, skill, ...where }, ctx) {
       const id = ctx.session.subject ?? "";
-      const result = await reverse(ctx.store, id, { limit: 20 });
+      // Every job the builder's skills reach, so a filter sees all of them, not only the top 20.
+      const result = await reverse(ctx.store, id, { limit: 1000 });
       if (!result) {
         return {
           text: "There's no profile yet. Build one in the builder lane first.",
           isError: true,
         };
       }
-      const top = result.results.slice(0, limit).map(compactJob);
+      let key: string | undefined;
+      if (skill) {
+        key = (await resolveSkills(ctx.store, [skill])).values().next().value?.key;
+        if (!key) return { text: `Pathfit doesn't know the skill "${skill}".`, isError: true };
+      }
+      const filters = { ...where, ...(key ? { skill: key } : {}) };
+      const asked = [skill, where.city, where.region, where.remote].filter(Boolean).join(", ");
+      const kept = asked ? filterJobs(result.results, filters) : result.results;
+      const top = kept.slice(0, limit).map(compactJob);
       const openers = result.openers.slice(0, 5);
-      ctx.card({ kind: "jobs", builder: id, total: result.total, results: top, openers });
+      ctx.card({
+        kind: "jobs",
+        builder: id,
+        total: kept.length,
+        results: top,
+        openers,
+        ...(asked ? { filters: asked } : {}),
+      });
+      const head = asked
+        ? `${kept.length} of the ${result.total} jobs ranked for ${result.builder.name} are ${asked}.`
+        : `${result.total} jobs ranked for ${result.builder.name}.`;
       return {
-        text: [
-          `${result.total} jobs ranked for ${result.builder.name}.`,
-          ...top.map(jobLine),
-          ...openers.map((o) => `Opener: ${o.text}`),
-        ].join("\n"),
+        text: [head, ...top.map(jobLine), ...openers.map((o) => `Opener: ${o.text}`)].join("\n"),
       };
     },
   });

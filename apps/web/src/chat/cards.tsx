@@ -208,10 +208,12 @@ export function JobsCard({ card, session }: { card: Card; session?: string | nul
   const rows = (card.results ?? []) as JobRow[];
   const openers = (card.openers ?? []) as { text: string }[];
   const builder = String(card.builder ?? "");
+  // What find_jobs was asked to keep, such as "Go, Europe, remote" (D-059: no filter form).
+  const filters = typeof card.filters === "string" ? card.filters : null;
   return (
     <section className="chat-card" aria-label="Jobs card">
       <header className="chat-card__head">
-        <span className="chat-card__title">Jobs that fit</span>
+        <span className="chat-card__title">Jobs that fit{filters ? ` · ${filters}` : ""}</span>
         <span className="chat-card__meta">{Number(card.total ?? rows.length)} jobs ranked</span>
       </header>
       <Ranked

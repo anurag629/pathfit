@@ -10,6 +10,13 @@ function parse(json: string | undefined): Record<string, unknown> | undefined {
 }
 
 /**
+ * What the model reads before the result of a call whose card the user confirmed. A rejected card
+ * already reads as "The user rejected this change"; without this, a live model once read a saved
+ * profile's result and still asked the user to confirm the card (P13, round 1).
+ */
+export const CONFIRMED = "The user confirmed the card.";
+
+/**
  * Users become user messages; each assistant entry becomes an assistant message followed by one
  * tool message per call, in call order. Opaque provider data goes back only to the provider that
  * produced it (D-033). cancel_requested and turn_finish entries add nothing.
@@ -47,7 +54,15 @@ export function project(entries: StoredEntry[], providerId: string): Message[] {
           `tool call ${c.call.id} (${c.call.name}) has no result yet`,
         );
       }
-      out.push({ role: "tool", toolCallId: c.call.provider_id, content: result });
+      const confirmed =
+        c.confirmation?.state === "confirmed" &&
+        c.execution.status === "completed" &&
+        !c.execution.is_error;
+      out.push({
+        role: "tool",
+        toolCallId: c.call.provider_id,
+        content: confirmed ? `${CONFIRMED} ${result}` : result,
+      });
     }
   }
   return out;

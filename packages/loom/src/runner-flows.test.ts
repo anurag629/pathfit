@@ -4,6 +4,7 @@ import { describe, expect, test } from "vitest";
 import { payloadHash } from "./confirm.ts";
 import { cardsOf, entriesFrom, type StoredEntry } from "./entries.ts";
 import type { ConfirmationCard, LoomEvent } from "./events.ts";
+import { CONFIRMED } from "./project.ts";
 import { provenanceOf } from "./provenance.ts";
 import { createLoom, type LoomOptions, RESULT_TEXT } from "./runner.ts";
 import {
@@ -151,7 +152,7 @@ describe("confirmations", () => {
       tool: "save_note",
     });
     expect(t.events.some((e) => e.type === "card" && e.card.kind === "saved")).toBe(true);
-    expect(toolMessages(t.provider, 1)).toEqual([`Saved the note as ${exec}.`]);
+    expect(toolMessages(t.provider, 1)).toEqual([`${CONFIRMED} Saved the note as ${exec}.`]);
   });
 
   test("an unanswered confirmation expires", async () => {

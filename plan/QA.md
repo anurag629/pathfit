@@ -167,6 +167,9 @@ Severity: S1 means a judge can't run it or a demo beat fails. S2 is visibly wron
 | Q-009 | S3 | CS01 | The lane cards list their tools out of date: Hiring leaves out parse_job_description and Find work leaves out read_job | `/chat` | fixed | c03ea07 |
 | Q-010 | S3 | CS06 | With no key, `/chat` opens on a red error ("Chat needs a model key", with the raw code no_key) that says "start the chat again" before anything was started | `/chat` with no key held | fixed | the D-059 commit: adding a key is step 1 on the chat start, and the notice no longer prints no_key |
 | Q-011 | S3 | SR03 | A pasted JD's title keeps its whole first line ("Staff Platform Engineer at a fintech in Amsterdam") | Paste a JD whose first line names the company or city | fixed | a120f75 |
+| Q-012 | S2 | CH05 | find_jobs took only a limit, so "Go jobs in Berlin or remote in Europe" got the builder's top 20 unfiltered, and the reply said there was no Berlin job. With the Jobs filters gone (D-059), the chat is the only way to narrow | Live, OpenAI: find-work as Inês, ask for Go jobs in Berlin or remote in Europe | fixed | the live-pass commit: find_jobs takes skill, city, region and remote over every job the builder reaches, and the card says what it kept |
+| Q-013 | S2 | CH02 | After a new builder confirmed the first card and it was saved, the reply said "Please confirm the profile card to save these changes." | Live, OpenAI: builder lane from nothing, confirm the card | fixed | the live-pass commit: Loom's history tells the model "The user confirmed the card." before a confirmed call's result, and the builder prompt says what to do then |
+| Q-014 | S3 | CH04 | The hiring reply said Ciarán Byrne "ranks highest" when he was 2nd: it read the scores, and the far rule (I-01) puts him behind Brenda Blick, who scores lower but will relocate | Live, OpenAI: paste a hybrid Amsterdam JD | fixed | the live-pass commit: the hiring prompt summarizes in rank order, not by score |
 
 ## Improvements
 
@@ -179,4 +182,6 @@ Ideas and S3 items for the author to choose from. The chosen ones are done by De
 | I-03 | Current roles read like a job ad ("Extract, transform, and load (ETL) data..."). Present tense would read like a profile, and descriptions repeat across one career | Generator, role descriptions | yes, fixed in 0b2ce89 |
 | I-04 | The README could say to run `docker compose up --build` after pulling changes: `image: pathfit:local` makes a plain `up` reuse an image built earlier | README, "Setup and run" | yes, fixed in 0b2ce89 |
 | I-05 | "Looking for freelance or contract or part-time work" reads better as "freelance, contract or part-time work" | Result notes | yes, fixed in c03ea07 |
+| I-06 | The hand-written hero roles read in an implied first person ("Run the ClickHouse cluster..."), while generated current roles now read in the third person ("Runs..."). One voice for both would read better | `data/sources/personas.yaml`, then a store rebuild | |
+| I-07 | A pasted JD: the live model reads it, saves the brief and searches in one turn, while the hiring prompt and the start page ("It says what it read before it searches") say it waits for the user's OK. Pick one | Hiring prompt, or the start page copy | |
 

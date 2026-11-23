@@ -1,8 +1,8 @@
 // P05.T07: the projection from stored entries to provider messages, one case per shape.
 import { describe, expect, test } from "vitest";
-import type { StoredCall, StoredEntry } from "./entries.ts";
+import type { StoredCall, StoredConfirmation, StoredEntry } from "./entries.ts";
 import type { ExecutionStatus } from "./executions.ts";
-import { project } from "./project.ts";
+import { CONFIRMED, project } from "./project.ts";
 
 const AT = "2026-11-19T10:00:00.000Z";
 let seq = 0;
@@ -115,6 +115,34 @@ describe("project", () => {
       "openai",
     );
     expect(messages.filter((m) => m.role === "tool").map((m) => m.content)).toEqual(states);
+  });
+
+  test("a confirmed card's result says the user confirmed it; a failed apply doesn't", () => {
+    const card = (state: "confirmed" | "pending"): StoredConfirmation => ({
+      id: "f",
+      session: "s",
+      state,
+      tool: "t",
+      payload_json: "{}",
+      payload_hash: "h",
+      preview_json: "{}",
+      created_at: AT,
+      expires_at: AT,
+    });
+    const saved = {
+      ...call(0, "t", "completed", "Created the profile u-1."),
+      confirmation: card("confirmed"),
+    };
+    const broke = call(1, "t", "completed", "The city is unknown.");
+    broke.execution.is_error = true;
+    broke.confirmation = card("confirmed");
+    const plain = call(2, "t", "completed", "Read it.");
+    const messages = project([user("x"), assistant("", [saved, broke, plain])], "openai");
+    expect(messages.filter((m) => m.role === "tool").map((m) => m.content)).toEqual([
+      `${CONFIRMED} Created the profile u-1.`,
+      "The city is unknown.",
+      "Read it.",
+    ]);
   });
 
   test("provider extras go back only to the provider that made them", () => {

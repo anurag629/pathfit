@@ -707,6 +707,50 @@ describe("find-work lane over SSE", () => {
       text: "Inês Duarte has already applied to h-j-go-backend.",
     });
   });
+
+  test("find_jobs narrows by skill, city, region and way of working (D-059: no filter form)", async () => {
+    const h = harness([
+      callTools([["find_jobs", { limit: 20 }]]),
+      reply("All of them."),
+      callTools([
+        ["find_jobs", { limit: 20, skill: "Golang", region: "Europe", remote: "remote" }],
+      ]),
+      reply("Remote Go jobs in Europe."),
+      callTools([["find_jobs", { limit: 20, city: "dublin" }]]),
+      reply("Dublin."),
+      callTools([["find_jobs", { limit: 5, skill: "Underwater basket weaving" }]]),
+      reply("No such skill."),
+    ]);
+    const { id } = (await h.json("POST", "/api/sessions", { lane: "find_work", subject: "h-ines" }))
+      .body;
+    // biome-ignore lint/suspicious/noExplicitAny: card fields
+    const cardOf = (list: any[]) =>
+      list.find((e) => e.type === "card" && e.card.kind === "jobs").card;
+    const all = cardOf((await h.events(`/api/sessions/${id}/messages`, { text: "All." })).list);
+
+    const go = cardOf((await h.events(`/api/sessions/${id}/messages`, { text: "Go." })).list);
+    expect(go.filters).toBe("Golang, Europe, remote");
+    expect(go.total).toBeGreaterThan(0);
+    expect(go.total).toBeLessThan(all.total);
+    expect(go.results.map((r: { rank: number }) => r.rank)).toEqual(
+      go.results.map((_: unknown, i: number) => i + 1),
+    );
+    for (const r of go.results) expect(r.job.remote).toBe("remote");
+    // The alias resolves to Go, and every job kept asks for it.
+    const asks = await h.json("GET", `/api/jobs/${go.results[0].job.id}`);
+    expect(asks.body.post.requirements.map((q: { name: string }) => q.name)).toContain("Go");
+
+    const dublin = cardOf((await h.events(`/api/sessions/${id}/messages`, { text: "D." })).list);
+    expect(dublin.total).toBeGreaterThan(0);
+    for (const r of dublin.results) expect(r.job.city).toBe("Dublin");
+
+    const unknown = await h.events(`/api/sessions/${id}/messages`, { text: "Weaving." });
+    expect(unknown.list.find((e) => e.type === "tool_done")).toMatchObject({
+      name: "find_jobs",
+      isError: true,
+      text: 'Pathfit doesn\'t know the skill "Underwater basket weaving".',
+    });
+  });
 });
 
 describe("provenance of everything chat wrote (AC2)", () => {
