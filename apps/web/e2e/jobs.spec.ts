@@ -65,7 +65,13 @@ test("a recruiter starts from a posted job: the chat holds its brief and searche
   ).toBe(true);
   await page.goto("/chat?lane=hiring");
   await expect(page.getByText("Senior Analytics Engineer", { exact: true })).toBeVisible();
-  await page.getByRole("button", { name: "Search with this job" }).click();
+  // The card for this post: a retry can find a second Fernquill post from the paste test below.
+  await page
+    .getByRole("list", { name: "Your posts" })
+    .getByRole("listitem")
+    .filter({ hasText: "Senior Analytics Engineer" })
+    .getByRole("button", { name: "Search with this job" })
+    .click();
   await expect(page).toHaveURL(/\/chat\/[0-9a-f-]{36}$/);
   await expect(
     page.getByText("Find builders for our Senior Analytics Engineer post."),

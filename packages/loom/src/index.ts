@@ -28,7 +28,7 @@ export {
   defaultTransformToolResult,
   type Hooks,
 } from "./hooks.ts";
-export { project } from "./project.ts";
+export { CONFIRMED, project } from "./project.ts";
 export { type Provenance, provenanceOf, srcFor } from "./provenance.ts";
 export {
   type ActionTool,

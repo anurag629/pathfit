@@ -18,6 +18,7 @@ import { createRegistry, DDL, RUNTIME_DDL, SCHEMA_VERSION } from "@pathfit/core"
 import {
   type ChatRequest,
   type ChatResult,
+  CONFIRMED,
   createLoom,
   LOOM_DDL,
   LoomError,
@@ -70,7 +71,8 @@ function scriptedStep(request: ChatRequest): ChatResult {
       : "find_work";
 
   if (last?.role === "tool") {
-    const said = last.content;
+    // A confirmed card's result starts with Loom's note that the user confirmed it.
+    const said = last.content.replace(`${CONFIRMED} `, "");
     if (/nothing was saved|rejected|not run/i.test(said)) return reply("Okay, nothing was saved.");
     if (lane === "builder") return reply("Saved. What else have you built with Kafka?");
     if (lane === "hiring") {
