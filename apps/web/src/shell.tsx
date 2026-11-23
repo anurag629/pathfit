@@ -114,7 +114,7 @@ function Footer() {
   return (
     <footer className="app-footer">
       <span>Pathfit, a Relate hackathon project.</span>
-      <span>Every builder, company and job in it is made up.</span>
+      <span>Every builder, job and hiring company in it is made up.</span>
       <button type="button" className="pf-btn pf-btn--ghost app-footer__theme" onClick={flip}>
         {theme === "dark" ? "Light theme" : "Dark theme"}
       </button>

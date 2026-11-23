@@ -317,7 +317,7 @@ export function scoreCandidate(
     if (!ok) {
       flags.push({
         kind: "engagement",
-        text: `Looking for ${facts.engagements.join(" or ")} work; the role is ${brief.engagement}.`,
+        text: `Looking for ${orList(facts.engagements)} work; the role is ${brief.engagement}.`,
       });
     }
   }
@@ -331,7 +331,7 @@ export function scoreCandidate(
     if (!ok) {
       flags.push({
         kind: "work_mode",
-        text: `Prefers ${facts.workModes.join(" or ")} work; the role is ${brief.remote}.`,
+        text: `Prefers ${orList(facts.workModes)} work; the role is ${brief.remote}.`,
       });
     }
   }
@@ -365,6 +365,9 @@ export function scoreCandidate(
     label = atLevel && score >= STRONG ? "strong match" : "match";
   } else if (unmet.length === 1 && unmet[0]?.tier === "near_miss") label = "near miss";
   else label = "partial";
+  // A hybrid or on-site role can't be done from far away by someone who won't move: whatever the
+  // skills, that is a match with a flag, never a strong one (and it sorts after the others).
+  if (label === "strong match" && flags.some((f) => f.kind === "far")) label = "match";
 
   const nearMisses: NearMiss[] = requirements
     .filter((r) => r.tier === "near_miss" && r.via)
@@ -432,12 +435,25 @@ export function failedDealBreakers(
 
 const GROUP: Record<Label, number> = { "strong match": 0, match: 0, "near miss": 1, partial: 2 };
 
-/** Matches first, then near misses, then partial; by score within each; then by id. */
-export function compareResults(
-  a: Pick<MatchResult, "label" | "score" | "builder">,
-  b: Pick<MatchResult, "label" | "score" | "builder">,
-): number {
-  return (
-    GROUP[a.label] - GROUP[b.label] || b.score - a.score || a.builder.id.localeCompare(b.builder.id)
-  );
+type Sortable = Pick<MatchResult, "label" | "score" | "builder"> & { flags?: Flag[] };
+
+/** A match that is far from a hybrid or on-site role and won't move sorts after the other matches. */
+function group(r: Sortable): number {
+  const far = r.flags?.some((f) => f.kind === "far") ?? false;
+  return GROUP[r.label] + (far && GROUP[r.label] === 0 ? 0.5 : 0);
+}
+
+/**
+ * Matches first (those who can't work from the role's place last among them), then near misses,
+ * then partial; by score within each; then by id.
+ */
+export function compareResults(a: Sortable, b: Sortable): number {
+  return group(a) - group(b) || b.score - a.score || a.builder.id.localeCompare(b.builder.id);
+}
+
+/** "full-time", "contract or part-time", "freelance, contract or part-time". */
+function orList(items: string[]): string {
+  return items.length <= 2
+    ? items.join(" or ")
+    : `${items.slice(0, -1).join(", ")} or ${items.at(-1)}`;
 }

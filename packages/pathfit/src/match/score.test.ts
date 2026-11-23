@@ -238,6 +238,52 @@ describe("labels, flags and order", () => {
     expect(scoreCandidate(onsite, reach, { ...strong, distanceKm: 20 }, ctx).parts.place).toBe(1);
   });
 
+  test("far from a hybrid or on-site role and not moving is a match at most, sorted last of them", () => {
+    const hybrid = brief({
+      remote: "hybrid",
+      location: { id: 1, city: "Amsterdam", country: "NL", lat: 0, lon: 0, radiusKm: 100 },
+    });
+    const near = scoreCandidate(hybrid, reach, { ...strong, distanceKm: 20 }, ctx);
+    expect(near.label).toBe("strong match");
+    const far = scoreCandidate(hybrid, reach, { ...strong, distanceKm: 660 }, ctx);
+    expect(far.label).toBe("match");
+    expect(far.flags.map((f) => f.kind)).toContain("far");
+    const mover = scoreCandidate(
+      hybrid,
+      reach,
+      { ...strong, distanceKm: 660, relocate: true },
+      ctx,
+    );
+    expect(mover.flags.map((f) => f.kind)).toContain("would_relocate");
+
+    // The far one scores higher than a nearby match, and still sorts after it.
+    const row = (id: string, label: "match" | "near miss", score: number, far = false) => ({
+      label,
+      score,
+      builder: { id } as MatchResult["builder"],
+      flags: far ? [{ kind: "far" as const, text: "" }] : [],
+    });
+    const rows = [
+      row("far", "match", 75, true),
+      row("close", "match", 60),
+      row("miss", "near miss", 90),
+    ];
+    expect(rows.sort(compareResults).map((r) => r.builder.id)).toEqual(["close", "far", "miss"]);
+  });
+
+  test("lists of three or more read with commas", () => {
+    const role = brief({ engagement: "full-time" });
+    const r = scoreCandidate(
+      role,
+      reach,
+      { ...strong, engagements: ["freelance", "contract", "part-time"] },
+      ctx,
+    );
+    expect(r.flags.map((f) => f.text)).toContain(
+      "Looking for freelance, contract or part-time work; the role is full-time.",
+    );
+  });
+
   test("logistics: hourly budgets compare, salaries don't, freelance meets contract", () => {
     const hourly = brief({ rate: { max: 50, unit: "hour" }, engagement: "contract" });
     const r = scoreCandidate(hourly, reach, { ...strong, engagements: ["freelance"] }, ctx);

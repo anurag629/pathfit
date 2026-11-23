@@ -44,8 +44,9 @@ function Problem({ compare }: { compare: Loaded<CompareView> }) {
         <h2 className="landing-h2">Sounding like the job isn't having the skill.</h2>
         <p className="landing-p">
           Ask a vector index for a ClickHouse analytics engineer and it ranks {first?.name ?? "…"}{" "}
-          first. Her summary reads like the job: rollups, materialized views, billions of events
-          from Kafka. All of it runs on PostgreSQL, and her profile has no ClickHouse at all.
+          first. {first ? `${first.name.split(" ")[0]}'s` : "That"} summary reads like the job:
+          rollups, materialized views, billions of events from Kafka. All of it runs on PostgreSQL,
+          and the profile has no ClickHouse at all.
         </p>
         <p className="landing-p">
           Pathfit walks the graph instead. {first?.name.split(" ")[0]} drops to{" "}
@@ -170,7 +171,7 @@ export function Landing() {
                 <span className="landing-step__n">1</span> · Tell it in your own words
               </span>
               <span className="landing-step__text">
-                {INES.name} describes a project she's been building. No skill picker, no dropdowns.
+                {INES.name} describes a current project. No skill picker, no dropdowns.
               </span>
               <ChatTurn speaker="user" text={INES.says} />
             </li>
@@ -179,7 +180,8 @@ export function Landing() {
                 <span className="landing-step__n">2</span> · Confirm what gets saved
               </span>
               <span className="landing-step__text">
-                Pathfit proposes the facts. Nothing reaches the graph until she says yes.
+                Pathfit proposes the facts. Nothing reaches the graph until{" "}
+                {INES.name.split(" ")[0]} says yes.
               </span>
               <ConfirmationCard
                 title={`Update ${INES.name}'s profile?`}
@@ -191,7 +193,7 @@ export function Landing() {
             </li>
             <li>
               <span className="landing-step__title">
-                <span className="landing-step__n">3</span> · Watch her routes change
+                <span className="landing-step__n">3</span> · Watch the routes change
               </span>
               <span className="landing-step__text">
                 The Fernquill role goes from partial to a match, and the new route says where it

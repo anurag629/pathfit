@@ -22,12 +22,12 @@ export const LANE_INFO: Record<LaneId, { name: string; text: string; tools: stri
   hiring: {
     name: "Hiring",
     text: "Describe a role. Pathfit writes the brief, ranks builders and explains any of them.",
-    tools: "update_brief, search_candidates, explain_candidate, propose_job",
+    tools: "parse_job_description, update_brief, search_candidates, explain_candidate, propose_job",
   },
   find_work: {
     name: "Find work",
     text: "See the jobs that fit you, the ones one skill away, and apply from the chat.",
-    tools: "find_jobs, apply_to_job",
+    tools: "read_profile, find_jobs, read_job, apply_to_job",
   },
 };
 

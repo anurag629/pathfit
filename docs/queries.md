@@ -139,7 +139,7 @@ ORDER BY builder, missing;
 
 ## 6. Why similarity alone misleads
 
-The same job through the vector index only: the job's own embedding against every builder's. Lena comes first and has no ClickHouse at all. Her summary reads like the job, so the embeddings agree. Pathfit ranks her 102nd of 313, because no route of hers reaches ClickHouse. Only 3 of these 10 are in Pathfit's top 10.
+The same job through the vector index only: the job's own embedding against every builder's. Lena comes first and has no ClickHouse at all. Lena's summary reads like the job, so the embeddings agree. Pathfit ranks Lena 102nd of 313, because no route from Lena's profile reaches ClickHouse. Only 3 of these 10 are in Pathfit's top 10.
 
 ```cypher
 MATCH (j:Job {id: 'h-j-analytics'})
