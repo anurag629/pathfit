@@ -6,7 +6,7 @@ The checklist for P13 (D-058). Each round runs the whole list in Chrome against 
 
 | Round | Date | Commit | Build | Result |
 |---|---|---|---|---|
-| R1 | 2026-11-24 to 25 | | Docker, fresh clone | |
+| R1 | 2026-11-23 to 25 | da60712 | Docker, fresh clone as `pathfit-qa`, no key | key-free areas in progress |
 | R2 | 2026-12-03 | | Docker, clone test #1 build | |
 | R3 | 2026-12-08 | | Docker, release candidate | |
 
@@ -154,6 +154,15 @@ Severity: S1 means a judge can't run it or a demo beat fails. S2 is visibly wron
 |---|---|---|---|---|---|---|
 | Q-001 | S2 | AX01 | The Cypher blocks on the landing page and in the explorer scroll sideways but can't take focus, so a keyboard can't scroll them (axe scrollable-region-focusable) | The sweep spec: `/` and `/explorer` at 1280 px | fixed | the sweep commit, 2026-11-23 |
 | Q-002 | S2 | AX04 | The replay's "not played yet" preview is drawn at 75% opacity, which puts its small text at about 3.5:1 on the light ground (axe color-contrast). At 90% it is 4.9:1 | The sweep spec: `/replay` at 1280 px, light | fixed | the sweep commit, 2026-11-23 |
+| Q-003 | S3 | AX07 | The landing copy calls Inês and Lena "she" and "her" in five places, against the rule that the UI names people instead | `/`: "The problem" and "How it works" | open | |
+| Q-004 | S3 | LD01 | The landing's sample card has live Confirm and Reject buttons that do nothing when clicked | `/`, "How it works", step 2, click Confirm | open | |
+| Q-005 | S2 | AX07 | The footer on every page says "Every builder, company and job in it is made up", but schools are real universities and some earlier employers are real companies (D-056) | Any page's footer | open | |
+| Q-006 | S2 | SR03 | The job description parser reads pay only as a range. "Up to 130,000 EUR a year", "130000 EUR/year" and "Compensation: 120,000 EUR" leave the brief's pay empty, though the field is "Pay up to" | `/search?tab=brief`, paste a JD with one figure, "Fill the brief from it" | open | |
+| Q-007 | S2 | SR03 | The parser doesn't read years ("8+ years"), and the brief has no years field, so the results say "the role asks for 9 or more" (the staff default) for a JD that says 8+ | Paste a staff JD with "8+ years", search, read a result's notes | open | |
+| Q-008 | S3 | RS04 | The route panel shows the career and school but no about text and no certifications, which the P12 plan listed. The 713 credentials in the store show nowhere on the results page | `/results?job=h-j-analytics`, select any builder | open | |
+| Q-009 | S3 | CS01 | The lane cards list their tools out of date: Hiring leaves out parse_job_description and Find work leaves out read_job | `/chat` | open | |
+| Q-010 | S3 | CS06 | With no key, `/chat` opens on a red error ("Chat needs a model key", with the raw code no_key) that says "start the chat again" before anything was started | `/chat` with no key held | open | |
+| Q-011 | S3 | SR03 | A pasted JD's title keeps its whole first line ("Staff Platform Engineer at a fintech in Amsterdam") | Paste a JD whose first line names the company or city | open | |
 
 ## Improvements
 
@@ -161,3 +170,9 @@ Ideas and S3 items for the author to choose from. The chosen ones are done by De
 
 | ID | Idea | Where | Picked |
 |---|---|---|---|
+| I-01 | A hybrid or on-site role still ranks a builder abroad who won't relocate first, as a strong match (Ciarán Byrne in Edinburgh for a hybrid Amsterdam role). Cap the label at match, or rank them lower | Ranker, place score | |
+| I-02 | The stored job picker is a native select of 604 posts in no visible order. A type-to-filter box, or the heroes first and the rest by company | `/search` | |
+| I-03 | Current roles read like a job ad ("Extract, transform, and load (ETL) data..."). Present tense would read like a profile, and descriptions repeat across one career | Generator, role descriptions | |
+| I-04 | The README could say to run `docker compose up --build` after pulling changes: `image: pathfit:local` makes a plain `up` reuse an image built earlier | README, "Setup and run" | |
+| I-05 | "Looking for freelance or contract or part-time work" reads better as "freelance, contract or part-time work" | Result notes | |
+

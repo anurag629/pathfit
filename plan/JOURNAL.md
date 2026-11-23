@@ -10,11 +10,12 @@ Done:
 - P13 planned: test every screen and flow until then, by hand in Chrome on the Docker build and by an automated sweep. `plan/QA.md` holds the checklist (79 rows, three rounds) and the findings.
 - The sweep spec checks every route at 375 and 1280 px in both themes for console errors, failed requests, sideways scroll and serious axe findings, and walks them all with reloads and back and forward. Its first run found two accessibility faults, both fixed (Q-001, Q-002).
 - The clone-test workflow: a fresh GitHub runner clones the repo as the README says and must reach a match within 10 minutes, with no key.
+- Round 1 started a day early in Chrome, on a fresh clone built with no cache as `pathfit-qa` and run with no key. The key-free half of the search, results, jobs, job post, settings, chat start, explorer and replay checks are done. It found nine faults (Q-003 to Q-011) and five ideas (I-01 to I-05), all in `plan/QA.md`. None stops a judge. The two S2 copy and parser faults are the footer's claim that every company is made up, and a pasted JD's single pay figure and "8+ years" being dropped.
 - The organizer thread still has no replies.
 
 Next:
 
-- Round 1 in Chrome on the Docker build: the key-free areas, then live chat on each provider with a key.
+- Finish round 1: the rest of the key-free rows, then live chat on each provider with a key.
 
 Blocked: nothing.
 

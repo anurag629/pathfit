@@ -54,7 +54,7 @@ Out:
   - clones with the job's token while the repo is private, anonymously once it is public
   - follows the README word for word, then runs the smoke check with no key
   - fails past 10 minutes
-- [ ] P13.T04 Round 1 in Chrome on the Docker build: every key-free area in the checklist
+- [~] P13.T04 Round 1 in Chrome on the Docker build: every key-free area in the checklist
 - [ ] P13.T05 Round 1 live: every chat lane and tool on each provider with a key in `.env`
 - [ ] P13.T06 Round 1 cross-page checks and the docs walk. The findings and an improvement list go to the author
 - [ ] P13.T07 The fix window to Dec 2: S1 and S2 first, each with a test, then the improvements the author picked, each checked again in Chrome
