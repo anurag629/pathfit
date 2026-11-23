@@ -78,7 +78,13 @@ export function titleOf(text: string): string | null {
       .replace(/^(job title|title|role|position)\s*:\s*/i, "")
       .replace(/[#*]/g, "")
       .trim();
-    if (cleaned.length <= 80 && ROLE_WORD.test(cleaned) && !/[.!?]$/.test(cleaned)) return cleaned;
+    const role = ROLE_WORD.exec(cleaned);
+    if (role && cleaned.length <= 80 && !/[.!?]$/.test(cleaned)) {
+      // "Staff Platform Engineer at a fintech in Amsterdam": the title ends where the company starts.
+      const end = role.index + role[0].length;
+      const cut = /\s+(?:at|@|\||–)\s+/i.exec(cleaned.slice(end));
+      return cut ? cleaned.slice(0, end + cut.index).trim() : cleaned;
+    }
   }
   const hiring = text.match(
     /(?:hiring|looking for|seeking)\s+an?\s+([A-Z][\w+#./ -]{3,60}?(?:engineer|developer|scientist|architect|administrator|lead))\b/i,
@@ -132,6 +138,18 @@ const PAY = new RegExp(
   "g",
 );
 
+// One figure, as in "Up to 130,000 EUR a year" or "Compensation: €95k". It counts as pay only
+// with a currency or a "k", and then only with a pay word before it or a period after it, unless
+// it has both ("€95k"). So "a $20M round", "10k users" and "5 years" are left alone.
+const ONE_PAY = new RegExp(
+  String.raw`([$€£₹])?\s?${AMOUNT}\s*(USD|EUR|GBP|INR|CHF|PLN|CAD|AUD)?(?![\d,.]|\s*(?:years?|yrs?|m\b|mn\b|million|bn\b|billion|%))`,
+  "g",
+);
+const PAY_WORD =
+  /\b(salary|pay|compensation|comp|up to|budget|rate|base|ote|package)\b[^.\n]{0,24}$/i;
+const PAY_PERIOD =
+  /^\s*(?:\/\s*(?:year|yr|annum|hour|hr|h)\b|(?:a|an|per)\s+(?:year|annum|hour)\b|annually|yearly|hourly|p\.?\s?a\.?(?!\w)|gross)/i;
+
 function amount(digits: string, k: string | undefined): number {
   const n = Number(digits.replace(/[,.](?=\d{3}\b)/g, ""));
   return k ? n * 1000 : n;
@@ -149,6 +167,20 @@ export function payOf(text: string): ParsedJob["pay"] {
     const after = text.slice((m.index ?? 0) + m[0].length, (m.index ?? 0) + m[0].length + 24);
     const unit = /hour|hr\b|\/h\b/i.test(after) || max < 1000 ? "hour" : "year";
     return { min, max, unit, currency };
+  }
+  for (const m of text.matchAll(ONE_PAY)) {
+    const [, sym, digits, k, code] = m;
+    const currency = code ?? CURRENCY[sym ?? ""] ?? null;
+    if (!currency && !k) continue;
+    const start = m.index ?? 0;
+    const before = text.slice(Math.max(0, start - 40), start);
+    const after = text.slice(start + m[0].length, start + m[0].length + 24);
+    // "€95k" reads as pay on its own; "10k users" and "$400" need a pay word or a period.
+    if (!(k && currency) && !PAY_WORD.test(before) && !PAY_PERIOD.test(after)) continue;
+    const max = amount(digits as string, k);
+    if (!(max > 0)) continue;
+    const unit = /hour|hr\b|\/h\b/i.test(after) || max < 1000 ? "hour" : "year";
+    return { max, unit, currency };
   }
   return null;
 }

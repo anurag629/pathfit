@@ -841,6 +841,37 @@ describe("a hiring chat that starts from a posted job, and new people in the pic
     expect(results.results[0].builder.id).toBe("h-joris");
   });
 
+  test("a pasted description's years and single pay figure reach the brief", async () => {
+    const JD = `Staff Platform Engineer at a fintech in Amsterdam\n\nWhat we need\n- 8+ years in backend or platform work\n- Kubernetes and Terraform in production (must)\n\nHybrid, 3 days a week in Amsterdam. Up to 130,000 EUR a year.`;
+    const h = harness([
+      callTools([["parse_job_description", { text: JD }]]),
+      reply("Kubernetes and Terraform, 8 or more years, up to 130,000 EUR. Shall I search?"),
+      callTools([["update_brief", { experience: { min: 8 } }]]),
+      reply("Saved."),
+    ]);
+    const { id } = (
+      await h.json("POST", "/api/sessions", {
+        lane: "hiring",
+        subject: "h-c-fernquill",
+        job: "h-j-analytics",
+      })
+    ).body;
+    const first = await h.events(`/api/sessions/${id}/messages`, { text: JD });
+    const parsed = first.list.find(
+      (e) => e.type === "tool_done" && e.name === "parse_job_description",
+    ) as { text: string };
+    expect(parsed.text).toContain(
+      "Title: Staff Platform Engineer. Level: staff. Experience: 8+ years.",
+    );
+    expect(parsed.text).toContain("Pay: up to 130000 EUR per year.");
+    expect(parsed.text).toContain('"experience":{"min":8}');
+    expect(parsed.text).toContain('"rate":{"max":130000,"unit":"year"}');
+
+    await h.events(`/api/sessions/${id}/messages`, { text: "Keep the 8 years." });
+    const held = await h.json("GET", `/api/sessions/${id}/brief`);
+    expect(held.body.brief.experience).toEqual({ min: 8 });
+  });
+
   test("find work reads one post in full", async () => {
     const h = harness([
       callTools([["read_job", { job: "h-j-payments" }]]),

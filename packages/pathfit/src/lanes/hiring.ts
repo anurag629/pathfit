@@ -445,7 +445,7 @@ export function hiringTools(deps: HiringDeps): Tool[] {
   const updateBrief = defineTool({
     name: "update_brief",
     description:
-      "Change this conversation's draft brief: add or change requirements, set seniority, place, overlap, engagement or budget, or start from one of the company's jobs. The next search shows the effect; there is no card to confirm.",
+      "Change this conversation's draft brief: add or change requirements, set seniority, years of experience, place, overlap, engagement or budget, or start from one of the company's jobs. The next search shows the effect; there is no card to confirm.",
     kind: "write",
     input: UpdateBriefInput,
     async execute(args, ctx) {
@@ -820,7 +820,7 @@ export function describeParsedJob(p: ParsedJob): string {
       .map((s) => s.name)
       .join(", ") || "none";
   const pay = p.pay
-    ? `${p.pay.min ?? "?"} to ${p.pay.max} ${p.pay.currency ?? ""} per ${p.pay.unit}`
+    ? `${p.pay.min !== undefined ? `${p.pay.min} to` : "up to"} ${p.pay.max}${p.pay.currency ? ` ${p.pay.currency}` : ""} per ${p.pay.unit}`
     : "not stated";
   const years = p.experience
     ? `${p.experience.min ?? 0}${p.experience.max !== undefined ? ` to ${p.experience.max}` : "+"} years`

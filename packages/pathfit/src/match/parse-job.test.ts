@@ -12,6 +12,7 @@ import {
   parseJobDescription,
   payOf,
   remoteOf,
+  titleOf,
 } from "./parse-job.ts";
 
 const matcher = new SkillMatcher([
@@ -88,6 +89,19 @@ describe("parseJobDescription", () => {
   });
 });
 
+describe("the title", () => {
+  test("ends where the company or place starts", () => {
+    expect(titleOf("Staff Platform Engineer at a fintech in Amsterdam\n\nWhat we need")).toBe(
+      "Staff Platform Engineer",
+    );
+    expect(titleOf("Senior Data Engineer @ Halcridge Clinic")).toBe("Senior Data Engineer");
+    expect(titleOf("Backend Developer | Remote, EU")).toBe("Backend Developer");
+    expect(titleOf("Title: Backend Engineer, Payments Platform")).toBe(
+      "Backend Engineer, Payments Platform",
+    );
+  });
+});
+
 describe("the small readers", () => {
   test("years, pay and remote", () => {
     expect(experienceOf("3 to 5 years of experience")).toEqual({ min: 3, max: 5 });
@@ -100,6 +114,23 @@ describe("the small readers", () => {
       currency: "EUR",
     });
     expect(payOf("3-5 years")).toBeNull();
+    // One figure, with a pay word or a period, or with both a currency and a "k".
+    expect(payOf("Hybrid. Up to 130,000 EUR a year.")).toEqual({
+      max: 130000,
+      unit: "year",
+      currency: "EUR",
+    });
+    expect(payOf("130000 EUR/year")).toEqual({ max: 130000, unit: "year", currency: "EUR" });
+    expect(payOf("Compensation: 120,000 EUR")).toEqual({
+      max: 120000,
+      unit: "year",
+      currency: "EUR",
+    });
+    expect(payOf("We pay €95k plus equity")).toEqual({ max: 95000, unit: "year", currency: "EUR" });
+    expect(payOf("Rate: $85 per hour")).toEqual({ max: 85, unit: "hour", currency: "USD" });
+    expect(payOf("We raised a $20M Series B")).toBeNull();
+    expect(payOf("Our app serves 10k users and costs $400 to run")).toBeNull();
+    expect(payOf("8+ years of experience")).toBeNull();
     expect(remoteOf("Fully remote, EU hours")).toBe("remote");
     expect(remoteOf("On-site in Berlin")).toBe("onsite");
   });
