@@ -15,6 +15,8 @@ export function CallCards(props: {
   job: string;
   busy: boolean;
   onAnswer: Answer;
+  /** The chat these cards sit in; the replay has none to go back to. */
+  session?: string | null | undefined;
 }) {
   return (
     <>
@@ -25,11 +27,14 @@ export function CallCards(props: {
           ) : null}
           {call.cards.map((card, i) => {
             const key = `${call.callId}-${i}`;
-            if (card.kind === "results") return <ResultsCard key={key} card={card} />;
-            if (card.kind === "jobs") return <JobsCard key={key} card={card} />;
+            if (card.kind === "results")
+              return <ResultsCard key={key} card={card} session={props.session} />;
+            if (card.kind === "jobs")
+              return <JobsCard key={key} card={card} session={props.session} />;
             if (card.kind === "explanation")
               return <ExplanationCard key={key} card={card} job={props.job} />;
-            if (card.kind === "job_posted") return <JobPostedCard key={key} card={card} />;
+            if (card.kind === "job_posted")
+              return <JobPostedCard key={key} card={card} session={props.session} />;
             return null;
           })}
         </Fragment>
@@ -44,7 +49,12 @@ export function jobTitleOf(items: ChatItem[]): string {
   return String((brief?.brief as { title?: string } | undefined)?.title ?? "the brief");
 }
 
-export function Thread(props: { items: ChatItem[]; busy: boolean; onAnswer: Answer }) {
+export function Thread(props: {
+  items: ChatItem[];
+  busy: boolean;
+  onAnswer: Answer;
+  session?: string | null | undefined;
+}) {
   const job = jobTitleOf(props.items);
   return (
     <>
@@ -82,7 +92,13 @@ export function Thread(props: { items: ChatItem[]; busy: boolean; onAnswer: Answ
               text={item.text}
               tools={item.calls.map((c) => ({ name: c.name, status: c.status, text: toolLine(c) }))}
             />
-            <CallCards calls={item.calls} job={job} busy={props.busy} onAnswer={props.onAnswer} />
+            <CallCards
+              calls={item.calls}
+              job={job}
+              busy={props.busy}
+              onAnswer={props.onAnswer}
+              session={props.session}
+            />
           </Fragment>
         );
       })}

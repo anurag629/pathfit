@@ -44,7 +44,7 @@ flowchart LR
 | Package | What it does | Start reading at |
 |---|---|---|
 | `apps/server` | The HTTP API, chat over SSE, the explorer's graph views, and the built web UI. The only process that writes. | [main.ts](../apps/server/src/main.ts), [app.ts](../apps/server/src/app.ts), [sessions.ts](../apps/server/src/sessions.ts) |
-| `apps/web` | Search, results with routes, the three chat lanes, the explorer and the replay | [app.tsx](../apps/web/src/app.tsx), [chat/stream.ts](../apps/web/src/chat/stream.ts) |
+| `apps/web` | The three chat lanes, the Jobs list and posts, results with routes, the explorer and the replay. There is no search form: matching starts in a chat (D-059). | [app.tsx](../apps/web/src/app.tsx), [chat/stream.ts](../apps/web/src/chat/stream.ts) |
 | `packages/relate-kit` | The one way to the store: boot by `relate clone`, idempotent DDL, a write queue that runs one transaction at a time and retries conflicts, reads in a transaction that's always rolled back, named Cypher files, health | [store.ts](../packages/relate-kit/src/store.ts), [queue.ts](../packages/relate-kit/src/queue.ts), [boot.ts](../packages/relate-kit/src/boot.ts) |
 | `packages/pathfit` | The schema, the ranker (Cypher for facts and paths, TypeScript for scores), and the chat lanes with their tools and prompts | [schema.ts](../packages/pathfit/src/schema.ts), [match/search.ts](../packages/pathfit/src/match/search.ts), [lanes/index.ts](../packages/pathfit/src/lanes/index.ts) |
 | `packages/loom` | The agent engine. Its whole state is in the graph: sessions, entries, tool calls, executions and confirmations | [runner.ts](../packages/loom/src/runner.ts), [queries/](../packages/loom/src/queries) |
@@ -88,11 +88,11 @@ Provenance falls out of the same graph. A fact's `src` is `exec:<ToolExecution i
 
 ## One match
 
-The same pipeline serves the key-free search, the hiring lane's `search_candidates` and `explain_candidate`, and the find-work lane's reverse match.
+The same pipeline serves the key-free API that the results page reads (`GET /api/jobs/:id/matches` and `POST /api/search`), the hiring lane's `search_candidates` and `explain_candidate`, and the find-work lane's reverse match.
 
 ```mermaid
 flowchart TD
-  brief["A brief: a stored job, a typed brief, a pasted job description,<br/>or the hiring chat's draft"]
+  brief["A brief: a stored job, the hiring chat's draft,<br/>or a job description pasted into the chat"]
   resolve["resolve_skills: names and aliases to canonical skills"]
   reach["reach: for each requirement, every skill that reaches it<br/>itself, ALIAS_OF, IMPLIES 1 or 2 hops, RELATED_TO as a near miss"]
   subgraph recall [Recall, three legs]
@@ -106,7 +106,7 @@ flowchart TD
   brief --> resolve --> reach --> recall --> facts --> score --> routes
 ```
 
-A pasted job description becomes a brief before any of this: [parse-job.ts](../packages/pathfit/src/match/parse-job.ts) finds skills with the same name and alias matcher the data import uses, plus the level, years, place and pay, with no model. Every query starts from the selective side (skills, an index, an industry) and narrows builders with `b.id IN $ids`. Where a query starts changed its time by 10 to 100 times on this data (D-037). A stored job ranks 313 candidates in about 100 ms on a laptop. The scoring rules are in [plan/design/matching.md](../plan/design/matching.md).
+A job description pasted into the hiring chat becomes a brief before any of this: the `parse_job_description` tool runs [parse-job.ts](../packages/pathfit/src/match/parse-job.ts) finds skills with the same name and alias matcher the data import uses, plus the level, years, place and pay, with no model. Every query starts from the selective side (skills, an index, an industry) and narrows builders with `b.id IN $ids`. Where a query starts changed its time by 10 to 100 times on this data (D-037). A stored job ranks 313 candidates in about 100 ms on a laptop. The scoring rules are in [plan/design/matching.md](../plan/design/matching.md).
 
 ## Decisions that shaped this
 

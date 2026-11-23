@@ -9,10 +9,9 @@ import { Jobs } from "./pages/jobs.tsx";
 import { Landing } from "./pages/landing.tsx";
 import { Replay } from "./pages/replay.tsx";
 import { Results } from "./pages/results.tsx";
-import { Search } from "./pages/search.tsx";
 import { Settings } from "./pages/settings.tsx";
 import { States } from "./pages/states.tsx";
-import { Link, useLocation } from "./router.tsx";
+import { Link, Redirect, useLocation } from "./router.tsx";
 import { Shell } from "./shell.tsx";
 
 function NotFound() {
@@ -27,7 +26,8 @@ export function App() {
   const { path } = useLocation();
   let screen = <NotFound />;
   if (path === "/") screen = <Landing />;
-  else if (path === "/search") screen = <Search />;
+  // D-059: search is the hiring chat now; old links to the form land there.
+  else if (path === "/search") screen = <Redirect to="/chat?lane=hiring" />;
   else if (path === "/results") screen = <Results />;
   else if (path === "/jobs") screen = <Jobs />;
   else if (path.startsWith("/jobs/") && path.length > "/jobs/".length) screen = <Job />;

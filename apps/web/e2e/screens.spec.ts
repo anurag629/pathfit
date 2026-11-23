@@ -24,7 +24,6 @@ const SCREENS: { name: string; path: () => string; width: number }[] = [
   { name: "chat-start", path: () => "/chat", width: 1280 },
   { name: "builder-chat", path: () => `/chat/${builderChat}`, width: 1280 },
   { name: "hiring-chat", path: () => `/chat/${hiringChat}`, width: 1280 },
-  { name: "search", path: () => "/search", width: 1280 },
   { name: "results", path: () => "/results?job=h-j-analytics&b=h-ines", width: 1280 },
   {
     name: "results-near-miss",
@@ -37,7 +36,6 @@ const SCREENS: { name: string; path: () => string; width: number }[] = [
   { name: "jobs-phone", path: () => "/jobs", width: 390 },
   { name: "job", path: () => "/jobs/h-j-analytics", width: 1280 },
   { name: "chat-start-hiring", path: () => "/chat?lane=hiring", width: 1280 },
-  { name: "search-brief", path: () => "/search?tab=brief", width: 1280 },
   { name: "explorer", path: () => "/explorer", width: 1280 },
   { name: "replay", path: () => "/replay?step=3", width: 1280 },
   { name: "states", path: () => "/states", width: 1440 },

@@ -3,6 +3,8 @@
 // comparison, the counts and the query come from the running server.
 import type { CompareView, ExplainView, HealthView, QueryText } from "@pathfit/contracts";
 import { type Loaded, useApi } from "../api.ts";
+import { keyFirst, leaveFirst, newChatHref } from "../chat/handoff.ts";
+import { DEFAULT_SUBJECT } from "../chat/lanes.ts";
 import { HERO_JOB, HERO_ROUTES, INES } from "../demo.ts";
 import { ChatTurn, ConfirmationCard } from "../ds/chat.tsx";
 import { Notice } from "../ds/notice.tsx";
@@ -12,7 +14,7 @@ import { RankSlope } from "../ds/slope.tsx";
 import { QUERY_NOTES } from "../queries.ts";
 import { Link } from "../router.tsx";
 import { ordinal, routeOf } from "../routes.ts";
-import { useChatEntry } from "../shell.tsx";
+import { useChatEntry, useSettings } from "../shell.tsx";
 
 function count(health: HealthView | null, label: string): string {
   const n = health?.store.labels[label];
@@ -27,6 +29,22 @@ function HeroRoute({ builder, requirement }: { builder: string; requirement: str
   const req = match.requirements.find((r) => r.key === requirement);
   if (!req) return null;
   return <Route {...routeOf(req, match)} origin={match.builder.name} evidence={[]} />;
+}
+
+/** The hero job's search, run in Fernquill's hiring chat (D-059: matching happens in chat). */
+function HiringChatLink({ title }: { title: string }) {
+  const { settings } = useSettings();
+  const company = DEFAULT_SUBJECT.hiring;
+  return (
+    <Link
+      to={keyFirst(newChatHref("hiring", company, HERO_JOB), Boolean(settings?.hasKey))}
+      onClick={() =>
+        leaveFirst("hiring", company, HERO_JOB, `Find builders for our ${title} post.`)
+      }
+    >
+      Run this search in the hiring chat
+    </Link>
+  );
 }
 
 function Problem({ compare }: { compare: Loaded<CompareView> }) {
@@ -63,7 +81,7 @@ function Problem({ compare }: { compare: Loaded<CompareView> }) {
             <dd>{first?.routeRank ? ordinal(first.routeRank) : "not ranked"}</dd>
           </div>
         </dl>
-        <Link to={`/results?job=${HERO_JOB}&view=vector`}>See the comparison for yourself</Link>
+        <HiringChatLink title={compare.data.brief.title ?? "Senior Analytics Engineer"} />
       </div>
       <div className="landing-slope">
         <RankSlope
@@ -131,8 +149,8 @@ export function Landing() {
               <Link to={entry} className="pf-btn pf-btn--primary landing-cta">
                 Start chat
               </Link>
-              <Link to="/search" className="pf-btn pf-btn--quiet landing-cta">
-                Search the graph
+              <Link to="/jobs" className="pf-btn pf-btn--quiet landing-cta">
+                Browse jobs
               </Link>
             </div>
             <span className="landing-small">
@@ -189,6 +207,7 @@ export function Landing() {
                 stations={INES.stations}
                 changes={INES.changes}
                 expires="Expires in 30 min"
+                sample
               />
             </li>
             <li>

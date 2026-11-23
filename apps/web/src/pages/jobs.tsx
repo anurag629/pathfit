@@ -1,18 +1,19 @@
 // P12.T09: every post on Pathfit, with no key (P12.AC3). Pick who you are, and the posts that your
 // skills reach are ranked for you, each must-have drawn as the line that reaches it; or read them
-// newest first. Filters narrow both. A post made in chat shows here at once (P12.AC4).
+// newest first. A post made in chat shows here at once (P12.AC4). Narrowing by skill, city or
+// level is the find-work chat's job, not a form's (D-059).
 import type { JobList, JobListItem, JobMatch, ReverseResult } from "@pathfit/contracts";
-import { useEffect, useId, useState } from "react";
+import { useId, useState } from "react";
 import { useApi } from "../api.ts";
+import { chatHref, keyFirst } from "../chat/handoff.ts";
 import { DEFAULT_SUBJECT, type Personas, whoOptions } from "../chat/lanes.ts";
 import { Notice } from "../ds/notice.tsx";
 import { LabelPill } from "../ds/parts.tsx";
 import { jobMeta, payLine, postedLine, reachOf } from "../jobs.ts";
 import { Link, navigate, useLocation } from "../router.tsx";
+import { useSettings } from "../shell.tsx";
 
 const PAGE = 20;
-const FILTERS = ["q", "skill", "city", "remote", "seniority"] as const;
-type Filter = (typeof FILTERS)[number];
 
 /** The current URL with some parameters changed (an empty value removes one). */
 function withParams(changes: Record<string, string | null>): string {
@@ -22,60 +23,6 @@ function withParams(changes: Record<string, string | null>): string {
     else url.searchParams.set(k, v);
   }
   return url.pathname + url.search;
-}
-
-/** A text filter that applies a moment after typing stops. */
-function TextFilter(props: { name: Filter; label: string; placeholder: string; value: string }) {
-  const [value, setValue] = useState(props.value);
-  const id = useId();
-  useEffect(() => setValue(props.value), [props.value]);
-  useEffect(() => {
-    if (value === props.value) return;
-    const t = setTimeout(
-      () => navigate(withParams({ [props.name]: value.trim() }), { replace: true }),
-      350,
-    );
-    return () => clearTimeout(t);
-  }, [value, props.name, props.value]);
-  return (
-    <label className="pf-field jobs-filter" htmlFor={id}>
-      <span className="pf-field__label">{props.label}</span>
-      <input
-        id={id}
-        className="pf-input"
-        type={props.name === "q" ? "search" : "text"}
-        value={value}
-        placeholder={props.placeholder}
-        onChange={(e) => setValue(e.target.value)}
-      />
-    </label>
-  );
-}
-
-function SelectFilter(props: {
-  name: Filter;
-  label: string;
-  value: string;
-  options: [string, string][];
-}) {
-  const id = useId();
-  return (
-    <label className="pf-field jobs-filter" htmlFor={id}>
-      <span className="pf-field__label">{props.label}</span>
-      <select
-        id={id}
-        className="pf-input"
-        value={props.value}
-        onChange={(e) => navigate(withParams({ [props.name]: e.target.value }), { replace: true })}
-      >
-        {props.options.map(([v, text]) => (
-          <option key={v} value={v}>
-            {text}
-          </option>
-        ))}
-      </select>
-    </label>
-  );
 }
 
 interface Row {
@@ -168,19 +115,14 @@ export function Jobs() {
   const people = personas.state === "ready" ? personas.data : null;
   const as = query.has("as") ? (query.get("as") ?? "") : DEFAULT_SUBJECT.find_work;
   const ranked = Boolean(as) && query.get("order") !== "newest";
-  const values = Object.fromEntries(FILTERS.map((f) => [f, query.get(f) ?? ""])) as Record<
-    Filter,
-    string
-  >;
-  const filtered = FILTERS.some((f) => values[f]);
-  const params = new URLSearchParams({ limit: "1000" });
-  for (const f of FILTERS) if (values[f]) params.set(f, values[f]);
-  const list = useApi<JobList>(`/api/jobs?${params.toString()}`);
+  const list = useApi<JobList>("/api/jobs?limit=1000");
   const reach = useApi<ReverseResult>(
     as ? `/api/builders/${encodeURIComponent(as)}/jobs?limit=200` : null,
   );
-  // How many rows show; a new list (another person, order or filter) starts from one page again.
-  const listKey = `${as}|${ranked}|${params.toString()}`;
+  const { settings } = useSettings();
+  const ask = keyFirst(chatHref("find_work", as), Boolean(settings?.hasKey));
+  // How many rows show; a new list (another person or order) starts from one page again.
+  const listKey = `${as}|${ranked}`;
   const [paging, setPaging] = useState({ key: listKey, n: PAGE });
   const shown = paging.key === listKey ? paging.n : PAGE;
   const whoId = useId();
@@ -202,11 +144,9 @@ export function Jobs() {
   if (list.state === "ready") {
     const total = list.data.total;
     if (ranked && reach.state === "ready") {
-      countLine = filtered
-        ? `${rows.length} of the ${reach.data.total} posts that reach your skills match these filters`
-        : `${reach.data.total} posts reach your skills, of ${total} on Pathfit`;
+      countLine = `${reach.data.total} posts reach your skills, of ${total} on Pathfit`;
     } else if (!ranked) {
-      countLine = filtered ? `${total} posts match these filters` : `${total} posts on Pathfit`;
+      countLine = `${total} posts on Pathfit`;
     }
   }
   const openers = ranked && reach.state === "ready" ? openersLine(reach.data) : null;
@@ -225,7 +165,8 @@ export function Jobs() {
           <h1 className="page-title">Jobs on Pathfit</h1>
           <p className="page-lead">
             Every post companies have made here. Pick who you are, and each post shows how your work
-            reaches its must-haves.
+            reaches its must-haves. For a skill, a city or a level,{" "}
+            <Link to={ask}>ask the find-work chat</Link>.
           </p>
         </div>
         <label className="pf-field jobs-who" htmlFor={whoId}>
@@ -247,41 +188,6 @@ export function Jobs() {
           </select>
         </label>
       </div>
-
-      <section aria-label="Filter posts" className="jobs-filters">
-        <TextFilter
-          name="q"
-          label="Words in the post"
-          placeholder="data engineer"
-          value={values.q}
-        />
-        <TextFilter name="skill" label="Skill" placeholder="ClickHouse" value={values.skill} />
-        <TextFilter name="city" label="City" placeholder="Berlin" value={values.city} />
-        <SelectFilter
-          name="remote"
-          label="Where"
-          value={values.remote}
-          options={[
-            ["", "Anywhere"],
-            ["remote", "Remote"],
-            ["hybrid", "Hybrid"],
-            ["onsite", "On site"],
-          ]}
-        />
-        <SelectFilter
-          name="seniority"
-          label="Level"
-          value={values.seniority}
-          options={[
-            ["", "Any level"],
-            ["junior", "Junior"],
-            ["mid", "Mid"],
-            ["senior", "Senior"],
-            ["staff", "Staff"],
-            ["principal", "Principal"],
-          ]}
-        />
-      </section>
 
       <div className="jobs-bar">
         {as ? (
@@ -325,9 +231,11 @@ export function Jobs() {
       {!loading && !failure && rows.length === 0 ? (
         <Notice
           kind="empty"
-          title={ranked ? "None of these posts reach your skills" : "No posts match these filters"}
+          title={ranked ? "None of these posts reach your skills" : "No posts on Pathfit yet"}
         >
-          {ranked ? "Try Newest first to see every post." : "Clear a filter to see more."}
+          {ranked
+            ? "Try Newest first to see every post."
+            : "A company posts one from the hiring chat."}
         </Notice>
       ) : null}
 

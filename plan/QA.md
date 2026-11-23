@@ -30,23 +30,26 @@ The checklist for P13 (D-058). Each round runs the whole list in Chrome against 
 | ID | Check | R1 | R2 | R3 |
 |---|---|---|---|---|
 | LD01 | Every link and button on `/` goes where its label says | | | |
-| LD02 | The README's four no-key paths (search, near misses and the vector comparison, a fact's source, the replay) are each three clicks or fewer from `/` | | | |
+| LD02 | The README's no-key paths (Jobs and a post, a fact's source, the replay) are each three clicks or fewer from `/`, and with a key "Run this search in the hiring chat" reaches the full ranking | | | |
 | LD03 | The run commands on the page match the README, and the sample cards match what the app shows | | | |
 
-### Search and results
+### Results, opened from a chat
 
 | ID | Check | R1 | R2 | R3 |
 |---|---|---|---|---|
-| SR01 | Pick a stored job, then "Search": the job is ranked and the top builder's routes are drawn requirement by requirement | | | |
-| SR02 | "Write a brief": every field, a must-have and a nice-to-have, a minimum level, place and remote, then "Search" | | | |
-| SR03 | The paste box: a Kaggle style job description and a hand-written one each fill the form through `/api/parse-job`, and the form shows what was read before any search | | | |
-| SR04 | "Edit the brief" and "Back to search" keep what was typed | | | |
+| SR01 | Removed with the search form (D-059) | n/a | n/a | n/a |
+| SR02 | Removed with the search form (D-059) | n/a | n/a | n/a |
+| SR03 | Removed with the search form (D-059). A pasted JD is CH04 now | n/a | n/a | n/a |
+| SR04 | Removed with the search form (D-059) | n/a | n/a | n/a |
+| SR05 | `/search` and `/search?tab=brief` land in the hiring chat, and Back doesn't return to `/search` | | | |
+| SR06 | A hiring chat's results card: "Open all N with their routes" opens the full ranking, and "Back to the chat" returns to the same chat with its history | | | |
+| SR07 | The results page with no chat behind it (a find-work card, the replay, a typed URL) offers "Search in the hiring chat" | | | |
 | RS01 | Ranked by route against "Vector search alone": both lists load, and Lena is first by vector (0.877) and 102nd by route | | | |
 | RS02 | The near-miss filter shows only near misses, and each names the one missing skill | | | |
 | RS03 | Each route is drawn per requirement: direct, through an interchange, near miss, missing | | | |
 | RS04 | The builder panel: about, roles with descriptions, school, certifications, and the evidence under each must-have | | | |
-| RS05 | "See the comparison for yourself" and "Read the live graph instead" land where they say | | | |
-| RS06 | `/results` with an unknown job id, and with no job, shows a clear notice | | | |
+| RS05 | "Run this search in the hiring chat" on `/` (Settings first with no key) and "Read the live graph instead" land where they say | | | |
+| RS06 | `/results` with an unknown job id, and with no job, shows a clear notice and a way to the hiring chat | | | |
 
 ### Jobs and a job post
 
@@ -55,14 +58,15 @@ The checklist for P13 (D-058). Each round runs the whole list in Chrome against 
 | JB01 | `/jobs` opens ranked for Inês, with the count line and the openers line | | | |
 | JB02 | "You are": each builder, a builder made in chat, and "Someone else (no ranking)" | | | |
 | JB03 | "Ranked for" against "Newest first": order, count line, and the tab state | | | |
-| JB04 | Each filter alone and together (words, skill, city, where, level), the count line for each, and clearing them | | | |
+| JB04 | Removed with the filters (D-059) | n/a | n/a | n/a |
 | JB05 | "Show more posts" adds 20 at a time and ends at the last post | | | |
-| JB06 | Both empty states: no post reaches the skills, and no post matches the filters | | | |
-| JB07 | A filtered URL pasted into a new tab shows the same list | | | |
+| JB06 | The empty state when no post reaches the picked builder's skills | | | |
+| JB07 | `/jobs?order=newest` and `/jobs?as=...` pasted into a new tab show the same list | | | |
+| JB08 | "ask the find-work chat" opens the find-work chat as the picked builder, or Settings first when no key is held | | | |
 | JP01 | A post: company line, title, meta line, pay, about, the role, what you'll do, benefits, requirement chips | | | |
 | JP02 | The fit panel: label, score, rank line, and a note per requirement with the right ink | | | |
 | JP03 | "Ask about this job" opens the find-work chat with the question, or Settings first when no key is held | | | |
-| JP04 | "Find builders for it" ranks builders for that post on `/results` | | | |
+| JP04 | "Find builders in chat" starts the company's hiring chat on that post, which searches (Settings first when no key is held) | | | |
 | JP05 | "Apply in chat" opens the find-work chat with the application line | | | |
 | JP06 | "All jobs" goes back with the same "You are" | | | |
 | JP07 | `/jobs/no-such-id` shows a clear notice and a way back | | | |
@@ -83,9 +87,9 @@ The checklist for P13 (D-058). Each round runs the whole list in Chrome against 
 | CS01 | All three lanes (Builder, Hiring, Find work) start a chat as the chosen subject | | | |
 | CS02 | The pickers list the heroes, then "A new builder, from nothing" or "A new company", and people and companies made in chat | | | |
 | CS03 | Hiring: the chosen company's posts, "Search with this job" starts a chat with the brief seeded | | | |
-| CS04 | Hiring: "Paste a job description" sends it as the first message | | | |
-| CS05 | Hiring: "Describe it in chat" starts an empty chat | | | |
-| CS06 | With no key, starting a chat sends you to Settings and back | | | |
+| CS04 | Removed with the paste box (D-059). A JD goes into the chat composer: CH04 | n/a | n/a | n/a |
+| CS05 | Hiring: "Describe it in chat" starts an empty chat, and each of the company's posts is its own card | | | |
+| CS06 | With no key, `/chat` shows "First, add a model key" as step 1, not an error, and "Add a key" goes to Settings and back to the same lane and person | | | |
 
 ### Chat, live (each provider with a key in `.env`)
 
@@ -94,7 +98,7 @@ The checklist for P13 (D-058). Each round runs the whole list in Chrome against 
 | CH01 | Builder lane as Inês: read_profile, then propose_profile_changes; confirm one card and decline another. The routes redraw, Partial 40 to Match 66 | | | |
 | CH02 | Builder lane, a new builder from nothing: the profile is built in chat and appears in the pickers and on `/jobs` at once | | | |
 | CH03 | Hiring lane from a posted job: update_brief, search_candidates, explain_candidate | | | |
-| CH04 | Hiring lane from a pasted job description: parse_job_description, the brief shown before the search, then propose_job; the new post shows on `/jobs` at once | | | |
+| CH04 | Hiring lane from a job description pasted into the chat (one with a single pay figure and "8+ years"): parse_job_description, what it read before the search, the years and pay in the brief, then propose_job; the new post shows on `/jobs` at once | | | |
 | CH05 | Find work as Inês: find_jobs, read_job about a post, apply_to_job after a confirm card | | | |
 | CH06 | Streaming text, tool steps shown as they run, and the provenance links from a fact to its chat turn | | | |
 | CH07 | Cancel mid-turn stops the turn and the chat can go on | | | |
@@ -154,15 +158,15 @@ Severity: S1 means a judge can't run it or a demo beat fails. S2 is visibly wron
 |---|---|---|---|---|---|---|
 | Q-001 | S2 | AX01 | The Cypher blocks on the landing page and in the explorer scroll sideways but can't take focus, so a keyboard can't scroll them (axe scrollable-region-focusable) | The sweep spec: `/` and `/explorer` at 1280 px | fixed | the sweep commit, 2026-11-23 |
 | Q-002 | S2 | AX04 | The replay's "not played yet" preview is drawn at 75% opacity, which puts its small text at about 3.5:1 on the light ground (axe color-contrast). At 90% it is 4.9:1 | The sweep spec: `/replay` at 1280 px, light | fixed | the sweep commit, 2026-11-23 |
-| Q-003 | S3 | AX07 | The landing copy calls Inês and Lena "she" and "her" in five places, against the rule that the UI names people instead | `/`: "The problem" and "How it works" | open | |
-| Q-004 | S3 | LD01 | The landing's sample card has live Confirm and Reject buttons that do nothing when clicked | `/`, "How it works", step 2, click Confirm | open | |
-| Q-005 | S2 | AX07 | The footer on every page says "Every builder, company and job in it is made up", but schools are real universities and some earlier employers are real companies (D-056) | Any page's footer | open | |
-| Q-006 | S2 | SR03 | The job description parser reads pay only as a range. "Up to 130,000 EUR a year", "130000 EUR/year" and "Compensation: 120,000 EUR" leave the brief's pay empty, though the field is "Pay up to" | `/search?tab=brief`, paste a JD with one figure, "Fill the brief from it" | open | |
-| Q-007 | S2 | SR03 | The parser doesn't read years ("8+ years"), and the brief has no years field, so the results say "the role asks for 9 or more" (the staff default) for a JD that says 8+ | Paste a staff JD with "8+ years", search, read a result's notes | open | |
-| Q-008 | S3 | RS04 | The route panel shows the career and school but no about text and no certifications, which the P12 plan listed. The 713 credentials in the store show nowhere on the results page | `/results?job=h-j-analytics`, select any builder | open | |
-| Q-009 | S3 | CS01 | The lane cards list their tools out of date: Hiring leaves out parse_job_description and Find work leaves out read_job | `/chat` | open | |
-| Q-010 | S3 | CS06 | With no key, `/chat` opens on a red error ("Chat needs a model key", with the raw code no_key) that says "start the chat again" before anything was started | `/chat` with no key held | open | |
-| Q-011 | S3 | SR03 | A pasted JD's title keeps its whole first line ("Staff Platform Engineer at a fintech in Amsterdam") | Paste a JD whose first line names the company or city | open | |
+| Q-003 | S3 | AX07 | The landing copy calls Inês and Lena "she" and "her" in five places, against the rule that the UI names people instead | `/`: "The problem" and "How it works" | fixed | c03ea07 |
+| Q-004 | S3 | LD01 | The landing's sample card has live Confirm and Reject buttons that do nothing when clicked | `/`, "How it works", step 2, click Confirm | fixed | the D-059 commit: the sample card's buttons are drawn, not live |
+| Q-005 | S2 | AX07 | The footer on every page says "Every builder, company and job in it is made up", but schools are real universities and some earlier employers are real companies (D-056) | Any page's footer | fixed | c03ea07 |
+| Q-006 | S2 | SR03 | The job description parser reads pay only as a range. "Up to 130,000 EUR a year", "130000 EUR/year" and "Compensation: 120,000 EUR" leave the brief's pay empty, though the field is "Pay up to" | `/search?tab=brief`, paste a JD with one figure, "Fill the brief from it" | fixed | a120f75 |
+| Q-007 | S2 | SR03 | The parser doesn't read years ("8+ years"), and the brief has no years field, so the results say "the role asks for 9 or more" (the staff default) for a JD that says 8+ | Paste a staff JD with "8+ years", search, read a result's notes | fixed | a120f75 (the hiring chat keeps the years; the form is gone, D-059) |
+| Q-008 | S3 | RS04 | The route panel shows the career and school but no about text and no certifications, which the P12 plan listed. The 713 credentials in the store show nowhere on the results page | `/results?job=h-j-analytics`, select any builder | fixed | 0b2ce89 (the profile), then the D-059 commit (the panel) |
+| Q-009 | S3 | CS01 | The lane cards list their tools out of date: Hiring leaves out parse_job_description and Find work leaves out read_job | `/chat` | fixed | c03ea07 |
+| Q-010 | S3 | CS06 | With no key, `/chat` opens on a red error ("Chat needs a model key", with the raw code no_key) that says "start the chat again" before anything was started | `/chat` with no key held | fixed | the D-059 commit: adding a key is step 1 on the chat start, and the notice no longer prints no_key |
+| Q-011 | S3 | SR03 | A pasted JD's title keeps its whole first line ("Staff Platform Engineer at a fintech in Amsterdam") | Paste a JD whose first line names the company or city | fixed | a120f75 |
 
 ## Improvements
 
@@ -170,9 +174,9 @@ Ideas and S3 items for the author to choose from. The chosen ones are done by De
 
 | ID | Idea | Where | Picked |
 |---|---|---|---|
-| I-01 | A hybrid or on-site role still ranks a builder abroad who won't relocate first, as a strong match (Ciarán Byrne in Edinburgh for a hybrid Amsterdam role). Cap the label at match, or rank them lower | Ranker, place score | |
-| I-02 | The stored job picker is a native select of 604 posts in no visible order. A type-to-filter box, or the heroes first and the rest by company | `/search` | |
-| I-03 | Current roles read like a job ad ("Extract, transform, and load (ETL) data..."). Present tense would read like a profile, and descriptions repeat across one career | Generator, role descriptions | |
-| I-04 | The README could say to run `docker compose up --build` after pulling changes: `image: pathfit:local` makes a plain `up` reuse an image built earlier | README, "Setup and run" | |
-| I-05 | "Looking for freelance or contract or part-time work" reads better as "freelance, contract or part-time work" | Result notes | |
+| I-01 | A hybrid or on-site role still ranks a builder abroad who won't relocate first, as a strong match (Ciarán Byrne in Edinburgh for a hybrid Amsterdam role). Cap the label at match, or rank them lower | Ranker, place score | yes, fixed in c03ea07 |
+| I-02 | The stored job picker is a native select of 604 posts in no visible order. A type-to-filter box, or the heroes first and the rest by company | `/search` | n/a, `/search` was removed (D-059) |
+| I-03 | Current roles read like a job ad ("Extract, transform, and load (ETL) data..."). Present tense would read like a profile, and descriptions repeat across one career | Generator, role descriptions | yes, fixed in 0b2ce89 |
+| I-04 | The README could say to run `docker compose up --build` after pulling changes: `image: pathfit:local` makes a plain `up` reuse an image built earlier | README, "Setup and run" | yes, fixed in 0b2ce89 |
+| I-05 | "Looking for freelance or contract or part-time work" reads better as "freelance, contract or part-time work" | Result notes | yes, fixed in c03ea07 |
 

@@ -20,8 +20,6 @@ import {
   type Embed,
   explain,
   type Label,
-  loadJobParser,
-  type ParsedJob,
   type Position,
   REMOTE,
   readProfile,
@@ -125,8 +123,6 @@ function oneOf<T extends string>(value: string | undefined, allowed: readonly T[
   );
 }
 
-const MAX_JOB_TEXT = 20_000;
-
 export function createApp(deps: AppDeps): Hono {
   const { store, settings, log } = deps;
   const app = new Hono();
@@ -221,24 +217,6 @@ export function createApp(deps: AppDeps): Hono {
         offset: Math.min(Math.max(Number(c.req.query("offset") ?? 0) || 0, 0), 5000),
       }),
     );
-  });
-
-  // A pasted job description read without a model: the skills, place, level and pay, and a draft
-  // brief the form starts from (P12).
-  let parser: Promise<(text: string) => ParsedJob> | undefined;
-  app.post("/api/parse-job", async (c) => {
-    const body = (await c.req.json().catch(() => null)) as { text?: unknown } | null;
-    const text = typeof body?.text === "string" ? body.text.trim() : "";
-    if (!text) throw new HttpError(400, "bad_request", "Send the job description as {text}.");
-    if (text.length > MAX_JOB_TEXT) {
-      throw new HttpError(
-        400,
-        "bad_request",
-        `Keep the description under ${MAX_JOB_TEXT} characters.`,
-      );
-    }
-    parser ??= loadJobParser(store);
-    return c.json((await parser)(text));
   });
 
   const jobBrief = async (id: string) => {

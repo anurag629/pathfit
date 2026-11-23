@@ -15,8 +15,6 @@ test.beforeAll(async ({ request }) => {
 /** Every route a judge can reach, by a name and the path that shows it. */
 const ROUTES: { name: string; path: () => string }[] = [
   { name: "landing", path: () => "/" },
-  { name: "search", path: () => "/search" },
-  { name: "search-brief", path: () => "/search?tab=brief" },
   { name: "results", path: () => "/results?job=h-j-analytics" },
   { name: "results-builder", path: () => "/results?job=h-j-analytics&b=h-ines" },
   { name: "results-vector", path: () => "/results?job=h-j-analytics&view=vector" },

@@ -296,7 +296,7 @@ describe("key-free API (T10)", () => {
     writeFileSync(join(dir, "index.html"), "<!doctype html><title>Pathfit</title>");
     writeFileSync(join(dir, "assets", "app-1.js"), "console.log(1)");
     const web = createApp({ store, settings, log, webDir: dir });
-    for (const path of ["/", "/search", "/chat/abc"]) {
+    for (const path of ["/", "/jobs", "/chat/abc"]) {
       const res = await web.request(path);
       expect(res.status).toBe(200);
       expect(res.headers.get("content-type")).toMatch(/text\/html/);
@@ -358,17 +358,5 @@ describe("job posts and a pasted job description (P12)", () => {
     const musts = body.post.requirements.filter((r: Body) => r.must).map((r: Body) => r.name);
     expect(musts).toEqual(expect.arrayContaining(["ClickHouse", "Apache Kafka"]));
     expect((await get("/api/jobs/no-such-job")).status).toBe(404);
-  });
-
-  test("a pasted job description comes back as skills and a draft brief, with no key", async () => {
-    const text = `Senior Data Engineer\n\nRequirements\n- 5+ years\n- ClickHouse and Kafka\n\nNice to have\n- dbt\n\nRemote, full-time.`;
-    const { status, body } = await send("POST", "/api/parse-job", { text });
-    expect(status).toBe(200);
-    expect(body.title).toBe("Senior Data Engineer");
-    expect(body.remote).toBe("remote");
-    const musts = body.brief.requirements.filter((r: Body) => r.must).map((r: Body) => r.skill);
-    expect(musts).toEqual(["ClickHouse", "Apache Kafka"]);
-    expect((await send("POST", "/api/parse-job", { text: " " })).status).toBe(400);
-    expect((await send("POST", "/api/parse-job", { text: "x".repeat(20_001) })).status).toBe(400);
   });
 });

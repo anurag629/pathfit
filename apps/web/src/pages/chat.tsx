@@ -13,7 +13,7 @@ import type {
 import { type KeyboardEvent, useCallback, useEffect, useId, useRef, useState } from "react";
 import { ApiFailure, api, useApi } from "../api.ts";
 import { BriefPanel, FitPanel } from "../chat/cards.tsx";
-import { draftKeyOf, takeFirst } from "../chat/handoff.ts";
+import { chatHref, draftKeyOf, takeFirst } from "../chat/handoff.ts";
 import {
   DEFAULT_SUBJECT,
   LANE_INFO,
@@ -40,7 +40,6 @@ import { Notice } from "../ds/notice.tsx";
 import { Button } from "../ds/parts.tsx";
 import { Link, navigate, useLocation } from "../router.tsx";
 import { useSettings } from "../shell.tsx";
-import { chatHref } from "./chat-start.tsx";
 
 const SAVES: Record<LaneId, string> = {
   builder: "Nothing is saved until you confirm a card.",
@@ -357,7 +356,7 @@ function ChatView(props: ChatViewProps) {
               </button>
             </div>
           ) : null}
-          <Thread items={items} busy={running} onAnswer={answer} />
+          <Thread items={items} busy={running} onAnswer={answer} session={session} />
           {running ? (
             <p className="chat-working" role="status">
               <span className="chat-working__dot" aria-hidden="true" />

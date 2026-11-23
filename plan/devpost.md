@@ -25,8 +25,8 @@ Ask a vector index for a ClickHouse engineer and it returns people who sound lik
 
 ### What it does (rules: what it does and why it's useful)
 
-- With no API key, search a stored job or write a brief. Pathfit ranks the builders and draws each match as one route per requirement. A route goes from the builder through a skill (the skill itself, an alias, or a skill that implies it within two hops) to the dated project or role behind it. A near miss, where a builder has a neighbouring skill but not the one asked for, is drawn as a dashed line and never counts as a match. A toggle shows what vector search alone would have ranked.
-- With your own key (OpenAI, Gemini or OpenRouter), three chat lanes. In the builder lane, a builder describes their work in plain words, and the agent proposes one card of profile changes. Only what the builder confirms is written. In the hiring lane, a hiring lead describes a role, and the agent writes the brief, ranks builders and explains any match down to the builder's own sentence. In the find-work lane, a builder sees the jobs that fit, the ones one skill away, and the skill that would open the most doors.
+- With your own key (OpenAI, Gemini or OpenRouter), three chat lanes, and no form to fill anywhere. In the hiring lane, a hiring lead starts from a posted job or pastes a job description, and the agent writes the brief, ranks builders and explains any match down to the builder's own sentence. Each match is drawn as one route per requirement. A route goes from the builder through a skill (the skill itself, an alias, or a skill that implies it within two hops) to the dated project or role behind it. A near miss, where a builder has a neighbouring skill but not the one asked for, is drawn as a dashed line and never counts as a match. A toggle shows what vector search alone would have ranked. In the builder lane, a builder describes their work in plain words, and the agent proposes one card of profile changes. Only what the builder confirms is written. In the find-work lane, a builder sees the jobs that fit, the ones one skill away, and the skill that would open the most doors.
+- With no key, the Jobs page lists every post, ranked for the builder you pick, with the route that reaches each must-have.
 - An explorer shows any node's neighbourhood with three layers: the domain, provenance and the agent's session. A replay steps through a recorded chat with the facts each step wrote.
 
 It helps a hiring lead stop guessing from similarity scores and see the evidence instead. It helps a builder whose experience doesn't match an ad's wording get found for what they've done.
@@ -66,7 +66,7 @@ The question only the graph answers: for each must-have, which route reaches it 
 
 - Every match can be checked: each route is a path in the graph, and [docs/queries.md](../docs/queries.md) has queries a judge can paste to see the same paths, each one checked in CI.
 - The agent engine keeps its whole state in the same graph. A server restart mid-chat settles from what's stored, and any chat-written fact leads back to the sentence that produced it.
-- One `docker compose up`, no key needed to search, and the graph is one file you can open with the Relate CLI.
+- One `docker compose up`, the Jobs page, explorer and replay with no key, and the graph is one file you can open with the Relate CLI.
 
 ### What we learned
 

@@ -381,8 +381,8 @@ export function Replay() {
           code={list.error.code}
           action={
             <span className="replay-actions">
-              <Link to="/search" className="pf-btn pf-btn--quiet">
-                Search the graph
+              <Link to="/jobs" className="pf-btn pf-btn--quiet">
+                Browse jobs
               </Link>
               <Link to={explorerHref("Builder:h-ines")} className="pf-btn pf-btn--quiet">
                 Open the explorer

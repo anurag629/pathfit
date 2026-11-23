@@ -56,6 +56,8 @@ export interface ConfirmationCardProps {
   confirmLabel?: string;
   src?: string;
   busy?: boolean;
+  /** A picture of a card, as on the landing page: the buttons are drawn but do nothing (Q-004). */
+  sample?: boolean;
   onConfirm?: () => void;
   onReject?: () => void;
 }
@@ -111,12 +113,25 @@ export function ConfirmationCard(props: ConfirmationCardProps) {
       ) : null}
       {state === "pending" ? (
         <footer className="pf-confirm__actions">
-          <Button variant="primary" onClick={props.onConfirm} disabled={props.busy}>
-            {props.confirmLabel ?? "Confirm"}
-          </Button>
-          <Button variant="quiet" onClick={props.onReject} disabled={props.busy}>
-            Reject
-          </Button>
+          {props.sample ? (
+            <>
+              <span className="pf-btn pf-btn--primary pf-btn--drawn" aria-hidden="true">
+                {props.confirmLabel ?? "Confirm"}
+              </span>
+              <span className="pf-btn pf-btn--quiet pf-btn--drawn" aria-hidden="true">
+                Reject
+              </span>
+            </>
+          ) : (
+            <>
+              <Button variant="primary" onClick={props.onConfirm} disabled={props.busy}>
+                {props.confirmLabel ?? "Confirm"}
+              </Button>
+              <Button variant="quiet" onClick={props.onReject} disabled={props.busy}>
+                Reject
+              </Button>
+            </>
+          )}
           {props.expires ? <span className="pf-confirm__expires">{props.expires}</span> : null}
         </footer>
       ) : (

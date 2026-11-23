@@ -11,6 +11,7 @@ import type {
 } from "@pathfit/contracts";
 import { useEffect, useRef, useState } from "react";
 import { ApiFailure, api, useApi } from "../api.ts";
+import { briefHref } from "../brief.ts";
 import { HERO_JOB } from "../demo.ts";
 import {
   type CardClaim,
@@ -23,7 +24,6 @@ import { LabelPill, RequirementChip, RouteStrip } from "../ds/parts.tsx";
 import { RouteMap } from "../ds/route.tsx";
 import { briefFacts } from "../format.ts";
 import { openNode, openSource } from "../pages/results.tsx";
-import { briefHref } from "../pages/search.tsx";
 import { Link } from "../router.tsx";
 import { routesOf, stripOf } from "../routes.ts";
 import type { Personas } from "./lanes.ts";
@@ -167,10 +167,21 @@ function Ranked<T extends CompactRow>(props: {
   );
 }
 
-export function ResultsCard({ card }: { card: Card }) {
+/** The chat a card sits in, so the results page it opens can link back to it. */
+function fromChat(href: string, session: string | null | undefined): string {
+  return session ? `${href}&session=${encodeURIComponent(session)}` : href;
+}
+
+export function ResultsCard({
+  card,
+  session,
+}: {
+  card: Card;
+  session?: string | null | undefined;
+}) {
   const rows = (card.results ?? []) as ResultRow[];
   const searched = card.brief as { title: string | null; input?: BriefInput } | undefined;
-  const all = searched?.input ? briefHref(searched.input) : null;
+  const all = searched?.input ? briefHref(searched.input, session) : null;
   const total = Number(card.total ?? rows.length);
   return (
     <section className="chat-card" aria-label="Results card">
@@ -193,7 +204,7 @@ export function ResultsCard({ card }: { card: Card }) {
   );
 }
 
-export function JobsCard({ card }: { card: Card }) {
+export function JobsCard({ card, session }: { card: Card; session?: string | null | undefined }) {
   const rows = (card.results ?? []) as JobRow[];
   const openers = (card.openers ?? []) as { text: string }[];
   const builder = String(card.builder ?? "");
@@ -208,7 +219,10 @@ export function JobsCard({ card }: { card: Card }) {
         name={(r) => `${r.job.title} · ${r.job.company}`}
         place={(r) => `${r.job.city}, ${r.job.country}`}
         href={(r) =>
-          `/results?job=${encodeURIComponent(r.job.id)}&b=${encodeURIComponent(builder)}`
+          fromChat(
+            `/results?job=${encodeURIComponent(r.job.id)}&b=${encodeURIComponent(builder)}`,
+            session,
+          )
         }
       />
       {openers.length > 0 ? (
@@ -225,14 +239,20 @@ export function JobsCard({ card }: { card: Card }) {
   );
 }
 
-export function JobPostedCard({ card }: { card: Card }) {
+export function JobPostedCard({
+  card,
+  session,
+}: {
+  card: Card;
+  session?: string | null | undefined;
+}) {
   const job = String(card.job ?? "");
   return (
     <section className="chat-card chat-card--note" aria-label="Job posted">
       <span>
         Posted <strong>{String(card.title ?? job)}</strong> at {String(card.company ?? "")}.
       </span>
-      <Link to={`/results?job=${encodeURIComponent(job)}`}>See who fits it</Link>
+      <Link to={fromChat(`/results?job=${encodeURIComponent(job)}`, session)}>See who fits it</Link>
     </section>
   );
 }

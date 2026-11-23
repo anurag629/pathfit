@@ -1,5 +1,5 @@
 // P12.T09: a chat that opens with its first message already written: "Search with this job" on the
-// hiring start, a pasted job description, or "Ask about this job" on a post. The message waits
+// hiring start, or "Ask about this job" and "Find builders in chat" on a post. The message waits
 // here (and in sessionStorage, so a reload keeps it) until the new chat takes it, once.
 import type { LaneId } from "@pathfit/contracts";
 
@@ -9,6 +9,16 @@ const STORE = "pathfit:first:";
 /** A new chat's own key: its lane, who it acts as, and the job it starts from. */
 export function draftKeyOf(lane: LaneId, subject: string, job?: string | null): string {
   return `new:${lane}:${subject}${job ? `:${job}` : ""}`;
+}
+
+/** A new, empty chat in a lane, acting as `subject`. */
+export function chatHref(lane: LaneId, subject: string): string {
+  return `/chat/new?lane=${lane}${subject ? `&as=${encodeURIComponent(subject)}` : ""}`;
+}
+
+/** Where a link to a new chat goes: the chat with a key held, Settings first without one. */
+export function keyFirst(href: string, hasKey: boolean): string {
+  return hasKey ? href : `/settings?next=${encodeURIComponent(href)}`;
 }
 
 export function newChatHref(lane: LaneId, subject: string, job?: string | null): string {

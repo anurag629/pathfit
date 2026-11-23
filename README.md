@@ -16,7 +16,7 @@ Hiring for a technical role usually starts with a keyword filter or, lately, a s
 
 An example from the committed data. For Fernquill Analytics' Senior Analytics Engineer (must-haves: Apache Kafka at level 2, ClickHouse at level 3), vector search alone puts Lena Hoffmann first. She has no ClickHouse. Pathfit ranks her 102nd of 313, and only 3 of the vector top 10 are in Pathfit's top 10. Agnieszka Wróbel never lists Kafka, but her Kafka Connect and Kafka Streams work reaches it through `IMPLIES`, so she matches. Tomasz Lis has Apache Druid instead of ClickHouse, so he's a near miss, one skill away.
 
-Without a key, the Jobs page lists every post on Pathfit, ranked for the builder you pick, with each must-have drawn as the line that reaches it. A hiring lead can start a search from one of their posts, or paste a job description: Pathfit reads it without a model, shows what it found, and searches once they agree.
+Without a key, the Jobs page lists every post on Pathfit, ranked for the builder you pick, with each must-have drawn as the line that reaches it. Everything else happens in a chat, with no form to fill: a hiring lead starts from one of their posts or pastes a job description into the hiring chat, which says what it read and then searches, and a builder asks the find-work chat for jobs by skill, city or level.
 
 Both sides also chat. A builder tells the builder lane about their work in plain words. The agent proposes one card of profile changes, and only what the builder confirms is written. Every fact it writes points at the tool execution that wrote it, which points back to the builder's sentence. A hiring lead describes a role in the hiring lane, and the agent writes the brief, ranks builders and explains any match down to the builder's own words.
 
@@ -106,10 +106,11 @@ curl "http://localhost:8787/api/jobs/h-j-analytics/matches?limit=3"
 
 Or open http://localhost:8787 in a browser. With no key, each of these is three clicks or fewer from the start page:
 
-- Search: "Search the graph", then "Search". The stored job is ranked, and the top builder's routes are drawn requirement by requirement.
-- Near misses and the vector comparison: the "Near miss" filter, and "Vector search alone" beside "Ranked by route".
+- Jobs: "Browse jobs" lists every post, ranked for the builder you pick. A post shows each must-have with the route that reaches it.
 - A fact's source: "Explorer". It opens on Inês, and the panel follows a selected fact back to where it came from.
 - The replay: "Replay" steps through the chat recorded for the demo, `data/demo-session.rl`, which is committed with the demo video.
+
+With a key, matching runs in the hiring chat. "Run this search in the hiring chat" on the start page ranks Fernquill's job, and the results card opens the full ranking: each builder's routes requirement by requirement, the "Near miss" filter, and "Vector search alone" beside "Ranked by route".
 
 Notes:
 
@@ -147,7 +148,7 @@ relate --read-only -d ./data/pathfit.rl "MATCH (n) RETURN labels(n)[0] AS label,
 
 `--read-only` never changes the file. If you've cloned the repo and have Node, `node tools/relate/install.mjs` installs the exact pinned CLI into `.bin/` instead. With the app running, `docker compose exec pathfit relate --read-only -d data/pathfit.rl` opens the Relate shell inside the container with nothing installed. [docs/queries.md](docs/queries.md) has eleven queries to paste, each with the result it gives.
 
-At runtime the server clones the committed file once into a directory store, in the Docker volume or `.data/store`, and writes only there. Chats and confirmed facts land in that store, never in the committed file. A job posted or a profile made in chat shows on the Jobs page, in search and in the pickers at once, and `docker compose down -v` goes back to the committed data.
+At runtime the server clones the committed file once into a directory store, in the Docker volume or `.data/store`, and writes only there. Chats and confirmed facts land in that store, never in the committed file. A job posted or a profile made in chat shows on the Jobs page, in the next search and in the pickers at once, and `docker compose down -v` goes back to the committed data.
 
 The chats from the demo videos are committed too, as `data/demo-session.rl`: a clone of the store right after they were recorded, with the agent's sessions and the facts each chat wrote. The replay reads it read-only, and the last two queries in docs/queries.md run against it.
 

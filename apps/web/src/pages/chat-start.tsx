@@ -1,9 +1,11 @@
 // P08.T04: the chat picker, step 2 of starting a chat (D-045). Pick a lane and who to act as; the
-// chat opens empty and the session is created with the first message.
+// chat opens empty and the session is created with the first message. Without a key, adding one is
+// step 1 and the page says so first (Q-010). A recruiter starts from a post or from the chat, where
+// a pasted job description is read too (D-059).
 import type { JobView, LaneId, SessionSummary } from "@pathfit/contracts";
 import { useId, useState } from "react";
 import { useApi } from "../api.ts";
-import { leaveFirst, newChatHref } from "../chat/handoff.ts";
+import { chatHref, keyFirst, leaveFirst, newChatHref } from "../chat/handoff.ts";
 import {
   DEFAULT_SUBJECT,
   LANE_INFO,
@@ -21,10 +23,6 @@ import { RequirementChip } from "../ds/parts.tsx";
 import { payLine, postedLine, postsLine, whereWord } from "../jobs.ts";
 import { Link, navigate, useLocation } from "../router.tsx";
 import { useSettings } from "../shell.tsx";
-
-export function chatHref(lane: LaneId, subject: string): string {
-  return `/chat/new?lane=${lane}${subject ? `&as=${encodeURIComponent(subject)}` : ""}`;
-}
 
 function EarlierChats({ personas }: { personas: Personas | null }) {
   const sessions = useApi<{ sessions: SessionSummary[] }>("/api/sessions");
@@ -57,7 +55,7 @@ function EarlierChats({ personas }: { personas: Personas | null }) {
   );
 }
 
-type Start = "job" | "paste" | "chat";
+type Start = "job" | "chat";
 
 const STARTS: { id: Start; name: string; text: string }[] = [
   {
@@ -66,18 +64,11 @@ const STARTS: { id: Start; name: string; text: string }[] = [
     text: "Search with a job you already posted. Its requirements become the brief.",
   },
   {
-    id: "paste",
-    name: "Paste a job description",
-    text: "Paste the text of a JD. Pathfit reads it, shows you what it found, then searches.",
-  },
-  {
     id: "chat",
     name: "Describe it in chat",
-    text: "Tell Pathfit about the role in your own words, a few questions at a time.",
+    text: "Tell Pathfit about the role in your own words, or paste a job description into the chat. It says what it read before it searches.",
   },
 ];
-
-const MAX_PASTE = 8000;
 
 /** The post a hiring chat would start from: its title, terms and requirements. */
 function PostCard({ id, onStart }: { id: string; onStart: (title: string) => void }) {
@@ -124,26 +115,22 @@ function PostCard({ id, onStart }: { id: string; onStart: (title: string) => voi
   );
 }
 
-/** Step 2 for the hiring lane (P12): start from a post, a pasted description, or the chat. */
+/** Step 2 for the hiring lane (P12): start from one of the company's posts, or from the chat. */
 function HiringStart(props: {
   subject: string;
   personas: Personas | null;
   /** Where a new chat goes: the chat itself with a key, Settings first without one. */
   go: (href: string) => void;
   ready: boolean;
+  held: boolean;
 }) {
   const company = props.personas?.companies.find((c) => c.id === props.subject);
   const posts = company?.jobs ?? [];
   const [start, setStart] = useState<Start | null>(null);
   const current: Start = start ?? (posts.length > 0 ? "job" : "chat");
-  const [post, setPost] = useState<string | null>(null);
-  const picked = post && posts.some((j) => j.id === post) ? post : (posts[0]?.id ?? null);
-  const [text, setText] = useState("");
-  const postId = useId();
-  const pasteId = useId();
 
-  const startFrom = (job: string | null, message: string) => {
-    leaveFirst("hiring", props.subject, job, message);
+  const startFrom = (job: string, title: string) => {
+    leaveFirst("hiring", props.subject, job, `Find builders for our ${title} post.`);
     props.go(newChatHref("hiring", props.subject, job));
   };
 
@@ -183,84 +170,32 @@ function HiringStart(props: {
           );
         })}
       </fieldset>
-      {current === "job" && picked ? (
-        <div className="hire-panel">
-          {posts.length > 1 ? (
-            <label className="pf-field hire-panel__pick" htmlFor={postId}>
-              <span className="pf-field__label">Which post</span>
-              <select
-                id={postId}
-                className="pf-input"
-                value={picked}
-                onChange={(e) => setPost(e.target.value)}
-              >
-                {posts.map((j) => (
-                  <option key={j.id} value={j.id}>
-                    {j.title}
-                  </option>
-                ))}
-              </select>
-            </label>
-          ) : null}
-          <PostCard
-            id={picked}
-            onStart={(title) => startFrom(picked, `Find builders for our ${title} post.`)}
-          />
-        </div>
-      ) : null}
-      {current === "paste" ? (
-        <form
-          className="hire-panel hire-paste"
-          onSubmit={(e) => {
-            e.preventDefault();
-            if (text.trim()) startFrom(null, text.trim());
-          }}
-        >
-          <label className="pf-field" htmlFor={pasteId}>
-            <span className="pf-field__label">The job description</span>
-            <textarea
-              id={pasteId}
-              className="pf-input hire-paste__text"
-              rows={9}
-              maxLength={MAX_PASTE}
-              value={text}
-              onChange={(e) => setText(e.target.value)}
-              placeholder={
-                "Senior Data Engineer\n\nRequirements\n- 5+ years building data pipelines\n- ClickHouse and Kafka in production\n\nNice to have\n- dbt\n\nHybrid from Berlin, full-time."
-              }
-            />
-          </label>
-          <div className="hire-paste__go">
-            <button
-              type="submit"
-              className="pf-btn pf-btn--primary"
-              disabled={!text.trim() || !props.ready}
-            >
-              Read it and start
-            </button>
-            <span className="hire-note">
-              Pathfit first tells you what it read: must-haves, nice-to-haves, level, place and pay.
-              It searches once you agree.
-            </span>
-          </div>
-        </form>
+      {current === "job" && posts.length > 0 ? (
+        <ul aria-label="Your posts" className="hire-posts">
+          {posts.map((j) => (
+            <li key={j.id} className="hire-panel">
+              <PostCard id={j.id} onStart={(title) => startFrom(j.id, title)} />
+            </li>
+          ))}
+        </ul>
       ) : null}
       {current === "chat" ? (
         <div className="hire-panel hire-chat">
           <div className="chat-who__say">
             <span className="pf-field__label">Try saying</span>
             <span className="chat-who__quote">
-              "{suggestion("hiring", props.subject, props.personas)}"
+              "{suggestion("hiring", props.subject, props.personas)}" Or paste the whole job
+              description.
             </span>
           </div>
           <button
             type="button"
-            className="pf-btn pf-btn--primary chat-who__go"
+            className={cx("pf-btn chat-who__go", props.held ? "pf-btn--primary" : "pf-btn--quiet")}
             disabled={!props.ready}
             aria-busy={!props.ready}
             onClick={() => props.go(chatHref("hiring", props.subject))}
           >
-            Start chat
+            {props.held ? "Start chat" : "Add a key to start"}
           </button>
         </div>
       ) : null}
@@ -285,12 +220,14 @@ export function ChatStart() {
   // Until the settings are read, whether a key is held isn't known yet, and a click then would
   // send someone with a key to Settings. If they can't be read, Settings says why.
   const known = settings !== null || unread !== null;
-  const href = chatHref(lane, subject);
-  const start = held ? href : `/settings?next=${encodeURIComponent(href)}`;
+  const noKey = settings !== null && !held;
+  const start = keyFirst(chatHref(lane, subject), held);
+  // Adding a key from here comes back to this page, with the same lane and person picked.
+  const here = `/chat?lane=${lane}${subject ? `&as=${encodeURIComponent(subject)}` : ""}`;
 
   return (
     <main className="page">
-      <ChatSteps at={2} keyHeld={held} />
+      <ChatSteps at={noKey ? 1 : 2} keyHeld={held} />
       <div className="page-head">
         <h1 className="page-title">Start a chat</h1>
         <p className="page-lead">
@@ -298,16 +235,19 @@ export function ChatStart() {
           for the others.
         </p>
       </div>
-      {settings && !held ? (
-        <Notice
-          kind="error"
-          code="no_key"
-          action={
-            <Link to={start} className="pf-btn pf-btn--primary">
-              Add a key
-            </Link>
-          }
-        />
+      {noKey ? (
+        <section aria-label="Model key" className="chat-key">
+          <div className="chat-key__text">
+            <h2 className="chat-key__title">First, add a model key</h2>
+            <p className="chat-key__hint">
+              Every chat runs on your own OpenAI, Gemini or OpenRouter key. It stays in this
+              server's memory, and you come straight back here.
+            </p>
+          </div>
+          <Link to={keyFirst(here, false)} className="pf-btn pf-btn--primary chat-key__go">
+            Add a key
+          </Link>
+        </section>
       ) : null}
       <fieldset className="chat-lanes">
         <legend className="pf-sr">Lane</legend>
@@ -371,12 +311,12 @@ export function ChatStart() {
             </div>
             <button
               type="button"
-              className="pf-btn pf-btn--primary chat-who__go"
+              className={cx("pf-btn chat-who__go", noKey ? "pf-btn--quiet" : "pf-btn--primary")}
               disabled={!known}
               aria-busy={!known}
               onClick={() => navigate(start)}
             >
-              Start chat
+              {noKey ? "Add a key to start" : "Start chat"}
             </button>
           </>
         )}
@@ -387,7 +327,8 @@ export function ChatStart() {
           subject={subject}
           personas={people}
           ready={known}
-          go={(href) => navigate(held ? href : `/settings?next=${encodeURIComponent(href)}`)}
+          held={!noKey}
+          go={(href) => navigate(keyFirst(href, held))}
         />
       ) : null}
       {personas.state === "error" ? <Notice kind="error" code={personas.error.code} /> : null}

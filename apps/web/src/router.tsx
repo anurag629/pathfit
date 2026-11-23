@@ -1,6 +1,6 @@
 // A small history router: the app has a handful of screens, so a dependency isn't worth it.
 // The server answers every non-API path with index.html, so deep links and reloads work.
-import { type AnchorHTMLAttributes, type MouseEvent, useSyncExternalStore } from "react";
+import { type AnchorHTMLAttributes, type MouseEvent, useEffect, useSyncExternalStore } from "react";
 
 const listeners = new Set<() => void>();
 
@@ -27,6 +27,12 @@ export function useLocation(): { path: string; query: URLSearchParams } {
   const current = useSyncExternalStore(subscribe, snapshot, () => "/");
   const url = new URL(current, "http://pathfit.local");
   return { path: url.pathname, query: url.searchParams };
+}
+
+/** A path that moved: replaces itself in the history, so Back skips it. */
+export function Redirect({ to }: { to: string }) {
+  useEffect(() => navigate(to, { replace: true }), [to]);
+  return null;
 }
 
 export interface LinkProps extends AnchorHTMLAttributes<HTMLAnchorElement> {

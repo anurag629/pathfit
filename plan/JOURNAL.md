@@ -12,14 +12,15 @@ Done:
 - The clone-test workflow: a fresh GitHub runner clones the repo as the README says and must reach a match within 10 minutes, with no key.
 - Round 1 started a day early in Chrome, on a fresh clone built with no cache as `pathfit-qa` and run with no key. The key-free half of the search, results, jobs, job post, settings, chat start, explorer and replay checks are done. It found nine faults (Q-003 to Q-011) and five ideas (I-01 to I-05), all in `plan/QA.md`. None stops a judge. The two S2 copy and parser faults are the footer's claim that every company is made up, and a pasted JD's single pay figure and "8+ years" being dropped.
 - The organizer thread still has no replies.
+- After round 1 the author asked for no form at all: candidates and recruiters both go through the AI chat, and nothing is matched without a key (D-059). The search page, its brief form and paste box, the hiring start's paste box, the Jobs filters and `POST /api/parse-job` are gone. Every round 1 finding is fixed, with the four ideas the author picked (I-01, I-03, I-04, I-05).
 
 Next:
 
-- Finish round 1: the rest of the key-free rows, then live chat on each provider with a key.
+- Round 1's live pass on each provider with a key in `.env`, on a fresh Docker build of the chat-only screens, and the clone-test workflow on the final commit.
 
 Blocked: nothing.
 
-AI used: Claude Code (Claude Opus 5.5) planned P13 with the author, wrote the checklist, the sweep spec, the clone-test workflow and both fixes, and kept the records.
+AI used: Claude Code (Claude Opus 5.5) planned P13 with the author, wrote the checklist, the sweep spec, the clone-test workflow and the fixes, drew the chat-only screens on the Claude Design canvas for the author's approval, built them, and kept the records.
 
 Hours:
 

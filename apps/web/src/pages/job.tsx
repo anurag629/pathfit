@@ -1,7 +1,7 @@
 // P12.T09: one post as people read it (no key needed): the company, the role, what you'll do, the
 // benefits and the requirements, and, for the builder you are, how your work reaches each
-// must-have. "Ask about this job" opens the find-work chat on it; "Find builders for it" ranks
-// builders for it on the results page.
+// must-have. "Ask about this job" opens the find-work chat on it; "Find builders in chat" opens the
+// company's hiring chat on it, which searches (D-059).
 import type {
   ExplainView,
   JobView,
@@ -10,7 +10,7 @@ import type {
   ReverseResult,
 } from "@pathfit/contracts";
 import { useApi } from "../api.ts";
-import { leaveFirst, newChatHref } from "../chat/handoff.ts";
+import { keyFirst, leaveFirst, newChatHref } from "../chat/handoff.ts";
 import { DEFAULT_SUBJECT } from "../chat/lanes.ts";
 import { Notice } from "../ds/notice.tsx";
 import { LabelPill, RequirementChip } from "../ds/parts.tsx";
@@ -193,7 +193,13 @@ export function Job() {
       null,
       `Tell me about the ${post.title} post at ${post.company.name} (${post.id}). How do I fit it?`,
     );
-    navigate(settings?.hasKey ? href : `/settings?next=${encodeURIComponent(href)}`);
+    navigate(keyFirst(href, Boolean(settings?.hasKey)));
+  };
+  const hire = () => {
+    const company = post.company.id;
+    const href = newChatHref("hiring", company, post.id);
+    leaveFirst("hiring", company, post.id, `Find builders for our ${post.title} post.`);
+    navigate(keyFirst(href, Boolean(settings?.hasKey)));
   };
 
   return (
@@ -213,12 +219,9 @@ export function Job() {
             <button type="button" className="pf-btn pf-btn--primary" onClick={ask}>
               Ask about this job
             </button>
-            <Link
-              to={`/results?job=${encodeURIComponent(post.id)}`}
-              className="pf-btn pf-btn--quiet"
-            >
-              Find builders for it
-            </Link>
+            <button type="button" className="pf-btn pf-btn--quiet" onClick={hire}>
+              Find builders in chat
+            </button>
           </div>
         </div>
       </section>

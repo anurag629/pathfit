@@ -19,7 +19,9 @@ describe("readable errors (P08.AC3)", () => {
       const { title, hint } = errorMessage(code);
       expect(alert.textContent, code).toContain(title);
       expect(alert.textContent, code).toContain(hint);
-      expect(alert.textContent, code).toContain(code);
+      // A missing key is a step to take, so its code isn't printed (Q-010); every fault's is.
+      if (code === "no_key") expect(alert.textContent, code).not.toContain(code);
+      else expect(alert.textContent, code).toContain(code);
       unmount();
     }
   });

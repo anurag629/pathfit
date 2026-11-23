@@ -1,6 +1,7 @@
 // P12.AC2 to AC4 in a browser, on the scripted model (D-048): the Jobs page with no key, a post read
-// in full, a hiring chat started from a posted job, a pasted job description read, briefed,
-// searched and posted, and the new post on the Jobs page and in the hiring picker at once.
+// in full, a hiring chat started from a posted job and from a post's page, a job description pasted
+// into the chat, read, briefed, searched and posted, and the new post on the Jobs page and in the
+// hiring picker at once. There is no form to fill: the chat does it (D-059).
 import { expect, test } from "@playwright/test";
 import { TEST_KEY } from "./support.ts";
 
@@ -20,7 +21,7 @@ Nice to have
 
 Hybrid from Berlin, full-time. EUR 80k-95k.`;
 
-test("the Jobs page ranks every post for Inês, filters them, and a post reads in full", async ({
+test("the Jobs page ranks every post for Inês, lists them newest first, and a post reads in full", async ({
   page,
 }) => {
   await page.goto("/jobs");
@@ -33,16 +34,13 @@ test("the Jobs page ranks every post for Inês, filters them, and a post reads i
   ).toBeVisible();
 
   await page.getByRole("tab", { name: "Newest first" }).click();
-  const all = page.getByText(/^\d+ posts on Pathfit$/);
-  await expect(all).toBeVisible();
-  const total = Number.parseInt((await all.textContent()) ?? "0", 10);
-  // A skill filter keeps the posts that ask for it, as a must-have or not.
-  await page.getByLabel("Skill").fill("ClickHouse");
-  const some = page.getByText(/^\d+ posts match these filters$/);
-  await expect(some).toBeVisible();
-  const narrowed = Number.parseInt((await some.textContent()) ?? "0", 10);
-  expect(narrowed).toBeGreaterThan(0);
-  expect(narrowed).toBeLessThan(total);
+  await expect(page.getByText(/^\d+ posts on Pathfit$/)).toBeVisible();
+  // Narrowing by skill or city is the find-work chat's job; the page says where it is (through
+  // Settings when no key is held).
+  await expect(page.getByRole("link", { name: "ask the find-work chat" })).toHaveAttribute(
+    "href",
+    /^\/(chat\/new\?lane=find_work&as=h-ines|settings\?next=%2Fchat%2Fnew%3Flane%3Dfind_work)/,
+  );
 
   await page.goto("/jobs/h-j-analytics");
   await expect(page.getByRole("heading", { name: "Senior Analytics Engineer" })).toBeVisible();
@@ -90,9 +88,11 @@ test("a pasted job description is read and searched, then posted, and the post s
     ).ok(),
   ).toBe(true);
   await page.goto("/chat?lane=hiring");
-  await page.getByText("Paste a job description").click();
-  await page.getByLabel("The job description").fill(PASTED);
-  await page.getByRole("button", { name: "Read it and start" }).click();
+  await page.getByText("Describe it in chat").click();
+  await page.getByRole("button", { name: "Start chat" }).click();
+  await expect(page).toHaveURL(/\/chat\/new\?lane=hiring/);
+  await page.getByLabel("Message").fill(PASTED);
+  await page.getByLabel("Message").press("Enter");
   await expect(page).toHaveURL(/\/chat\/[0-9a-f-]{36}$/);
   await expect(page.getByText("parse_job_description")).toBeVisible();
   await expect(page.getByText("That's the ranking for the brief.")).toBeVisible();
@@ -119,15 +119,13 @@ test("a pasted job description is read and searched, then posted, and the post s
   await expect(page.getByText("2 posts on Pathfit")).toBeVisible();
 });
 
-test("the brief form reads a pasted description without the model", async ({ page }) => {
-  await page.goto("/search?tab=brief");
-  await page.getByLabel("Paste a job description (optional)").fill(PASTED);
-  await page.getByRole("button", { name: "Fill the brief from it" }).click();
-  const read = page.getByRole("region", { name: "What Pathfit read" });
-  await expect(read).toContainText("Senior Data Engineer");
-  await expect(read).toContainText("Hybrid, Berlin, DE");
-  await expect(page.getByLabel("Title")).toHaveValue("Senior Data Engineer");
-  await page.getByRole("button", { name: "Search", exact: true }).click();
-  await expect(page).toHaveURL(/\/results\?brief=/);
-  await expect(page.getByText(/\d+ ranked/).first()).toBeVisible();
+test("a post's page starts its company's hiring chat, which searches", async ({ page }) => {
+  // The key is still held from the tests above.
+  await page.goto("/jobs/h-j-analytics");
+  await page.getByRole("button", { name: "Find builders in chat" }).click();
+  await expect(page).toHaveURL(/\/chat\/[0-9a-f-]{36}$/);
+  await expect(
+    page.getByText("Find builders for our Senior Analytics Engineer post."),
+  ).toBeVisible();
+  await expect(page.getByText("That's the ranking for the brief.")).toBeVisible();
 });

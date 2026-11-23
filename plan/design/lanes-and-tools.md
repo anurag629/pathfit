@@ -132,8 +132,7 @@ All JSON, with errors as `{error, message, details?}`. Every `error` code is lis
 | `GET /api/personas` | no | Hero builders and companies with their jobs |
 | `GET /api/jobs?company=&q=&skill=&city=&remote=&seniority=&limit=&offset=` | no | Posts newest first with their must-haves, pay and posting date, and the total that match (P12) |
 | `GET /api/jobs/:id` | no | One post in full (description, responsibilities, benefits, requirements) and its brief |
-| `POST /api/parse-job` | no | A pasted job description read without a model: skills by section, level, years, place, pay, and a draft brief |
-| `POST /api/search` | no | A typed brief: resolved brief, problems, results, and with `compare: true` the vector-only top 10 |
+| `POST /api/search` | no | A typed brief: resolved brief, problems, results, and with `compare: true` the vector-only top 10. The results page reads it for a hiring chat's brief. `POST /api/parse-job` was removed with the search form (D-059); the hiring lane's `parse_job_description` runs the same parser. |
 | `GET /api/jobs/:id/matches`, `GET /api/jobs/:id/vector` | no | A stored job's ranked builders; what vector search alone returns |
 | `GET /api/builders/:id`, `GET /api/builders/:id/jobs` | no | A profile; its reverse match and openers |
 | `GET /api/explain?job=&builder=` | no | One builder's full evidence for one job |

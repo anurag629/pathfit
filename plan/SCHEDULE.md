@@ -67,6 +67,6 @@ Take cuts in this order when a gate slips. Mark the row `cut` with the date and 
 | X9 | kept | | Explorer toggles |
 | X10 | kept | | The replay viewer |
 
-Never cut: the committed store and its generator, path-explained matches with near misses, provenance from fact to chat turn, Loom entries in the graph, the one-command Docker run, key-free search, the README template sections, the video, anything in COMPLIANCE.md marked Required.
+Never cut: the committed store and its generator, path-explained matches with near misses, provenance from fact to chat turn, Loom entries in the graph, the one-command Docker run, the key-free API, Jobs list, explorer and replay (D-059), the README template sections, the video, anything in COMPLIANCE.md marked Required.
 
 If G1 is more than a day late, cut X1 to X4. If G2 is late, cut X5 to X8.

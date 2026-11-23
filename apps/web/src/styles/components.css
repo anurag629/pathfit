@@ -482,6 +482,14 @@
   text-underline-offset: 3px;
 }
 
+/* A button in a picture of a card: the same look, nothing to click (Q-004). */
+.pf-btn--drawn {
+  display: inline-flex;
+  align-items: center;
+  box-sizing: border-box;
+  cursor: default;
+}
+
 .pf-btn:disabled {
   color: var(--ink-faint);
   border-color: var(--rule);

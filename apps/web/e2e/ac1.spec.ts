@@ -1,8 +1,10 @@
-// P08.AC1: with no key, a judge reaches structured search, a match path, a fact's provenance and
-// the replay in three clicks or fewer from the start page. AC3 in the browser: errors read as
-// words, never a blank page.
+// P08.AC1 as D-059 left it: with no key, a judge reaches the Jobs list, a match path, a fact's
+// provenance and the replay in three clicks or fewer from the start page, and the chat says a key
+// comes first. With a key (the scripted model), the hiring chat searches, its card opens the full
+// ranking, and the ranking links back to the chat. AC3 in the browser: errors read as words, never
+// a blank page.
 import { expect, type Page, test } from "@playwright/test";
-import { dropKey, INES_SAYS, seedChat } from "./support.ts";
+import { dropKey, INES_SAYS, seedChat, TEST_KEY } from "./support.ts";
 
 test.describe.configure({ mode: "serial" });
 
@@ -29,28 +31,26 @@ const nav =
   (page) =>
     page.getByRole("navigation", { name: "Main" }).getByRole("link", { name }).click();
 
-const searchJob: Click[] = [
-  (page) => page.getByRole("link", { name: "Search the graph" }).click(),
-  (page) => page.getByRole("button", { name: "Search", exact: true }).click(),
-];
-
-test.describe("no key, three clicks or fewer (P08.AC1)", () => {
-  test("structured search: a stored job's ranked builders", async ({ page }) => {
-    await walk(page, searchJob);
-    await expect(page).toHaveURL(/\/results\?job=h-j-analytics/);
-    const list = page.getByRole("region", { name: "Ranked builders" });
-    await expect(list).toContainText("ranked");
-    await expect(list.getByRole("button").first()).toBeVisible();
+test.describe("no key, three clicks or fewer (P08.AC1, D-059)", () => {
+  test("the Jobs list: every post, ranked for the builder you pick", async ({ page }) => {
+    await walk(page, [(p) => p.getByRole("link", { name: "Browse jobs" }).click()]);
+    await expect(page).toHaveURL(/\/jobs$/);
+    await expect(page.getByText(/posts reach your skills, of \d+ on Pathfit/)).toBeVisible();
+    await expect(
+      page.getByRole("list", { name: "Posts" }).getByRole("listitem").first(),
+    ).toBeVisible();
   });
 
-  test("a match path: the top builder's routes, requirement by requirement", async ({ page }) => {
-    await walk(page, searchJob);
-    const map = page.getByRole("region", { name: /^Routes from / });
-    await expect(map).toBeVisible();
-    await expect(map.getByRole("group").first()).toHaveAttribute(
-      "aria-label",
-      /: (direct|alias|implies|near miss|missing)$/,
-    );
+  test("a match path: a post's must-haves, each with the route that reaches it", async ({
+    page,
+  }) => {
+    await walk(page, [
+      nav("Jobs"),
+      (p) => p.getByRole("list", { name: "Posts" }).getByRole("link").first().click(),
+    ]);
+    await expect(page).toHaveURL(/\/jobs\/[^/?]+/);
+    const fit = page.getByRole("region", { name: "Your fit" });
+    await expect(fit).toContainText("For Inês Duarte");
   });
 
   test("a fact's provenance: Inês's chat-written skill back to her sentence", async ({ page }) => {
@@ -95,6 +95,59 @@ test.describe("errors read as words (P08.AC3)", () => {
   test("with no key, a chat says how to add one", async ({ page }) => {
     await page.goto("/chat/new?lane=builder&as=h-ines");
     await expect(page.getByRole("alert")).toContainText("Chat needs a model key");
+    await expect(page.getByRole("alert")).not.toContainText("no_key");
     await expect(page.getByRole("link", { name: "Add a key" })).toBeVisible();
+  });
+
+  test("with no key, picking a chat starts with adding one, not with an error (Q-010)", async ({
+    page,
+  }) => {
+    await walk(page, [nav("Chat")]);
+    await expect(page).toHaveURL(/\/chat$/);
+    await expect(page.getByRole("alert")).toHaveCount(0);
+    const steps = page.getByRole("list", { name: "Steps to start a chat" });
+    await expect(steps.locator("[aria-current=step]")).toContainText("Add a model key");
+    const key = page.getByRole("region", { name: "Model key" });
+    await expect(key).toContainText("First, add a model key");
+    await key.getByRole("link", { name: "Add a key" }).click();
+    await expect(page).toHaveURL(/\/settings\?next=%2Fchat%3Flane%3Dbuilder/);
+  });
+
+  test("the old search page lands in the hiring chat (D-059)", async ({ page }) => {
+    await page.goto("/search?tab=brief");
+    await expect(page).toHaveURL(/\/chat\?lane=hiring$/);
+  });
+});
+
+test.describe("with a key, matching happens in the hiring chat (D-059)", () => {
+  test.beforeAll(async ({ request }) => {
+    const set = await request.put("/api/settings/provider", {
+      data: { provider: "openai", apiKey: TEST_KEY },
+    });
+    expect(set.ok()).toBe(true);
+  });
+  // The specs after this one start with no key, as a judge does.
+  test.afterAll(async ({ request }) => dropKey(request));
+
+  test("the chat searches, its card opens the full ranking, and the ranking goes back", async ({
+    page,
+  }) => {
+    await walk(page, [
+      (p) => p.getByRole("link", { name: "Run this search in the hiring chat" }).click(),
+    ]);
+    await expect(page).toHaveURL(/\/chat\/[0-9a-f-]{36}$/);
+    const chat = page.url();
+    await expect(
+      page.getByText("Find builders for our Senior Analytics Engineer post."),
+    ).toBeVisible();
+    const card = page.getByRole("region", { name: "Results card" });
+    await card.getByRole("link", { name: /^Open all \d+ with their routes$/ }).click();
+    await expect(page).toHaveURL(/\/results\?brief=.+&session=/);
+    await expect(page.getByRole("region", { name: "Ranked builders" })).toContainText("ranked");
+    await expect(page.getByRole("region", { name: /^Routes from / })).toBeVisible();
+    await expect(page.getByRole("region", { name: "Certifications" })).toBeVisible();
+    await page.getByRole("link", { name: "Back to the chat" }).click();
+    await expect(page).toHaveURL(chat);
+    await expect(card).toBeVisible();
   });
 });

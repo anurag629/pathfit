@@ -29,9 +29,9 @@ export function useChatEntry(): string {
 }
 
 const NAV = [
-  { to: "/search", label: "Search", match: ["/search", "/results"] },
   { to: "/jobs", label: "Jobs", match: ["/jobs"] },
-  { to: "/chat", label: "Chat", match: ["/chat"] },
+  // A full ranking opens from a hiring chat's results card (D-059).
+  { to: "/chat", label: "Chat", match: ["/chat", "/results"] },
   { to: "/explorer", label: "Explorer", match: ["/explorer"] },
   { to: "/replay", label: "Replay", match: ["/replay"] },
   { to: "/settings", label: "Settings", match: ["/settings"] },

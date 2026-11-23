@@ -18,7 +18,7 @@ const STORE: Message = [
 export const ERRORS: Record<ShownCode, Message> = {
   no_key: [
     "Chat needs a model key",
-    "Add an OpenAI, Gemini or OpenRouter key in Settings, then start the chat again.",
+    "Add an OpenAI, Gemini or OpenRouter key in Settings, then come back here.",
   ],
   busy: ["This chat is still answering", "Wait for the current reply to finish, or cancel it."],
   not_found: [
@@ -126,6 +126,9 @@ export function errorMessage(code: string | undefined): { title: string; hint: s
   return { title, hint };
 }
 
+/** Codes that are a step to take, not a fault: the notice doesn't print them (Q-010). */
+const PLAIN_CODES = new Set<string>(["no_key"]);
+
 export interface NoticeProps {
   kind?: "empty" | "loading" | "error";
   title?: string;
@@ -149,7 +152,9 @@ export function Notice(props: NoticeProps) {
       <p className="pf-notice__title">{props.title ?? msg?.title ?? ""}</p>
       {props.children ?? (msg ? <p className="pf-notice__hint">{msg.hint}</p> : null)}
       {props.detail ? <p className="pf-notice__detail">{props.detail}</p> : null}
-      {kind === "error" && props.code ? <code className="pf-id">{props.code}</code> : null}
+      {kind === "error" && props.code && !PLAIN_CODES.has(props.code) ? (
+        <code className="pf-id">{props.code}</code>
+      ) : null}
       {props.action ?? null}
     </div>
   );

@@ -73,6 +73,7 @@ Server additions the screens need, each built with the step that first uses it:
 ## Notes
 
 - 2026-11-22: the author compared the built screens with the Claude Design canvas, the P12 Jobs, Job and States artboards among them, and approved them all. AC4 is met.
+- 2026-11-23: D-059 removed the search page and its form, so "structured search with no key" in AC1 no longer exists. `apps/web/e2e/ac1.spec.ts` now walks what a judge reaches with no key in three clicks or fewer: the Jobs list, a post's must-haves with the routes that reach them, a fact's provenance and the replay. It also checks that the chat start asks for a key first. With the scripted key, the hiring chat searches from the landing page, its card opens the full ranking, and the ranking links back to the chat.
 - Step 6, Docker and tests (2026-11-20):
   - The image builds the UI in its own stage (only the web app's dependencies, about 50 s) and the runtime copies in `apps/web/dist`. `smoke.mjs` now fetches `/`, its script and a deep link. The image is 786 MB.
   - AC1, by a browser: `pnpm web:e2e` builds the UI, boots `pnpm serve:scripted` and walks each path from the start page in Chromium with no key. Structured search and a match path take 2 clicks, a fact's provenance 1, the replay 3 (to the step that wrote the facts). It runs in CI as "Browser check".

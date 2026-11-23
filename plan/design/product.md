@@ -96,7 +96,8 @@ Every write made by a tool links back to the tool execution, and the execution l
 
 | Surface | Needs a key? | Shows |
 |---|---|---|
-| Structured search | no | Brief form, ranked results, labels |
+| Jobs list and posts | no | Every post, ranked for the builder you pick, with the route to each must-have |
+| Results | no, but a chat opens it | The full ranking a hiring chat's card links to, with labels and the vector comparison. There is no search form (D-059). |
 | Path ribbon | no | For one result: requirement, skill, evidence, with near misses dashed |
 | Graph explorer | no | The neighbourhood of any node, with toggles for domain facts, provenance and the agent's session |
 | Replay | no | The recorded demo session from `data/demo-session.rl`, turn by turn, with the facts each turn wrote |

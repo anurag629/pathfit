@@ -1,6 +1,7 @@
-// P08.T06 and T08: results for a stored job (?job=) or a typed brief (?brief=), ranked by route
+// P08.T06 and T08: results for a stored job (?job=) or a chat's brief (?brief=), ranked by route
 // with label filters, the selected builder's route map, score and query, and the "vector search
-// alone" view that puts similarity and routes side by side (D-047).
+// alone" view that puts similarity and routes side by side (D-047). A chat's cards open this page
+// with ?session=, and it links back to that chat; there is no search form (D-059).
 import type {
   BriefInput,
   ComparedHit,
@@ -16,6 +17,7 @@ import type {
   SearchView,
 } from "@pathfit/contracts";
 import { useApi } from "../api.ts";
+import { briefHref, parseBrief } from "../brief.ts";
 import { Notice } from "../ds/notice.tsx";
 import { LabelPill, MatchRow, RequirementChip } from "../ds/parts.tsx";
 import { QueryFold } from "../ds/query.tsx";
@@ -25,7 +27,6 @@ import { briefEyebrow, PARTS, placeLine, points } from "../format.ts";
 import { QUERY_NOTES } from "../queries.ts";
 import { Link, navigate, useLocation } from "../router.tsx";
 import { ordinal, routeOf, routesOf, stripOf } from "../routes.ts";
-import { briefHref, parseBrief } from "./search.tsx";
 
 const LABEL_ORDER: Label[] = ["strong match", "match", "near miss", "partial"];
 const LABEL_TEXT: Record<Label, string> = {
@@ -50,6 +51,18 @@ function withParams(changes: Record<string, string | null>): string {
     else params.set(k, v);
   }
   return `/results?${params.toString()}`;
+}
+
+/** Where "back" goes: the chat that opened this ranking, or a new hiring chat. */
+interface Back {
+  to: string;
+  text: string;
+}
+
+function backOf(session: string | null): Back {
+  return session
+    ? { to: `/chat/${encodeURIComponent(session)}`, text: "Back to the chat" }
+    : { to: "/chat?lane=hiring", text: "Search in the hiring chat" };
 }
 
 export function openNode(name: string): void {
@@ -78,37 +91,69 @@ function ReachFold({ queries, brief }: { queries: QueryTrace[]; brief: PublicBri
   );
 }
 
-/** The builder's roles, newest first, with what they did, and where they studied (P12). */
-function Career({ id }: { id: string }) {
+/** Who the builder says they are, their certifications, their roles newest first with what they
+ * did, and where they studied (P12, Q-008). */
+function Background({ id }: { id: string }) {
   const profile = useApi<Profile>(`/api/builders/${encodeURIComponent(id)}`);
   if (profile.state !== "ready") return null;
-  const { roles, education } = profile.data;
-  if (roles.length === 0 && education.length === 0) return null;
+  const { summary, credentials, roles, education } = profile.data;
   return (
-    <section className="results-career" aria-label="Career">
-      <span className="pf-eyebrow">Career</span>
-      <ol className="results-career__list">
-        {roles.slice(0, 4).map((r) => (
-          <li key={r.id}>
-            <span className="results-career__role">
-              <strong>{r.title}</strong>, {r.company}
-              <span className="results-career__when">
-                {" "}
-                {r.from} to {r.to ?? "now"}
-              </span>
-            </span>
-            {r.description ? <span className="results-career__text">{r.description}</span> : null}
-          </li>
-        ))}
-      </ol>
-      {education.map((e) => (
-        <p key={e.school} className="results-career__school">
-          {[e.degree, e.field].filter(Boolean).join(" in ")}
-          {e.degree || e.field ? ", " : ""}
-          {e.school}
-        </p>
-      ))}
-    </section>
+    <>
+      {summary ? (
+        <section className="results-about" aria-label="About">
+          <span className="pf-eyebrow">About</span>
+          <p className="results-about__text">"{summary}"</p>
+        </section>
+      ) : null}
+      <section className="results-about" aria-label="Certifications">
+        <span className="pf-eyebrow">Certifications</span>
+        {credentials.length > 0 ? (
+          <ul className="results-certs">
+            {credentials.map((c) => (
+              <li key={`${c.title}-${c.year ?? ""}`}>
+                {c.title}
+                {c.issuer || c.year ? (
+                  <span className="results-certs__from">
+                    {" "}
+                    · {[c.issuer, c.year].filter(Boolean).join(", ")}
+                  </span>
+                ) : null}
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <span className="results-certs__none">None on the profile.</span>
+        )}
+      </section>
+      {roles.length > 0 || education.length > 0 ? (
+        <section className="results-career" aria-label="Career">
+          <span className="pf-eyebrow">Career</span>
+          <ol className="results-career__list">
+            {roles.slice(0, 4).map((r) => (
+              <li key={r.id}>
+                <span className="results-career__role">
+                  <strong>{r.title}</strong>, {r.company}
+                  <span className="results-career__when">
+                    {" "}
+                    {r.from} to {r.to ?? "now"}
+                  </span>
+                </span>
+                {r.description ? (
+                  <span className="results-career__text">{r.description}</span>
+                ) : null}
+              </li>
+            ))}
+          </ol>
+          {education.map((e) => (
+            <p key={e.school} className="results-career__school">
+              {[e.degree, e.field].filter(Boolean).join(" in ")}
+              {e.degree || e.field ? ", " : ""}
+              {e.school}
+            </p>
+          ))}
+        </section>
+      ) : null}
+    </>
   );
 }
 
@@ -155,7 +200,7 @@ function Detail({ match, data }: { match: MatchResult; data: Loaded }) {
             {match.builder.name.split(" ")[0]} ranks after every full match.
           </p>
         ) : null}
-        <Career id={match.builder.id} />
+        <Background id={match.builder.id} />
         <ReachFold queries={data.queries} brief={data.brief} />
         <Link to={`/explorer?node=${encodeURIComponent(`Builder:${match.builder.id}`)}`}>
           Open {match.builder.name} in the explorer
@@ -360,11 +405,11 @@ function VectorView({
 function BriefBar({
   brief,
   view,
-  editHref,
+  back,
 }: {
   brief: PublicBrief;
   view: "route" | "vector";
-  editHref: string;
+  back: Back;
 }) {
   return (
     <section className="results-brief" aria-label="The brief">
@@ -383,8 +428,8 @@ function BriefBar({
           />
         ))}
       </div>
-      <Link to={editHref} className="results-edit">
-        Edit brief
+      <Link to={back.to} className="results-edit">
+        {back.text}
       </Link>
       <nav aria-label="Ranking" className="segmented segmented--dark results-toggle">
         <Link
@@ -409,18 +454,23 @@ function BriefBar({
 function Problems({
   problems,
   input,
+  session,
 }: {
   problems: NonNullable<SearchView["problems"]>;
   input: BriefInput;
+  session: string | null;
 }) {
   if (problems.length === 0) return null;
   const fix = (from: string, to: string): string =>
-    briefHref({
-      ...input,
-      requirements: (input.requirements ?? []).map((r) =>
-        r.skill === from ? { ...r, skill: to } : r,
-      ),
-    });
+    briefHref(
+      {
+        ...input,
+        requirements: (input.requirements ?? []).map((r) =>
+          r.skill === from ? { ...r, skill: to } : r,
+        ),
+      },
+      session,
+    );
   return (
     <div className="results-problems">
       {problems.map((p) => (
@@ -451,6 +501,7 @@ export function Results() {
   const { query } = useLocation();
   const job = query.get("job");
   const input = parseBrief(query.get("brief"));
+  const back = backOf(query.get("session"));
   const view = query.get("view") === "vector" ? "vector" : "route";
   const label = labelOf(query.get("label"));
   const limit = Math.min(Math.max(Number(query.get("n") ?? 20) || 20, 1), 200);
@@ -482,7 +533,7 @@ export function Results() {
         <Notice
           kind="empty"
           title="Nothing to rank yet"
-          action={<Link to="/search">Pick a job or write a brief</Link>}
+          action={<Link to={back.to}>{back.text}</Link>}
         />
       </main>
     );
@@ -505,21 +556,20 @@ export function Results() {
         <Notice
           kind="error"
           code={loaded.error.code}
-          action={<Link to="/search">Back to search</Link>}
+          action={<Link to={back.to}>{back.text}</Link>}
         />
       </main>
     );
   }
   const data = loaded.data as MatchesView | CompareView | SearchView;
   const brief = data.brief;
-  const editHref = job
-    ? `/search?job=${encodeURIComponent(job)}`
-    : `/search?tab=brief&brief=${encodeURIComponent(JSON.stringify(input))}`;
 
   return (
     <main className="results">
-      <BriefBar brief={brief} view={view} editHref={editHref} />
-      {"problems" in data && input ? <Problems problems={data.problems} input={input} /> : null}
+      <BriefBar brief={brief} view={view} back={back} />
+      {"problems" in data && input ? (
+        <Problems problems={data.problems} input={input} session={query.get("session")} />
+      ) : null}
       {view === "vector" ? (
         "top" in data ? (
           <VectorView
@@ -550,11 +600,11 @@ export function Results() {
             <Notice
               kind="empty"
               title="No builder reaches this brief"
-              action={<Link to={editHref}>Edit the brief</Link>}
+              action={<Link to={back.to}>{back.text}</Link>}
             >
               <p className="pf-notice__hint">
-                Nobody holds a skill that reaches a must-have, even one step away. Make a must-have
-                a nice-to-have, or add a related skill.
+                Nobody holds a skill that reaches a must-have, even one step away. Ask the hiring
+                chat to make a must-have a nice-to-have, or to add a related skill.
               </p>
             </Notice>
           </div>
