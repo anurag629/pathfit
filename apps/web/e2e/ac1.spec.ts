@@ -149,6 +149,11 @@ test.describe("with a key, matching happens in the hiring chat (D-059)", () => {
       page.getByText("Find builders for our Senior Analytics Engineer post."),
     ).toBeVisible();
     const card = page.getByRole("region", { name: "Results card" });
+    // The turn's reply streams in below the card and the chat keeps to the bottom, so the link
+    // moves until the turn ends; WebKit's click once landed where the link had been.
+    await expect(
+      page.getByText("That's the ranking for the brief. Ask why anyone ranks where they do."),
+    ).toBeVisible();
     await card.getByRole("link", { name: /^Open all \d+ with their routes$/ }).click();
     await expect(page).toHaveURL(/\/results\?brief=.+&session=/);
     await expect(page.getByRole("region", { name: "Ranked builders" })).toContainText("ranked");
