@@ -22,9 +22,12 @@ export function briefFacts(brief: PublicBrief): string {
     parts.push(max !== undefined ? `${min} to ${max} years` : `${min}+ years`);
   }
   if (brief.rate) {
-    const { min, max, unit } = brief.rate;
+    const { min, max, unit, currency } = brief.rate;
     const n = (v: number) => v.toLocaleString("en-US");
-    parts.push(`${min !== undefined ? `${n(min)} to ` : "up to "}${n(max)} a ${unit}`);
+    const per = unit === "hour" ? "an hour" : "a year";
+    parts.push(
+      `${min !== undefined ? `${n(min)} to ` : "up to "}${n(max)} ${currency ?? "USD"} ${per}`,
+    );
   }
   if (brief.engagement) parts.push(brief.engagement);
   return parts.join(" · ");
