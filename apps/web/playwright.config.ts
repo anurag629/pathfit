@@ -4,6 +4,16 @@
 import { defineConfig, devices } from "@playwright/test";
 
 const port = Number(process.env.PATHFIT_E2E_PORT ?? 8791);
+const viewport = { width: 1280, height: 900 };
+// P13.T08: Firefox and WebKit walk the key-free paths (ac1.spec.ts) when PATHFIT_E2E_BROWSERS
+// names them. CI installs both; a machine with only Chromium runs the Chromium project alone.
+const others = (process.env.PATHFIT_E2E_BROWSERS ?? "").split(",").map((b) => b.trim());
+const smoke = [
+  { name: "firefox", device: devices["Desktop Firefox"] },
+  { name: "webkit", device: devices["Desktop Safari"] },
+]
+  .filter((b) => others.includes(b.name))
+  .map((b) => ({ name: b.name, testMatch: "ac1.spec.ts", use: { ...b.device, viewport } }));
 
 export default defineConfig({
   testDir: "e2e",
@@ -22,12 +32,7 @@ export default defineConfig({
     trace: "retain-on-failure",
     screenshot: "only-on-failure",
   },
-  projects: [
-    {
-      name: "chromium",
-      use: { ...devices["Desktop Chrome"], viewport: { width: 1280, height: 900 } },
-    },
-  ],
+  projects: [{ name: "chromium", use: { ...devices["Desktop Chrome"], viewport } }, ...smoke],
   webServer: {
     command: "node ../server/src/scripted.ts",
     env: { PATHFIT_PORT: String(port), DO_NOT_TRACK: "1" },

@@ -800,7 +800,7 @@ export function hiringTools(deps: HiringDeps): Tool[] {
   const parseJobDescription = defineTool({
     name: "parse_job_description",
     description:
-      "Read a job description the user pasted: the skills it names (and whether each sits under requirements or nice to have), the title, level, years, remote or office, city, engagement and pay. Changes nothing; put what you keep into the brief with update_brief.",
+      "Call this first whenever the user pastes a job description. Reads it in the graph's own names: the skills it names (and whether each sits under requirements or nice to have), the title, level, years, remote or office, city, engagement and pay, and a draft brief. Changes nothing; put what you keep into the brief with update_brief.",
     kind: "read",
     input: z.object({ text: z.string().trim().min(20).max(20_000) }),
     async execute({ text }, ctx) {

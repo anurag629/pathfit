@@ -2,9 +2,10 @@
 // relate-kit, embeds builders, jobs and skills, checkpoints, and clones it to the compact
 // committed file (D-007).
 //
-//   node tools/datagen/src/build.ts --size v0            build and replace data/pathfit.rl
+//   node tools/datagen/src/build.ts                      the committed size, replacing data/pathfit.rl
+//   node tools/datagen/src/build.ts --size v0            another size, replacing data/pathfit.rl
 //   node tools/datagen/src/build.ts --size v0 --no-clone build data/build/pathfit only
-import { existsSync, renameSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { DDL, SCHEMA_VERSION } from "@pathfit/core";
 import { forStore, loadEmbedder, modelsDir } from "@pathfit/embed";
@@ -143,9 +144,17 @@ export async function buildInto(size: string, dir: string): Promise<BuildResult>
   return { dataset, dir, counts, ms: Math.round(performance.now() - started) };
 }
 
+function committedSize(): string {
+  const manifest = join(DATA, "pathfit.json");
+  if (!existsSync(manifest)) return "v1";
+  return (JSON.parse(readFileSync(manifest, "utf8")) as { version?: string }).version ?? "v1";
+}
+
 async function main(): Promise<void> {
   const args = process.argv.slice(2);
-  const size = args[args.indexOf("--size") + 1] ?? "v0";
+  // With no --size, rebuild the size that's committed (the README's pnpm data:build).
+  const at = args.indexOf("--size");
+  const size = at >= 0 ? (args[at + 1] ?? "") : committedSize();
   const clone = !args.includes("--no-clone");
   const dir = join(BUILD, "pathfit");
   const result = await buildInto(size, dir);

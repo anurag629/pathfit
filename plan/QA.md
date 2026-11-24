@@ -98,7 +98,7 @@ The checklist for P13 (D-058). Each round runs the whole list in Chrome against 
 | CH01 | Builder lane as Inês: read_profile, then propose_profile_changes; confirm one card and decline another. The routes redraw, Partial 40 to Match 66 | | | |
 | CH02 | Builder lane, a new builder from nothing: the profile is built in chat and appears in the pickers and on `/jobs` at once | | | |
 | CH03 | Hiring lane from a posted job: update_brief, search_candidates, explain_candidate | | | |
-| CH04 | Hiring lane from a job description pasted into the chat (one with a single pay figure and "8+ years"): parse_job_description, what it read before the search, the years and pay in the brief, then propose_job; the new post shows on `/jobs` at once | | | |
+| CH04 | Hiring lane from a job description pasted into the chat (one with a single pay figure and "8+ years"): parse_job_description, the brief card before the results in the same turn (D-060), the years and pay in the brief, a reply that starts with what it read, then propose_job; the new post shows on `/jobs` at once | | | |
 | CH05 | Find work as Inês: find_jobs, read_job about a post, apply_to_job after a confirm card | | | |
 | CH06 | Streaming text, tool steps shown as they run, and the provenance links from a fact to its chat turn | | | |
 | CH07 | Cancel mid-turn stops the turn and the chat can go on | | | |
@@ -183,6 +183,6 @@ Ideas and S3 items for the author to choose from. The chosen ones are done by De
 | I-03 | Current roles read like a job ad ("Extract, transform, and load (ETL) data..."). Present tense would read like a profile, and descriptions repeat across one career | Generator, role descriptions | yes, fixed in 0b2ce89 |
 | I-04 | The README could say to run `docker compose up --build` after pulling changes: `image: pathfit:local` makes a plain `up` reuse an image built earlier | README, "Setup and run" | yes, fixed in 0b2ce89 |
 | I-05 | "Looking for freelance or contract or part-time work" reads better as "freelance, contract or part-time work" | Result notes | yes, fixed in c03ea07 |
-| I-06 | The hand-written hero roles read in an implied first person ("Run the ClickHouse cluster..."), while generated current roles now read in the third person ("Runs..."). One voice for both would read better | `data/sources/personas.yaml`, then a store rebuild | |
-| I-07 | A pasted JD: the live model reads it, saves the brief and searches in one turn, while the hiring prompt and the start page ("It says what it read before it searches") say it waits for the user's OK. Pick one | Hiring prompt, or the start page copy | |
+| I-06 | The hand-written hero roles read in an implied first person ("Run the ClickHouse cluster..."), while generated current roles now read in the third person ("Runs..."). One voice for both would read better | `data/sources/personas.yaml`, then a store rebuild | yes, fixed in the I-06 commit: the twelve current hero roles read "Runs...", "Owns...", "Leads..."; the summaries stay in the builder's own words |
+| I-07 | A pasted JD: the live model reads it, saves the brief and searches in one turn, while the hiring prompt and the start page ("It says what it read before it searches") say it waits for the user's OK. Pick one | Hiring prompt, or the start page copy | yes, D-060: it searches in the same turn, as every model already did. The brief card shows what it read before the results, the reply starts with what it read, and the start page says "It shows the brief it read, then searches." |
 

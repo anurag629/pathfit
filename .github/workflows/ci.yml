@@ -78,7 +78,7 @@ jobs:
           DO_NOT_TRACK: "1"
 
   browser:
-    name: Browser check (Chromium, scripted model)
+    name: Browser check (Chromium, then Firefox and WebKit; scripted model)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -96,6 +96,13 @@ jobs:
         run: pnpm web:e2e
         env:
           DO_NOT_TRACK: "1"
+      - name: Install Firefox and WebKit for the pinned Playwright
+        run: pnpm --filter @pathfit/web exec playwright install --with-deps firefox webkit
+      - name: The key-free paths in Firefox and WebKit (P13.T08)
+        run: pnpm --filter @pathfit/web exec playwright test --project=firefox --project=webkit
+        env:
+          DO_NOT_TRACK: "1"
+          PATHFIT_E2E_BROWSERS: firefox,webkit
       - name: Keep the screenshots (P08.AC4)
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

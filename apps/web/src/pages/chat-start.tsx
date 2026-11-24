@@ -66,7 +66,7 @@ const STARTS: { id: Start; name: string; text: string }[] = [
   {
     id: "chat",
     name: "Describe it in chat",
-    text: "Tell Pathfit about the role in your own words, or paste a job description into the chat. It says what it read before it searches.",
+    text: "Tell Pathfit about the role in your own words, or paste a job description into the chat. It shows the brief it read, then searches.",
   },
 ];
 
