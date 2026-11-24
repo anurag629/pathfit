@@ -54,6 +54,10 @@ Source: the Kaggle page above, pinned by SHA-256 in `sources.json`. License: <ht
 
 Written for Pathfit: technology names, categories, release years, and ALIAS_OF, IMPLIES, PART_OF and RELATED_TO links. Technology names are used only to identify the technologies. Released with the rest of the repository under the MIT license.
 
+### Certifications (written for Pathfit)
+
+A short list in `tools/datagen/src/generate/index.ts` of eight real vendor certifications (for example "Certified Kubernetes Administrator" from the Cloud Native Computing Foundation) and their issuers. The generator gives some builders one of them, with a made-up year, when their career uses the technology it certifies. The names are used only to identify the certifications. No real person holds one in this data, and no issuer endorses Pathfit.
+
 ### Hero personas (`personas.yaml`)
 
 Written by hand for Pathfit: invented people, companies and jobs for the demo and the golden queries. No real person or company is described. Company names were checked with a web search, and none belongs to a real company. Cities come from GeoNames (above). Released with the rest of the repository under the MIT license.

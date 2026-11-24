@@ -113,6 +113,14 @@ test.describe("errors read as words (P08.AC3)", () => {
     await expect(page).toHaveURL(/\/settings\?next=%2Fchat%3Flane%3Dbuilder/);
   });
 
+  test("with no key, a lane card goes to Settings and then on to that lane (Q-017)", async ({
+    page,
+  }) => {
+    await page.goto("/");
+    await page.getByRole("link", { name: /Start a hiring chat/ }).click();
+    await expect(page).toHaveURL(/\/settings\?next=%2Fchat%3Flane%3Dhiring$/);
+  });
+
   test("the old search page lands in the hiring chat (D-059)", async ({ page }) => {
     await page.goto("/search?tab=brief");
     await expect(page).toHaveURL(/\/chat\?lane=hiring$/);

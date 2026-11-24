@@ -19,6 +19,7 @@
     "data:sources": "node tools/datagen/src/sources/fetch.ts",
     "data:build": "node tools/datagen/src/build.ts",
     "data:check": "node tools/datagen/src/check.ts",
+    "data:cleanroom": "node tools/datagen/src/cleanroom-scan.ts",
     "docs:results": "node tools/docs/results.ts",
     "video:reset": "node tools/video/reset.mjs",
     "video:capture": "pnpm --filter @pathfit/web exec playwright test -c playwright.capture.config.ts",

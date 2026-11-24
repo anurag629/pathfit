@@ -35,7 +35,7 @@ const JOB = "h-j-analytics";
 
 /** A new builder's story, in four messages. */
 export const MESSAGES = [
-  "Hi! I'm Rui Costa, a data engineer living in Porto, Portugal.",
+  "Hi! I'm Rui Almada, a data engineer living in Porto, Portugal.",
   "Since April 2019 I've been a data engineer at Lumen Ads, an ad-tech company: I build our ad analytics on ClickHouse, fed by Kafka, with dbt models and Python jobs.",
   "Before that, from June 2016 to March 2019, I was a backend developer at Parcelpoint, mostly Python and PostgreSQL. I also built an open-source Kafka to ClickHouse connector, from January 2022 to August 2023.",
   "I'm available now, I want remote full-time work, and my rate is 70 dollars an hour.",
@@ -147,7 +147,7 @@ async function conversation(provider: Provider, key: string) {
 }
 
 async function expectAc1(run: Awaited<ReturnType<typeof conversation>>) {
-  expect(run.profile).toMatchObject({ name: "Rui Costa", city: { name: "Porto", country: "PT" } });
+  expect(run.profile).toMatchObject({ name: "Rui Almada", city: { name: "Porto", country: "PT" } });
   const skills = (run.profile as { skills: { key: string; src: string }[] }).skills;
   for (const key of ["clickhouse", "apache kafka"]) {
     expect(skills.find((s) => s.key === key)?.src, key).toMatch(/^exec:/);

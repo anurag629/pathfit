@@ -5,7 +5,7 @@
   "recordedAt": "2026-11-20T13:31:34.141Z",
   "model": "gemini-3.5-flash-lite",
   "messages": [
-    "Hi! I'm Rui Costa, a data engineer living in Porto, Portugal.",
+    "Hi! I'm Rui Almada, a data engineer living in Porto, Portugal.",
     "Since April 2019 I've been a data engineer at Lumen Ads, an ad-tech company: I build our ad analytics on ClickHouse, fed by Kafka, with dbt models and Python jobs.",
     "Before that, from June 2016 to March 2019, I was a backend developer at Parcelpoint, mostly Python and PostgreSQL. I also built an open-source Kafka to ClickHouse connector, from January 2022 to August 2023.",
     "I'm available now, I want remote full-time work, and my rate is 70 dollars an hour."
@@ -16,7 +16,7 @@
         "status": 200,
         "contentType": "text/event-stream",
         "sse": [
-          "{\"choices\":[{\"delta\":{\"role\":\"assistant\",\"tool_calls\":[{\"extra_content\":{\"google\":{\"thought_signature\":\"EowBCokBAWkUfRPA3WjBrLoBM8lfyDdVbrlAb6iRBLhi1GK5wpEgQy+lUzdrOdfN6t3kG0C5tsmfwNfNFGxEY5vbfJdm4hyQ/1yad7SYtUIkcE7W0tkZdkzuSSrhqgjNnQ7T8jZFhEv6F0BY8e8R9SmkqfVbZ/g+M+HL7Z92L4DJpyylcJchAFm3C8WOddA=\"}},\"function\":{\"arguments\":\"{\\\"profile\\\":{\\\"summary\\\":\\\"Data Engineer based in Porto, Portugal.\\\",\\\"headline\\\":\\\"Data Engineer\\\",\\\"city\\\":\\\"Porto, PT\\\",\\\"name\\\":\\\"Rui Costa\\\"}}\",\"name\":\"propose_profile_changes\"},\"id\":\"call_3975519967038351990\",\"type\":\"function\"}]},\"index\":0}],\"created\":1795181421,\"id\":\"Z0sAa7XyLfHVjuMP0IOd2AU\",\"model\":\"gemini-3.5-flash-lite\",\"object\":\"chat.completion.chunk\",\"usage\":{\"completion_tokens\":52,\"prompt_tokens\":1933,\"total_tokens\":1985}}",
+          "{\"choices\":[{\"delta\":{\"role\":\"assistant\",\"tool_calls\":[{\"extra_content\":{\"google\":{\"thought_signature\":\"EowBCokBAWkUfRPA3WjBrLoBM8lfyDdVbrlAb6iRBLhi1GK5wpEgQy+lUzdrOdfN6t3kG0C5tsmfwNfNFGxEY5vbfJdm4hyQ/1yad7SYtUIkcE7W0tkZdkzuSSrhqgjNnQ7T8jZFhEv6F0BY8e8R9SmkqfVbZ/g+M+HL7Z92L4DJpyylcJchAFm3C8WOddA=\"}},\"function\":{\"arguments\":\"{\\\"profile\\\":{\\\"summary\\\":\\\"Data Engineer based in Porto, Portugal.\\\",\\\"headline\\\":\\\"Data Engineer\\\",\\\"city\\\":\\\"Porto, PT\\\",\\\"name\\\":\\\"Rui Almada\\\"}}\",\"name\":\"propose_profile_changes\"},\"id\":\"call_3975519967038351990\",\"type\":\"function\"}]},\"index\":0}],\"created\":1795181421,\"id\":\"Z0sAa7XyLfHVjuMP0IOd2AU\",\"model\":\"gemini-3.5-flash-lite\",\"object\":\"chat.completion.chunk\",\"usage\":{\"completion_tokens\":52,\"prompt_tokens\":1933,\"total_tokens\":1985}}",
           "{\"choices\":[{\"delta\":{\"role\":\"assistant\"},\"finish_reason\":\"stop\",\"index\":0}],\"created\":1795181421,\"id\":\"Z0sAa7XyLfHVjuMP0IOd2AU\",\"model\":\"gemini-3.5-flash-lite\",\"object\":\"chat.completion.chunk\",\"usage\":{\"completion_tokens\":52,\"prompt_tokens\":1933,\"total_tokens\":1985}}",
           "[DONE]"
         ]

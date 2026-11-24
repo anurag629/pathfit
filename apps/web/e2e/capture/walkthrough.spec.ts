@@ -108,7 +108,7 @@ test("w03: ranked by route, Joris first, and the query behind every route", asyn
 
 test("w04: Tomasz is one skill away; Agnieszka matches through Kafka Connect", async () => {
   await open(`/results?job=${JOB}&label=${encodeURIComponent("near miss")}&b=h-tomasz`);
-  const tomasz = page.getByRole("region", { name: "Tomasz Lis's routes" });
+  const tomasz = page.getByRole("region", { name: "Tomasz Ostrowiak's routes" });
   await expect(tomasz).toContainText("Apache Druid");
   await rec.start("w-near-miss");
   await rec.mark("tomasz", { detail: tomasz });

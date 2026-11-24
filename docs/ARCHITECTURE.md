@@ -73,7 +73,7 @@ sequenceDiagram
   L->>G: append the assistant Entry with its ToolCall
   L->>G: ToolExecution, and a Confirmation with the payload's SHA-256
   L-->>U: SSE: the tool line and the confirmation card
-  U->>S: POST /confirmations/:cid with the payload hash
+  U->>S: POST /api/sessions/:id/confirmations/:cid with the payload hash
   S->>L: answer, then run
   L->>G: one transaction: the facts with src exec:id, and the execution completed
   L->>P: the next step, with the tool's result

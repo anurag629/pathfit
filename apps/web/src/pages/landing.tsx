@@ -95,7 +95,7 @@ function Problem({ compare }: { compare: Loaded<CompareView> }) {
           }))}
           top={top.map((t) => ({ rank: t.rank, name: t.name }))}
           focus={[first?.id ?? "", winner?.id ?? ""]}
-          summary={`Vector search ranks ${first?.name} first; Pathfit ranks them ${first?.routeRank ?? "outside the ranking"}. ${winner?.name} is first by route.`}
+          summary={`Vector search ranks ${first?.name} first; by route, ${first?.name} is ${first?.routeRank ? ordinal(first.routeRank) : "not ranked"}. ${winner?.name} is first by route.`}
         />
       </div>
     </div>
@@ -131,6 +131,8 @@ export function Landing() {
   const compare = useApi<CompareView>(`/api/jobs/${HERO_JOB}/compare`);
   const h = health.state === "ready" ? health.data : null;
   const entry = useChatEntry();
+  // With no key, Settings comes first and then sends you on to the lane you picked (Q-017).
+  const laneHref = (lane: string) => keyFirst(`/chat?lane=${lane}`, entry === "/chat");
   return (
     <main className="landing">
       <section className="landing-band" aria-labelledby="hero-title">
@@ -239,7 +241,7 @@ export function Landing() {
             </p>
           </div>
           <div className="landing-lanes">
-            <Link to={entry === "/chat" ? "/chat?lane=builder" : entry} className="landing-lane">
+            <Link to={laneHref("builder")} className="landing-lane">
               <span className="landing-lane__name">Builder</span>
               <span className="landing-lane__text">
                 Tell Pathfit what you've built. It proposes profile changes, levels them from dated
@@ -247,7 +249,7 @@ export function Landing() {
               </span>
               <span className="landing-lane__go">Start a builder chat</span>
             </Link>
-            <Link to={entry === "/chat" ? "/chat?lane=hiring" : entry} className="landing-lane">
+            <Link to={laneHref("hiring")} className="landing-lane">
               <span className="landing-lane__name">Hiring</span>
               <span className="landing-lane__text">
                 Describe a role. Pathfit writes the brief, ranks every builder it can reach, and
@@ -255,7 +257,7 @@ export function Landing() {
               </span>
               <span className="landing-lane__go">Start a hiring chat</span>
             </Link>
-            <Link to={entry === "/chat" ? "/chat?lane=find_work" : entry} className="landing-lane">
+            <Link to={laneHref("find_work")} className="landing-lane">
               <span className="landing-lane__name">Find work</span>
               <span className="landing-lane__text">
                 See which jobs fit you, which are one skill away, and which skill would open the
@@ -314,7 +316,7 @@ export function Landing() {
           </div>
           <pre className="landing-run__code">
             {
-              "git clone https://github.com/anurag629/pathfit\ncd pathfit\ndocker compose up\n# then open http://localhost:8787"
+              "git clone https://github.com/anurag629/pathfit.git\ncd pathfit\ndocker compose up\n# then open http://localhost:8787"
             }
           </pre>
         </div>

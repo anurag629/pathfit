@@ -294,13 +294,13 @@ describe("builder lane over SSE", () => {
       skills: ["ClickHouse", "Kafka", "Python", "dbt"],
     };
     const h = harness([
-      callTools([[PROPOSE, { profile: { name: "Rui Costa" }, roles: [role] }]]),
+      callTools([[PROPOSE, { profile: { name: "Rui Almada" }, roles: [role] }]]),
       callTools([
         [
           PROPOSE,
           {
             profile: {
-              name: "Rui Costa",
+              name: "Rui Almada",
               city: "Porto, PT",
               availability: "now",
               workModes: ["remote"],
@@ -323,7 +323,7 @@ describe("builder lane over SSE", () => {
     expect(refused).toMatchObject({ status: "rejected", isError: true });
     expect((refused as { text: string }).text).toContain("needs at least their name and the city");
     const proposal = h.card(first.list);
-    expect(proposal.preview.title).toBe("Create Rui Costa's profile?");
+    expect(proposal.preview.title).toBe("Create Rui Almada's profile?");
     expect(proposal.preview.changes).toContain(
       "Role: Data Engineer at Lumen Ads (new company), 2019-04 to now: Apache Kafka, ClickHouse, dbt, Python",
     );
@@ -334,7 +334,7 @@ describe("builder lane over SSE", () => {
 
     const profile = (await h.json("GET", `/api/builders/${subject}`)).body;
     expect(profile).toMatchObject({
-      name: "Rui Costa",
+      name: "Rui Almada",
       city: { name: "Porto", country: "PT" },
       years: 7.6,
       seniority: "senior",
@@ -937,7 +937,7 @@ describe("a hiring chat that starts from a posted job, and new people in the pic
     const h = harness([]);
     const { body } = await h.json("GET", "/api/personas");
     const added = body.builders.filter((b: Body) => b.added);
-    expect(added.map((b: Body) => b.name)).toContain("Rui Costa");
+    expect(added.map((b: Body) => b.name)).toContain("Rui Almada");
     expect(body.builders.find((b: Body) => b.id === "h-ines")?.added).toBe(false);
     expect(body.companies.some((c: Body) => c.added)).toBe(true);
   });

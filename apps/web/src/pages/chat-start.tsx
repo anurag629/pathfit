@@ -287,7 +287,10 @@ export function ChatStart() {
             value={subject}
             onChange={(e) => setWho((all) => ({ ...all, [lane]: e.target.value }))}
           >
-            {options.length === 0 || (people === null && subject) ? (
+            {/* A subject from the URL that the list doesn't hold is shown as itself, so the
+                picker never names one company while the posts below are another's (Q-018). */}
+            {options.length === 0 ||
+            (subject && (people === null || !options.some((o) => o.id === subject))) ? (
               <option value={subject}>{subject || "Loading…"}</option>
             ) : null}
             {options.map((o) => (

@@ -84,7 +84,7 @@ export function suggestion(lane: LaneId, subject: string, personas: Personas | n
   }
   if (subject === "h-ines") return INES.says;
   if (!subject) {
-    return "I'm Rui Costa, a data engineer in Porto. Since 2022 I've built Kafka pipelines in Go for a freight startup.";
+    return "I'm Rui Almada, a data engineer in Porto. Since 2022 I've built Kafka pipelines in Go for a freight startup.";
   }
   return "Last year I moved our product analytics from Postgres to ClickHouse, fed by Kafka.";
 }

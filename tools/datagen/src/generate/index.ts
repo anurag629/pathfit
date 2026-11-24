@@ -1,4 +1,5 @@
 // P04.T04: the whole seeded dataset as records. No store access here: build.ts writes it.
+import { createHash } from "node:crypto";
 import { allFakers } from "@faker-js/faker";
 import { skillKey } from "@pathfit/core";
 import { loadOnet, loadOntology, type Ontology, onetPopularity, onetRelated } from "../ontology.ts";
@@ -164,6 +165,7 @@ export function generate(config: GenerateConfig): Dataset {
       "Job Description Dataset by Ravender Singh Rana, Kaggle (CC0 1.0)",
       "university-domains-list by Hipo (MIT)",
       "data/sources/skills.yaml",
+      "certification names in tools/datagen/src/generate/index.ts",
     ],
   });
 
@@ -679,10 +681,25 @@ function writeBuilderExtras(
   }
 }
 
+// Name tokens no builder may carry: clean-room terms (D-002) that faker's name lists happen to
+// hold. They're kept as the SHA-256 of the lowercased token so the words stay out of the repo,
+// and the build gives the same store with or without the local denylist. CI's clean-room job
+// scans the stores' bytes for anything new.
+const BLOCKED_NAME_TOKENS = new Set([
+  "d70f47790f689414789eeff231703429c7f88a10210775906460edbf38589d90",
+]);
+const blockedToken = (token: string) =>
+  BLOCKED_NAME_TOKENS.has(createHash("sha256").update(token.toLowerCase()).digest("hex"));
+
 function personName(rng: Rng, country: string): string {
   const faker = allFakers[localeFor(country) as keyof typeof allFakers] ?? allFakers.en;
   faker.seed(rng.seedFor());
-  return `${faker.person.firstName()} ${faker.person.lastName()}`;
+  const pick = (draw: () => string) => {
+    let name = draw();
+    for (let i = 0; i < 20 && name.split(/\s+/).some(blockedToken); i++) name = draw();
+    return name;
+  };
+  return `${pick(() => faker.person.firstName())} ${pick(() => faker.person.lastName())}`;
 }
 
 /** The skills that say what this builder does: the track's signature slots first, then by time. */

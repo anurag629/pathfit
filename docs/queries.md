@@ -1,6 +1,6 @@
 # Queries to try
 
-Nine read-only queries against `data/pathfit.rl`, the graph committed to this repo. Each one is shown with the result it gives today. CI runs every query on this page and fails if a result changes ([tools/docs/queries.test.ts](../tools/docs/queries.test.ts)).
+Twelve read-only queries: ten against `data/pathfit.rl`, the graph committed to this repo, and two against the recorded chats. Each one is shown with the result it gives today. CI runs every query on this page and fails if a result changes ([tools/docs/queries.test.ts](../tools/docs/queries.test.ts)).
 
 The people and companies are made up. The skills, the links between them and the cities are real ([data/sources/LICENSES.md](../data/sources/LICENSES.md)). Most of the queries use the demo's job: Senior Analytics Engineer at Fernquill Analytics (`h-j-analytics`), which must have Apache Kafka at level 2 and ClickHouse at level 3.
 
@@ -132,10 +132,10 @@ RETURN b.name AS builder, req.name AS missing, near.name AS has_instead, r.weigh
 ORDER BY builder, missing;
 ```
 
-| builder       | missing        | has_instead    | closeness |
-|---------------|----------------|----------------|-----------|
-| "Inês Duarte" | "Apache Kafka" | "RabbitMQ"     | 0.7       |
-| "Tomasz Lis"  | "ClickHouse"   | "Apache Druid" | 0.7       |
+| builder            | missing        | has_instead    | closeness |
+|--------------------|----------------|----------------|-----------|
+| "Inês Duarte"      | "Apache Kafka" | "RabbitMQ"     | 0.7       |
+| "Tomasz Ostrowiak" | "ClickHouse"   | "Apache Druid" | 0.7       |
 
 ## 6. Why similarity alone misleads
 
@@ -224,10 +224,10 @@ RETURN src, relationships, s.generator AS generator, s.as_of AS as_of, s.dataset
 ORDER BY relationships DESC;
 ```
 
-| src             | relationships | generator                                     | as_of     | datasets                                                                                                                                                                                                                |
-|-----------------|---------------|-----------------------------------------------|-----------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| "seed:v1"       | 127934        | "tools/datagen"                               | "2026-11" | ["O*NET 31.0 Software Skills (CC BY 4.0)", "GeoNames cities15000 (CC BY 4.0)", "Job Description Dataset by Ravender Singh Rana, Kaggle (CC0 1.0)", "university-domains-list by Hipo (MIT)", "data/sources/skills.yaml"] |
-| "seed:personas" | 471           | "data/sources/personas.yaml, written by hand" | "2026-11" | ["data/sources/personas.yaml", "GeoNames cities15000 (CC BY 4.0)", "university-domains-list by Hipo (MIT)"]                                                                                                             |
+| src             | relationships | generator                                     | as_of     | datasets                                                                                                                                                                                                                                                                              |
+|-----------------|---------------|-----------------------------------------------|-----------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| "seed:v1"       | 127934        | "tools/datagen"                               | "2026-11" | ["O*NET 31.0 Software Skills (CC BY 4.0)", "GeoNames cities15000 (CC BY 4.0)", "Job Description Dataset by Ravender Singh Rana, Kaggle (CC0 1.0)", "university-domains-list by Hipo (MIT)", "data/sources/skills.yaml", "certification names in tools/datagen/src/generate/index.ts"] |
+| "seed:personas" | 471           | "data/sources/personas.yaml, written by hand" | "2026-11" | ["data/sources/personas.yaml", "GeoNames cities15000 (CC BY 4.0)", "university-domains-list by Hipo (MIT)"]                                                                                                                                                                           |
 
 ## 10. The recorded session
 

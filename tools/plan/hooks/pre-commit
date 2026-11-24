@@ -35,6 +35,13 @@ if [ -s "$tmp/hits" ]; then
   cat "$tmp/hits" >&2
   fail "staged content matches the clean-room denylist at the lines above."
 fi
+# A store is compressed, so grep can't see inside it: scan a staged .rl store's properties.
+stores=$(grep -E '\.rl$' "$tmp/staged" || true)
+if [ -n "$stores" ]; then
+  # shellcheck disable=SC2086
+  PATHFIT_CLEANROOM="$deny" node tools/datagen/src/cleanroom-scan.ts $stores >&2 ||
+    fail "a staged store matches the clean-room denylist (see above)."
+fi
 
 # 2. Size
 limit=26214400

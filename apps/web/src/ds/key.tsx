@@ -41,7 +41,7 @@ export function KeyForm(props: KeyFormProps) {
     e.preventDefault();
     const apiKey = key.trim();
     if (apiKey.length < 8) {
-      setProblem("Paste the whole key. It's longer than that.");
+      setProblem(apiKey ? "Paste the whole key. It's longer than that." : "Paste a key first.");
       return;
     }
     setProblem(null);

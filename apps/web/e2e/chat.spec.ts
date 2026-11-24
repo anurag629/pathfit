@@ -13,6 +13,13 @@ test("from the start page to a saved card, with the stream kept across the new c
   await page.goto("/");
   await page.getByRole("link", { name: "Start chat" }).first().click();
   await expect(page).toHaveURL(/\/settings/);
+  // An empty or cut-off key is caught before it reaches the server (Q-016).
+  const save = page.getByRole("button", { name: "Save and continue" });
+  await save.click();
+  await expect(page.getByText("Paste a key first.")).toBeVisible();
+  await page.getByLabel("API key").fill("abc");
+  await save.click();
+  await expect(page.getByText("Paste the whole key. It's longer than that.")).toBeVisible();
   await page.getByLabel("API key").fill(TEST_KEY);
   await page.getByRole("button", { name: "Save and continue" }).click();
   await expect(page.getByRole("status").filter({ hasText: "Key saved" })).toBeVisible();

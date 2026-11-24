@@ -196,7 +196,7 @@ The `chat.test.ts` flows:
 - Inês finds jobs and applies with the fit frozen.
 - AC2: every `exec:` source those flows wrote goes back to a user sentence through one query.
 
-AC1 live: Rui Costa in Porto tells his story in four messages, and every card is confirmed. On all three providers he became a strong match, ranked 4th, for the hero ClickHouse job:
+AC1 live: Rui Almada in Porto tells his story in four messages, and every card is confirmed. On all three providers he became a strong match, ranked 4th, for the hero ClickHouse job:
 
 | Provider | Model | Cards | Time |
 |---|---|---|---|

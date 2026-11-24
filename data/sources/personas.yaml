@@ -105,7 +105,7 @@ builders:
       - { title: Change data capture from MySQL, role: author, from: 2022-09, to: 2023-05, skills: [Kafka Connect, Debezium, MySQL, ClickHouse], description: "Set up Kafka Connect with Debezium to stream order changes from MySQL into ClickHouse within seconds." }
 
   - id: h-tomasz
-    name: Tomasz Lis
+    name: Tomasz Ostrowiak
     city: "Warsaw, PL"
     track: data
     headline: "Senior Data Engineer · Apache Druid, Apache Kafka, Scala"

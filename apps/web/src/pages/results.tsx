@@ -383,7 +383,7 @@ function VectorView({
           }))}
           top={top}
           focus={[first?.id ?? "", vector.find((v) => v.routeRank === 1)?.id ?? ""]}
-          summary={`Vector search ranks ${first?.name} first; by route they are ${first?.routeRank ? ordinal(first.routeRank) : "not ranked"}. ${winner?.name} is first by route.`}
+          summary={`Vector search ranks ${first?.name} first; by route, ${first?.name} is ${first?.routeRank ? ordinal(first.routeRank) : "not ranked"}. ${winner?.name} is first by route.`}
         />
         {text.state === "ready" ? (
           <QueryFold
