@@ -113,6 +113,11 @@ export const BriefInputSchema = z.object({
       min: z.number().min(0).optional(),
       max: z.number().positive(),
       unit: z.enum(["hour", "year"]),
+      currency: z
+        .string()
+        .regex(/^[A-Z]{3}$/)
+        .optional()
+        .describe("An ISO code like EUR, as the role states it; USD when left out"),
     })
     .optional(),
   dealBreakers: z.array(z.enum(DEAL_BREAKERS)).default([]),
@@ -146,7 +151,7 @@ export interface Brief {
   };
   timezone?: { tz: string; window: Window; minOverlapHours: number };
   engagement?: Engagement;
-  rate?: { min?: number; max: number; unit: "hour" | "year" };
+  rate?: { min?: number; max: number; unit: "hour" | "year"; currency?: string };
   dealBreakers: DealBreaker[];
   /** The text's embedding: a stored job's own, or one made by the caller's embedder. */
   vector?: number[];
@@ -298,6 +303,7 @@ export async function resolveBrief(
   if (parsed.rate) {
     brief.rate = { max: parsed.rate.max, unit: parsed.rate.unit };
     if (parsed.rate.min !== undefined) brief.rate.min = parsed.rate.min;
+    if (parsed.rate.currency) brief.rate.currency = parsed.rate.currency;
   }
 
   const experience = parsed.experience
@@ -412,6 +418,8 @@ export async function briefsFromJobs(
       brief.rate = { max: budgetMax, unit: str(row.budget_unit) === "hour" ? "hour" : "year" };
       const budgetMin = numOrNull(row.budget_min);
       if (budgetMin !== null) brief.rate.min = budgetMin;
+      const currency = strOrNull(row.currency);
+      if (currency) brief.rate.currency = currency;
     }
     if (row.city_id !== null && row.city_id !== undefined) {
       brief.location = {

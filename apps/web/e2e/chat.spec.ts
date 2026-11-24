@@ -24,13 +24,16 @@ test("from the start page to a saved card, with the stream kept across the new c
   await page.getByRole("button", { name: "Save and continue" }).click();
   await expect(page.getByRole("status").filter({ hasText: "Key saved" })).toBeVisible();
   await page.goto("/chat");
+  // As Joris: the specs before this one already saved this project for Inês, and the same
+  // project told twice is refused (Q-027).
+  await page.getByRole("combobox", { name: /^You are/ }).selectOption("h-joris");
   await page.getByRole("button", { name: "Start chat" }).click();
-  await expect(page).toHaveURL(/\/chat\/new\?lane=builder/);
+  await expect(page).toHaveURL(/\/chat\/new\?lane=builder&as=h-joris/);
 
   await page.getByLabel("Message").fill(INES_SAYS);
   await page.getByLabel("Message").press("Enter");
   await expect(page).toHaveURL(/\/chat\/[0-9a-f-]{36}$/);
-  const card = page.getByRole("region", { name: /^Update Inês Duarte's profile/ });
+  const card = page.getByRole("region", { name: /^Update Joris van Dijk's profile/ });
   await expect(card.getByRole("button", { name: "Confirm" })).toBeVisible();
   await card.getByRole("button", { name: "Confirm" }).click();
   await expect(card).toContainText("Saved");

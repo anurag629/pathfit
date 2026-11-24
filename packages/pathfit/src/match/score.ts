@@ -297,7 +297,12 @@ export function scoreCandidate(
   const logistics: number[] = [];
   // A builder's rate is hourly contract pay. A yearly budget is a salary, a different price for
   // the same person, and the graph holds no salary expectation, so only hourly budgets compare.
-  if (brief.rate?.unit === "hour" && facts.rate !== null) {
+  // Builders' rates are in USD, so only a budget in USD is compared (Q-030).
+  if (
+    brief.rate?.unit === "hour" &&
+    (brief.rate.currency ?? "USD") === "USD" &&
+    facts.rate !== null
+  ) {
     const max = brief.rate.max;
     if (facts.rate <= max) logistics.push(1);
     else {

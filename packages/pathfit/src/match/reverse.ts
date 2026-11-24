@@ -20,6 +20,8 @@ export interface JobRef {
   tz: string;
   remote: string;
   engagement: string | null;
+  /** The post's pay as it states it, so a list can be compared without reading each post. */
+  pay: { min?: number; max: number; unit: "hour" | "year"; currency: string } | null;
 }
 
 export interface JobMatch extends Omit<MatchResult, "builder"> {
@@ -149,6 +151,7 @@ export async function reverse(
         tz: brief.timezone?.tz ?? "",
         remote: brief.remote,
         engagement: brief.engagement ?? null,
+        pay: brief.rate ? { ...brief.rate, currency: brief.rate.currency ?? "USD" } : null,
       },
       foundBy: foundBy.get(id) ?? [],
       vectorScore: vectorScores.get(id) ?? null,

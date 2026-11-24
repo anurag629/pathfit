@@ -204,7 +204,7 @@ export function describeBrief(brief: Brief): string {
       ? `Overlap: ${brief.timezone.minOverlapHours} h with ${brief.timezone.window[0]}:00 to ${brief.timezone.window[1]}:00 ${brief.timezone.tz}.`
       : "",
     brief.rate
-      ? `Budget: up to $${brief.rate.max} a${brief.rate.unit === "hour" ? "n hour" : " year"}.`
+      ? `Budget: up to ${brief.rate.max} ${brief.rate.currency ?? "USD"} a${brief.rate.unit === "hour" ? "n hour" : " year"}.`
       : "",
     brief.dealBreakers.length ? `Deal-breakers: ${brief.dealBreakers.join(", ")}.` : "",
   ];
@@ -350,9 +350,13 @@ export const ProposeJobInput = z.object({
       min: z.number().positive().optional(),
       max: z.number().positive(),
       unit: z.enum(["hour", "year"]),
+      currency: z
+        .string()
+        .regex(/^[A-Z]{3}$/)
+        .optional(),
     })
     .optional()
-    .describe("Defaults to the brief's rate"),
+    .describe("Defaults to the brief's rate, in its currency"),
   company: z
     .object({
       name: z.string().trim().min(1).max(120),
@@ -401,7 +405,7 @@ export interface JobPost {
     tz: string;
     window: [number, number];
     minOverlapHours: number;
-    budget: { min: number | null; max: number; unit: string } | null;
+    budget: { min: number | null; max: number; unit: string; currency: string } | null;
     requirements: { key: string; weight: number; must: boolean; minLevel: number }[];
   };
 }
@@ -695,7 +699,14 @@ export function hiringTools(deps: HiringDeps): Tool[] {
           tz,
           window: [brief.timezone?.window[0] ?? 9, brief.timezone?.window[1] ?? 17],
           minOverlapHours: brief.timezone?.minOverlapHours ?? 4,
-          budget: rate ? { min: rate.min ?? null, max: rate.max, unit: rate.unit } : null,
+          budget: rate
+            ? {
+                min: rate.min ?? null,
+                max: rate.max,
+                unit: rate.unit,
+                currency: rate.currency ?? "USD",
+              }
+            : null,
           requirements: brief.requirements.map((r) => ({
             key: r.key,
             weight: r.weight,
@@ -747,7 +758,7 @@ export function hiringTools(deps: HiringDeps): Tool[] {
         `MATCH (co:Company {id: $company}), (c:City {id: $city})
          CREATE (j:Job {id: $id, title: $title, summary: $summary, seniority: $seniority,
            engagement: $engagement, remote: $remote, tz: $tz, tz_window: $window,
-           min_overlap_hours: $overlap, currency: 'USD', posted_at: $postedAt,
+           min_overlap_hours: $overlap, currency: $currency, posted_at: $postedAt,
            responsibilities: $responsibilities, benefits: $benefits, src: $src})
          SET j.budget_min = $budgetMin, j.budget_max = $budgetMax, j.budget_unit = $budgetUnit,
            j.description = $description
@@ -775,6 +786,7 @@ export function hiringTools(deps: HiringDeps): Tool[] {
           budgetMin: job.budget?.min ?? null,
           budgetMax: job.budget?.max ?? null,
           budgetUnit: job.budget?.unit ?? null,
+          currency: job.budget?.currency ?? "USD",
           requirements: job.requirements,
           src,
         },

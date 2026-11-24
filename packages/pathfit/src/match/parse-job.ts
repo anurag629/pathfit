@@ -269,6 +269,7 @@ export function parseJobDescription(
             ...(pay.min !== undefined ? { min: pay.min } : {}),
             max: pay.max,
             unit: pay.unit,
+            ...(pay.currency ? { currency: pay.currency } : {}),
           },
         }
       : {}),

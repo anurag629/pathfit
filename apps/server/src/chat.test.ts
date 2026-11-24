@@ -945,11 +945,64 @@ describe("a hiring chat that starts from a posted job, and new people in the pic
     );
     expect(parsed.text).toContain("Pay: up to 130000 EUR per year.");
     expect(parsed.text).toContain('"experience":{"min":8}');
-    expect(parsed.text).toContain('"rate":{"max":130000,"unit":"year"}');
+    expect(parsed.text).toContain('"rate":{"max":130000,"unit":"year","currency":"EUR"}');
 
     await h.events(`/api/sessions/${id}/messages`, { text: "Keep the 8 years." });
     const held = await h.json("GET", `/api/sessions/${id}/brief`);
     expect(held.body.brief.experience).toEqual({ min: 8 });
+  });
+
+  test("a post keeps the currency its role states, and find_jobs lists each post's pay (Q-029, Q-030)", async () => {
+    const h = harness([
+      callTools([
+        [
+          "update_brief",
+          {
+            title: "Staff Platform Engineer",
+            requirements: [{ skill: "Kubernetes", must: true, minLevel: 2, weight: 3 }],
+            remote: "hybrid",
+            location: { city: "Amsterdam, NL" },
+            rate: { max: 130000, unit: "year", currency: "EUR" },
+          },
+        ],
+      ]),
+      callTools([
+        [
+          "propose_job",
+          {
+            title: "Staff Platform Engineer",
+            summary: "Run the Kubernetes platform behind our payment rails, hybrid in Amsterdam.",
+          },
+        ],
+      ]),
+      reply("Posted."),
+    ]);
+    const { id } = (
+      await h.json("POST", "/api/sessions", { lane: "hiring", subject: "h-c-skellmere" })
+    ).body;
+    const first = await h.events(`/api/sessions/${id}/messages`, {
+      text: "Kubernetes, hybrid in Amsterdam, up to 130,000 EUR a year. Post it.",
+    });
+    const proposal = h.card(first.list);
+    const second = await h.events(`/api/sessions/${id}/confirmations/${proposal.confirmationId}`, {
+      decision: "confirm",
+      payloadHash: proposal.payloadHash,
+    });
+    const posted = second.list.find((e) => e.type === "card" && e.card.kind === "job_posted");
+    // biome-ignore lint/suspicious/noExplicitAny: card fields
+    const jobId = (posted as any).card.job as string;
+    const post = (await h.json("GET", `/api/jobs/${jobId}`)).body.post;
+    expect(post.budget).toMatchObject({ max: 130000, unit: "year", currency: "EUR" });
+
+    const work = harness([callTools([["find_jobs", { limit: 20 }]]), reply("Those fit.")]);
+    const session = (
+      await work.json("POST", "/api/sessions", { lane: "find_work", subject: "h-ines" })
+    ).body.id;
+    const found = await work.events(`/api/sessions/${session}/messages`, { text: "What fits?" });
+    const listed = found.list.find((e) => e.type === "tool_done" && e.name === "find_jobs") as {
+      text: string;
+    };
+    expect(listed.text).toMatch(/\(h-j-go-backend\), [^,]+, remote, 130000 to 155000 USD a year:/);
   });
 
   test("find work reads one post in full", async () => {

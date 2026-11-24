@@ -31,6 +31,7 @@ export interface CompactJob {
     city: string;
     country: string;
     remote: string;
+    pay: JobMatch["job"]["pay"];
   };
   score: number;
   label: string;
@@ -49,6 +50,7 @@ export function compactJob(r: JobMatch): CompactJob {
       city: r.job.city,
       country: r.job.country,
       remote: r.job.remote,
+      pay: r.job.pay,
     },
     score: r.score,
     label: r.label,
@@ -71,10 +73,17 @@ const tierText = (m: { tier: string; via: string | null }) =>
       ? "missing"
       : `${m.tier.replace("_", " ")} through ${m.via}`;
 
+/** "90000 to 115000 USD a year": the pay as the post states it (Q-029). */
+export function payText(pay: CompactJob["job"]["pay"]): string {
+  if (!pay) return "pay not stated";
+  const range = pay.min !== undefined ? `${pay.min} to ${pay.max}` : `up to ${pay.max}`;
+  return `${range} ${pay.currency} a${pay.unit === "hour" ? "n hour" : " year"}`;
+}
+
 export function jobLine(r: CompactJob): string {
   const must = r.must.map((m) => `${m.name}: ${tierText(m)}`).join("; ");
   const extra = [...r.nearMisses, ...r.flags].join(" ");
-  return `${r.rank}. ${r.job.title} at ${r.job.company} (${r.job.id}), ${r.job.city}, ${r.job.remote}: ${r.label}, ${r.score}. ${must}.${extra ? ` ${extra}` : ""}`;
+  return `${r.rank}. ${r.job.title} at ${r.job.company} (${r.job.id}), ${r.job.city}, ${r.job.remote}, ${payText(r.job.pay)}: ${r.label}, ${r.score}. ${must}.${extra ? ` ${extra}` : ""}`;
 }
 
 export const ApplyInput = z.object({

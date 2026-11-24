@@ -74,7 +74,11 @@ function scriptedStep(request: ChatRequest): ChatResult {
     // A confirmed card's result starts with Loom's note that the user confirmed it.
     const said = last.content.replace(`${CONFIRMED} `, "");
     if (/nothing was saved|rejected|not run/i.test(said)) return reply("Okay, nothing was saved.");
-    if (lane === "builder") return reply("Saved. What else have you built with Kafka?");
+    if (lane === "builder") {
+      return /already on the profile/.test(said)
+        ? reply("That's already on the profile.")
+        : reply("Saved. What else have you built with Kafka?");
+    }
     if (lane === "hiring") {
       // After reading a pasted job description: put its draft into the brief, then search.
       const draft = /^Draft brief \([^)]*\): (\{.*\})$/m.exec(said)?.[1];
