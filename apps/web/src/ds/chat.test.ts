@@ -16,6 +16,14 @@ describe("richText", () => {
     expect(richText("a - b\n-5 degrees")).toEqual(["a - b\n-5 degrees"]);
   });
 
+  it("shows a markdown heading as a bold line, without its hashes (Q-026)", () => {
+    const parts = richText("Roles:\n### Projects\nCarrier rate quotes API.");
+    const head = parts.find(isValidElement) as { props: { className: string; children: string } };
+    expect(head.props.className).toBe("pf-turn__head");
+    expect(head.props.children).toBe("Projects");
+    expect(parts.filter((p) => typeof p === "string").join("")).not.toContain("#");
+  });
+
   it("turns '- ' lines into list items, keeping their bold", () => {
     const parts = richText(
       "Fits:\n\n- **Data Engineer**: 67\n* Staff Data Engineer: 58\n\nThat's all.",

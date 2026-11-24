@@ -417,6 +417,42 @@ describe("builder lane over SSE", () => {
     expect(profile.years).toBe(7.3); // 30 + 58 months: an end month is exclusive, as in the generator
   });
 
+  test("the same project told twice is refused, so it can't count twice (Q-027)", async () => {
+    const replay = {
+      title: "Match replay viewer",
+      from: "2024-02",
+      to: "2024-09",
+      skills: ["Scala", "Apache Spark"],
+    };
+    const h = harness([
+      callTools([[PROPOSE, { projects: [replay] }]]),
+      reply("Saved."),
+      callTools([[PROPOSE, { projects: [{ ...replay, title: "match Replay viewer " }] }]]),
+      reply("That one is already on your profile."),
+    ]);
+    const { id } = (await h.json("POST", "/api/sessions", { lane: "builder", subject: "h-tomasz" }))
+      .body;
+    const told =
+      "In 2024 I built a match replay viewer in Scala on Spark, from February to September.";
+    const first = await h.events(`/api/sessions/${id}/messages`, { text: told });
+    const card = h.card(first.list);
+    await h.events(`/api/sessions/${id}/confirmations/${card.confirmationId}`, {
+      decision: "confirm",
+      payloadHash: card.payloadHash,
+    });
+    const projects = async () =>
+      (await h.json("GET", "/api/builders/h-tomasz")).body.projects.filter(
+        (p: { title: string }) => p.title.toLowerCase() === "match replay viewer",
+      );
+    expect(await projects()).toHaveLength(1);
+
+    const again = await h.events(`/api/sessions/${id}/messages`, { text: told });
+    expect(again.list.some((e) => e.type === "card")).toBe(false);
+    expect(again.list.find((e) => e.type === "tool_done")).toMatchObject({ isError: true });
+    expect(JSON.stringify(again.list)).toContain("is already on the profile as");
+    expect(await projects()).toHaveLength(1);
+  });
+
   test("a rejected card writes nothing; a card answered with the wrong hash is refused", async () => {
     const stated = callTools([[PROPOSE, { skills: [{ skill: "Rust", level: 2 }] }]]);
     const h = harness([stated, reply("Okay, I left it out."), stated, reply("Saved Rust.")]);

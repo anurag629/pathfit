@@ -183,9 +183,12 @@ function bold(text: string, at: string): ReactNode[] {
 
 /** A line the model wrote as a list item: "- ", "* " or "• " at its start. */
 const ITEM = /^\s*[-*•]\s+/;
+/** A line the model wrote as a markdown heading ("### Projects"), shown as a bold line (Q-026). */
+const HEAD = /^\s{0,3}#{1,6}\s+/;
 
-/** A model's text with its **bold** kept as bold and its "- " lines as list items; everything
- * else stays plain text (the turn keeps line breaks with pre-wrap). */
+/** A model's text with its **bold** kept as bold, its "- " lines as list items and its "#"
+ * headings as bold lines; everything else stays plain text (the turn keeps line breaks with
+ * pre-wrap). */
 export function richText(text: string): ReactNode[] {
   const out: ReactNode[] = [];
   let plain: string[] = [];
@@ -194,6 +197,16 @@ export function richText(text: string): ReactNode[] {
     plain = [];
   };
   text.split("\n").forEach((line, i) => {
+    if (HEAD.test(line)) {
+      flush(i);
+      out.push(
+        // biome-ignore lint/suspicious/noArrayIndexKey: the lines of one string, in order.
+        <span key={`h${i}`} className="pf-turn__head">
+          {line.replace(HEAD, "").replaceAll("**", "")}
+        </span>,
+      );
+      return;
+    }
     if (!ITEM.test(line)) {
       plain.push(line);
       return;

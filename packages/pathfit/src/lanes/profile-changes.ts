@@ -404,6 +404,25 @@ export async function prepareProfileChanges(
       skills: keysOf(p.skills, p.from, owner),
     };
   });
+  // The same work told twice would count twice and lift the score (Q-027): a role or project
+  // with the title and start month of one already on the profile is refused, by name.
+  const same = (a: string, b: string) => a.trim().toLowerCase() === b.trim().toLowerCase();
+  for (const [i, r] of roles.entries()) {
+    const twin = existing?.roles.find(
+      (x) => same(x.title, r.title) && same(x.company, r.company.name) && x.from === r.from,
+    );
+    if (twin)
+      errors.push(
+        `Role ${i + 1} (${r.title} at ${r.company.name}) is already on the profile as ${twin.id}, from ${twin.from}. Leave it out, or take it back with remove and propose it again.`,
+      );
+  }
+  for (const [i, p] of projects.entries()) {
+    const twin = existing?.projects.find((x) => same(x.title, p.title) && x.from === p.from);
+    if (twin)
+      errors.push(
+        `Project ${i + 1} (${p.title}) is already on the profile as ${twin.id}, from ${twin.from}. Leave it out, or take it back with remove and propose it again.`,
+      );
+  }
   const stated: ProfileChange["stated"] = [];
   for (const s of args.skills) {
     const found = skills.get(skillKey(s.skill));

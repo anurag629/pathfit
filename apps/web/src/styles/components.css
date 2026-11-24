@@ -762,6 +762,11 @@
   padding-left: 1.1em;
 }
 
+.pf-turn__head {
+  display: block;
+  font-weight: 600;
+}
+
 .pf-turn__item::before {
   content: "•";
   position: absolute;
