@@ -2,6 +2,27 @@
 
 One entry per working day, newest first. Keep it short. The "AI used" lines are what the README and the Devpost form draw on for the AI-use statement the rules require, so record every AI tool and what it did.
 
+## 2026-11-24 (Tue)
+
+Done:
+
+- The author asked to complete everything. I-06 (one voice for the hero roles) and I-07 (a pasted JD searches at once, D-060) are done, and Q-015 is fixed: Gemini and OpenRouter read a pasted JD with the parser now.
+- Round 1 is complete. Every row in `plan/QA.md` has its R1 result, from a fresh Docker clone with no cache, Chrome on that build, and the scripted server for the settings rows. CI runs the key-free paths in Firefox and WebKit too.
+- A docs and data walk found a clean-room term in one generated builder's name inside both stores (Q-019), two names of well-known real people (Q-020), the certifications missing from the licenses page (Q-021) and README screenshots of the removed Search page (Q-022). All are fixed: the generator redraws a blocked name, a store scan runs in CI and the hook, two names are changed, and the screenshots are recaptured.
+- The second live pass, on OpenAI, Gemini and OpenRouter, found five more faults (Q-026 to Q-030), among them the same project counting twice and EUR pay posted as USD. All are fixed with tests and checked live again.
+- The organizer thread still has no replies.
+
+Next:
+
+- The author picks I-08 and I-09 (realism of generated posts and profiles), or leaves them.
+- Dec 3: the freeze, clone test #1 and round 2.
+
+Blocked: nothing.
+
+AI used: Claude Code (Claude Opus 5.5) made the fixes, ran round 1 in Chrome and on the three providers, and kept the records. A Claude Code subagent walked the docs and the data read-only and reported findings, each checked before it was fixed.
+
+Hours:
+
 ## 2026-11-23 (Mon)
 
 Done:

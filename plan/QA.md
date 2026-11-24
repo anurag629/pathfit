@@ -6,7 +6,7 @@ The checklist for P13 (D-058). Each round runs the whole list in Chrome against 
 
 | Round | Date | Commit | Build | Result |
 |---|---|---|---|---|
-| R1 | 2026-11-23 to 25 | da60712, then 2065523 and f29fc91 | Docker, fresh clone as `pathfit-qa`, no key; then `.env` linked in for the live pass | key-free areas checked in Chrome; live pass on OpenAI, Gemini and OpenRouter through the API, and on OpenAI in Chrome. apply_to_job and read_profile still to run live |
+| R1 | 2026-11-23 to 24 | da60712 to 86cc5ae | Docker, fresh clone as `pathfit-qa`, no key; then `.env` linked in for the live passes | every row run. 30 findings, all fixed but the two realism ideas left to the author (I-08, I-09); live passes on OpenAI, Gemini and OpenRouter through the API, and on OpenAI in Chrome |
 | R2 | 2026-12-03 | | Docker, clone test #1 build | |
 | R3 | 2026-12-08 | | Docker, release candidate | |
 
@@ -16,22 +16,22 @@ The checklist for P13 (D-058). Each round runs the whole list in Chrome against 
 
 | ID | Check | R1 | R2 | R3 |
 |---|---|---|---|---|
-| DK01 | The README's "Setup and run" steps, word for word, from a fresh clone with no `.env`. Time from `git clone` to the first match, under 10 minutes | | | |
-| DK02 | The README's curl prints Fernquill's job with three ranked builders and their routes | | | |
-| DK03 | `PATHFIT_PORT=9000 docker compose up` serves on 9000, and nothing listens beyond 127.0.0.1 | | | |
-| DK04 | `docker compose restart` keeps a fact written in chat | | | |
-| DK05 | `docker compose down -v` then `up` brings back the committed store: the chat's fact is gone and Inês is at 40 again | | | |
-| DK06 | `docker compose --profile inspect up`: Relate's HTTP API on 7474 and MCP on 7475 answer with the README login, and Neo4j Browser connects at bolt://localhost:7687 and runs a README query | | | |
-| DK07 | `docker compose logs` after a live chat holds no key and no key prefix | | | |
-| DK08 | The "Without Docker" steps on this Mac reach the same first match | | | |
+| DK01 | The README's "Setup and run" steps, word for word, from a fresh clone with no `.env`. Time from `git clone` to the first match, under 10 minutes | pass: 298 s from a fresh clone, no cache, no `.env` (5b1464e) | | |
+| DK02 | The README's curl prints Fernquill's job with three ranked builders and their routes | pass | | |
+| DK03 | `PATHFIT_PORT=9000 docker compose up` serves on 9000, and nothing listens beyond 127.0.0.1 | pass | | |
+| DK04 | `docker compose restart` keeps a fact written in chat | pass | | |
+| DK05 | `docker compose down -v` then `up` brings back the committed store: the chat's fact is gone and Inês is at 40 again | pass | | |
+| DK06 | `docker compose --profile inspect up`: Relate's HTTP API on 7474 and MCP on 7475 answer with the README login, and Neo4j Browser connects at bolt://localhost:7687 and runs a README query | pass: HTTP refuses no login and answers with the README's, refuses a write; MCP lists read_cypher and get_schema; Bolt answers the handshake (5.4). Neo4j Browser itself not opened: it needs the login typed into an outside site | | |
+| DK07 | `docker compose logs` after a live chat holds no key and no key prefix | pass, after live chats on all three providers | | |
+| DK08 | The "Without Docker" steps on this Mac reach the same first match | pass: the README's steps in a fresh clone on this Mac reach the same first match (the pinned CLI and model copied in, then verified) | | |
 
 ### Landing
 
 | ID | Check | R1 | R2 | R3 |
 |---|---|---|---|---|
-| LD01 | Every link and button on `/` goes where its label says | | | |
-| LD02 | The README's no-key paths (Jobs and a post, a fact's source, the replay) are each three clicks or fewer from `/`, and with a key "Run this search in the hiring chat" reaches the full ranking | | | |
-| LD03 | The run commands on the page match the README, and the sample cards match what the app shows | | | |
+| LD01 | Every link and button on `/` goes where its label says | fail Q-017 | | |
+| LD02 | The README's no-key paths (Jobs and a post, a fact's source, the replay) are each three clicks or fewer from `/`, and with a key "Run this search in the hiring chat" reaches the full ranking | pass | | |
+| LD03 | The run commands on the page match the README, and the sample cards match what the app shows | pass, after the clone URL matched the README's (b764d15) | | |
 
 ### Results, opened from a chat
 
@@ -41,114 +41,114 @@ The checklist for P13 (D-058). Each round runs the whole list in Chrome against 
 | SR02 | Removed with the search form (D-059) | n/a | n/a | n/a |
 | SR03 | Removed with the search form (D-059). A pasted JD is CH04 now | n/a | n/a | n/a |
 | SR04 | Removed with the search form (D-059) | n/a | n/a | n/a |
-| SR05 | `/search` and `/search?tab=brief` land in the hiring chat, and Back doesn't return to `/search` | | | |
-| SR06 | A hiring chat's results card: "Open all N with their routes" opens the full ranking, and "Back to the chat" returns to the same chat with its history | | | |
-| SR07 | The results page with no chat behind it (a find-work card, the replay, a typed URL) offers "Search in the hiring chat" | | | |
-| RS01 | Ranked by route against "Vector search alone": both lists load, and Lena is first by vector (0.877) and 102nd by route | | | |
-| RS02 | The near-miss filter shows only near misses, and each names the one missing skill | | | |
-| RS03 | Each route is drawn per requirement: direct, through an interchange, near miss, missing | | | |
-| RS04 | The builder panel: about, roles with descriptions, school, certifications, and the evidence under each must-have | | | |
-| RS05 | "Run this search in the hiring chat" on `/` (Settings first with no key) and "Read the live graph instead" land where they say | | | |
-| RS06 | `/results` with an unknown job id, and with no job, shows a clear notice and a way to the hiring chat | | | |
+| SR05 | `/search` and `/search?tab=brief` land in the hiring chat, and Back doesn't return to `/search` | pass | | |
+| SR06 | A hiring chat's results card: "Open all N with their routes" opens the full ranking, and "Back to the chat" returns to the same chat with its history | pass | | |
+| SR07 | The results page with no chat behind it (a find-work card, the replay, a typed URL) offers "Search in the hiring chat" | pass | | |
+| RS01 | Ranked by route against "Vector search alone": both lists load, and Lena is first by vector (0.877) and 102nd by route | pass | | |
+| RS02 | The near-miss filter shows only near misses, and each names the one missing skill | pass | | |
+| RS03 | Each route is drawn per requirement: direct, through an interchange, near miss, missing | pass | | |
+| RS04 | The builder panel: about, roles with descriptions, school, certifications, and the evidence under each must-have | pass | | |
+| RS05 | "Run this search in the hiring chat" on `/` (Settings first with no key) and "Read the live graph instead" land where they say | pass | | |
+| RS06 | `/results` with an unknown job id, and with no job, shows a clear notice and a way to the hiring chat | pass | | |
 
 ### Jobs and a job post
 
 | ID | Check | R1 | R2 | R3 |
 |---|---|---|---|---|
-| JB01 | `/jobs` opens ranked for Inês, with the count line and the openers line | | | |
-| JB02 | "You are": each builder, a builder made in chat, and "Someone else (no ranking)" | | | |
-| JB03 | "Ranked for" against "Newest first": order, count line, and the tab state | | | |
+| JB01 | `/jobs` opens ranked for Inês, with the count line and the openers line | pass | | |
+| JB02 | "You are": each builder, a builder made in chat, and "Someone else (no ranking)" | pass (a builder made in chat: chat.test) | | |
+| JB03 | "Ranked for" against "Newest first": order, count line, and the tab state | pass | | |
 | JB04 | Removed with the filters (D-059) | n/a | n/a | n/a |
-| JB05 | "Show more posts" adds 20 at a time and ends at the last post | | | |
-| JB06 | The empty state when no post reaches the picked builder's skills | | | |
-| JB07 | `/jobs?order=newest` and `/jobs?as=...` pasted into a new tab show the same list | | | |
-| JB08 | "ask the find-work chat" opens the find-work chat as the picked builder, or Settings first when no key is held | | | |
-| JP01 | A post: company line, title, meta line, pay, about, the role, what you'll do, benefits, requirement chips | | | |
-| JP02 | The fit panel: label, score, rank line, and a note per requirement with the right ink | | | |
-| JP03 | "Ask about this job" opens the find-work chat with the question, or Settings first when no key is held | | | |
-| JP04 | "Find builders in chat" starts the company's hiring chat on that post, which searches (Settings first when no key is held) | | | |
-| JP05 | "Apply in chat" opens the find-work chat with the application line | | | |
-| JP06 | "All jobs" goes back with the same "You are" | | | |
-| JP07 | `/jobs/no-such-id` shows a clear notice and a way back | | | |
+| JB05 | "Show more posts" adds 20 at a time and ends at the last post | pass: 20 at a time to 604 | | |
+| JB06 | The empty state when no post reaches the picked builder's skills | pass, with the reach response emptied in Playwright | | |
+| JB07 | `/jobs?order=newest` and `/jobs?as=...` pasted into a new tab show the same list | pass | | |
+| JB08 | "ask the find-work chat" opens the find-work chat as the picked builder, or Settings first when no key is held | pass | | |
+| JP01 | A post: company line, title, meta line, pay, about, the role, what you'll do, benefits, requirement chips | pass | | |
+| JP02 | The fit panel: label, score, rank line, and a note per requirement with the right ink | pass | | |
+| JP03 | "Ask about this job" opens the find-work chat with the question, or Settings first when no key is held | pass | | |
+| JP04 | "Find builders in chat" starts the company's hiring chat on that post, which searches (Settings first when no key is held) | pass | | |
+| JP05 | "Apply in chat" opens the find-work chat with the application line | pass | | |
+| JP06 | "All jobs" goes back with the same "You are" | pass | | |
+| JP07 | `/jobs/no-such-id` shows a clear notice and a way back | pass | | |
 
 ### Settings
 
 | ID | Check | R1 | R2 | R3 |
 |---|---|---|---|---|
-| ST01 | With a key in `.env`: the provider and model show, and the header shows a key is held. The key itself is never shown | | | |
-| ST02 | Scripted server: paste the made-up e2e key, save, and the header changes; remove it, and it changes back | | | |
-| ST03 | `next=` sends you on to the chat after a key is saved | | | |
-| ST04 | Scripted server: an empty or malformed key gives a clear error | | | |
+| ST01 | With a key in `.env`: the provider and model show, and the header shows a key is held. The key itself is never shown | pass | | |
+| ST02 | Scripted server: paste the made-up e2e key, save, and the header changes; remove it, and it changes back | pass | | |
+| ST03 | `next=` sends you on to the chat after a key is saved | pass | | |
+| ST04 | Scripted server: an empty or malformed key gives a clear error | fail Q-016 | | |
 
 ### Chat start
 
 | ID | Check | R1 | R2 | R3 |
 |---|---|---|---|---|
-| CS01 | All three lanes (Builder, Hiring, Find work) start a chat as the chosen subject | | | |
-| CS02 | The pickers list the heroes, then "A new builder, from nothing" or "A new company", and people and companies made in chat | | | |
-| CS03 | Hiring: the chosen company's posts, "Search with this job" starts a chat with the brief seeded | | | |
+| CS01 | All three lanes (Builder, Hiring, Find work) start a chat as the chosen subject | pass | | |
+| CS02 | The pickers list the heroes, then "A new builder, from nothing" or "A new company", and people and companies made in chat | fail Q-018 | | |
+| CS03 | Hiring: the chosen company's posts, "Search with this job" starts a chat with the brief seeded | pass | | |
 | CS04 | Removed with the paste box (D-059). A JD goes into the chat composer: CH04 | n/a | n/a | n/a |
-| CS05 | Hiring: "Describe it in chat" starts an empty chat, and each of the company's posts is its own card | | | |
-| CS06 | With no key, `/chat` shows "First, add a model key" as step 1, not an error, and "Add a key" goes to Settings and back to the same lane and person | | | |
+| CS05 | Hiring: "Describe it in chat" starts an empty chat, and each of the company's posts is its own card | pass | | |
+| CS06 | With no key, `/chat` shows "First, add a model key" as step 1, not an error, and "Add a key" goes to Settings and back to the same lane and person | pass | | |
 
 ### Chat, live (each provider with a key in `.env`)
 
 | ID | Check | R1 | R2 | R3 |
 |---|---|---|---|---|
-| CH01 | Builder lane as Inês: read_profile, then propose_profile_changes; confirm one card and decline another. The routes redraw, Partial 40 to Match 66 | | | |
-| CH02 | Builder lane, a new builder from nothing: the profile is built in chat and appears in the pickers and on `/jobs` at once | | | |
-| CH03 | Hiring lane from a posted job: update_brief, search_candidates, explain_candidate | | | |
-| CH04 | Hiring lane from a job description pasted into the chat (one with a single pay figure and "8+ years"): parse_job_description, the brief card before the results in the same turn (D-060), the years and pay in the brief, a reply that starts with what it read, then propose_job; the new post shows on `/jobs` at once | | | |
-| CH05 | Find work as Inês: find_jobs, read_job about a post, apply_to_job after a confirm card | | | |
-| CH06 | Streaming text, tool steps shown as they run, and the provenance links from a fact to its chat turn | | | |
-| CH07 | Cancel mid-turn stops the turn and the chat can go on | | | |
-| CH08 | Reload mid-turn, then reopen the chat: the history is there and nothing ran twice | | | |
-| CH09 | A provider error (stop the network, or a scripted failure) shows a clear notice, not a stuck spinner | | | |
-| CH10 | A long chat (20 turns) stays readable and the input keeps working | | | |
+| CH01 | Builder lane as Inês: read_profile, then propose_profile_changes; confirm one card and decline another. The routes redraw, Partial 40 to Match 66 | fail Q-027, Q-028 | | |
+| CH02 | Builder lane, a new builder from nothing: the profile is built in chat and appears in the pickers and on `/jobs` at once | pass | | |
+| CH03 | Hiring lane from a posted job: update_brief, search_candidates, explain_candidate | pass | | |
+| CH04 | Hiring lane from a job description pasted into the chat (one with a single pay figure and "8+ years"): parse_job_description, the brief card before the results in the same turn (D-060), the years and pay in the brief, a reply that starts with what it read, then propose_job; the new post shows on `/jobs` at once | fail Q-015, Q-030 | | |
+| CH05 | Find work as Inês: find_jobs, read_job about a post, apply_to_job after a confirm card | pass | | |
+| CH06 | Streaming text, tool steps shown as they run, and the provenance links from a fact to its chat turn | fail Q-026 | | |
+| CH07 | Cancel mid-turn stops the turn and the chat can go on | pass on the scripted model; live turns end in 2 to 5 s, before Stop can be pressed | | |
+| CH08 | Reload mid-turn, then reopen the chat: the history is there and nothing ran twice | pass on the scripted model | | |
+| CH09 | A provider error (stop the network, or a scripted failure) shows a clear notice, not a stuck spinner | pass: a model name OpenAI doesn't have | | |
+| CH10 | A long chat (20 turns) stays readable and the input keeps working | fail Q-029 | | |
 
 ### Explorer and replay
 
 | ID | Check | R1 | R2 | R3 |
 |---|---|---|---|---|
-| EX01 | The explorer opens on Inês, and the panel follows a selected fact back to where it came from | | | |
-| EX02 | Every toggle changes the graph as its label says | | | |
-| EX03 | After CH01, Inês's new facts show with the session line and dotted source edges | | | |
-| RP01 | The replay steps through `data/demo-session.rl` from start to end, forward and back | | | |
-| RP02 | The replay's numbers match the video's | | | |
+| EX01 | The explorer opens on Inês, and the panel follows a selected fact back to where it came from | pass | | |
+| EX02 | Every toggle changes the graph as its label says | pass | | |
+| EX03 | After CH01, Inês's new facts show with the session line and dotted source edges | pass | | |
+| RP01 | The replay steps through `data/demo-session.rl` from start to end, forward and back | pass | | |
+| RP02 | The replay's numbers match the video's | pass (beats.test) | | |
 
 ### Across every page
 
 | ID | Check | R1 | R2 | R3 |
 |---|---|---|---|---|
-| AX01 | Keyboard only: every control reachable, focus always visible, no trap | | | |
-| AX02 | Screen reader names on every control and landmark (Chrome's accessibility tree) | | | |
-| AX03 | 375 px wide: no horizontal scroll, nothing cut off, every control usable | | | |
-| AX04 | Dark mode on every page | | | |
-| AX05 | No console error and no failed request on any page | | | |
-| AX06 | Reload, back and forward on every route | | | |
-| AX07 | UI copy: no em dashes, no pronouns for people, straight quotes, sentence case | | | |
-| AX08 | Every number in the README, the video script and docs/queries.md matches the app | | | |
-| AX09 | Stop the server mid-use: each page shows a clear error, and recovers once it is back | | | |
-| AX10 | Search p95 under 300 ms over 50 searches, and each page loads in under 2 s | | | |
-| AX11 | Firefox and WebKit: the key-free paths (Playwright smoke) | | | |
+| AX01 | Keyboard only: every control reachable, focus always visible, no trap | pass | | |
+| AX02 | Screen reader names on every control and landmark (Chrome's accessibility tree) | pass | | |
+| AX03 | 375 px wide: no horizontal scroll, nothing cut off, every control usable | pass (sweep) | | |
+| AX04 | Dark mode on every page | pass (sweep) | | |
+| AX05 | No console error and no failed request on any page | pass (sweep) | | |
+| AX06 | Reload, back and forward on every route | pass (sweep) | | |
+| AX07 | UI copy: no em dashes, no pronouns for people, straight quotes, sentence case | fail Q-023 | | |
+| AX08 | Every number in the README, the video script and docs/queries.md matches the app | pass | | |
+| AX09 | Stop the server mid-use: each page shows a clear error, and recovers once it is back | pass | | |
+| AX10 | Search p95 under 300 ms over 50 searches, and each page loads in under 2 s | pass, run alone; over 300 ms when the whole suite runs at once on this Mac | | |
+| AX11 | Firefox and WebKit: the key-free paths (Playwright smoke) | pass (CI, from 5b1464e) | | |
 
 ### Data
 
 | ID | Check | R1 | R2 | R3 |
 |---|---|---|---|---|
-| DT01 | 20 random posts read as real posts from a fictional company, with round pay and a recent date | | | |
-| DT02 | 20 random profiles read as real people: careers, schools, roles that fit | | | |
-| DT03 | No real person anywhere, and no company that posts a job is real | | | |
-| DT04 | The clean-room scan passes over the UI strings, the store and the docs | | | |
+| DT01 | 20 random posts read as real posts from a fictional company, with round pay and a recent date | fail I-08 | | |
+| DT02 | 20 random profiles read as real people: careers, schools, roles that fit | fail I-09 | | |
+| DT03 | No real person anywhere, and no company that posts a job is real | fail Q-020 | | |
+| DT04 | The clean-room scan passes over the UI strings, the store and the docs | fail Q-019 | | |
 
 ### Docs
 
 | ID | Check | R1 | R2 | R3 |
 |---|---|---|---|---|
-| DC01 | README read in full: every step works as written, every link opens | | | |
-| DC02 | docs/ARCHITECTURE.md: every diagram renders and matches the code | | | |
-| DC03 | docs/queries.md: each query runs in the Relate CLI as written | | | |
-| DC04 | data/sources/LICENSES.md names every source in the store | | | |
+| DC01 | README read in full: every step works as written, every link opens | fail Q-022, Q-025 | | |
+| DC02 | docs/ARCHITECTURE.md: every diagram renders and matches the code | fail Q-024 | | |
+| DC03 | docs/queries.md: each query runs in the Relate CLI as written | pass | | |
+| DC04 | data/sources/LICENSES.md names every source in the store | fail Q-021 | | |
 
 ## Findings
 

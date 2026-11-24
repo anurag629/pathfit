@@ -54,11 +54,11 @@ Out:
   - clones with the job's token while the repo is private, anonymously once it is public
   - follows the README word for word, then runs the smoke check with no key
   - fails past 10 minutes
-- [~] P13.T04 Round 1 in Chrome on the Docker build: every key-free area in the checklist
-- [~] P13.T05 Round 1 live: every chat lane and tool on each provider with a key in `.env`
-- [ ] P13.T06 Round 1 cross-page checks and the docs walk. The findings and an improvement list go to the author
-- [ ] P13.T07 The fix window to Dec 2: S1 and S2 first, each with a test, then the improvements the author picked, each checked again in Chrome
-- [ ] P13.T08 Firefox and WebKit smoke of the key-free path
+- [x] P13.T04 Round 1 in Chrome on the Docker build: every key-free area in the checklist
+- [x] P13.T05 Round 1 live: every chat lane and tool on each provider with a key in `.env`
+- [x] P13.T06 Round 1 cross-page checks and the docs walk. The findings and an improvement list go to the author
+- [~] P13.T07 The fix window to Dec 2: S1 and S2 first, each with a test, then the improvements the author picked, each checked again in Chrome
+- [x] P13.T08 Firefox and WebKit smoke of the key-free path
 - [ ] P13.T09 Round 2 on Dec 3: the whole checklist on the clone test #1 build
 - [ ] P13.T10 Round 3 on Dec 8: the whole checklist on the release candidate commit
 
@@ -95,3 +95,14 @@ Planned on 2026-11-23 in plan mode, after the author asked to post and submit no
     - Gemini and OpenRouter skipped parse_job_description on the paste (Q-015).
     - In Chrome on OpenAI: the landing page's hiring chat link searched, "Open all 313 with their routes" opened the ranking, "Back to the chat" returned to it, and a find-work question drew "Jobs that fit · Go, Europe, remote".
     - Not yet run live: apply_to_job and read_profile.
+- 2026-11-24:
+  - The author asked to complete everything. I-06 and I-07 were the author's to pick and were done as recommended: the twelve current hero roles read "Runs...", and a pasted JD searches in the same turn (D-060). The hiring tool tells the model to read a pasted JD with parse_job_description first, and Gemini and OpenRouter now do (Q-015).
+  - Round 1's R1 column is filled for every row. The Docker rows ran on a fresh clone with no cache (298 s to the first match), the inspect profile, port 9000, a restart and `down -v`. The no-key screens ran in Chrome on that build, and the settings rows on the scripted server with the made-up key.
+  - The docs and data walk was done by a subagent that read the docs and the stores read-only and changed nothing. It found one generated builder's first name on the clean-room denylist, in both stores, where neither the CI file scan nor the hook could see it (Q-019). It also found two names of well-known real people (Q-020), the certifications missing from LICENSES.md (Q-021) and the README's screenshots of the removed Search page (Q-022). It found realism faults in generated posts and profiles, which go to the author as I-08 and I-09, since fixing them moves the embedded texts and the video's numbers. Each finding was checked before it was fixed.
+  - The second live pass, on all three providers, found Q-026 to Q-030. The same project told twice counted twice (Gemini lifted Inês from 66 to 68). A markdown heading showed as "###". A model guessed why a card was rejected. In a 20-turn chat, "Which ones pay the most?" ended at the step limit with no answer, because find_jobs carried no pay. And a pasted JD's EUR pay was posted as USD. All are fixed with tests, and Q-027, Q-029 and Q-030 were checked again live on the rebuilt image.
+  - `pnpm data:cleanroom` reads every property of both stores against the local denylist, read-only, in CI (from the secret) and in the hook. A byte scan of a `.rl` file is no use: the store is compressed, and a fragment of a longer word matched in a compressed page after the name itself was gone.
+  - `pnpm data:build` with no `--size` now rebuilds the committed size. It used to build v0 over the committed v1 store (Q-025).
+  - CI runs ac1.spec in Firefox and WebKit after Chromium (T08), and every run since 5b1464e has passed it.
+  - Live Stop and reload can't be timed by hand on these models: a turn ends in 2 to 5 seconds. Both rows pass on the scripted model's slow turn.
+  - Open for the author: I-08 and I-09. Everything else from round 1 is fixed.
+
