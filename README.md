@@ -114,7 +114,7 @@ With a key, matching runs in the hiring chat. "Run this search in the hiring cha
 
 Notes:
 
-- The chat lanes need a model key. Put `OPENAI_API_KEY` (or `GEMINI_API_KEY`, `OPENROUTER_API_KEY`) in a `.env` file next to `compose.yaml`, or paste one in the app's settings. The key stays in the server's memory.
+- The chat lanes need your own model key. Copy `.env.example` to `.env` next to `compose.yaml` and fill in one key: `OPENAI_API_KEY` (the default provider, model `gpt-6-luna`), `GEMINI_API_KEY` (`gemini-3.5-flash-lite`) or `OPENROUTER_API_KEY` (`nvidia/nemotron-3-ultra-550b-a55b:free`). The `*_MODEL` lines there pick another model. Or paste a key in the app's Settings. The key stays in the server's memory, and no key is committed to this repo.
 - To use another port, run `PATHFIT_PORT=9000 docker compose up`. Every port binds to this machine only.
 - To start over, `docker compose down -v` deletes the volume, and the next `up` clones the committed graph again.
 - After pulling changes, run `docker compose up --build`. Compose tags the image `pathfit:local`, so a plain `up` keeps using an image it built before.

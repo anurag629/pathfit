@@ -53,7 +53,7 @@ No part is late or at risk.
 
 ## Compliance
 
-Required: 22 of 32 done. All items: 26 of 37 done.
+Required: 23 of 36 done. All items: 27 of 41 done.
 
 Open required items:
 
@@ -61,6 +61,9 @@ Open required items:
 |---|---|---|---|
 | C01 | Public GitHub repository | P10.T07 | open |
 | C05 | Repo stays public and tagged until winners are announced (Dec 17, 2026) | P10.T09 | open |
+| C38 | A `.env.example` in the repo, and no real API key committed | P02.T07, P13.T10 | open |
+| C39 | Relate logo and mascot used only unmodified, per the Neo4j brand guidelines | P10.T06, P11.T11 | open |
+| C41 | README documents a way to run without Docker | P09.T07 | open |
 | C13 | README gives prerequisites, install steps and the commands to reach a first result | P10.T01, P09.T07 | open |
 | C16 | Working code with Relate actually running | P09.T07, P09.T08 | open |
 | C23 | Project title | P10.T06 | open |

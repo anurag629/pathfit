@@ -2,6 +2,22 @@
 
 One entry per working day, newest first. Keep it short. The "AI used" lines are what the README and the Devpost form draw on for the AI-use statement the rules require, so record every AI tool and what it did.
 
+## 2026-11-25 (Wed)
+
+Done:
+
+- The organizer answered all five questions on the forum thread (D-061). Judging uses the weighted criteria; the store size, Docker and own-key plans stand. The README now names each provider's model beside where the key goes and points to `.env.example`, and COMPLIANCE.md has four new rows from the answers.
+
+Next:
+
+- The author picks I-08 and I-09, or leaves them. Dec 3: the freeze, clone test #1 and round 2.
+
+Blocked: nothing.
+
+AI used: Claude Code (Claude Opus 5.5) read the organizer's reply and recorded it.
+
+Hours:
+
 ## 2026-11-24 (Tue)
 
 Done:
