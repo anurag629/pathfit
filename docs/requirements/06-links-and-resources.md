@@ -66,7 +66,7 @@ Status key: "200" means the page loaded. "Login" means it works but needs a Devp
 
 | Item | Rules section | What I found |
 |---|---|---|
-| Neo4j brand guidelines "made available on the Contest page" | 8 | Not linked on any hackathon page. Ask the organizer before using the Relate logo or mascot. |
+| Neo4j brand guidelines | 8 | Linked from section 8 since Nov 24: <https://neo4j.design/40a8cff71/p/885563-logo>. The logo and mascot may be used unmodified. |
 | Neo4j Code of Conduct | 10 | Not linked. |
 | Relate issue tracker "linked from the Contest page" | 13 | Only the repo root is linked. Issues URL is above. |
 

@@ -16,7 +16,7 @@ Hiring for a technical role usually starts with a keyword filter or, lately, a s
 
 An example from the committed data. For Fernquill Analytics' Senior Analytics Engineer (must-haves: Apache Kafka at level 2, ClickHouse at level 3), vector search alone puts Lena Hoffmann first, and Lena's profile has no ClickHouse. Pathfit ranks Lena 102nd of 313, and only 3 of the vector top 10 are in Pathfit's top 10. Agnieszka Wróbel never lists Kafka, but Agnieszka's Kafka Connect and Kafka Streams work reaches it through `IMPLIES`, so it's a match. Tomasz Ostrowiak has Apache Druid instead of ClickHouse: a near miss, one skill away.
 
-Without a key, the Jobs page lists every post on Pathfit, ranked for the builder you pick, with each must-have drawn as the line that reaches it. Everything else happens in a chat, with no form to fill: a hiring lead starts from one of their posts or pastes a job description into the hiring chat, which shows the brief it read and then searches, and a builder asks the find-work chat for jobs by skill, city or level.
+Everything happens in a chat, with no form to fill. A hiring lead starts from one of their posts or pastes a job description into the hiring chat, which shows the brief it read and then searches. A builder asks the find-work chat for jobs by skill, city or level. The chat runs on your own model key. Without one, the Jobs page still lists every post on Pathfit, ranked for the builder you pick, with each must-have drawn as the line that reaches it.
 
 Both sides also chat. A builder tells the builder lane about their work in plain words. The agent proposes one card of profile changes, and only what the builder confirms is written. Every fact it writes points at the tool execution that wrote it, which points back to the builder's sentence. A hiring lead describes a role in the hiring lane, and the agent writes the brief, ranks builders and explains any match down to the builder's own words.
 
@@ -86,13 +86,19 @@ More queries to paste, each with its result: [docs/queries.md](docs/queries.md).
 Prerequisites:
 
 - Docker: Docker Desktop on a Mac, or Docker Engine with Compose on Linux. The image takes about 800 MB.
-- No API key. Only the chat needs one (below).
+- One model key, for the chat, where matching runs. An OpenAI key is the default (model `gpt-6-luna`). With no paid key, a free OpenRouter account works (model `nvidia/nemotron-3-ultra-550b-a55b:free`, rate limited), and so does a Gemini key on Google's free tier (`gemini-3.5-flash-lite`). The Jobs list, the explorer, the replay and the API work without a key.
 
 Install and run:
 
 ```sh
 git clone https://github.com/anurag629/pathfit.git
 cd pathfit
+cp .env.example .env
+```
+
+Open `.env` and fill in one key: `OPENAI_API_KEY`, `GEMINI_API_KEY` or `OPENROUTER_API_KEY`. Then:
+
+```sh
 docker compose up
 ```
 
@@ -104,17 +110,17 @@ Reach a first result, Fernquill's job ranked by route, with each builder's route
 curl "http://localhost:8787/api/jobs/h-j-analytics/matches?limit=3"
 ```
 
-Or open http://localhost:8787 in a browser. With no key, each of these is three clicks or fewer from the start page:
+Or open http://localhost:8787 in a browser. Matching runs in the hiring chat. "Run this search in the hiring chat" on the start page ranks Fernquill's job, and the results card opens the full ranking: each builder's routes requirement by requirement, the "Near miss" filter, and "Vector search alone" beside "Ranked by route".
+
+Without a key, these still work, each three clicks or fewer from the start page:
 
 - Jobs: "Browse jobs" lists every post, ranked for the builder you pick. A post shows each must-have with the route that reaches it.
 - A fact's source: "Explorer". It opens on Inês, and the panel follows a selected fact back to where it came from.
 - The replay: "Replay" steps through the chat recorded for the demo, `data/demo-session.rl`, which is committed with the demo video.
 
-With a key, matching runs in the hiring chat. "Run this search in the hiring chat" on the start page ranks Fernquill's job, and the results card opens the full ranking: each builder's routes requirement by requirement, the "Near miss" filter, and "Vector search alone" beside "Ranked by route".
-
 Notes:
 
-- The chat lanes need your own model key. Copy `.env.example` to `.env` next to `compose.yaml` and fill in one key: `OPENAI_API_KEY` (the default provider, model `gpt-6-luna`), `GEMINI_API_KEY` (`gemini-3.5-flash-lite`) or `OPENROUTER_API_KEY` (`nvidia/nemotron-3-ultra-550b-a55b:free`). The `*_MODEL` lines there pick another model. Or paste a key in the app's Settings. The key stays in the server's memory, and no key is committed to this repo.
+- The server uses the first key `.env` holds, in the order OpenAI, Gemini, OpenRouter, or the provider `PATHFIT_PROVIDER` names. Each provider has a default model (`gpt-6-luna`, `gemini-3.5-flash-lite`, `nvidia/nemotron-3-ultra-550b-a55b:free`), and the `*_MODEL` lines in `.env` pick another. Instead of `.env`, you can paste a key in the app's Settings. The key stays in the server's memory, and no key is committed to this repo.
 - To use another port, run `PATHFIT_PORT=9000 docker compose up`. Every port binds to this machine only.
 - To start over, `docker compose down -v` deletes the volume, and the next `up` clones the committed graph again.
 - After pulling changes, run `docker compose up --build`. Compose tags the image `pathfit:local`, so a plain `up` keeps using an image it built before.

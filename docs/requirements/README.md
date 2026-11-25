@@ -38,7 +38,7 @@ The full checklist is in [04-submission-requirements.md](04-submission-requireme
 | [02-timeline-and-deadlines.md](02-timeline-and-deadlines.md) | Every date in PST and UTC, plus suggested internal milestones |
 | [03-eligibility-and-rules-summary.md](03-eligibility-and-rules-summary.md) | Plain-language summary of all 13 rules sections, prize terms, IP, conduct |
 | [04-submission-requirements.md](04-submission-requirements.md) | Merged checklist from the overview, rules and forum. Organizer's README template. How to add the GitHub topic. Pre-submit test. |
-| [05-judging-criteria.md](05-judging-criteria.md) | Both judging schemes (weighted vs. equal) and what to optimize for |
+| [05-judging-criteria.md](05-judging-criteria.md) | The judging criteria and points (the weighted scheme, confirmed on Nov 24) and what to optimize for |
 | [06-links-and-resources.md](06-links-and-resources.md) | Every link with its checked status, Discord details, package versions |
 | [07-updates-and-community.md](07-updates-and-community.md) | Organizer posts, public voting, which Discord to use, where to ask what |
 | [09-discrepancies-and-open-questions.md](09-discrepancies-and-open-questions.md) | 21 conflicts and oddities, our working assumptions, questions to send the organizer |

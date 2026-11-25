@@ -7,14 +7,16 @@ One entry per working day, newest first. Keep it short. The "AI used" lines are 
 Done:
 
 - The organizer answered all five questions on the forum thread (D-061). Judging uses the weighted criteria; the store size, Docker and own-key plans stand. The README now names each provider's model beside where the key goes and points to `.env.example`, and COMPLIANCE.md has four new rows from the answers.
+- Planned the follow-up with the author (D-062) and did the parts that need no asset or design approval. The rules now say what the organizer said: section 5 gives the overview's points, section 8 links the brand guidelines. Our copy and the requirements notes follow. The README makes one model key a prerequisite, with OpenAI first and OpenRouter's free model and Gemini's free tier as the no-cost options, and `.env.example` names each default model. `pnpm keys:scan` reads every tracked file and both stores for key shapes, in CI and the pre-commit hook. The Devpost draft has a guide to where to look for each criterion.
 
 Next:
 
+- The Relate logo and mascot: find the files in the brand guidelines, the author's yes to download them, then the README header (P10.T11), the Claude Design artboards and the app (P08.T12), and the video cards at P11.T11.
 - The author picks I-08 and I-09, or leaves them. Dec 3: the freeze, clone test #1 and round 2.
 
 Blocked: nothing.
 
-AI used: Claude Code (Claude Opus 5.5) read the organizer's reply and recorded it.
+AI used: Claude Code (Claude Opus 5.5) read the organizer's reply and recorded it, planned the follow-up with the author, and wrote the README changes, the key scan and the judge guide.
 
 Hours:
 

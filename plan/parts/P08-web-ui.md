@@ -46,6 +46,7 @@ Out: authentication, mobile layouts beyond basic responsiveness, the could-tier 
 - [x] P08.T09 Replay viewer for `data/demo-session.rl`
 - [x] P08.T10 Provider and key settings
 - [x] P08.T11 Empty, loading and error states
+- [ ] P08.T12 The Relate logo and mascot in the footer and on the landing page, unmodified, with the no-endorsement line: artboards in both themes on the Claude Design canvas, approved by the author, then built (D-062)
 
 ## Detailed plan
 

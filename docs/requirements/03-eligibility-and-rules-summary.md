@@ -12,7 +12,7 @@ This is a plain-language summary for planning. The verbatim rules control. Where
 | 2 | Eligibility | 18+ (or local age of majority if higher). Not in a sanctioned or embargoed region, not on a U.S. restricted-party list. One identity per person, one team per person. |
 | 3 | Project and team requirements | New, original, built with Relate. Public GitHub repo tagged `relate`. Teams of 1 to 4. AI tools allowed but must be disclosed. |
 | 4 | How to enter | Register on Devpost, submit before the deadline. One team member submits and lists the others. See the required contents below. |
-| 5 | Judging | Three winners picked by a panel of Neo4j judges. Five criteria, "weighted equally" per the rules. Ties are re-judged. |
+| 5 | Judging | Three winners picked by a panel of Neo4j judges. Five criteria out of 100 points: Relate and connected context 30, functionality and completeness 25, usefulness 20, documentation and reproducibility 15, creativity 10 (since Nov 24; before that the rules said "weighted equally"). Ties are re-judged. |
 | 6 | Prizes | Three Apple machines. One item per winning entry, no cash alternative. |
 | 7 | Winner notification and publicity | Email within 2 business days of Dec 17. Respond within 7 days. Possible affidavit and publicity release. Neo4j can use your name, photo and project for promotion. |
 | 8 | IP and licensing | You keep ownership. Neo4j gets a perpetual, royalty-free license to show your title, description, screenshots, video and repo link. Code stays under your chosen license. |
@@ -68,7 +68,7 @@ Incomplete, late, unintelligible or rule-breaking entries can be disqualified. T
 - You promise the work is yours, doesn't copy others, and doesn't use an employer's confidential information. If you built it as part of your job, your employer must allow the entry.
 - Neo4j can use any product feedback freely and can build similar features, as long as it doesn't copy your code in breach of your license.
 - Relate itself is Apache-2.0.
-- You may use the Relate name, logo and mascot only to identify the product, following Neo4j's brand guidelines. Don't imply that Neo4j endorses your project. The rules say those guidelines are "made available on the Contest page", but no link to them exists on any page I checked.
+- You may use the Relate name, logo and mascot only to identify the product, following Neo4j's brand guidelines. Don't imply that Neo4j endorses your project. Since Nov 24, section 8 links the guidelines (<https://neo4j.design/40a8cff71/p/885563-logo>) and says the Relate logo and mascot may not be modified.
 
 ## Conduct and data handling
 

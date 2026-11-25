@@ -16,7 +16,7 @@ The checklist for P13 (D-058). Each round runs the whole list in Chrome against 
 
 | ID | Check | R1 | R2 | R3 |
 |---|---|---|---|---|
-| DK01 | The README's "Setup and run" steps, word for word, from a fresh clone with no `.env`. Time from `git clone` to the first match, under 10 minutes | pass: 298 s from a fresh clone, no cache, no `.env` (5b1464e) | | |
+| DK01 | The README's "Setup and run" steps, word for word, from a fresh clone, with no key in the copied `.env`. Time from `git clone` to the first match, under 10 minutes | pass: 298 s from a fresh clone, no cache, no `.env` (5b1464e) | | |
 | DK02 | The README's curl prints Fernquill's job with three ranked builders and their routes | pass | | |
 | DK03 | `PATHFIT_PORT=9000 docker compose up` serves on 9000, and nothing listens beyond 127.0.0.1 | pass | | |
 | DK04 | `docker compose restart` keeps a fact written in chat | pass | | |
@@ -24,6 +24,7 @@ The checklist for P13 (D-058). Each round runs the whole list in Chrome against 
 | DK06 | `docker compose --profile inspect up`: Relate's HTTP API on 7474 and MCP on 7475 answer with the README login, and Neo4j Browser connects at bolt://localhost:7687 and runs a README query | pass: HTTP refuses no login and answers with the README's, refuses a write; MCP lists read_cypher and get_schema; Bolt answers the handshake (5.4). Neo4j Browser itself not opened: it needs the login typed into an outside site | | |
 | DK07 | `docker compose logs` after a live chat holds no key and no key prefix | pass, after live chats on all three providers | | |
 | DK08 | The "Without Docker" steps on this Mac reach the same first match | pass: the README's steps in a fresh clone on this Mac reach the same first match (the pinned CLI and model copied in, then verified) | | |
+| DK09 | The judge's path (D-062): a fresh clone, `.env` from the README's step holding one key, `docker compose up`, then "Run this search in the hiring chat" ranks Fernquill's job. The key file is linked in, never typed, so the row tests what the server reads | n/a: added after round 1 | | |
 
 ### Landing
 
@@ -140,6 +141,7 @@ The checklist for P13 (D-058). Each round runs the whole list in Chrome against 
 | DT02 | 20 random profiles read as real people: careers, schools, roles that fit | fail I-09 | | |
 | DT03 | No real person anywhere, and no company that posts a job is real | fail Q-020 | | |
 | DT04 | The clean-room scan passes over the UI strings, the store and the docs | fail Q-019 | | |
+| DT05 | `pnpm keys:scan`: no key shape and no `.env` key prefix in any tracked file or in either store (C38, D-062) | n/a: added after round 1 | | |
 
 ### Docs
 

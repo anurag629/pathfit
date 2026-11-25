@@ -2,8 +2,9 @@
 # Pre-commit checks for Pathfit, installed by `pnpm install` (tools/plan/install-hooks.mjs).
 #
 #   1. Clean room: no staged file contains a term from the local denylist.
-#   2. Size: no staged file is over 25 MB (GitHub warns at 50 MB; our stores must stay small).
-#   3. Status: plan/STATUS.md is regenerated and staged. A plan error blocks the commit.
+#   2. Keys: no staged file or store holds anything shaped like an API key (C38).
+#   3. Size: no staged file is over 25 MB (GitHub warns at 50 MB; our stores must stay small).
+#   4. Status: plan/STATUS.md is regenerated and staged. A plan error blocks the commit.
 #
 # In an emergency: git commit --no-verify
 set -eu
@@ -43,7 +44,13 @@ if [ -n "$stores" ]; then
     fail "a staged store matches the clean-room denylist (see above)."
 fi
 
-# 2. Size
+# 2. Keys (prints where, never the text)
+if [ -s "$tmp/staged" ]; then
+  node tools/datagen/src/keyscan.ts --staged >&2 ||
+    fail "a staged file or store looks like it holds an API key (see above)."
+fi
+
+# 3. Size
 limit=26214400
 while IFS= read -r f; do
   size=$(git cat-file -s ":$f" 2>/dev/null || echo 0)
@@ -56,6 +63,6 @@ if [ -s "$tmp/big" ]; then
   fail "staged files over 25 MB (listed above). Compact the store with relate clone, or keep the file out of git."
 fi
 
-# 3. Status
+# 4. Status
 node tools/plan/status.mjs > /dev/null || fail "the plan has errors (listed above). Fix them, or commit with --no-verify."
 git add plan/STATUS.md

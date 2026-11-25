@@ -65,6 +65,7 @@ Planned on 2026-11-20 (plan mode), after the author changed how the videos are m
 
 ## Notes
 
+- 2026-11-25: T11 also puts the Relate logo on the title card and the logo and mascot on the end card of both videos, unmodified (D-062). No beat changes length, and the author approves the changed frames on the storyboard before the render.
 - From P04 (D-034, D-036): storyboard against the hero personas in `data/sources/personas.yaml`.
   - **Beat 1:** use job A's own description (`h-j-analytics`). Vector-only search puts Lena (`h-lena`, PostgreSQL only) first.
   - **Beat 2:** Inês (`h-ines`) chats.

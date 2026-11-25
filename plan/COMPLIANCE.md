@@ -16,15 +16,15 @@ Sources in the last column: O is the overview page, R the official rules, F the 
 | C06 | Open-source license | Encouraged | P00.T01 | `LICENSE` (MIT) | R |
 | C07 | First commit dated on or after Nov 11, 2026 | Required | P00.AC4 | `git log --reverse` first commit 2026-11-18 | R |
 | C08 | Reused earlier code or libraries disclosed | Required if any | P10.T04 | README "Tools and AI used" section | R |
-| C38 | A `.env.example` in the repo, and no real API key committed | Required | P02.T07, P13.T10 | `git ls-files .env.example`; `.env` is ignored; the clean-room and key scans at round 3 | A |
-| C39 | Relate logo and mascot used only unmodified, per the Neo4j brand guidelines | Required if used | P10.T06, P11.T11 | Neither is used today; the Relate name is | A |
+| C38 | A `.env.example` in the repo, and no real API key committed | Required | P02.T07, P13.T10 | `git ls-files .env.example`; `.env` is ignored; `pnpm keys:scan` (every tracked file and both stores) in CI and the pre-commit hook; QA DT05 | A |
+| C39 | Relate logo and mascot used only unmodified, per the Neo4j brand guidelines | Required if used | P10.T06, P11.T11 | Planned (D-062): the README header, the app footer and landing, the videos' title and end cards. Not used yet | A |
 
 ## README
 
 | ID | Requirement | Level | Tasks | Evidence | From |
 |---|---|---|---|---|---|
 | C09 | README explains setup and use | Required | P10.T01 | README "Setup and run" | O, R |
-| C40 | README names the chat provider and model and where the key goes | Required | P10.T01 | README "Setup and run", the notes | A |
+| C40 | README names the chat provider and model and where the key goes | Required | P10.T01 | README "Setup and run": the key in Prerequisites, the `.env` step, the notes; QA DK09 | A |
 | C41 | README documents a way to run without Docker | Required | P09.T07 | README "Without Docker"; P13 DK08 | A |
 | C10 | README answers "how are you using Relate, and why?" | Required | P10.T01 | README "How it uses Relate" | O |
 | C11 | README states the Relate mode and why | Required | P10.T01 | README mode statement | O |

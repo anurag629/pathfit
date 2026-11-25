@@ -42,6 +42,8 @@ Out: marketing pages.
 - [ ] P10.T07 Make the repo public on Dec 9, with the author's yes that day, and confirm the topics show on github.com/topics/relate
 - [ ] P10.T08 Final pass through COMPLIANCE.md, then on Dec 10 fill the Devpost form from `plan/devpost.md` with the author's go-ahead; the author checks it and presses Submit
 - [ ] P10.T09 Keep the repo public and tagged until winners are announced on Dec 17
+- [x] P10.T10 The README makes one model key a prerequisite and copies `.env.example` before `docker compose up`, and the Devpost draft guides judges by criterion (D-062)
+- [ ] P10.T11 The Relate logo in the README header, linked to relatedb.ai, with the trademark and no-endorsement lines in the README and `data/sources/LICENSES.md` (D-062)
 
 ## Detailed plan
 

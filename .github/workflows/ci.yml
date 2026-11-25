@@ -76,6 +76,10 @@ jobs:
         run: pnpm data:check
         env:
           DO_NOT_TRACK: "1"
+      - name: No API key in any tracked file or store (C38; prints where, never the text)
+        run: pnpm keys:scan
+        env:
+          DO_NOT_TRACK: "1"
       - name: Clean-room scan of the committed stores (the file scan can't read them)
         env:
           CLEANROOM_DENYLIST: ${{ secrets.CLEANROOM_DENYLIST }}

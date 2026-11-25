@@ -1,6 +1,6 @@
 # Judging criteria
 
-The overview page and the official rules describe judging differently. Both versions are below, then a merged view of what to optimize for.
+Settled on 2026-11-24: the judges use the overview page's 100 points (Version A). The organizer answered our forum question, and section 5 of the rules was rewritten the same day to match ([plan/organizer-questions.md](../../plan/organizer-questions.md)). Version B is kept below only as the old text.
 
 ## Version A: overview page (weighted, 100 points)
 
@@ -16,9 +16,9 @@ Source: <https://relate.devpost.com/>, "Judging Criteria".
 
 Two of the organizer's sentences have typos ("use the submission of instructions", "Who benefits and the does the project clearly show this"). The wording in the table is my reading of what they meant.
 
-## Version B: official rules section 5 (equal weight)
+## Version B: official rules section 5 before Nov 24 (withdrawn)
 
-Source: <https://relate.devpost.com/rules>, section 5. "Judges will score each eligible entry on the following criteria, weighted equally. Neo4j's scoring is in its sole discretion."
+Source: <https://relate.devpost.com/rules>, section 5, as it read until Nov 24. "Judges will score each eligible entry on the following criteria, weighted equally. Neo4j's scoring is in its sole discretion."
 
 | Criterion | Rules wording |
 |---|---|
@@ -38,11 +38,11 @@ Source: <https://relate.devpost.com/rules>, section 5. "Judges will score each e
 | Documentation and reproducibility (15) | Clarity | Rules include the demo and visual presentation, not just the README. |
 | Creativity (10) | Creativity | Overview weights it lowest. Rules give it a full fifth. |
 
-Under the rules, creativity is worth 20% of the score. Under the overview, 10%. That's the gap that matters most. Nobody has said which version the judges will use. It's worth asking (see [09-discrepancies-and-open-questions.md](09-discrepancies-and-open-questions.md)).
+Under the old rules, creativity was worth 20% of the score. Under the overview, 10%. That was the gap that mattered most, and it's closed: section 5 now gives the same five criteria and points as the overview, and adds that the 30-point criterion includes how easily judges can follow the instructions, run the project and explore it.
 
-## What to optimize for, given both
+## What to optimize for
 
-These hold under either scheme.
+Written when both schemes were possible. The priorities hold under the confirmed weights.
 
 | Priority | Why | Concrete moves |
 |---|---|---|

@@ -1,13 +1,14 @@
-# Pathfit in one command, no API key needed (P09).
+# Pathfit in one command (P09).
 #
 #   docker compose up                      build on first run, boot, serve http://localhost:8787
 #   docker compose down -v                 stop, and reset to the committed store next time
 #   docker compose --profile inspect up    also serve the live graph read-only over Bolt (7687),
 #                                          Relate's HTTP API (7474) and MCP (7475)
 #
-# A model key is optional: put OPENAI_API_KEY (or GEMINI_API_KEY, OPENROUTER_API_KEY) in .env, or
-# paste one in the app's settings. It stays in the server's memory. PATHFIT_PORT in .env changes
-# the host port. Every port binds to this machine only.
+# The chat, where matching runs, needs a model key: copy .env.example to .env and fill in
+# OPENAI_API_KEY (or GEMINI_API_KEY, OPENROUTER_API_KEY), or paste one in the app's settings. It
+# stays in the server's memory. The Jobs list, the explorer, the replay and the API work without
+# one. PATHFIT_PORT in .env changes the host port. Every port binds to this machine only.
 name: pathfit
 
 services:

@@ -19,6 +19,16 @@ Hiring matches you can check. Builders and companies chat with an agent, every f
 
 ## About the project
 
+### Where to look, by judging criterion
+
+In the order of the points (D-062). Every path is in the repo.
+
+- Relate and connected context (30): the README's "How it uses Relate", then any query in `docs/queries.md`, pasted into `relate --read-only -d data/pathfit.rl`. `docker compose --profile inspect up` serves the live graph read-only over HTTP, Bolt and MCP. In the app, the explorer's session layer shows the agent's own turns, tool calls and writes in the same graph.
+- Functionality and completeness (25): with a key, "Run this search in the hiring chat" on the start page ranks Fernquill's job, and "Why is Inês Duarte a match?" explains it down to Inês's own sentence. The builder and find-work chats are one click away. With no key, the Jobs page, the explorer and the replay.
+- Usefulness (20): the README's "Use case", and the "Vector search alone" toggle on Fernquill's ranking, where Lena drops from 1st to 102nd.
+- Documentation and reproducibility (15): the README's "Setup and run" and "Without Docker". From a fresh clone, `docker compose up` reached the first match in 298 s in our clean-machine test.
+- Creativity (10): the agent's sessions live in the graph it writes to, so the explorer follows any fact a chat wrote back to the sentence behind it. A near miss is drawn as a dashed line and never counts as a match.
+
 ### Inspiration
 
 Ask a vector index for a ClickHouse engineer and it returns people who sound like the job ad. In our data, the top hit for an analytics role has no ClickHouse at all. Her summary just reads like the ad. Keyword filters fail the other way: someone who has run Kafka Connect pipelines for years but never typed "Kafka" drops out. Both answer "who looks similar?". A hiring lead needs a different answer: can this person do the job, and what proves it? That's a path question, so we built the matching on a graph.
@@ -87,6 +97,7 @@ relate, cypher, typescript, node.js, hono, react, vite, cytoscape.js, openai, ge
 
 - GitHub repo (public from Dec 9, topics `relate`, `relate-neo4j-hackathon`, `relatedb`): https://github.com/anurag629/pathfit
 - Live demo: none. It runs locally with `docker compose up`.
+- The chat, where matching runs, needs the judge's own model key in `.env` (copied from `.env.example`) or pasted in Settings: OpenAI (`gpt-6-luna`, the default), or at no cost OpenRouter (`nvidia/nemotron-3-ultra-550b-a55b:free`) or Gemini's free tier (`gemini-3.5-flash-lite`). The Jobs list, the explorer, the replay and the API work without one.
 
 ## Video demo link (rules, overview)
 
