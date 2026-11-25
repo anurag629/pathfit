@@ -80,6 +80,10 @@ The web UI bundles three typefaces through Fontsource (`@fontsource/*` 5.3.0), e
 - Public Sans: Copyright 2015 The Public Sans Project Authors (<https://github.com/uswds/public-sans>).
 - IBM Plex Mono: Copyright 2017 IBM Corp.
 
+## Relate logo and mascot
+
+The Relate logo and mascot are trademarks of Neo4j, Inc. Section 8 of the hackathon rules lets entries use them to identify Relate, unmodified and in line with the Neo4j brand guidelines (<https://neo4j.design/40a8cff71/p/885563-logo>), without suggesting that Neo4j endorses the project. The files are in `docs/media/brand/`, byte for byte as Relate's own site and repo served them, with their sources and SHA-256 in `docs/media/brand/README.md`. They aren't covered by this repo's MIT license, and Pathfit isn't affiliated with or endorsed by Neo4j.
+
 ## Libraries used by the generator
 
 - `@faker-js/faker` (MIT) for fictional names.

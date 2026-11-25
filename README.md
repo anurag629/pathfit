@@ -4,7 +4,9 @@ Hiring matches you can argue with. Builders and companies talk to an agent inste
 
 ![Two routes to the same job: Agnieszka reaches Apache Kafka through Kafka Connect, and Tomasz is one skill short of ClickHouse, drawn as a dashed line](docs/media/hero.png)
 
-Built for the [Relate by Neo4j Hackathon](https://relate.devpost.com/). Demo video (under 2 minutes): to come with the final submission. The plan and its live status are in [plan/STATUS.md](plan/STATUS.md).
+<a href="https://relatedb.ai/"><img src="docs/media/brand/relate-header.png" alt="Relate, the agent-native graph database" width="300"></a>
+
+Built on [Relate](https://relatedb.ai/) for the [Relate by Neo4j Hackathon](https://relate.devpost.com/). Pathfit isn't affiliated with or endorsed by Neo4j. Demo video (under 2 minutes): to come with the final submission. The plan and its live status are in [plan/STATUS.md](plan/STATUS.md).
 
 ## Use case
 
@@ -178,6 +180,7 @@ pnpm data:check      # two builds match, the committed store is current and unde
 | Hero personas, [data/sources/personas.yaml](data/sources/personas.yaml): invented people, companies and jobs | written for Pathfit | MIT (this repo) |
 | all-MiniLM-L6-v2, ONNX export by Xenova | [Hugging Face](https://huggingface.co/Xenova/all-MiniLM-L6-v2) | [Apache-2.0](https://www.apache.org/licenses/LICENSE-2.0) |
 | Barlow Semi Condensed, Public Sans, IBM Plex Mono (through @fontsource 5.3.0) | [Fontsource](https://fontsource.org/) | [SIL OFL 1.1](https://openfontlicense.org/) |
+| The Relate logo and mascot, unmodified, in [docs/media/brand](docs/media/brand/README.md) | [relatedb.ai](https://relatedb.ai/) and [github.com/relatedb/relate](https://github.com/relatedb/relate) | Trademarks of Neo4j, Inc., used as section 8 of the hackathon rules allows. Not covered by this repo's license |
 
 This product includes information from the O\*NET 31.0 Database by the U.S. Department of Labor, Employment and Training Administration (USDOL/ETA). Used under the CC BY 4.0 license. O\*NET® is a trademark of USDOL/ETA. Pathfit has modified all or some of this information. USDOL/ETA has not approved, endorsed, or tested these modifications. City and country data from GeoNames, licensed under CC BY 4.0, filtered and reduced to the fields Pathfit uses.
 
@@ -207,4 +210,4 @@ Reused code written before Nov 11, 2026: none. The first commit is dated Nov 18,
 
 ## License
 
-[MIT](LICENSE)
+[MIT](LICENSE), except the Relate logo and mascot in `docs/media/brand/`, which are trademarks of Neo4j, Inc. and are used unmodified to identify Relate.
