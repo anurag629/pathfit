@@ -290,6 +290,15 @@ describe("labels, flags and order", () => {
     expect(r.flags.map((f) => f.text)).toEqual(["Rate $60/h, over the budget's $50/h."]);
     const salary = brief({ rate: { max: 50_000, unit: "year" } });
     expect(scoreCandidate(salary, reach, strong, ctx).flags).toEqual([]);
+    // I-08: another currency compares at fx.ts's rough rate; an unknown one doesn't compare.
+    const euros = brief({ rate: { max: 45, unit: "hour", currency: "EUR" } });
+    expect(scoreCandidate(euros, reach, strong, ctx).flags.map((f) => f.text)).toEqual([
+      "Rate $60/h, a little over the budget's 45 EUR/h (about $52).",
+    ]);
+    const enough = brief({ rate: { max: 55, unit: "hour", currency: "EUR" } });
+    expect(scoreCandidate(enough, reach, strong, ctx).flags).toEqual([]);
+    const unknown = brief({ rate: { max: 1, unit: "hour", currency: "XYZ" } });
+    expect(scoreCandidate(unknown, reach, strong, ctx).flags).toEqual([]);
     const idle = scoreCandidate(brief(), reach, { ...strong, availability: "not looking" }, ctx);
     expect(idle.flags.map((f) => f.kind)).toEqual(["not_looking"]);
   });

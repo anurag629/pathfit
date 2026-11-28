@@ -71,7 +71,7 @@ async function turnEnds(): Promise<void> {
   await expect(page.getByRole("button", { name: "Stop" })).toBeHidden();
 }
 
-test("b1: vector search puts Lena first, and Pathfit ranks her 102nd", async () => {
+test("b1: vector search puts Lena first, and Pathfit ranks her 103rd", async () => {
   // The cut starts from the committed store. Later beats can be rerun alone with --grep.
   const ines = (await (
     await page.request.get(`/api/explain?job=${JOB}&builder=h-ines`)
@@ -90,7 +90,7 @@ test("b1: vector search puts Lena first, and Pathfit ranks her 102nd", async () 
   const problem = page.getByRole("region", { name: "The problem" });
   const text = problem.locator(".landing-problem");
   await scrollTo(text, "start");
-  await expect(text, "cut 0:00 'Pathfit ranks her 102nd'").toContainText("Lena drops to 102nd");
+  await expect(text, "cut 0:00 'Pathfit ranks her 103rd'").toContainText("Lena drops to 103rd");
   await rec.mark("text", { text, h2: text.locator("h2") });
   await hold(7000);
   const slope = problem.locator(".landing-slope");
@@ -99,7 +99,7 @@ test("b1: vector search puts Lena first, and Pathfit ranks her 102nd", async () 
   await hold(8000);
   const lena102 = slope.getByText("Lena Hoffmann").last();
   await scrollTo(lena102);
-  await expect(slope, "cut 0:00 'Pathfit ranks her 102nd'").toContainText("#102");
+  await expect(slope, "cut 0:00 'Pathfit ranks her 103rd'").toContainText("#103");
   await rec.mark("further", { lena102, slope });
   await hold(8000);
   await rec.mark("end");
@@ -188,7 +188,7 @@ test("find work (walkthrough): the jobs that fit Inês now, and AWS as the bigge
   await rec.stop();
 });
 
-test("b4: Fernquill's one line ranks 313, and Inês is explained down to her sentence", async () => {
+test("b4: Fernquill's one line ranks 314, and Inês is explained down to her sentence", async () => {
   await open(`/chat/new?lane=hiring&as=h-c-fernquill`);
   await rec.start("b4-hiring");
   await hold(2500);
@@ -196,16 +196,16 @@ test("b4: Fernquill's one line ranks 313, and Inês is explained down to her sen
   await rec.mark("sent");
   const results = page.getByRole("region", { name: "Results card" });
   await expect(results).toBeVisible();
-  await expect(results, "cut 0:53 'ranks 313 builders'").toContainText("313 ranked");
+  await expect(results, "cut 0:53 'ranks 314 builders'").toContainText("314 ranked");
   await expect(results.getByRole("listitem").first(), "cut 0:53 'Joris leads'").toContainText(
     "Joris van Dijk",
   );
   await turnEnds();
   await rec.mark("turn-end");
-  await scrollTo(results.getByText(/313 ranked/));
+  await scrollTo(results.getByText(/314 ranked/));
   await rec.mark("results", {
     results,
-    meta: results.getByText(/313 ranked/),
+    meta: results.getByText(/314 ranked/),
     first: results.getByRole("listitem").first(),
   });
   await hold(14000);

@@ -1,5 +1,5 @@
 // P11.T04/T05/T09: every capture for both videos, in the one order that keeps their numbers true
-// (D-053). The walkthrough's key-free chapters run first on the committed store (Lena is 102nd
+// (D-053). The walkthrough's key-free chapters run first on the committed store (Lena is 103rd
 // only before Inês's chat), then the Devpost cut's chats, then the explorer on the chat facts.
 // The store is saved as data/demo-session.rl, the image is rebuilt so the replay can read it, and
 // the replay and the terminal are captured last.

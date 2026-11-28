@@ -502,7 +502,10 @@ describe("builder lane over SSE", () => {
       (await h.json("POST", "/api/sessions", { lane: "builder", subject: "b-nobody" })).status,
     ).toBe(404);
     // A real company is only ever someone's earlier employer (D-056): it can't hire.
-    const real = await h.json("POST", "/api/sessions", { lane: "hiring", subject: "c-e-3i-group" });
+    const real = await h.json("POST", "/api/sessions", {
+      lane: "hiring",
+      subject: "c-e-alibaba-group",
+    });
     expect(real.status).toBe(400);
     expect(real.body.message).toMatch(/real company/);
     expect((await h.json("GET", "/api/sessions/nope")).status).toBe(404);

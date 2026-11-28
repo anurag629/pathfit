@@ -37,11 +37,11 @@ ORDER BY nodes DESC, label;
 | "Project"    | 4703  |
 | "City"       | 2028  |
 | "Builder"    | 2012  |
-| "School"     | 1123  |
-| "Credential" | 713   |
+| "School"     | 1254  |
+| "Credential" | 698   |
 | "Skill"      | 642   |
 | "Job"        | 604   |
-| "Company"    | 571   |
+| "Company"    | 572   |
 | "Country"    | 152   |
 | "Language"   | 31    |
 | "Category"   | 14    |
@@ -139,7 +139,7 @@ ORDER BY builder, missing;
 
 ## 6. Why similarity alone misleads
 
-The same job through the vector index only: the job's own embedding against every builder's. Lena comes first and has no ClickHouse at all. Lena's summary reads like the job, so the embeddings agree. Pathfit ranks Lena 102nd of 313, because no route from Lena's profile reaches ClickHouse. Only 3 of these 10 are in Pathfit's top 10.
+The same job through the vector index only: the job's own embedding against every builder's. Lena comes first and has no ClickHouse at all. Lena's summary reads like the job, so the embeddings agree. Pathfit ranks Lena 103rd of 314, because no route from Lena's profile reaches ClickHouse. Only 3 of these 10 are in Pathfit's top 10.
 
 ```cypher
 MATCH (j:Job {id: 'h-j-analytics'})
@@ -150,18 +150,18 @@ RETURN b.name AS builder, round(similarity, 3) AS similarity,
 ORDER BY similarity DESC, builder;
 ```
 
-| builder            | similarity | has_clickhouse |
-|--------------------|------------|----------------|
-| "Lena Hoffmann"    | 0.877      | false          |
-| "Maya Okafor"      | 0.866      | true           |
-| "Isioma Oluwakemi" | 0.859      | true           |
-| "Joris van Dijk"   | 0.856      | true           |
-| "Sarah Farrell"    | 0.853      | false          |
-| "Justin Maggio"    | 0.847      | false          |
-| "Helene Jensen"    | 0.845      | true           |
-| "Percy Wuckert"    | 0.841      | true           |
-| "Madeleine Björk"  | 0.839      | true           |
-| "Toney Leuschke"   | 0.838      | true           |
+| builder                   | similarity | has_clickhouse |
+|---------------------------|------------|----------------|
+| "Lena Hoffmann"           | 0.877      | false          |
+| "Maya Okafor"             | 0.866      | true           |
+| "Joris van Dijk"          | 0.856      | true           |
+| "Sarah Farrell"           | 0.853      | false          |
+| "Helene Jensen"           | 0.849      | true           |
+| "Justin Maggio"           | 0.847      | false          |
+| "Isioma Oluwakemi"        | 0.839      | true           |
+| "José Malave Arias"       | 0.839      | true           |
+| "Agnieszka Wróbel"        | 0.837      | true           |
+| "Ricardo Badillo Heredia" | 0.837      | true           |
 
 ## 7. Full-text search, then the evidence
 
@@ -180,11 +180,11 @@ ORDER BY score DESC, builder;
 | builder             | score | clickhouse_level | projects | roles |
 |---------------------|-------|------------------|----------|-------|
 | "Agnieszka Wróbel"  | 6.57  | 3                | 2        | 1     |
-| "Eirik Rasmussen"   | 6.22  | 2                | 0        | 1     |
+| "Eirik Rasmussen"   | 6.17  | 2                | 0        | 1     |
+| "José Malave Arias" | 6.08  | 4                | 1        | 3     |
+| "Elina Kallio"      | 6.03  | 3                | 1        | 3     |
+| "Emilio Wiza"       | 6.03  | 1                | 0        | 1     |
 | "Maya Okafor"       | 6.03  | 3                | 1        | 1     |
-| "Quinten Hettinger" | 6.03  | 2                | 0        | 2     |
-| "Emilio Wiza"       | 5.99  | 1                | 0        | 1     |
-| "José Malave Arias" | 5.94  | 4                | 1        | 3     |
 
 ## 8. Distance
 
@@ -226,7 +226,7 @@ ORDER BY relationships DESC;
 
 | src             | relationships | generator                                     | as_of     | datasets                                                                                                                                                                                                                                                                              |
 |-----------------|---------------|-----------------------------------------------|-----------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| "seed:v1"       | 127934        | "tools/datagen"                               | "2026-11" | ["O*NET 31.0 Software Skills (CC BY 4.0)", "GeoNames cities15000 (CC BY 4.0)", "Job Description Dataset by Ravender Singh Rana, Kaggle (CC0 1.0)", "university-domains-list by Hipo (MIT)", "data/sources/skills.yaml", "certification names in tools/datagen/src/generate/index.ts"] |
+| "seed:v1"       | 128448        | "tools/datagen"                               | "2026-11" | ["O*NET 31.0 Software Skills (CC BY 4.0)", "GeoNames cities15000 (CC BY 4.0)", "Job Description Dataset by Ravender Singh Rana, Kaggle (CC0 1.0)", "university-domains-list by Hipo (MIT)", "data/sources/skills.yaml", "certification names in tools/datagen/src/generate/index.ts"] |
 | "seed:personas" | 471           | "data/sources/personas.yaml, written by hand" | "2026-11" | ["data/sources/personas.yaml", "GeoNames cities15000 (CC BY 4.0)", "university-domains-list by Hipo (MIT)"]                                                                                                                                                                           |
 
 ## 10. The recorded session

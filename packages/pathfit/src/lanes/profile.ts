@@ -123,14 +123,17 @@ export async function readProfile(store: Store, id: string): Promise<Profile | u
     projects: rows(row.projects)
       .map((p) => ({ ...item(p), description: strOrNull(p.description), role: strOrNull(p.role) }))
       .sort(newestFirst),
-    education: rows(row.education).map((e) => ({
-      school: str(e.school),
-      degree: strOrNull(e.degree),
-      field: strOrNull(e.field),
-      from: strOrNull(e.from),
-      to: strOrNull(e.to),
-      src: str(e.src),
-    })),
+    // Newest first, like roles: a master's above the bachelor's before it (I-09).
+    education: rows(row.education)
+      .map((e) => ({
+        school: str(e.school),
+        degree: strOrNull(e.degree),
+        field: strOrNull(e.field),
+        from: strOrNull(e.from),
+        to: strOrNull(e.to),
+        src: str(e.src),
+      }))
+      .sort((a, b) => (b.to ?? b.from ?? "").localeCompare(a.to ?? a.from ?? "")),
     languages: rows(row.languages).map((l) => ({
       code: str(l.code),
       name: str(l.name),

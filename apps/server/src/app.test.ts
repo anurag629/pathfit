@@ -102,13 +102,13 @@ describe("key-free API (T10)", () => {
   });
 
   test("a builder's profile carries the about text and certifications (Q-008)", async () => {
-    const { status, body } = await get("/api/builders/b-0001");
+    const { status, body } = await get("/api/builders/b-0009");
     expect(status).toBe(200);
     expect(body.summary.length).toBeGreaterThan(40);
     expect(body.credentials).toContainEqual({
       title: "Microsoft Certified: Azure Developer Associate",
       issuer: "Microsoft",
-      year: 2023,
+      year: 2025,
     });
     expect((await get("/api/builders/h-ines")).body.credentials).toEqual([]);
   });

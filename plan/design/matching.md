@@ -128,6 +128,8 @@ A builder's `rate` is hourly contract pay. A yearly budget is a salary, which is
 
 The first version converted salaries at 1,800 hours a year, as the generator does. With that rule every hero persona was flagged over budget: Joris charges $95/h against job A's $58/h equivalent. Generated builders also run about 15% over the hourly budgets of their own seniority, so most contract searches will show some `over_budget` flags. That is a calibration gap in the generated data, not in the ranker.
 
+Builders' rates are in US dollars. A budget in another currency compares at the rough rate in `packages/pathfit/src/match/fx.ts`, and the flag names both: "Rate $60/h, a little over the budget's 45 EUR/h (about $52)." A currency missing from that table isn't compared (I-08). Generated posts pay in their city's currency where the table has it, and in US dollars where the currency moves too fast to price in (Argentina, Turkey, Ukraine, Nigeria, Egypt). Contract and part-time posts pay by the hour: a part-time post at the salary's share of 1,800 hours, a contract at 1.4 times that, since a contractor has no paid leave or benefits. With the premium, a generated builder's rate sits at about four fifths of the top of a contract budget for their own seniority and place, where it used to run about 15% over it.
+
 ## Reverse match and openers
 
 `reverse(store, builderId)` recalls jobs two ways:

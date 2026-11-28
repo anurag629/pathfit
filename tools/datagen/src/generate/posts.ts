@@ -336,6 +336,8 @@ export interface PostInput {
   stack: string[];
   remote: "remote" | "hybrid" | "onsite";
   engagement: "full-time" | "contract" | "part-time";
+  /** A part-time week's hours (I-08). */
+  hours: number;
   city: string;
   overlap: number;
   /** The last day a seeded post can carry (YYYY-MM-DD). */
@@ -374,6 +376,8 @@ export function jobPost(
   const fromRole = sentences(role.description)
     .map((s) => secondPerson(s, role.role, job.title))
     .filter((s): s is string => s !== null && !offStack(s, keys, matcher))
+    // The post already opens with "As a ..." (I-08).
+    .filter((s) => !/^As an? /.test(s))
     .slice(0, 2);
   const where =
     job.remote === "remote"
@@ -385,7 +389,7 @@ export function jobPost(
     job.engagement === "contract"
       ? " This is a contract role."
       : job.engagement === "part-time"
-        ? " This is a part-time role."
+        ? ` This is a part-time role, about ${job.hours} hours a week.`
         : "";
   const description = [
     `As ${article} ${lowerTitle} at ${job.company}, you'll work on ${job.thing}.`,

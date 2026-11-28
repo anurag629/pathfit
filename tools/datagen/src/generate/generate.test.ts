@@ -3,9 +3,12 @@
 import { skillKey } from "@pathfit/core";
 import { describe, expect, test } from "vitest";
 import { loadOntology } from "../ontology.ts";
-import { generate, SIZES } from "./index.ts";
-import { type Dataset, KEY_PROP, toMonths } from "./model.ts";
-import { GENERIC_SLOTS, seniorityFor } from "./tracks.ts";
+import { canGrant, type Degree } from "./employers.ts";
+import { generate, payCurrency, SIZES } from "./index.ts";
+import { type Dataset, KEY_PROP, type RelRec, toMonths } from "./model.ts";
+import { loadPlaces } from "./places.ts";
+import { thingsFor } from "./text.ts";
+import { GENERIC_SLOTS, seniorityFor, type Track } from "./tracks.ts";
 
 const config = { version: "test", ...SIZES.v0 } as Parameters<typeof generate>[0];
 const data = generate(config);
@@ -192,5 +195,111 @@ describe("generator", () => {
   test("embedding texts are short enough for the model", () => {
     const sizes = (d: Dataset) => d.embed.map((e) => e.text.split(/\s+/).length);
     expect(Math.max(...sizes(data))).toBeLessThan(120);
+  });
+});
+
+describe("realism (I-08, I-09)", () => {
+  const props = (label: string, key: unknown) =>
+    data.nodes.find((n) => n.label === label && n.key === key)?.props ?? {};
+  const countryOf = new Map(rels("IN").map((r) => [r.from.key, String(r.to.key)]));
+  const industryOf = new Map(rels("IN_INDUSTRY").map((r) => [r.from.key, String(r.to.key)]));
+  const generated = (label: string) => nodes(label).filter((n) => !String(n.key).startsWith("h-"));
+
+  test("a post's team builds something its company's industry makes", () => {
+    const companyOf = new Map(rels("POSTED").map((r) => [r.to.key, r.from.key]));
+    for (const job of generated("Job")) {
+      const industry = industryOf.get(companyOf.get(job.key) as string) as string;
+      const track = job.props.track as Track;
+      const named = thingsFor(track, industry).some((t) =>
+        String(job.props.summary).includes(t.replace(/^(a|an) /, "")),
+      );
+      expect(named, `${job.key} (${industry}): ${job.props.summary}`).toBe(true);
+    }
+  });
+
+  test("a post pays in its city's currency, by the hour when it isn't full-time", () => {
+    const places = loadPlaces();
+    const cityOf = new Map(rels("LOCATED_IN").map((r) => [r.from.key, r.to.key]));
+    for (const job of generated("Job")) {
+      const local = places.countries[countryOf.get(cityOf.get(job.key) as string) as string];
+      expect(job.props.currency).toBe(payCurrency(local?.currency));
+      expect(job.props.budget_unit).toBe(job.props.engagement === "full-time" ? "year" : "hour");
+      expect(Number(job.props.budget_max)).toBeGreaterThan(Number(job.props.budget_min));
+      expect(String(job.props.description).match(/\bAs an? /g)?.length ?? 0).toBeLessThan(2);
+    }
+  });
+
+  test("a summary names work the builder's own roles did", () => {
+    const roles = (b: string) =>
+      rels("WORKED_AS")
+        .filter((r) => r.from.key === b)
+        .map((r) => String(props("Role", r.to.key).description ?? ""))
+        .join(" ");
+    const claim =
+      /(?:Built|Shipped|Designed|Rebuilt|Scaled|Launched|working on|proudest of:) (an? [^,.]+?)(?: with| for|,|\.)/;
+    let checked = 0;
+    for (const b of generated("Builder")) {
+      const m = String(b.props.summary).match(claim);
+      if (!m || /analytic/.test(m[1] as string)) continue; // the decoys' lines are on purpose
+      checked++;
+      expect(roles(String(b.key)), `${b.key}: ${b.props.summary}`).toContain(m[1]);
+    }
+    expect(checked).toBeGreaterThan(100);
+  });
+
+  test("degrees come in order, take their usual time and end before the first job", () => {
+    const firstRole = new Map<unknown, { from: string; title: string }>();
+    for (const r of rels("WORKED_AS")) {
+      const role = props("Role", r.to.key);
+      const seen = firstRole.get(r.from.key);
+      if (!seen || String(role.from) < seen.from) {
+        firstRole.set(r.from.key, { from: String(role.from), title: String(role.title) });
+      }
+    }
+    const byBuilder = new Map<unknown, RelRec[]>();
+    for (const r of rels("STUDIED").filter((r) => !String(r.from.key).startsWith("h-"))) {
+      byBuilder.set(r.from.key, [...(byBuilder.get(r.from.key) ?? []), r]);
+    }
+    expect(byBuilder.size).toBeGreaterThan(100);
+    for (const [builder, studies] of byBuilder) {
+      const degrees = studies.map((s) => s.props.degree);
+      expect(["BSc", "BSc,MSc", "BSc,MSc,PhD"]).toContain(degrees.join(","));
+      for (const s of studies) {
+        const years = yearOf(s.props.to) - yearOf(s.props.from);
+        const range = { BSc: [3, 4], MSc: [1, 2], PhD: [4, 5] }[s.props.degree as Degree];
+        expect(years).toBeGreaterThanOrEqual(range[0] as number);
+        expect(years).toBeLessThanOrEqual(range[1] as number);
+        const school = String(props("School", s.to.key).name);
+        expect(canGrant(school, s.props.degree as Degree), `${school} ${s.props.degree}`).toBe(
+          true,
+        );
+      }
+      const first = firstRole.get(builder);
+      expect(String(studies.at(-1)?.props.to) <= String(first?.from)).toBe(true);
+      if (degrees.includes("PhD")) expect(first?.title).not.toMatch(/^Junior /);
+    }
+  });
+
+  test("most builders have worked in their own country", () => {
+    const home = new Map(
+      rels("LIVES_IN").map((r) => [r.from.key, countryOf.get(r.to.key as string)]),
+    );
+    const based = new Map(
+      rels("BASED_IN").map((r) => [r.from.key, countryOf.get(r.to.key as string)]),
+    );
+    const at = new Map(rels("AT").map((r) => [r.from.key, based.get(r.to.key)]));
+    const hosts = new Set(based.values());
+    let never = 0;
+    let counted = 0;
+    for (const b of generated("Builder")) {
+      const country = home.get(b.key);
+      if (!hosts.has(country)) continue;
+      counted++;
+      const where = rels("WORKED_AS")
+        .filter((r) => r.from.key === b.key)
+        .map((r) => at.get(r.to.key));
+      if (!where.includes(country)) never++;
+    }
+    expect(never / counted).toBeLessThan(0.25);
   });
 });

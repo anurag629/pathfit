@@ -1,6 +1,6 @@
 // P11.T04: puts the Docker app back to the committed store before a capture (D-053), then checks
 // the state the video starts from: the key from .env held, Inês partial at 40 on Fernquill's role,
-// and Lena 102nd by route. Prints the URL to capture against.
+// and Lena 103rd by route. Prints the URL to capture against.
 //
 //   pnpm video:reset                      on the port .env or PATHFIT_PORT picks (8787 by default)
 //   PATHFIT_PORT=8789 pnpm video:reset    beside a dev server on 8787
@@ -45,8 +45,8 @@ const checks = [
     `${ines.label} ${ines.score}`,
   ],
   ["Lena is 1st by similarity", compare.vector[0]?.id === "h-lena", compare.vector[0]?.id],
-  ["Lena is 102nd by route", lena?.routeRank === 102, String(lena?.routeRank)],
-  ["313 ranked", compare.total === 313, String(compare.total)],
+  ["Lena is 103rd by route", lena?.routeRank === 103, String(lena?.routeRank)],
+  ["314 ranked", compare.total === 314, String(compare.total)],
 ];
 let ok = true;
 for (const [what, pass, saw] of checks) {

@@ -91,6 +91,7 @@ describe("a generated post", () => {
     stack: ["Go", "Gin", "PostgreSQL", "Redis", "Docker", "Git"],
     remote: "remote",
     engagement: "full-time",
+    hours: 20,
     city: "Berlin",
     overlap: 4,
     anchor: "2026-11-20",

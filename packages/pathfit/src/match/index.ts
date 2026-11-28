@@ -2,6 +2,7 @@
 export * from "./brief.ts";
 export * from "./evidence.ts";
 export * from "./explain.ts";
+export * from "./fx.ts";
 export * from "./mentions.ts";
 export * from "./parse-job.ts";
 export * from "./reverse.ts";

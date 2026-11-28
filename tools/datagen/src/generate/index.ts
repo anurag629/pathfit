@@ -1,11 +1,13 @@
 // P04.T04: the whole seeded dataset as records. No store access here: build.ts writes it.
 import { createHash } from "node:crypto";
 import { allFakers } from "@faker-js/faker";
-import { skillKey } from "@pathfit/core";
+import { skillKey, USD_PER } from "@pathfit/core";
 import { loadOnet, loadOntology, type Ontology, onetPopularity, onetRelated } from "../ontology.ts";
 import { loadPersonas, PERSONAS_SRC, type Personas } from "../personas.ts";
 import { type Career, generateCareer, pickStack } from "./careers.ts";
 import {
+  canGrant,
+  type Degree,
   employerSummary,
   loadUniversities,
   pickSchool,
@@ -39,6 +41,7 @@ import {
   projectText,
   summary,
   thingFor,
+  type Work,
 } from "./text.ts";
 import {
   GENERIC_SLOTS,
@@ -49,6 +52,30 @@ import {
   type Track,
   titleFor,
 } from "./tracks.ts";
+
+/** The currency a post pays in: the city's own, when fx.ts has a rate for it (I-08). */
+export function payCurrency(local: string | undefined): string {
+  return local && USD_PER[local] !== undefined ? local : "USD";
+}
+
+/** The step a salary rounds to: 5,000 in US dollars as before; elsewhere two leading digits. */
+export function salaryStep(x: number, currency: string): number {
+  if (currency === "USD") return 5000;
+  const magnitude = 10 ** Math.max(0, Math.floor(Math.log10(Math.max(1, x))) - 1);
+  return x / magnitude >= 30 ? magnitude * 5 : magnitude;
+}
+
+export function roundSalary(x: number, currency: string): number {
+  const step = salaryStep(x, currency);
+  return Math.round(x / step) * step;
+}
+
+/** An hourly rate stays whole; above 100 in its own currency, it keeps two leading digits. */
+export function roundRate(x: number, currency: string): number {
+  if (currency === "USD" || x < 100) return Math.round(x);
+  const magnitude = 10 ** (Math.floor(Math.log10(x)) - 1);
+  return Math.round(x / magnitude) * magnitude;
+}
 
 export interface GenerateConfig {
   version: string;
@@ -252,7 +279,9 @@ export function generate(config: GenerateConfig): Dataset {
           return r.weighted(companies, (c) => {
             if (c.id === previous) return 0;
             let w = places.region(c.city) === region ? 4 : 1;
-            if (c.city.country === city.country) w *= 2;
+            // Most people work in their own country for part of a career (I-09): at 40, about one
+            // in eight never has (they work remotely abroad) and three in five roles are at home.
+            if (c.city.country === city.country) w *= 40;
             if (prev && c.industry.name === prev.industry.name) w *= 1.5;
             return w;
           }).id;
@@ -284,10 +313,18 @@ export function generate(config: GenerateConfig): Dataset {
       ...new Set(career.roles.map((r) => companyById.get(r.companyId)?.industry.name ?? "")),
     ].filter(Boolean);
     const head = headline(career.track, career.seniority, top);
+    // What each role worked on, the same draw dressCareer's role descriptions make (I-09).
+    const industryOf = (role: Career["roles"][number]) =>
+      companyById.get(role.companyId)?.industry.name ?? "";
+    const work: Work[] = career.roles.map((role, i) => ({
+      thing: thingFor(career.track, rng.fork(`role-text:${i}`).int(0, 1000), industryOf(role)),
+      industry: industryOf(role),
+      current: role.to === null,
+    }));
     const text =
       cohort === "decoy"
         ? decoySummary(rng, career.years, top)
-        : summary(rng, career.track, career.years, top, industries);
+        : summary(rng, career.track, career.years, top, industries, work);
     const factor = rateFactor(region, city.country);
     const baseRate = { junior: 35, mid: 55, senior: 80, staff: 100, principal: 120 }[
       career.seniority
@@ -320,13 +357,18 @@ export function generate(config: GenerateConfig): Dataset {
     });
     out.embed.push({ label: "Builder", key: id, text: `${head}. ${text}` });
     out.rel("LIVES_IN", ["Builder", id], ["City", city.id]);
-    dressCareer(rng, ontology, matcher, jobRoles, career, (role) => {
+    dressCareer(rng, ontology, matcher, jobRoles, career, industryOf, (role) => {
       // One earlier role may move to a real company in the same industry (D-056).
-      const industry = companyById.get(role.companyId)?.industry.name ?? "";
-      return employers.get(industry) ?? [];
+      return employers.get(industryOf(role)) ?? [];
     }).forEach(writeEmployer);
+    const studies = education(rng.fork("education"), city, places, career, universities);
+    // Someone with a doctorate starts above junior (I-09).
+    const first = career.roles[0];
+    if (first && studies.some((s) => s.degree === "PhD")) {
+      first.title = first.title.replace(/^Junior /, "");
+    }
     writeCareer(out, ontology, id, career);
-    writeBuilderExtras(out, rng, id, city, places, career, universities);
+    writeBuilderExtras(out, rng, id, city, places, career, studies);
   }
 
   // ---------- Jobs ----------
@@ -373,11 +415,17 @@ export function generate(config: GenerateConfig): Dataset {
       1000 *
       rateFactor(places.region(company.city), company.city.country) *
       (0.9 + rng.next() * 0.25);
-    const hourly = engagement === "contract";
-    const mid = hourly ? annual / 1800 : annual;
+    // Contract and part-time posts pay by the hour; a part-time post with a full salary misleads
+    // (I-08). A part-time week's hours come from their own stream.
+    const hourly = engagement !== "full-time";
+    const partTimeHours = rng.fork("part-time").pick([16, 20, 24]);
+    // A contractor charges more than the salary's hourly share: no paid leave, no benefits, gaps
+    // between contracts. A part-time employee is paid the salary's share.
+    const mid = engagement === "contract" ? (annual / 1800) * 1.4 : hourly ? annual / 1800 : annual;
     const overlap = remote === "remote" ? rng.pick([3, 4, 4, 5]) : 6;
     const { text, thing } = jobSummary(rng, track, {
       company: company.name,
+      industry: company.industry.name,
       title,
       must: [...must],
       extra,
@@ -394,14 +442,20 @@ export function generate(config: GenerateConfig): Dataset {
       stack: stack.skills,
       remote,
       engagement,
+      hours: partTimeHours,
       city: company.city.name,
       overlap,
       anchor,
     });
-    // A salary reads in round thousands; an hourly rate stays to the dollar.
-    const round = (x: number) => (hourly ? Math.round(x) : Math.round(x / 5000) * 5000);
-    const budgetMin = round(mid * 0.88);
-    const budgetMax = hourly ? round(mid * 1.12) : Math.max(round(mid * 1.12), budgetMin + 5000);
+    // I-08: pay in the city's own currency, at fx.ts's rough rate, where it's one the table has;
+    // elsewhere in US dollars, as posts in fast-moving currencies often are.
+    const currency = payCurrency(places.countries[company.city.country]?.currency);
+    const local = (usd: number) => usd / (USD_PER[currency] ?? 1);
+    const round = (x: number) => (hourly ? roundRate(x, currency) : roundSalary(x, currency));
+    const budgetMin = round(local(mid * 0.88));
+    const budgetMax = hourly
+      ? Math.max(round(local(mid * 1.12)), budgetMin + 1)
+      : Math.max(round(local(mid * 1.12)), budgetMin + salaryStep(budgetMin, currency));
     out.node("Job", id, {
       id,
       title,
@@ -420,7 +474,7 @@ export function generate(config: GenerateConfig): Dataset {
       budget_min: budgetMin,
       budget_max: budgetMax,
       budget_unit: hourly ? "hour" : "year",
-      currency: "USD",
+      currency,
     });
     out.embed.push({ label: "Job", key: id, text: `${title}. ${text}` });
     out.rel("POSTED", ["Company", company.id], ["Job", id]);
@@ -534,6 +588,7 @@ function dressCareer(
   matcher: ReturnType<typeof ontologyMatcher>,
   file: JobRolesFile,
   career: Career,
+  industryOf: (role: Career["roles"][number]) => string,
   realFor: (role: Career["roles"][number]) => RealEmployer[],
 ): RealEmployer[] {
   const ladder = rng.fork("ladder");
@@ -562,7 +617,7 @@ function dressCareer(
       describedAs,
       stackKeys(o, role.skills),
       role.to === null,
-      thingFor(career.track, text.int(0, 1000)),
+      thingFor(career.track, text.int(0, 1000), industryOf(role)),
       named,
     );
     if (description) role.description = description;
@@ -630,6 +685,75 @@ function writeCareer(out: Collector, o: Ontology, builderId: string, career: Car
   }
 }
 
+interface Study {
+  degree: Degree;
+  field: string;
+  school: string;
+  name: string;
+  from: string;
+  to: string;
+}
+
+/**
+ * I-09: a builder's degrees, about three in four have one. A master's follows a bachelor's and a
+ * doctorate a master's, each the length it takes in that country, at a school that grants it, and
+ * the last one ends the June before the first job starts. Drawn from its own stream: nothing the
+ * ranker reads comes from here.
+ */
+function education(
+  rng: Rng,
+  city: City,
+  places: Places,
+  career: Career,
+  universities: Universities,
+): Study[] {
+  if (!rng.chance(0.75)) return [];
+  const country = city.country;
+  const phd = career.track === "ml" ? 1.5 : career.track === "data" ? 0.6 : 0.2;
+  const top = rng.weighted(["BSc", "MSc", "PhD"] as const, (d) =>
+    d === "BSc" ? 6 : d === "MSc" ? 3 : phd,
+  );
+  const path: Degree[] =
+    top === "BSc" ? ["BSc"] : top === "MSc" ? ["BSc", "MSc"] : ["BSc", "MSc", "PhD"];
+  const threeYear = places.region(city) === "Europe" || ["GB", "AU", "NZ"].includes(country);
+  const years: Record<Degree, number> = {
+    BSc: threeYear ? 3 : 4,
+    MSc: ["GB", "IE", "AU", "NZ"].includes(country) ? 1 : 2,
+    PhD: ["US", "CA"].includes(country) ? 5 : 4,
+  };
+  const [startYear = 2020, startMonth = 1] = career.start.split("-").map(Number);
+  let end = startMonth >= 7 ? startYear : startYear - 1;
+  const dates = new Map<Degree, { from: number; to: number }>();
+  for (const degree of [...path].reverse()) {
+    dates.set(degree, { from: end - years[degree], to: end });
+    end -= years[degree];
+  }
+  const studies: Study[] = [];
+  let field = "";
+  for (const degree of path) {
+    const { from, to } = dates.get(degree) as { from: number; to: number };
+    // Data science degrees only began in the mid-2010s.
+    const fields = FIELDS.filter((f) => f !== "Data Science" || from >= 2014);
+    field = degree === "BSc" || (degree === "MSc" && !rng.chance(0.6)) ? rng.pick(fields) : field;
+    if (!fields.includes(field)) field = rng.pick(fields);
+    const previous = studies.at(-1)?.name;
+    const stay = previous !== undefined && rng.chance(0.5) && canGrant(previous, degree);
+    const name = stay
+      ? (previous as string)
+      : (pickSchool(rng.fork(`school:${degree}`), universities, country, city.name, degree) ??
+        `University of ${city.name}`);
+    studies.push({
+      degree,
+      field,
+      school: schoolId(country, name),
+      name,
+      from: `${from}-09`,
+      to: `${to}-06`,
+    });
+  }
+  return studies;
+}
+
 function writeBuilderExtras(
   out: Collector,
   rng: Rng,
@@ -637,7 +761,7 @@ function writeBuilderExtras(
   city: City,
   places: Places,
   career: Career,
-  universities: Universities,
+  studies: Study[],
 ): void {
   const country = places.countries[city.country];
   const local = country?.languages[0];
@@ -650,19 +774,13 @@ function writeBuilderExtras(
     out.node("Language", local, { code: local, name: languageNames.of(local) ?? local });
     out.rel("SPEAKS", ["Builder", id], ["Language", local], { fluency: "native" });
   }
-  if (rng.chance(0.75)) {
-    // A real university in the builder's country (P12), drawn from its own stream.
-    const name =
-      pickSchool(rng.fork("school"), universities, city.country, city.name) ??
-      `University of ${city.name}`;
-    const school = schoolId(city.country, name);
-    out.node("School", school, { id: school, name, country: city.country });
-    const startYear = Number(career.start.slice(0, 4)) - rng.int(3, 5);
-    out.rel("STUDIED", ["Builder", id], ["School", school], {
-      degree: rng.weighted(["BSc", "MSc", "PhD"], (d) => (d === "BSc" ? 6 : d === "MSc" ? 3 : 0.5)),
-      field: rng.pick(FIELDS),
-      from: `${startYear}-09`,
-      to: `${startYear + rng.int(3, 4)}-06`,
+  for (const study of studies) {
+    out.node("School", study.school, { id: study.school, name: study.name, country: city.country });
+    out.rel("STUDIED", ["Builder", id], ["School", study.school], {
+      degree: study.degree,
+      field: study.field,
+      from: study.from,
+      to: study.to,
     });
   }
   const has = new Set(career.claims.map((c) => c.skill));
@@ -825,7 +943,7 @@ function writePersonas(
       budget_min: j.budget.min,
       budget_max: j.budget.max,
       budget_unit: j.budget.unit,
-      currency: "USD",
+      currency: j.budget.currency ?? "USD",
     });
     out.embed.push({ label: "Job", key: j.id, text: `${j.title}. ${j.summary}` });
     out.rel("POSTED", ["Company", j.company], ["Job", j.id]);

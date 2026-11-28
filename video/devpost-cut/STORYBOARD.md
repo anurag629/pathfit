@@ -45,11 +45,11 @@ Scene 2 (1.2–2.5 s): "Pathfit" in display type slides up under the line, the d
 
 ## Frame 2: Similarity isn't a skill
 
-- scene: The landing page's comparison. A callout pins Lena's line: "1st by similarity", then it swaps to "102nd by route" as the voice says it
+- scene: The landing page's comparison. A callout pins Lena's line: "1st by similarity", then it swaps to "103rd by route" as the voice says it
 - duration: 15s
 - transition_in: route sweep, station "Similarity"
 - status: outline
-- voiceover: "Ask vector search for a ClickHouse engineer and Lena comes first. She sounds like the job, but there's no ClickHouse in her profile. Pathfit ranks her 102nd. It matches on routes through a graph, not on wording."
+- voiceover: "Ask vector search for a ClickHouse engineer and Lena comes first. She sounds like the job, but there's no ClickHouse in her profile. Pathfit ranks her 103rd. It matches on routes through a graph, not on wording."
 - src: compositions/02-similarity.html
 - footage: footage/b1-similarity.mp4 (hero at 0 s, the problem section from about 3 s)
 - blueprint: device-surface-showcase (Adapt: the footage window is the hero; the camera pushes in on the comparison instead of cycling screens)
@@ -57,7 +57,7 @@ Scene 2 (1.2–2.5 s): "Pathfit" in display type slides up under the line, the d
 Scene 1 (0–3 s): the window rises on the landing hero; the footage scrolls to "The problem" on its own.
 Scene 2 (3–8 s): on "Lena comes first", punch in to the slope chart; a callout pins her line: "Lena · 1st by similarity".
 Scene 3 (8–11 s): on "no ClickHouse", a second callout: "no ClickHouse in her profile".
-Scene 4 (11–15 s): on "102nd", the first callout's number swaps to "102nd by route" (hard cut on the word); pull back to the whole section as the value line lands. Constraint: the numbers on the callout are the ones on screen.
+Scene 4 (11–15 s): on "103rd", the first callout's number swaps to "103rd by route" (hard cut on the word); pull back to the whole section as the value line lands. Constraint: the numbers on the callout are the ones on screen.
 
 ## Frame 3: Your key, in memory
 

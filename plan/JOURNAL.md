@@ -8,15 +8,17 @@ Done:
 
 - The author approved the canvas's Relate artboards and asked to finish what's left. The app now shows the Relate marks (P08.T12, D-062): the logomark and "Built on Relate" in the footer of every screen with the trademark and no-endorsement line, and the logomark and Archie beside the landing page's Relate section. The landing's run block gained the `.env` step, so it matches the README again (LD03).
 - The logomark file picks its color from the system setting, which the app's theme switch can't reach, so the app draws the same two paths in the same two colors and lets the theme pick. A unit test holds the paths and the mascot's bytes to `docs/media/brand/`, and a browser spec checks all four pairings of app theme and system setting, in Firefox and WebKit too.
+- I-08 and I-09 are fixed (D-063), and the store is rebuilt. Posts build things their company's industry makes, pay in their city's currency (USD where it moves too fast), and pay contract and part-time work by the hour; the scorer compares an hourly budget in another currency at a rough rate. Summaries name work from the builder's own roles, degrees follow each other at schools that grant them and end before the first job, and about one builder in eight has never worked in their own country, down from 853 of 1,402.
+- The rebuild moved two of the video's numbers: Lena is 103rd on Fernquill's job, not 102nd, and 314 builders rank, not 313. The script, storyboard, beat test, capture spec, reset check, README, Devpost draft and `docs/queries.md` say so now; the two narration lines are voiced again at P11.T11. `docs/media/results.png` is recaptured on the new data.
+- The profile panel lists degrees newest first, and the Jobs list reads "2.4M INR" and "1.2B VND" instead of thousands of thousands.
 
 Next:
 
-- I-08 and I-09: the author chose to fix them before the freeze.
-- Dec 3: the freeze, clone test #1 and round 2.
+- Dec 3: the freeze, clone test #1 and round 2 (DT01 and DT02 get their second read on the new data).
 
 Blocked: nothing.
 
-AI used: Claude Code (Claude Opus 5.5) built the marks from the approved artboards and wrote their tests.
+AI used: Claude Code (Claude Opus 5.5) built the marks from the approved artboards, changed the generator and the scorer for I-08 and I-09, rebuilt the store and wrote the tests.
 
 Hours:
 

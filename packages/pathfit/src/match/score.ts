@@ -4,6 +4,7 @@
 import { toMonths } from "../profile/claims.ts";
 import type { Brief, DealBreaker, Requirement } from "./brief.ts";
 import { hours, km, nearMissText } from "./explain.ts";
+import { toUsd } from "./fx.ts";
 import { overlapHours, WORKDAY } from "./time.ts";
 import type {
   BuilderFacts,
@@ -297,20 +298,22 @@ export function scoreCandidate(
   const logistics: number[] = [];
   // A builder's rate is hourly contract pay. A yearly budget is a salary, a different price for
   // the same person, and the graph holds no salary expectation, so only hourly budgets compare.
-  // Builders' rates are in USD, so only a budget in USD is compared (Q-030).
-  if (
-    brief.rate?.unit === "hour" &&
-    (brief.rate.currency ?? "USD") === "USD" &&
-    facts.rate !== null
-  ) {
-    const max = brief.rate.max;
-    if (facts.rate <= max) logistics.push(1);
+  // Builders' rates are in USD (Q-030); a budget in another currency compares at the rough rate
+  // in fx.ts (I-08), and one in a currency it doesn't have isn't compared.
+  const currency = brief.rate?.currency ?? "USD";
+  const maxUsd = brief.rate?.unit === "hour" ? toUsd(brief.rate.max, currency) : null;
+  if (brief.rate && maxUsd !== null && facts.rate !== null) {
+    if (facts.rate <= maxUsd) logistics.push(1);
     else {
-      const little = facts.rate <= max * 1.15;
+      const little = facts.rate <= maxUsd * 1.15;
       logistics.push(little ? 0.6 : 0.2);
+      const budget =
+        currency === "USD"
+          ? `$${Math.round(maxUsd)}/h`
+          : `${Math.round(brief.rate.max)} ${currency}/h (about $${Math.round(maxUsd)})`;
       flags.push({
         kind: "over_budget",
-        text: `Rate $${facts.rate}/h, ${little ? "a little " : ""}over the budget's $${Math.round(max)}/h.`,
+        text: `Rate $${facts.rate}/h, ${little ? "a little " : ""}over the budget's ${budget}.`,
       });
     }
   }

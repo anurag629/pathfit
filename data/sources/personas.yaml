@@ -314,7 +314,7 @@ jobs:
     remote: remote
     tz_window: [9, 17]
     min_overlap_hours: 4
-    budget: { min: 85000, max: 105000, unit: year }
+    budget: { min: 85000, max: 105000, unit: year, currency: EUR }
     summary: "Fernquill Analytics is hiring a senior analytics engineer to own the ClickHouse cluster behind our customer dashboards. Events arrive through Kafka, about two billion a day, and you'll design the tables, materialized views and rollups that keep queries under a second. You'll need ClickHouse and Kafka. dbt, Python and Airflow are a plus. Remote within Europe, with at least 4 hours of overlap with Berlin working hours."
     description: "You'll own the ClickHouse cluster behind the customer dashboards. Events arrive through Kafka, and you'll design the tables, materialized views and rollups that keep queries under a second."
     responsibilities:
@@ -356,7 +356,7 @@ jobs:
     remote: remote
     tz_window: [9, 17]
     min_overlap_hours: 4
-    budget: { min: 90000, max: 115000, unit: year }
+    budget: { min: 90000, max: 115000, unit: year, currency: EUR }
     summary: "Skellmere Pay is hiring a backend engineer for the platform that moves card and bank payments for 12,000 European merchants. Payment events flow through Kafka into Go services on Kubernetes. You'll need Go, Kafka and Kubernetes. PostgreSQL, gRPC and Terraform are a plus. Remote, with at least 4 hours of overlap with Dublin working hours."
     description: "You'll work on the platform that moves card and bank payments for 12,000 European merchants. Payment events flow through Kafka into Go services on Kubernetes, and you'll build and run the services that authorize, route and settle them."
     responsibilities:

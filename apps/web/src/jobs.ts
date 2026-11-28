@@ -9,13 +9,19 @@ export interface Budget {
   currency: string | null;
 }
 
-/** "85,000" to "85k" for salaries; hourly rates stay whole. */
-function amount(n: number, unit: string | null): string {
-  if (unit === "hour") return String(Math.round(n));
-  return n >= 1000 ? `${Math.round(n / 1000)}k` : String(n);
+/**
+ * "85,000" to "85k", "2,400,000" to "2.4M" and "1,200,000,000" (VND) to "1.2B" for salaries; hourly rates stay whole below
+ * 10,000, so "60" reads as 60 but "590,000" (VND, I-08) reads as "590k".
+ */
+export function amount(n: number, unit: string | null): string {
+  const short = (x: number) => x.toFixed(1).replace(/\.0$/, "");
+  if (n >= 1_000_000_000) return `${short(n / 1_000_000_000)}B`;
+  if (n >= 1_000_000) return `${short(n / 1_000_000)}M`;
+  if (unit === "hour" && n < 10_000) return String(Math.round(n));
+  return n >= 1000 ? `${Math.round(n / 1000)}k` : String(Math.round(n));
 }
 
-/** "85k to 105k USD a year", "60 to 75 USD an hour", or null without a budget. */
+/** "85k to 105k EUR a year", "60 to 75 USD an hour", or null without a budget. */
 export function payLine(b: Budget): string | null {
   if (b.max === null && b.min === null) return null;
   const currency = b.currency ?? "USD";

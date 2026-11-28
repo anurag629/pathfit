@@ -15,7 +15,7 @@ About 230 spoken words. The voice sets each beat's length, and waits on the mode
 
 | Time | On screen | Says |
 |---|---|---|
-| 0:00 to 0:15 | Landing page, then scroll to the vector-versus-route chart. Lena's line drops from 1st to 102nd. | "Ask vector search for a ClickHouse engineer and Lena comes first. She sounds like the job, but there's no ClickHouse in her profile. Pathfit ranks her 102nd. It matches on routes through a graph, not on wording." |
+| 0:00 to 0:15 | Landing page, then scroll to the vector-versus-route chart. Lena's line drops from 1st to 103rd. | "Ask vector search for a ClickHouse engineer and Lena comes first. She sounds like the job, but there's no ClickHouse in her profile. Pathfit ranks her 103rd. It matches on routes through a graph, not on wording." |
 | 0:15 to 0:23 | Settings: OpenAI selected, the key already held. | "Chat runs on your own model key. It stays in the server's memory and never touches the graph." |
 | 0:23 to 0:53 | Builder chat as Inês. Her sentence is typed. The card with her new stations. Confirm. Her routes to Fernquill's role draw in, and Partial becomes Match. | "Meet Inês, a backend engineer in Lisbon. She tells the builder chat about her ad events pipeline, in plain words. Pathfit proposes one card: the project, plus Kafka and ClickHouse at level two, worked out from her dates. Nothing is saved until she confirms. Now her routes to Fernquill's analytics role redraw, and she's a match." |
 | 0:53 to 1:23 | Hiring chat as Fernquill: "Let's find people for our Senior Analytics Engineer role." The results card. Then "Why is Inês Duarte a match?" and the explanation card ending at her sentence. | "Now the other side. Fernquill is hiring. One line, and Pathfit builds the brief from their job and ranks 313 builders by route. Joris leads, with both must-haves met directly. Why is Inês a match? Each route ends at her own words, from the chat a minute ago." |
@@ -47,7 +47,7 @@ Each one is on screen when it's said, and a check fails if the data stops saying
 | Number | Where it shows | Held by |
 |---|---|---|
 | Lena 1st by similarity | Landing, "The problem": the stat and the slope chart | `tools/video/beats.test.ts` |
-| Lena 102nd by route | The same stat ("By route 102nd") | `beats.test.ts`, and the capture asserts it on screen |
+| Lena 103rd by route | The same stat ("By route 103rd") | `beats.test.ts`, and the capture asserts it on screen |
 | Kafka and ClickHouse at level two | The confirmation card | `capture.spec.ts` |
 | Inês partial (40), then match (66) | Her routes panel ("Partial, 40" struck through, then "Match 66") | `beats.test.ts` for 40, `capture.spec.ts` for 66 |
 | 313 builders | The results card, "313 ranked" | `beats.test.ts` |
@@ -68,7 +68,7 @@ The voice reads `say` in `narration.json`, and captions use `caption`. Names the
 | Lena | LAY-na |
 | Agnieszka | ag-NYESH-ka |
 | Fernquill | FERN-kwill |
-| 102nd | a hundred and second |
+| 103rd | a hundred and third |
 | 313 | three hundred and thirteen |
 | CLI | C L I |
 | PostgreSQL | Postgres ("Postgres-Q-L" came out garbled) |

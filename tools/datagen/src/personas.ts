@@ -63,7 +63,8 @@ export interface HeroJob {
   remote: "remote" | "hybrid" | "onsite";
   tzWindow: [number, number];
   minOverlapHours: number;
-  budget: { min: number; max: number; unit: "year" | "hour" };
+  /** Pay in the post's own currency, USD when the persona file doesn't say (I-08). */
+  budget: { min: number; max: number; unit: "year" | "hour"; currency?: string };
   summary: string;
   /** The post as people read it (P12): "The role", "What you'll do" and the benefits. */
   description: string;

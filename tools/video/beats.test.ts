@@ -38,9 +38,9 @@ describe("the video's numbers on data/pathfit.rl", () => {
 
   const at = (id: string) => ranked.results.find((r) => r.builder.id === id);
 
-  test("cut 0:00: vector search puts Lena first, and Pathfit ranks her 102nd", () => {
+  test("cut 0:00: vector search puts Lena first, and Pathfit ranks her 103rd", () => {
     expect(vector[0]?.id, "cut 0:00 'Lena comes first'").toBe("h-lena");
-    expect(ranked.positions?.["h-lena"]?.rank, "cut 0:00 'Pathfit ranks her 102nd'").toBe(102);
+    expect(ranked.positions?.["h-lena"]?.rank, "cut 0:00 'Pathfit ranks her 103rd'").toBe(103);
     expect(
       at("h-lena")?.missing.map((m) => m.key),
       "cut 0:00 'no ClickHouse'",
@@ -55,8 +55,8 @@ describe("the video's numbers on data/pathfit.rl", () => {
     expect(ines?.score, "script: Inês 'partial (40)'").toBe(40);
   });
 
-  test("cut 0:55: 313 builders ranked, and Joris leads with both must-haves met directly", () => {
-    expect(ranked.total, "cut 0:55 'ranks 313 builders by route'").toBe(313);
+  test("cut 0:55: 314 builders ranked, and Joris leads with both must-haves met directly", () => {
+    expect(ranked.total, "cut 0:55 'ranks 314 builders by route'").toBe(314);
     const joris = ranked.results[0];
     expect(joris?.builder.id, "cut 0:55 'Joris leads'").toBe("h-joris");
     expect(joris?.score, "walkthrough 1:45 'Joris at 95'").toBe(95);

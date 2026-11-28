@@ -25,7 +25,7 @@ In the order of the points (D-062). Every path is in the repo.
 
 - Relate and connected context (30): the README's "How it uses Relate", then any query in `docs/queries.md`, pasted into `relate --read-only -d data/pathfit.rl`. `docker compose --profile inspect up` serves the live graph read-only over HTTP, Bolt and MCP. In the app, the explorer's session layer shows the agent's own turns, tool calls and writes in the same graph.
 - Functionality and completeness (25): with a key, "Run this search in the hiring chat" on the start page ranks Fernquill's job, and "Why is Inês Duarte a match?" explains it down to Inês's own sentence. The builder and find-work chats are one click away. With no key, the Jobs page, the explorer and the replay.
-- Usefulness (20): the README's "Use case", and the "Vector search alone" toggle on Fernquill's ranking, where Lena drops from 1st to 102nd.
+- Usefulness (20): the README's "Use case", and the "Vector search alone" toggle on Fernquill's ranking, where Lena drops from 1st to 103rd.
 - Documentation and reproducibility (15): the README's "Setup and run" and "Without Docker". From a fresh clone, `docker compose up` reached the first match in 298 s in our clean-machine test.
 - Creativity (10): the agent's sessions live in the graph it writes to, so the explorer follows any fact a chat wrote back to the sentence behind it. A near miss is drawn as a dashed line and never counts as a match.
 
@@ -49,7 +49,7 @@ It helps a hiring lead stop guessing from similarity scores and see the evidence
 - Builders and jobs are placed in real cities, each with a point and a time zone.
 - The agent's sessions are in the same graph: Session, Entry, ToolCall, ToolExecution and Confirmation. Every fact carries a `src`, and a chat-written fact's `src` names the tool execution that wrote it, which leads back to the user's message.
 
-The question only the graph answers: for each must-have, which route reaches it from this builder, and what dated work backs that route? In the committed data, vector search ranks Lena first for Fernquill's analytics role. Pathfit ranks her 102nd of 313, because no route of hers reaches ClickHouse. Only 3 of the vector top 10 are in Pathfit's top 10.
+The question only the graph answers: for each must-have, which route reaches it from this builder, and what dated work backs that route? In the committed data, vector search ranks Lena first for Fernquill's analytics role. Pathfit ranks her 103rd of 314, because no route of hers reaches ClickHouse. Only 3 of the vector top 10 are in Pathfit's top 10.
 
 ### How we built it
 

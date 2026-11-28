@@ -21,9 +21,32 @@ export function slug(text: string): string {
 
 // ---------- universities ----------
 
-/** Schools a software engineer is unlikely to come from. */
+/**
+ * Schools a software engineer is unlikely to come from: the arts, faith, health and the forces,
+ * and (I-09) business, economics, law, design, hospitality and the sea, which grant no computing
+ * degree. "Académie" in France is a school district, not a school.
+ */
 const NOT_A_FIT =
-  /\b(arts?|music|musik|theater|theatre|film|fernsehen|seminary|bible|divinity|christian|catholic|katholische?|nursing|dental|police|military|bundeswehr|beauty|culinary|fashion|teachers?|dance|drama|sports?)\b|theolog|philosoph|medic|pharmac|veterin|agricultur|pedagog|conservator/i;
+  /\b(arts?|music|musik|theater|theatre|film|fernsehen|seminary|bible|divinity|christian|catholic|katholische?|nursing|dental|police|military|bundeswehr|beauty|culinary|fashion|teachers?|dance|drama|sports?|naval|navy|air force|armed forces|law|legal|business|hotel|hotelaria|turismo|tourism|marketing|maritime|nautica|food|construction|design|architecture|humanities|public policy|social)\b|theolog|philosoph|medic|pharmac|veterin|agricultur|pedagog|conservator|econom|ekonom|wirtschaft|management|managment|gesti[oó]n|comercial|bancaria|acad[eé]mie d|sozial/i;
+
+/** I-09: the degrees a school can grant. Any school that fits grants a bachelor's. */
+export type Degree = "BSc" | "MSc" | "PhD";
+
+/** Research universities and institutes of technology grant doctorates. */
+const RESEARCH =
+  /univers|uniwersytet|egyetem|univerzita|[üu]niversite|institute of (science|technology)|science and technology|polytechni|politechni|politecnic|technion|technische hochschule/i;
+/** Universities of applied sciences and university colleges teach, but don't grant doctorates. */
+const TEACHING_ONLY =
+  /applied sciences|uygulamal|university college|fachhochschule|community college|college of technology|vocational/i;
+/** Schools that grant a master's as well as a bachelor's, short of a doctorate. */
+const MASTERS =
+  /institut|instituto|hochschule|polytechnic|college of engineering|engineering college|school of engineering|tecnol[oó]gico|technolog/i;
+
+export function canGrant(name: string, degree: Degree): boolean {
+  if (degree === "BSc") return true;
+  const research = RESEARCH.test(name) && !TEACHING_ONLY.test(name);
+  return degree === "PhD" ? research : research || MASTERS.test(name);
+}
 
 export interface Universities {
   byCountry: Record<string, string[]>;
@@ -37,14 +60,20 @@ export function schoolId(country: string, name: string): string {
   return `s-${country.toLowerCase()}-${slug(name)}`;
 }
 
-/** A real university in the country, more often one in the builder's own city. */
+/**
+ * A real university in the country that grants the degree, more often one in the builder's own
+ * city, or null when the country has none.
+ */
 export function pickSchool(
   rng: Rng,
   universities: Universities,
   country: string,
   city: string,
+  degree: Degree = "BSc",
 ): string | null {
-  const names = (universities.byCountry[country] ?? []).filter((n) => !NOT_A_FIT.test(n));
+  const names = (universities.byCountry[country] ?? []).filter(
+    (n) => !NOT_A_FIT.test(n) && canGrant(n, degree),
+  );
   if (names.length === 0) return null;
   const local = slug(city);
   return rng.weighted(names, (n) => (slug(n).includes(local) ? 12 : 1));

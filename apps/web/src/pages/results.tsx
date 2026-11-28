@@ -145,7 +145,7 @@ function Background({ id }: { id: string }) {
             ))}
           </ol>
           {education.map((e) => (
-            <p key={e.school} className="results-career__school">
+            <p key={`${e.degree}:${e.school}:${e.from}`} className="results-career__school">
               {[e.degree, e.field].filter(Boolean).join(" in ")}
               {e.degree || e.field ? ", " : ""}
               {e.school}

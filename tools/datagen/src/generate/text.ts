@@ -77,6 +77,85 @@ const THINGS: Record<Track, string[]> = {
   ],
 };
 
+/**
+ * I-08: the industries a thing fits, for the things that don't fit every company. A classroom
+ * tools company doesn't hire for a fitness tracker. Anything not listed here fits any industry.
+ * "A job board" fits none: it stays a side project.
+ */
+const FITS: Record<string, string[]> = {
+  "a checkout flow": [
+    "E-commerce",
+    "Fintech",
+    "Travel",
+    "Media",
+    "Gaming",
+    "Education",
+    "Mobility",
+  ],
+  "a booking interface": ["Travel", "Healthtech", "Mobility", "Education", "Logistics"],
+  "a content editor": ["Media", "Education", "Marketing tech", "E-commerce", "Developer tools"],
+  "a payments API": ["Fintech", "E-commerce", "Travel", "Mobility", "Gaming"],
+  "an order management service": ["E-commerce", "Logistics"],
+  "an inventory service": ["E-commerce", "Logistics", "Travel"],
+  "a search API": ["E-commerce", "Media", "Travel", "Education", "Developer tools", "AI"],
+  "a billing engine": [
+    "Fintech",
+    "Developer tools",
+    "Energy",
+    "Media",
+    "Marketing tech",
+    "AI",
+    "Security",
+    "Healthtech",
+  ],
+  "a multi-tenant SaaS backend": [
+    "Developer tools",
+    "Security",
+    "Marketing tech",
+    "Healthtech",
+    "Education",
+    "Logistics",
+    "AI",
+    "Fintech",
+    "Energy",
+  ],
+  "a marketplace web app": ["E-commerce", "Travel", "Mobility"],
+  "a scheduling app": ["Healthtech", "Education", "Logistics", "Mobility"],
+  "a CRM for small teams": ["Marketing tech", "Fintech"],
+  "a learning platform": ["Education"],
+  "a job board": [],
+  "a subscription web app": ["Media", "Gaming", "Education", "Developer tools", "AI", "Healthtech"],
+  "a banking app": ["Fintech"],
+  "a fitness tracker": ["Healthtech"],
+  "a delivery app": ["E-commerce", "Logistics"],
+  "a travel companion app": ["Travel", "Mobility"],
+  "an offline-first field app": ["Logistics", "Energy", "Healthtech"],
+  "a chat app": ["Gaming", "Media", "Healthtech", "Education"],
+  "a ride booking app": ["Mobility", "Travel"],
+  "a habit tracker": ["Healthtech", "Education"],
+  "a recommendation model": [
+    "E-commerce",
+    "Media",
+    "Gaming",
+    "Travel",
+    "Education",
+    "Marketing tech",
+  ],
+  "a fraud detection model": ["Fintech", "E-commerce", "Security", "Travel", "Gaming"],
+  "a forecasting model": ["Logistics", "Energy", "E-commerce", "Fintech", "Mobility", "Travel"],
+  "an image tagging service": ["Media", "E-commerce", "AI", "Security"],
+  "a search ranking model": ["E-commerce", "Travel", "Media", "Education", "AI", "Developer tools"],
+};
+
+/** For a mobile team at a company none of the mobile things fit. */
+const MOBILE_ANY = ["a customer mobile app", "a mobile companion app"];
+
+/** The things a team in this track could build at a company in this industry. */
+export function thingsFor(track: Track, industry: string): string[] {
+  const fit = THINGS[track].filter((t) => FITS[t]?.includes(industry) ?? true);
+  return fit.length > 0 ? fit : track === "mobile" ? MOBILE_ANY : THINGS[track];
+}
+
 const VERBS = ["Built", "Shipped", "Designed", "Rebuilt", "Scaled", "Launched"];
 /** Each reads after a noun or a clause: "a payments API, shipped in under six months". */
 const OUTCOMES = [
@@ -125,14 +204,28 @@ export function headline(track: Track, seniority: Seniority, top: string[]): str
   return `${title} · ${top.slice(0, 3).join(", ")}`;
 }
 
+/** Something a builder worked on in one of their roles, and the industry of that company. */
+export interface Work {
+  thing: string;
+  industry: string;
+  current: boolean;
+}
+
+/**
+ * A builder's summary. What it says they built is one of the things their own roles worked on
+ * (I-09), and "lately" is their current role's.
+ */
 export function summary(
   rng: Rng,
   track: Track,
   years: number,
   top: string[],
   industries: string[],
+  work: Work[],
 ): string {
-  const thing = rng.pick(THINGS[track]);
+  const done = rng.pick(work);
+  const now = work.find((w) => w.current) ?? (work.at(-1) as Work);
+  const thing = done.thing;
   const span = yearsPhrase(years);
   const inds = list(industries.slice(0, 2).map(industryWord));
   const where = inds ? ` in ${inds}` : "";
@@ -142,9 +235,9 @@ export function summary(
     case 0:
       return `${span} of ${lower(track)} work${where}. ${rng.pick(VERBS)} ${thing} with ${skills}, ${outcome}.`;
     case 1:
-      return `I'm a ${lower(track)} with ${span.toLowerCase()} of experience${where}. Lately I've been working on ${thing} with ${skills}.`;
+      return `I'm a ${lower(track)} with ${span.toLowerCase()} of experience${where}. Lately I've been working on ${now.thing} with ${skills}.`;
     case 2:
-      return `${label(track)} focused on ${list(top.slice(0, 2))}. ${rng.pick(VERBS)} ${thing}${inds ? ` for ${article(industryWord(industries[0] ?? ""))} ${industryWord(industries[0] ?? "")} company` : ""}, ${outcome}.`;
+      return `${label(track)} focused on ${list(top.slice(0, 2))}. ${rng.pick(VERBS)} ${thing}${done.industry ? ` for ${article(industryWord(done.industry))} ${industryWord(done.industry)} company` : ""}, ${outcome}.`;
     default:
       return `I've spent ${span.toLowerCase()} building software${inds ? ` for ${inds}` : ""}, mostly with ${skills}. The work I'm proudest of: ${thing}, ${outcome}.`;
   }
@@ -364,6 +457,8 @@ export function companySummary(
 
 export interface JobText {
   company: string;
+  /** The company's industry: what the team builds has to fit it (I-08). */
+  industry: string;
   title: string;
   must: string[];
   extra: string[];
@@ -374,7 +469,7 @@ export interface JobText {
 
 /** The post's summary, and the thing it says the team builds (the post body names the same one). */
 export function jobSummary(rng: Rng, track: Track, job: JobText): { text: string; thing: string } {
-  const thing = rng.pick(THINGS[track]);
+  const thing = rng.pick(thingsFor(track, job.industry));
   const opener = [
     `${job.company} is hiring to build and run ${thing}.`,
     `Join ${job.company} to work on ${thing}.`,
@@ -394,8 +489,11 @@ export function jobSummary(rng: Rng, track: Track, job: JobText): { text: string
   return { text: `${opener}${need}${plus}${where}`, thing };
 }
 
-/** A thing someone in this track builds, for a role description (drawn by kind, not at random). */
-export function thingFor(track: Track, kind: number): string {
-  const things = THINGS[track];
+/**
+ * A thing someone in this track builds, for a role description (drawn by kind, not at random),
+ * one that fits the company's industry when there is one.
+ */
+export function thingFor(track: Track, kind: number, industry?: string): string {
+  const things = industry ? thingsFor(track, industry) : THINGS[track];
   return things[kind % things.length] as string;
 }
