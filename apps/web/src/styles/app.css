@@ -170,6 +170,20 @@ a.pf-btn {
   font-size: 14px;
 }
 
+.app-footer__relate {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 44px;
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.app-footer__relate:hover span {
+  text-decoration: underline;
+}
+
 .page {
   width: 100%;
   max-width: 1216px;
@@ -472,6 +486,39 @@ a.pf-btn {
   color: var(--on-action);
 }
 
+.landing-relate {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.landing-relate__mascot {
+  flex: none;
+  width: 112px;
+  height: 112px;
+}
+
+.landing-relate__head {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.landing-relate__mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  align-self: flex-start;
+  min-height: 44px;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.landing-relate__mark:hover .pf-eyebrow {
+  text-decoration: underline;
+}
+
 .landing-run__code {
   flex: 1 1 420px;
   min-width: 0;
@@ -500,6 +547,13 @@ a.pf-btn {
   .landing-h2 {
     font-size: 30px;
     line-height: 32px;
+  }
+  .landing-relate {
+    gap: var(--space-4);
+  }
+  .landing-relate__mascot {
+    width: 80px;
+    height: 80px;
   }
   .landing-split__text,
   .landing-split__figure,

@@ -1,9 +1,11 @@
 // The frame every screen shares: the header with the nav and "Start chat", the footer with the
-// theme switch, and the provider settings that decide where "Start chat" goes (D-045).
+// Relate mark, the trademark line and the theme switch (D-062), and the provider settings that
+// decide where "Start chat" goes (D-045).
 import type { ProviderSettingsView } from "@pathfit/contracts";
 import { createContext, type ReactNode, useContext, useEffect, useState } from "react";
 import { type ApiFailure, useApi } from "./api.ts";
 import { PROVIDER_NAMES } from "./ds/key.tsx";
+import { RelateMark } from "./relate-mark.tsx";
 import { Link, useLocation } from "./router.tsx";
 
 interface SettingsState {
@@ -113,8 +115,17 @@ function Footer() {
   };
   return (
     <footer className="app-footer">
-      <span>Pathfit, a Relate hackathon project.</span>
-      <span>Every builder, job and hiring company in it is made up.</span>
+      <a className="app-footer__relate" href="https://relatedb.ai/">
+        <RelateMark height={16} />
+        <span>Built on Relate</span>
+      </a>
+      <span>
+        A Relate by Neo4j Hackathon project. Every builder, job and hiring company in it is made up.
+      </span>
+      <span>
+        Relate and its logo and mascot are trademarks of Neo4j, Inc. Pathfit isn't affiliated with
+        or endorsed by Neo4j.
+      </span>
       <button type="button" className="pf-btn pf-btn--ghost app-footer__theme" onClick={flip}>
         {theme === "dark" ? "Light theme" : "Dark theme"}
       </button>

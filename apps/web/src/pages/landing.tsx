@@ -12,6 +12,7 @@ import { QueryFold } from "../ds/query.tsx";
 import { Route } from "../ds/route.tsx";
 import { RankSlope } from "../ds/slope.tsx";
 import { QUERY_NOTES } from "../queries.ts";
+import { ARCHIE_SRC, RelateMark } from "../relate-mark.tsx";
 import { Link } from "../router.tsx";
 import { ordinal, routeOf } from "../routes.ts";
 import { useChatEntry, useSettings } from "../shell.tsx";
@@ -272,10 +273,24 @@ export function Landing() {
       <section className="landing-band" aria-labelledby="relate-title">
         <div className="landing-split">
           <div className="landing-split__text">
-            <span className="pf-eyebrow">Built on Relate</span>
-            <h2 id="relate-title" className="landing-h2">
-              The graph is the product.
-            </h2>
+            <div className="landing-relate">
+              <img
+                className="landing-relate__mascot"
+                src={ARCHIE_SRC}
+                alt="Archie, the Relate mascot, at a laptop"
+                width={112}
+                height={112}
+              />
+              <div className="landing-relate__head">
+                <a className="landing-relate__mark" href="https://relatedb.ai/">
+                  <RelateMark height={24} />
+                  <span className="pf-eyebrow">Built on Relate</span>
+                </a>
+                <h2 id="relate-title" className="landing-h2">
+                  The graph is the product.
+                </h2>
+              </div>
+            </div>
             <ul className="landing-list">
               <li>
                 One file in the repo holds it all: <code>data/pathfit.rl</code>, with{" "}
@@ -311,12 +326,12 @@ export function Landing() {
             </h2>
             <p className="landing-p landing-run__p">
               One command builds the image, clones the committed graph into a volume and serves the
-              app. Open Settings, add a key, and start a chat.
+              app. Put one model key in <code>.env</code>, or add it in Settings, and start a chat.
             </p>
           </div>
           <pre className="landing-run__code">
             {
-              "git clone https://github.com/anurag629/pathfit.git\ncd pathfit\ndocker compose up\n# then open http://localhost:8787"
+              "git clone https://github.com/anurag629/pathfit.git\ncd pathfit\ncp .env.example .env   # then add one model key\ndocker compose up\n# then open http://localhost:8787"
             }
           </pre>
         </div>

@@ -17,7 +17,7 @@ Sources in the last column: O is the overview page, R the official rules, F the 
 | C07 | First commit dated on or after Nov 11, 2026 | Required | P00.AC4 | `git log --reverse` first commit 2026-11-18 | R |
 | C08 | Reused earlier code or libraries disclosed | Required if any | P10.T04 | README "Tools and AI used" section | R |
 | C38 | A `.env.example` in the repo, and no real API key committed | Required | P02.T07, P13.T10 | `git ls-files .env.example`; `.env` is ignored; `pnpm keys:scan` (every tracked file and both stores) in CI and the pre-commit hook; QA DT05 | A |
-| C39 | Relate logo and mascot used only unmodified, per the Neo4j brand guidelines | Required if used | P10.T06, P11.T11 | The README header uses `relate-header.png` whole, with the trademark and no-endorsement lines (README, `data/sources/LICENSES.md`, `docs/media/brand/README.md`, SHA-256 there). Still to come: the app (P08.T12) and the video cards (P11.T11) | A |
+| C39 | Relate logo and mascot used only unmodified, per the Neo4j brand guidelines | Required if used | P10.T06, P11.T11 | The README header uses `relate-header.png` whole, with the trademark and no-endorsement lines (README, `data/sources/LICENSES.md`, `docs/media/brand/README.md`, SHA-256 there). The app (P08.T12) draws the logomark from the file's own two paths in its own two colors, follows the app's theme, and serves the mascot byte for byte; `apps/web/src/brand.test.ts` checks both against `docs/media/brand/`, and `apps/web/e2e/brand.spec.ts` checks in Chromium, Firefox and WebKit that no filter, transform, opacity or shadow touches either mark (QA LD04). Still to come: the video cards (P11.T11) | A |
 
 ## README
 

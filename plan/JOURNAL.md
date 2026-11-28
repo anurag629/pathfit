@@ -2,6 +2,24 @@
 
 One entry per working day, newest first. Keep it short. The "AI used" lines are what the README and the Devpost form draw on for the AI-use statement the rules require, so record every AI tool and what it did.
 
+## 2026-11-28 (Sat)
+
+Done:
+
+- The author approved the canvas's Relate artboards and asked to finish what's left. The app now shows the Relate marks (P08.T12, D-062): the logomark and "Built on Relate" in the footer of every screen with the trademark and no-endorsement line, and the logomark and Archie beside the landing page's Relate section. The landing's run block gained the `.env` step, so it matches the README again (LD03).
+- The logomark file picks its color from the system setting, which the app's theme switch can't reach, so the app draws the same two paths in the same two colors and lets the theme pick. A unit test holds the paths and the mascot's bytes to `docs/media/brand/`, and a browser spec checks all four pairings of app theme and system setting, in Firefox and WebKit too.
+
+Next:
+
+- I-08 and I-09: the author chose to fix them before the freeze.
+- Dec 3: the freeze, clone test #1 and round 2.
+
+Blocked: nothing.
+
+AI used: Claude Code (Claude Opus 5.5) built the marks from the approved artboards and wrote their tests.
+
+Hours:
+
 ## 2026-11-25 (Wed)
 
 Done:

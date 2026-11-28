@@ -11,3 +11,5 @@ Each file is byte for byte what its source served on 2026-11-25. The rules say t
 | `relate-archie-laptop.webp` (640×640) | <https://relatedb.ai/img/11-archie-relate-laptop.webp> | `09cd8fe786c918e20f4aab10f53442f1d1c0bbc74bdc6b0d4f29f5e73362f8a4` |
 
 Only the file names changed. The logomark draws itself navy, or white when the viewer's system is in dark mode.
+
+The app (P08.T12) shows both marks. It serves a byte for byte copy of the mascot from `apps/web/public/brand/`. It draws the logomark inline from this file's two paths, in the same two colors, so that the app's theme switch picks the color instead of the system setting, which the file can't see (`apps/web/src/relate-mark.tsx`). `apps/web/src/brand.test.ts` checks the copy and the paths against the files here.

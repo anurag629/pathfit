@@ -33,6 +33,7 @@ The checklist for P13 (D-058). Each round runs the whole list in Chrome against 
 | LD01 | Every link and button on `/` goes where its label says | fail Q-017 | | |
 | LD02 | The README's no-key paths (Jobs and a post, a fact's source, the replay) are each three clicks or fewer from `/`, and with a key "Run this search in the hiring chat" reaches the full ranking | pass | | |
 | LD03 | The run commands on the page match the README, and the sample cards match what the app shows | pass, after the clone URL matched the README's (b764d15) | | |
+| LD04 | The Relate marks (D-062): the footer on every screen and the landing page show the logomark navy on the light theme and white on the dark one, whatever the system's setting, beside "Built on Relate" linking to relatedb.ai; the mascot is whole and square; the trademark and no-endorsement line is in the footer; at phone and desktop width nothing overlaps | n/a: added after round 1 | | |
 
 ### Results, opened from a chat
 

@@ -35,6 +35,12 @@ describe("the design system's tokens (P08.AC4)", () => {
     }
   });
 
+  test("brand.css holds the Relate logo's own two colours and no other (D-062)", () => {
+    const brand = read("brand.css");
+    const colours = [...brand.matchAll(/#[0-9a-fA-F]{3,8}\b|\brgba?\([^)]*\)|\bhsla?\([^)]*\)/g)];
+    expect(colours.map((m) => m[0].toLowerCase())).toEqual(["#002b43", "#ffffff"]);
+  });
+
   test("fonts come from the font tokens", () => {
     for (const [name, css] of Object.entries(sheets)) {
       const families = [...css.matchAll(/font-family:\s*([^;]+);/g)].map((m) => m[1]?.trim());

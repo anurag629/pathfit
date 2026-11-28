@@ -1,0 +1,20 @@
+/* D-062: the Relate logomark in the logo file's own two colors, navy on the light theme and white
+   on the dark one (docs/media/brand/relate-logomark.svg). They're Relate's colors, not the design
+   system's, so they live here and not in tokens.css; tokens.test.ts allows these two and no other.
+   Nothing else may touch the mark: no filter, transform, opacity or other fill (brand.spec.ts). */
+:root,
+[data-theme="light"] {
+  --relate-mark: #002b43;
+}
+[data-theme="dark"] {
+  --relate-mark: #ffffff;
+}
+
+.relate-mark {
+  flex: none;
+  display: block;
+}
+
+.relate-mark path {
+  fill: var(--relate-mark);
+}
