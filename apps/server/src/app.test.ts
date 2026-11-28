@@ -5,6 +5,7 @@ import { join } from "node:path";
 import { loadEmbedder, modelsDir } from "@pathfit/embed";
 import { openReadOnly, repoRoot } from "@pathfit/relate-kit";
 import { beforeAll, describe, expect, test } from "vitest";
+import { threadCount } from "../../../packages/relate-kit/src/testing/threads.ts";
 import { createApp } from "./app.ts";
 import { createLog } from "./log.ts";
 import { ProviderSettings } from "./settings.ts";
@@ -85,6 +86,15 @@ describe("key-free API (T10)", () => {
     expect(status).toBe(200);
     expect(body).toMatchObject({ ok: true, chat: false, store: { readOnly: true } });
   });
+
+  test("health checks leave no threads behind (Q-031)", async () => {
+    // Docker checks health every 5 s. Each check once left three threads, 95,000 in three days.
+    await get("/api/health");
+    const before = threadCount();
+    for (let i = 0; i < 30; i++) expect((await get("/api/health")).status).toBe(200);
+    // Before Q-031: 90 more.
+    expect(threadCount() - before).toBeLessThan(8);
+  }, 60_000);
 
   test("personas and jobs", async () => {
     const { body } = await get("/api/personas");

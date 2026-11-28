@@ -5,9 +5,13 @@ import { resolve } from "node:path";
 import { Database, type Result } from "@relate/relate";
 import { StoreError, toStoreError } from "./errors.ts";
 import { defaultLogger, type Logger } from "./log.ts";
+import { ConnectionPool, poisons } from "./pool.ts";
 import { checkParams, type NamedQuery } from "./queries.ts";
 import { type Params, type QueueOptions, type QueueStats, type Tx, WriteQueue } from "./queue.ts";
 import { recordQuery } from "./trace.ts";
+
+/** Reads that run at once on one Store; more wait for a connection (Q-031). */
+export const READERS = 8;
 
 export interface StoreOptions {
   readOnly?: boolean;
@@ -22,6 +26,7 @@ export class Store {
   readonly log: Logger;
   private readonly db: Database;
   private readonly queue: WriteQueue | undefined;
+  private readonly readers: ConnectionPool;
   private closing: Promise<boolean> | undefined;
 
   constructor(path: string, db: Database, readOnly: boolean, log: Logger, queue?: QueueOptions) {
@@ -29,27 +34,37 @@ export class Store {
     this.db = db;
     this.readOnly = readOnly;
     this.log = log;
+    this.readers = new ConnectionPool(() => db.connect(), READERS);
     this.queue = readOnly
       ? undefined
       : new WriteQueue(() => db.connect(), { ...queue, log: queue?.log ?? log });
   }
 
   /**
-   * A read on its own connection (connect() costs about a microsecond) with queryAsync, so it
-   * never blocks the event loop and never waits behind the write queue.
+   * A read on a pooled connection, not the write queue's, with queryAsync, so it never blocks
+   * the event loop and never waits behind a write. Up to READERS run at once; connections are
+   * reused because Relate keeps a thread for every one it opens (Q-031).
    */
   async read(cypher: string, params: Params = {}): Promise<Result> {
     // Inside a transaction that's always rolled back, so a write statement sent here by mistake
     // can't commit around the queue. Relate reports what a statement did in `queryType`.
-    const conn = this.db.connect();
-    conn.begin();
+    const conn = await this.readers.acquire();
+    let reusable = true;
     let result: Result;
     try {
+      conn.begin();
       result = await conn.queryAsync(cypher, params);
     } catch (error) {
+      if (poisons(error)) reusable = false;
       throw toStoreError(error);
     } finally {
-      conn.rollback();
+      try {
+        conn.rollback();
+      } catch {
+        reusable = false;
+      }
+      if (reusable) this.readers.release(conn);
+      else this.readers.discard();
     }
     if (result.queryType === "w" || result.queryType === "rw") {
       throw new StoreError("write_in_read", "read() got a statement that writes; use write()");
@@ -93,6 +108,11 @@ export class Store {
 
   get queueStats(): QueueStats | undefined {
     return this.queue ? { ...this.queue.stats } : undefined;
+  }
+
+  /** Relate connections this Store has opened: the readers', and the write queue's (Q-031). */
+  get connections(): { readers: ConnectionPool["stats"]; writer: number } {
+    return { readers: this.readers.stats, writer: this.queue?.connectionsOpened ?? 0 };
   }
 
   /**

@@ -1,9 +1,19 @@
-// P03.T02: the single write path. Jobs run one at a time, each in its own transaction on a fresh
-// connection. Relate reports write-write conflicts at commit with `retryable: true` (P01), so a
+// P03.T02: the single write path. Jobs run one at a time, each in its own transaction on the
+// queue's one connection, which is replaced only when it can't be trusted (Q-031: Relate keeps a
+// thread for every connection, so a connection per write leaked one). Relate reports write-write conflicts at commit with `retryable: true` (P01), so a
 // retryable failure is rolled back and the whole job runs again after a short, jittered wait.
 import type { Connection, ParamValue, Result } from "@relate/relate";
 import { isRelateError, StoreError, toStoreError } from "./errors.ts";
 import { defaultLogger, type Logger } from "./log.ts";
+import { poisons } from "./pool.ts";
+
+/**
+ * After a failed commit there's no transaction left, so a refused rollback is expected and the
+ * connection is fine. Any other refused rollback means a statement is still running on it.
+ */
+function committedOrNone(error: unknown): boolean {
+  return error instanceof StoreError && error.kind === "conflict";
+}
 
 export type Params = { [name: string]: ParamValue };
 
@@ -50,6 +60,9 @@ export class WriteQueue {
   };
 
   private readonly connect: () => Connection;
+  private conn: Connection | undefined;
+  /** Connections this queue has opened: one, unless one had to be replaced (Q-031). */
+  connectionsOpened = 0;
 
   constructor(connect: () => Connection, options: QueueOptions = {}) {
     this.connect = connect;
@@ -96,7 +109,11 @@ export class WriteQueue {
   private async execute<T>(job: (tx: Tx) => Promise<T>): Promise<T> {
     const started = performance.now();
     for (let attempt = 1; ; attempt++) {
-      const conn = this.connect();
+      if (!this.conn) {
+        this.conn = this.connect();
+        this.connectionsOpened++;
+      }
+      const conn = this.conn;
       let active = true;
       const tx: Tx = {
         run: async (cypher, params) => {
@@ -132,8 +149,11 @@ export class WriteQueue {
         try {
           conn.rollback();
         } catch {
-          // Nothing to roll back after a failed commit.
+          // Nothing to roll back after a failed commit, or a timed-out statement is still running
+          // on the connection. Either way the next job gets a new one.
+          if (!committedOrNone(error)) this.conn = undefined;
         }
+        if (poisons(error)) this.conn = undefined;
         const mapped = isRelateError(error) ? toStoreError(error) : error;
         if (mapped instanceof StoreError && mapped.retryable && attempt < this.maxAttempts) {
           this.stats.retried++;
