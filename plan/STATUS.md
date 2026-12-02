@@ -74,7 +74,8 @@ Open required items:
 
 ## Risks
 
-9 watched, 0 fired, 3 closed.
+8 watched, 1 fired, 3 closed.
+- Fired: R11 Git history grows with every committed rebuild of the store, so the judges' clone gets slow
 
 ## Cuts
 

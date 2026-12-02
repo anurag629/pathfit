@@ -120,7 +120,11 @@ export function Jobs() {
     as ? `/api/builders/${encodeURIComponent(as)}/jobs?limit=200` : null,
   );
   const { settings } = useSettings();
-  const ask = keyFirst(chatHref("find_work", as), Boolean(settings?.hasKey));
+  // "Someone else" has no profile to look for work with, so its chat acts as the default builder.
+  const ask = keyFirst(
+    chatHref("find_work", as || DEFAULT_SUBJECT.find_work),
+    Boolean(settings?.hasKey),
+  );
   // How many rows show; a new list (another person or order) starts from one page again.
   const listKey = `${as}|${ranked}`;
   const [paging, setPaging] = useState({ key: listKey, n: PAGE });

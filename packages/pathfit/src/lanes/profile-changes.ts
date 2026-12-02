@@ -527,7 +527,12 @@ async function previewOf(
   const name = (key: string) => names.get(key) ?? key;
   const changes: string[] = [];
   const p = change.profile;
-  if (p.name) changes.push(`Name: ${p.name}`);
+  // Q-042: a rename of a stored builder shows both names, so the card never hides whose profile it
+  // changes.
+  if (p.name) {
+    const renamed = existing?.name && existing.name !== p.name;
+    changes.push(renamed ? `Name: ${existing.name}, renamed to ${p.name}` : `Name: ${p.name}`);
+  }
   if (change.city) changes.push(`City: ${change.city.name}, ${change.city.country}`);
   if (p.headline) changes.push(`Headline: ${p.headline}`);
   if (p.summary) changes.push(`Summary: ${p.summary}`);
@@ -572,7 +577,7 @@ async function previewOf(
       before: before ? { level: before.level, years: before.years } : null,
     };
   });
-  const who = String(p.name ?? existing?.name ?? "this builder");
+  const who = String(existing?.name ?? p.name ?? "this builder");
   return {
     title: change.isNew ? `Create ${who}'s profile?` : `Update ${who}'s profile?`,
     builder: { id: change.builder, name: who },

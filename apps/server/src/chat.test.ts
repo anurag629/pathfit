@@ -284,6 +284,21 @@ describe("builder lane over SSE", () => {
     );
   });
 
+  test("a card that renames a stored builder names them and shows both names (Q-042)", async () => {
+    const h = harness([
+      callTools([[PROPOSE, { profile: { name: "Mira Talvik" }, city: "Tallinn, EE" }]]),
+      reply("Nothing saved yet."),
+    ]);
+    const { id } = (await h.json("POST", "/api/sessions", { lane: "builder", subject: "h-ines" }))
+      .body;
+    const turn = await h.events(`/api/sessions/${id}/messages`, {
+      text: "I'm Mira Talvik, a frontend engineer in Tallinn.",
+    });
+    const card = h.card(turn.list);
+    expect(card.preview.title).toBe("Update Inês Duarte's profile?");
+    expect(card.preview.changes).toContain("Name: Inês Duarte, renamed to Mira Talvik");
+  });
+
   test("a new builder: the first card needs a name and a city, then the profile exists", async () => {
     const role = {
       title: "Data Engineer",

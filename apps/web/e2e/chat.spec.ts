@@ -45,6 +45,27 @@ test("from the start page to a saved card, with the stream kept across the new c
   await expect(card).toContainText("Saved");
 });
 
+test("A new builder, from nothing, starts a new builder's chat, not Inês's (Q-042)", async ({
+  page,
+  request,
+}) => {
+  await page.goto("/chat?lane=builder");
+  await page
+    .getByRole("combobox", { name: /^You are/ })
+    .selectOption({ label: "A new builder, from nothing" });
+  await page.getByRole("button", { name: "Start chat" }).click();
+  await expect(page).toHaveURL(/\/chat\/new\?lane=builder&as=$/);
+  await page.getByLabel("Message").fill("Hello, I'm new here.");
+  await page.getByLabel("Message").press("Enter");
+  await expect(page).toHaveURL(/\/chat\/[0-9a-f-]{36}$/);
+  const id = new URL(page.url()).pathname.split("/").at(-1) as string;
+  const body = (await (await request.get(`/api/sessions/${id}`)).json()) as {
+    subject?: string;
+    session?: { subject?: string };
+  };
+  expect(body.subject ?? body.session?.subject).toMatch(/^u-/);
+});
+
 test("Start chat waits until it knows a key is held", async ({ page }) => {
   // CI once clicked before the settings arrived, and a held key looked like none: Start chat went
   // to Settings. The key is held by now (the test above saved it); slow its read down.

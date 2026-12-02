@@ -25,7 +25,7 @@ The checklist for P13 (D-058). Each round runs the whole list in Chrome against 
 | DK07 | `docker compose logs` after a live chat holds no key and no key prefix | pass, after live chats on all three providers | | |
 | DK08 | The "Without Docker" steps on this Mac reach the same first match | pass: the README's steps in a fresh clone on this Mac reach the same first match (the pinned CLI and model copied in, then verified) | | |
 | DK09 | The judge's path (D-062): a fresh clone, `.env` from the README's step holding one key, `docker compose up`, then "Run this search in the hiring chat" ranks Fernquill's job. The key file is linked in, never typed, so the row tests what the server reads | n/a: added after round 1 | | |
-| DK10 | The server holds steady over time (Q-031): after `docker compose up` sits for 30 minutes, `docker stats` shows the same PIDs and memory within 10% of where they were after 5 minutes | n/a: added after round 1 | | |
+| DK10 | The server holds steady over time (Q-031): after `docker compose up` sits for 30 minutes, `docker stats` shows the same PIDs and memory within 10% of where they were after 5 minutes | n/a: added after round 1 | pass: the server held 28 threads and about 644 MiB from 5 minutes to over 6.5 hours (95427d2 build, no traffic but the health check); the brief rises to 35 PIDs are the health check's own process | |
 
 ### Landing
 
@@ -79,9 +79,9 @@ The checklist for P13 (D-058). Each round runs the whole list in Chrome against 
 | ID | Check | R1 | R2 | R3 |
 |---|---|---|---|---|
 | ST01 | With a key in `.env`: the provider and model show, and the header shows a key is held. The key itself is never shown | pass | | |
-| ST02 | Scripted server: paste the made-up e2e key, save, and the header changes; remove it, and it changes back | pass | | |
-| ST03 | `next=` sends you on to the chat after a key is saved | pass | | |
-| ST04 | Scripted server: an empty or malformed key gives a clear error | fail Q-016 | | |
+| ST02 | Scripted server: paste the made-up e2e key, save, and the header changes; remove it, and it changes back | pass | pass | |
+| ST03 | `next=` sends you on to the chat after a key is saved | pass | pass | |
+| ST04 | Scripted server: an empty or malformed key gives a clear error | fail Q-016 | pass: empty gives "Paste a key first.", a short key "Paste the whole key. It's longer than that." | |
 
 ### Chat start
 
@@ -139,20 +139,20 @@ The checklist for P13 (D-058). Each round runs the whole list in Chrome against 
 
 | ID | Check | R1 | R2 | R3 |
 |---|---|---|---|---|
-| DT01 | 20 random posts read as real posts from a fictional company, with round pay and a recent date | fail I-08 | | |
-| DT02 | 20 random profiles read as real people: careers, schools, roles that fit | fail I-09 | | |
-| DT03 | No real person anywhere, and no company that posts a job is real | fail Q-020 | | |
-| DT04 | The clean-room scan passes over the UI strings, the store and the docs | fail Q-019 | | |
-| DT05 | `pnpm keys:scan`: no key shape and no `.env` key prefix in any tracked file or in either store (C38, D-062) | n/a: added after round 1 | | |
+| DT01 | 20 random posts read as real posts from a fictional company, with round pay and a recent date | fail I-08 | pass: 20 posts by seed 20261203, and D-063's rules over all 600 | |
+| DT02 | 20 random profiles read as real people: careers, schools, roles that fit | fail I-09 | fail Q-032 to Q-036, all fixed (D-064, a9f1883); an independent word list over the rebuilt store finds no misfit school | |
+| DT03 | No real person anywhere, and no company that posts a job is real | fail Q-020 | fail Q-037, fixed (D-064); all 241 hiring companies are invented | |
+| DT04 | The clean-room scan passes over the UI strings, the store and the docs | fail Q-019 | pass, on the rebuilt store too | |
+| DT05 | `pnpm keys:scan`: no key shape and no `.env` key prefix in any tracked file or in either store (C38, D-062) | n/a: added after round 1 | pass, on the rebuilt store too | |
 
 ### Docs
 
 | ID | Check | R1 | R2 | R3 |
 |---|---|---|---|---|
-| DC01 | README read in full: every step works as written, every link opens | fail Q-022, Q-025 | | |
-| DC02 | docs/ARCHITECTURE.md: every diagram renders and matches the code | fail Q-024 | | |
-| DC03 | docs/queries.md: each query runs in the Relate CLI as written | pass | | |
-| DC04 | data/sources/LICENSES.md names every source in the store | fail Q-021 | | |
+| DC01 | README read in full: every step works as written, every link opens | fail Q-022, Q-025 | pass, after Q-039; every external link answers 200 | |
+| DC02 | docs/ARCHITECTURE.md: every diagram renders and matches the code | fail Q-024 | fail Q-038, fixed | |
+| DC03 | docs/queries.md: each query runs in the Relate CLI as written | pass | pass: all twelve queries and the README's, on the rebuilt store | |
+| DC04 | data/sources/LICENSES.md names every source in the store | fail Q-021 | fail Q-039 (fixed) and Q-040 (at P11.T11) | |
 
 ## Findings
 
@@ -200,6 +200,9 @@ Severity: S1 means a judge can't run it or a demo beat fails. S2 is visibly wron
 | Q-038 | S3 | DC02 | `docs/ARCHITECTURE.md` still said a stored job ranks 313, didn't mention Q-031's connection pool, and had a broken sentence about `parse_job_description` | The docs walk | fixed | the D-064 commit |
 | Q-039 | S3 | DC04 | The README's sources table had no row for the certification names, and the Source nodes named GeoNames cities15000 but not countryInfo, where currencies and languages come from | The docs walk | fixed | the D-064 commit |
 | Q-040 | S3 | DC04 | `data/demo-session.rl` predates D-063, D-064 and Q-021: its Source node doesn't list the certifications its store holds, and its posts are all in USD | The docs walk | open | P11.T11 records the replay again from the current store |
+| Q-041 | S3 | AX09 | With the server stopped, the explorer's notice repeats its title as its detail line ("Can't reach the server." under "Can't reach the server"), and its one link reads "Open Inês Duarte". Once the server is back, that link changes the URL but doesn't load again, so the notice stays; another page and back recovers | Docker build: open /jobs, `docker stop`, open the explorer, start the server, click the link | open | the author's pick (I-18): a visible change, so it goes through Claude Design (D-018) |
+| Q-042 | S1 | CH02 | "A new builder, from nothing" started a chat as Inês, and "A new company" as Fernquill: the start page dropped an empty `as` from the chat's URL, and the chat page then used the lane's default subject. A judge following the start page's own example ("I'm Rui Almada...") renames the hero Inês in their store, and the card hid it, titled with the new name ("Update Mira Talvik's profile?") | Live, OpenAI: `/chat?lane=builder`, pick "A new builder, from nothing", Start chat, introduce someone new, confirm | fixed | the Q-042 commit: the URL keeps `as=` for a new subject, and a card for a stored builder is titled with their name and shows a rename as "Name: Inês Duarte, renamed to ...". A browser test and a server test |
+| Q-043 | S3 | CH02 | Told "from 2019 to 2020", gpt-6-luna filled January 2019 to December 2020 without asking, which Q-028's prompt change says not to do | Live, OpenAI: the CH02 introduction | open | prompt wording; models follow it some of the time |
 
 ## Improvements
 
@@ -224,4 +227,5 @@ Ideas and S3 items for the author to choose from. The chosen ones are done by De
 | I-15 | 581 builders' headlines are one level above their latest role ("Staff Mobile Engineer" whose highest role is Senior) | Generator, headlines | |
 | I-16 | 15 roles at real employers keep the dataset's parentheticals ("Facebook, Inc. (now Meta Platforms, Inc.)", "IBM (International Business Machines Corporation)") | Generator, real employers | |
 | I-17 | The hero Marcus Bell shares a name with an NFL defensive tackle of 2001 to 2007. A common name, and not the kind of match Q-020 changed, but it could be renamed | `data/sources/personas.yaml` | |
+| I-18 | Q-041: the network notice could drop its repeated line, and the explorer's error notice could offer Retry, which loads the graph again, instead of a link to Inês | `apps/web/src/ds/notice.tsx`, `apps/web/src/pages/explorer.tsx`; a Claude Design pass first | |
 

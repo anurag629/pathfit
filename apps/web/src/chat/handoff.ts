@@ -11,9 +11,13 @@ export function draftKeyOf(lane: LaneId, subject: string, job?: string | null): 
   return `new:${lane}:${subject}${job ? `:${job}` : ""}`;
 }
 
-/** A new, empty chat in a lane, acting as `subject`. */
+/**
+ * A new, empty chat in a lane, acting as `subject`. An empty subject ("A new builder", "A new
+ * company") stays in the URL as `as=`, so the chat starts a new subject instead of falling back
+ * to the lane's default one (Q-042).
+ */
 export function chatHref(lane: LaneId, subject: string): string {
-  return `/chat/new?lane=${lane}${subject ? `&as=${encodeURIComponent(subject)}` : ""}`;
+  return `/chat/new?lane=${lane}&as=${encodeURIComponent(subject)}`;
 }
 
 /** Where a link to a new chat goes: the chat with a key held, Settings first without one. */
@@ -23,7 +27,7 @@ export function keyFirst(href: string, hasKey: boolean): string {
 
 export function newChatHref(lane: LaneId, subject: string, job?: string | null): string {
   const params = new URLSearchParams({ lane });
-  if (subject) params.set("as", subject);
+  params.set("as", subject);
   if (job) params.set("job", job);
   return `/chat/new?${params.toString()}`;
 }
