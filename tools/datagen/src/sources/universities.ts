@@ -14,6 +14,13 @@ interface HipoEntry {
   alpha_two_code?: unknown;
 }
 
+/** Names the upstream list misspells (round 2 of QA, D-064): a mis-encoded ę and a typo. */
+const FIXES: Record<string, string> = {
+  "Polonia University in Czêstochowa": "Polonia University in Częstochowa",
+  "Instituto Superior de Ciênicas e Tecnologia de Moçambique":
+    "Instituto Superior de Ciências e Tecnologia de Moçambique",
+};
+
 export function deriveUniversities(
   raw: string,
   countries: Set<string>,
@@ -24,7 +31,8 @@ export function deriveUniversities(
   for (const e of entries) {
     if (typeof e.name !== "string" || typeof e.alpha_two_code !== "string") continue;
     const cc = e.alpha_two_code.toUpperCase();
-    const name = e.name.replace(/\s+/g, " ").trim();
+    const spaced = e.name.replace(/\s+/g, " ").trim();
+    const name = FIXES[spaced] ?? spaced;
     if (!countries.has(cc) || name.length < 4 || !allows(name)) continue;
     byCountry[cc] ??= new Set();
     byCountry[cc].add(name);

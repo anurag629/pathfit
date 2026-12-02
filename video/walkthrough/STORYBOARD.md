@@ -57,7 +57,7 @@ It's the Devpost cut's storyboard (`../devpost-cut/STORYBOARD.md`, approved) wit
 
 ## Frame 8: The hiring chat
 
-- scene: Fernquill's one line, 313 ranked, and Inês explained down to her sentence
+- scene: Fernquill's one line, 316 ranked, and Inês explained down to her sentence
 - footage: footage/b4-hiring.mp4
 - voiceover: w08-hiring
 

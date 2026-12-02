@@ -46,7 +46,7 @@ const checks = [
   ],
   ["Lena is 1st by similarity", compare.vector[0]?.id === "h-lena", compare.vector[0]?.id],
   ["Lena is 103rd by route", lena?.routeRank === 103, String(lena?.routeRank)],
-  ["314 ranked", compare.total === 314, String(compare.total)],
+  ["316 ranked", compare.total === 316, String(compare.total)],
 ];
 let ok = true;
 for (const [what, pass, saw] of checks) {

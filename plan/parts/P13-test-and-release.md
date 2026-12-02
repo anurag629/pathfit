@@ -57,7 +57,7 @@ Out:
 - [x] P13.T04 Round 1 in Chrome on the Docker build: every key-free area in the checklist
 - [x] P13.T05 Round 1 live: every chat lane and tool on each provider with a key in `.env`
 - [x] P13.T06 Round 1 cross-page checks and the docs walk. The findings and an improvement list go to the author
-- [~] P13.T07 The fix window to Dec 2: S1 and S2 first, each with a test, then the improvements the author picked, each checked again in Chrome
+- [x] P13.T07 The fix window to Dec 2: S1 and S2 first, each with a test, then the improvements the author picked, each checked again in Chrome
 - [x] P13.T08 Firefox and WebKit smoke of the key-free path
 - [ ] P13.T09 Round 2 on Dec 3: the whole checklist on the clone test #1 build
 - [ ] P13.T10 Round 3 on Dec 8: the whole checklist on the release candidate commit

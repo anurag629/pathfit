@@ -49,7 +49,7 @@ It helps a hiring lead stop guessing from similarity scores and see the evidence
 - Builders and jobs are placed in real cities, each with a point and a time zone.
 - The agent's sessions are in the same graph: Session, Entry, ToolCall, ToolExecution and Confirmation. Every fact carries a `src`, and a chat-written fact's `src` names the tool execution that wrote it, which leads back to the user's message.
 
-The question only the graph answers: for each must-have, which route reaches it from this builder, and what dated work backs that route? In the committed data, vector search ranks Lena first for Fernquill's analytics role. Pathfit ranks her 103rd of 314, because no route of hers reaches ClickHouse. Only 3 of the vector top 10 are in Pathfit's top 10.
+The question only the graph answers: for each must-have, which route reaches it from this builder, and what dated work backs that route? In the committed data, vector search ranks Lena first for Fernquill's analytics role. Pathfit ranks her 103rd of 316, because no route of hers reaches ClickHouse. Only 3 of the vector top 10 are in Pathfit's top 10.
 
 ### How we built it
 

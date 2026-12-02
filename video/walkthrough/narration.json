@@ -47,8 +47,8 @@
     {
       "id": "w08-hiring",
       "chapter": "The hiring chat",
-      "caption": "On the company side, Fernquill's hiring lead writes one line. The agent turns their job into a brief, stored as a node for this session, and ranks 313 builders by route. Each search run is stored too, with the ranks the agent saw. Asked why Inês is a match, it explains her routes, and both must-haves end at her own sentence from the builder chat.",
-      "say": "On the company side, FERN-kwill's hiring lead writes one line. The agent turns their job into a brief, stored as a node for this session, and ranks three hundred and thirteen builders by route. Each search run is stored too, with the ranks the agent saw. Asked why ee-NESH is a match, it explains her routes, and both must-haves end at her own sentence from the builder chat."
+      "caption": "On the company side, Fernquill's hiring lead writes one line. The agent turns their job into a brief, stored as a node for this session, and ranks 316 builders by route. Each search run is stored too, with the ranks the agent saw. Asked why Inês is a match, it explains her routes, and both must-haves end at her own sentence from the builder chat.",
+      "say": "On the company side, FERN-kwill's hiring lead writes one line. The agent turns their job into a brief, stored as a node for this session, and ranks three hundred and sixteen builders by route. Each search run is stored too, with the ranks the agent saw. Asked why ee-NESH is a match, it explains her routes, and both must-haves end at her own sentence from the builder chat."
     },
     {
       "id": "w09-graph",

@@ -93,17 +93,17 @@ Scene 6 (26–30 s): held: nothing moves but the footage's own pointer; "she's a
 
 ## Frame 5: Fernquill hires
 
-- scene: The hiring chat as Fernquill. One line, the results card ("313 ranked", Joris van Dijk first), the question "Why is Inês Duarte a match?", and the explanation ending in her own sentence in purple
+- scene: The hiring chat as Fernquill. One line, the results card ("316 ranked", Joris van Dijk first), the question "Why is Inês Duarte a match?", and the explanation ending in her own sentence in purple
 - duration: 30s
 - transition_in: route sweep, station "The hiring lead"
 - status: outline
-- voiceover: "Now the other side. Fernquill is hiring. One line, and Pathfit builds the brief from their job and ranks 313 builders by route. Joris leads, with both must-haves met directly. Why is Inês a match? Each route ends at her own words, from the chat a minute ago."
+- voiceover: "Now the other side. Fernquill is hiring. One line, and Pathfit builds the brief from their job and ranks 316 builders by route. Joris leads, with both must-haves met directly. Why is Inês a match? Each route ends at her own words, from the chat a minute ago."
 - src: compositions/05-hiring.html
 - footage: footage/b4-hiring.mp4 (marks: sent, results, turn-end, asked, explained, turn-end-2)
 - blueprint: prompt-type-submit-generate (Adapt: the real input and the real answer, twice; the waits are cut)
 
 Scene 1 (0–6 s): the line types into the composer; jump cut to the results card.
-Scene 2 (6–14 s): on "313", punch in to "313 ranked"; on "Joris leads", travel to his row and pin a callout: "both must-haves, direct".
+Scene 2 (6–14 s): on "313", punch in to "316 ranked"; on "Joris leads", travel to his row and pin a callout: "both must-haves, direct".
 Scene 3 (14–20 s): the question types; jump cut to the explanation card.
 Scene 4 (20–30 s): on "her own words", punch in to the purple-ruled quote of her sentence and hold it. Constraint: the quote is footage, never retyped.
 

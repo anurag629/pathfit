@@ -3,9 +3,10 @@
 import { skillKey } from "@pathfit/core";
 import { describe, expect, test } from "vitest";
 import { loadOntology } from "../ontology.ts";
-import { canGrant, type Degree } from "./employers.ts";
+import { canGrant, type Degree, schoolFits } from "./employers.ts";
 import { generate, payCurrency, SIZES } from "./index.ts";
 import { type Dataset, KEY_PROP, type RelRec, toMonths } from "./model.ts";
+import { NAMES, WELL_KNOWN } from "./names.ts";
 import { loadPlaces } from "./places.ts";
 import { thingsFor } from "./text.ts";
 import { GENERIC_SLOTS, seniorityFor, type Track } from "./tracks.ts";
@@ -278,6 +279,85 @@ describe("realism (I-08, I-09)", () => {
       expect(String(studies.at(-1)?.props.to) <= String(first?.from)).toBe(true);
       if (degrees.includes("PhD")) expect(first?.title).not.toMatch(/^Junior /);
     }
+  });
+
+  test("a school a builder studied at could teach them computing (round 2, D-064)", () => {
+    // Named from the round 2 walk, so the check doesn't lean on the rules it tests.
+    const misfits: [string, string][] = [
+      ["South Plains College", "US"],
+      ["Moraine Park Technical College", "US"],
+      ["Caldwell Community College and Technical Institute", "US"],
+      ["Nevada System of Higher Education", "US"],
+      ["Southwest Research Institute", "US"],
+      ["Pädagogische Hochschule Schwäbisch Gmünd", "DE"],
+      ["Kunsthochschule Berlin-Weißensee", "DE"],
+      ["Freie Kunst-Studienstätte Ottersberg", "DE"],
+      ["Evangelische Fachhochschule Hannover", "DE"],
+      ["Taoist College Singapore", "SG"],
+      ["Australian Lutheran College", "AU"],
+      ["Stockholm Institute of Education", "SE"],
+      ["Instituto Superior de Ciências Educativas", "PT"],
+      ['Escuela de Policía "General Santander"', "CO"],
+      ["Ecole Supérieure de Commerce de Paris", "FR"],
+      ["Dublin Institute for Advanced Studies", "IE"],
+      ["Adventist University of Africa", "KE"],
+      ["Hungarian University of Physical Education", "HU"],
+      ["Universidad Adventista de Chile", "CL"],
+    ];
+    for (const [name, country] of misfits) expect(schoolFits(name, country), name).toBe(false);
+    const fits: [string, string][] = [
+      ["Technische Universität München", "DE"],
+      ["Massachusetts Institute of Technology", "US"],
+      ["Imperial College London", "GB"],
+      ["Islamic University of Technology", "BD"],
+      ["University of the District of Columbia", "US"],
+      ["National Technical University (Kharkiv Polytechnical Institute)", "UA"],
+      ["Universidade de Lisboa", "PT"],
+    ];
+    for (const [name, country] of fits) expect(schoolFits(name, country), name).toBe(true);
+    expect(canGrant("Caldwell Community College and Technical Institute", "MSc")).toBe(false);
+
+    for (const r of rels("STUDIED").filter((r) => !String(r.from.key).startsWith("h-"))) {
+      const country = String(r.to.key).split("-")[1]?.toUpperCase() as string;
+      const school = String(props("School", r.to.key).name);
+      expect(schoolFits(school, country), `${r.from.key}: ${school}`).toBe(true);
+    }
+  });
+
+  test("a builder's name comes from their own country, and no well-known name is drawn", () => {
+    const home = new Map(
+      rels("LIVES_IN").map((r) => [r.from.key, countryOf.get(r.to.key as string)]),
+    );
+    let checked = 0;
+    for (const b of generated("Builder")) {
+      const name = String(b.props.name);
+      expect(WELL_KNOWN.has(name), name).toBe(false);
+      const own = NAMES[home.get(b.key) as string];
+      if (!own) continue;
+      checked++;
+      expect(
+        own.first.some((f) => name.startsWith(`${f} `)),
+        `${b.key}: ${name}`,
+      ).toBe(true);
+      expect(
+        own.last.some((l) => name.endsWith(` ${l}`)),
+        `${b.key}: ${name}`,
+      ).toBe(true);
+    }
+    expect(checked).toBeGreaterThan(0);
+    const names = nodes("Builder").map((b) => String(b.props.name));
+    expect(names.filter((n, i) => names.indexOf(n) !== i)).toEqual([]);
+  });
+
+  test("no work ended before the thing it built existed, and summaries name the work", () => {
+    for (const label of ["Role", "Project"]) {
+      for (const n of generated(label)) {
+        if (!n.props.to || yearOf(n.props.to) >= 2022) continue;
+        expect(String(n.props.description), `${n.key}`).not.toMatch(/retrieval-augmented/);
+      }
+    }
+    const summaries = generated("Builder").map((b) => String(b.props.summary));
+    expect(summaries.filter((s) => /of [\w -]*engineer work/i.test(s))).toEqual([]);
   });
 
   test("most builders have worked in their own country", () => {

@@ -150,6 +150,19 @@ const FITS: Record<string, string[]> = {
 /** For a mobile team at a company none of the mobile things fit. */
 const MOBILE_ANY = ["a customer mobile app", "a mobile companion app"];
 
+/**
+ * Things nobody built before a year (round 2 of QA, D-064). A role or project that ended earlier
+ * draws from the rest of its track's list.
+ */
+const SINCE: Record<string, number> = { "a retrieval-augmented assistant": 2022 };
+
+/** The things still possible for work that ended in `until` (undefined: work still going). */
+function inTime(things: string[], until?: number): string[] {
+  if (until === undefined) return things;
+  const fit = things.filter((t) => (SINCE[t] ?? 0) <= until);
+  return fit.length > 0 ? fit : things;
+}
+
 /** The things a team in this track could build at a company in this industry. */
 export function thingsFor(track: Track, industry: string): string[] {
   const fit = THINGS[track].filter((t) => FITS[t]?.includes(industry) ?? true);
@@ -196,6 +209,16 @@ export function industryWord(name: string): string {
 }
 
 const label = (track: Track) => TRACKS[track].label;
+/** "6 years of data engineering work", not "of data engineer work" (round 2 of QA). */
+const WORK: Record<Track, string> = {
+  frontend: "frontend",
+  backend: "backend",
+  fullstack: "full-stack",
+  data: "data engineering",
+  mobile: "mobile",
+  devops: "DevOps",
+  ml: "machine learning",
+};
 const lower = (track: Track) => label(track).toLowerCase().replace("devops", "DevOps");
 const noArticle = (thing: string) => thing.replace(/^(a|an) /, "");
 
@@ -233,7 +256,7 @@ export function summary(
   const outcome = rng.pick(OUTCOMES);
   switch (rng.int(0, 3)) {
     case 0:
-      return `${span} of ${lower(track)} work${where}. ${rng.pick(VERBS)} ${thing} with ${skills}, ${outcome}.`;
+      return `${span} of ${WORK[track]} work${where}. ${rng.pick(VERBS)} ${thing} with ${skills}, ${outcome}.`;
     case 1:
       return `I'm a ${lower(track)} with ${span.toLowerCase()} of experience${where}. Lately I've been working on ${now.thing} with ${skills}.`;
     case 2:
@@ -285,8 +308,9 @@ export function projectText(
   role: string,
   ongoing: boolean,
   skills: string[],
+  until?: number,
 ): { title: string; description: string } {
-  const things = THINGS[track];
+  const things = inTime(THINGS[track], until);
   const thing = things[kind % things.length] as string;
   const title = noArticle(thing).replace(/^\w/, (c) => c.toUpperCase());
   const verbs = ROLE_VERB[role] ?? ROLE_VERB.author;
@@ -493,7 +517,7 @@ export function jobSummary(rng: Rng, track: Track, job: JobText): { text: string
  * A thing someone in this track builds, for a role description (drawn by kind, not at random),
  * one that fits the company's industry when there is one.
  */
-export function thingFor(track: Track, kind: number, industry?: string): string {
-  const things = industry ? thingsFor(track, industry) : THINGS[track];
+export function thingFor(track: Track, kind: number, industry?: string, until?: number): string {
+  const things = inTime(industry ? thingsFor(track, industry) : THINGS[track], until);
   return things[kind % things.length] as string;
 }

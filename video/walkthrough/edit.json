@@ -124,7 +124,7 @@
         { "from": "explained+0.2", "say": "and both must-haves end", "cut": "model reply" }
       ],
       "camera": [
-        { "say": "ranks 313 builders", "box": "results.meta", "zoom": 1.5, "dur": 0.9 },
+        { "say": "ranks 316 builders", "box": "results.meta", "zoom": 1.5, "dur": 0.9 },
         { "say": "Each search run is stored", "dur": 1 },
         { "say": "Asked why Inês is a match", "offset": -0.52, "dur": 0 },
         { "say": "and both must-haves end", "offset": -0.12, "box": "explained.explained", "zoom": 1.1, "dur": 0 },

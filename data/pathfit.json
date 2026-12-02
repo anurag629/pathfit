@@ -3,8 +3,8 @@
   "seed": 20261118,
   "as_of": "2026-11",
   "schema_version": 1,
-  "bytes": 9019392,
-  "sha256": "eb2016a5a379b7a4b931bc1c870cd8de5d678eee852706342e6d30e5bea77ba8",
+  "bytes": 9011200,
+  "sha256": "ab93339432bc26f65e6727370624b3d202448022317c6775d351a3984cc0511a",
   "counts": {
     "labels": {
       "Builder": 2012,
@@ -19,7 +19,7 @@
       "Language": 31,
       "Project": 4703,
       "Role": 6157,
-      "School": 1254,
+      "School": 1154,
       "Skill": 642,
       "Source": 2
     },

@@ -55,8 +55,8 @@ describe("the video's numbers on data/pathfit.rl", () => {
     expect(ines?.score, "script: Inês 'partial (40)'").toBe(40);
   });
 
-  test("cut 0:55: 314 builders ranked, and Joris leads with both must-haves met directly", () => {
-    expect(ranked.total, "cut 0:55 'ranks 314 builders by route'").toBe(314);
+  test("cut 0:55: 316 builders ranked, and Joris leads with both must-haves met directly", () => {
+    expect(ranked.total, "cut 0:55 'ranks 316 builders by route'").toBe(316);
     const joris = ranked.results[0];
     expect(joris?.builder.id, "cut 0:55 'Joris leads'").toBe("h-joris");
     expect(joris?.score, "walkthrough 1:45 'Joris at 95'").toBe(95);

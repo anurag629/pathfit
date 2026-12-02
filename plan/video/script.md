@@ -50,7 +50,7 @@ Each one is on screen when it's said, and a check fails if the data stops saying
 | Lena 103rd by route | The same stat ("By route 103rd") | `beats.test.ts`, and the capture asserts it on screen |
 | Kafka and ClickHouse at level two | The confirmation card | `capture.spec.ts` |
 | Inês partial (40), then match (66) | Her routes panel ("Partial, 40" struck through, then "Match 66") | `beats.test.ts` for 40, `capture.spec.ts` for 66 |
-| 313 builders | The results card, "313 ranked" | `beats.test.ts` |
+| 316 builders | The results card, "316 ranked" | `beats.test.ts` |
 | Joris first, both must-haves direct, 95 | The results card's first row, his routes | `beats.test.ts` |
 | 0.877, the top of 2,012 | The vector view | `beats.test.ts` |
 | 3 of the vector top 10 | The landing text and the vector view | `beats.test.ts` |
@@ -69,7 +69,7 @@ The voice reads `say` in `narration.json`, and captions use `caption`. Names the
 | Agnieszka | ag-NYESH-ka |
 | Fernquill | FERN-kwill |
 | 103rd | a hundred and third |
-| 313 | three hundred and thirteen |
+| 316 | three hundred and sixteen |
 | CLI | C L I |
 | PostgreSQL | Postgres ("Postgres-Q-L" came out garbled) |
 

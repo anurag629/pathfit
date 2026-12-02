@@ -16,7 +16,7 @@ flowchart LR
     loom["Loom run loop<br/>packages/loom"]
     provider["Provider transport<br/>packages/loom-openai"]
     embed["Embedder<br/>packages/embed: MiniLM, local"]
-    kit["relate-kit<br/>write queue, reads, boot"]
+    kit["relate-kit<br/>write queue, read pool, boot"]
   end
   llm["OpenAI, Gemini or OpenRouter<br/>on your key"]
   seed[("data/pathfit.rl<br/>committed, never written")]
@@ -45,7 +45,7 @@ flowchart LR
 |---|---|---|
 | `apps/server` | The HTTP API, chat over SSE, the explorer's graph views, and the built web UI. The only process that writes. | [main.ts](../apps/server/src/main.ts), [app.ts](../apps/server/src/app.ts), [sessions.ts](../apps/server/src/sessions.ts) |
 | `apps/web` | The three chat lanes, the Jobs list and posts, results with routes, the explorer and the replay. There is no search form: matching starts in a chat (D-059). | [app.tsx](../apps/web/src/app.tsx), [chat/stream.ts](../apps/web/src/chat/stream.ts) |
-| `packages/relate-kit` | The one way to the store: boot by `relate clone`, idempotent DDL, a write queue that runs one transaction at a time and retries conflicts, reads in a transaction that's always rolled back, named Cypher files, health | [store.ts](../packages/relate-kit/src/store.ts), [queue.ts](../packages/relate-kit/src/queue.ts), [boot.ts](../packages/relate-kit/src/boot.ts) |
+| `packages/relate-kit` | The one way to the store: boot by `relate clone`, idempotent DDL, a write queue that runs one transaction at a time and retries conflicts, reads in a transaction that's always rolled back, named Cypher files, health. One Relate database, with up to 8 pooled read connections and one write connection, reused because Relate keeps a thread for every connection it opens (Q-031) | [store.ts](../packages/relate-kit/src/store.ts), [queue.ts](../packages/relate-kit/src/queue.ts), [pool.ts](../packages/relate-kit/src/pool.ts), [boot.ts](../packages/relate-kit/src/boot.ts) |
 | `packages/pathfit` | The schema, the ranker (Cypher for facts and paths, TypeScript for scores), and the chat lanes with their tools and prompts | [schema.ts](../packages/pathfit/src/schema.ts), [match/search.ts](../packages/pathfit/src/match/search.ts), [lanes/index.ts](../packages/pathfit/src/lanes/index.ts) |
 | `packages/loom` | The agent engine. Its whole state is in the graph: sessions, entries, tool calls, executions and confirmations | [runner.ts](../packages/loom/src/runner.ts), [queries/](../packages/loom/src/queries) |
 | `packages/loom-openai` | One Chat Completions transport for OpenAI, Gemini and OpenRouter, with key redaction | [transport.ts](../packages/loom-openai/src/transport.ts), [providers.ts](../packages/loom-openai/src/providers.ts) |
@@ -106,7 +106,7 @@ flowchart TD
   brief --> resolve --> reach --> recall --> facts --> score --> routes
 ```
 
-A job description pasted into the hiring chat becomes a brief before any of this: the `parse_job_description` tool runs [parse-job.ts](../packages/pathfit/src/match/parse-job.ts) finds skills with the same name and alias matcher the data import uses, plus the level, years, place and pay, with no model. Every query starts from the selective side (skills, an index, an industry) and narrows builders with `b.id IN $ids`. Where a query starts changed its time by 10 to 100 times on this data (D-037). A stored job ranks 313 candidates in about 100 ms on a laptop. The scoring rules are in [plan/design/matching.md](../plan/design/matching.md).
+A job description pasted into the hiring chat becomes a brief before any of this: the `parse_job_description` tool runs [parse-job.ts](../packages/pathfit/src/match/parse-job.ts), which finds skills with the same name and alias matcher the data import uses, plus the level, years, place and pay, with no model. Every query starts from the selective side (skills, an index, an industry) and narrows builders with `b.id IN $ids`. Where a query starts changed its time by 10 to 100 times on this data (D-037). A stored job ranks 316 candidates in about 100 ms on a laptop. The scoring rules are in [plan/design/matching.md](../plan/design/matching.md).
 
 ## Decisions that shaped this
 

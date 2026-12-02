@@ -9,13 +9,16 @@ Done:
 - A clone-test dry run before the freeze, since the last one (Nov 24) came before the connection pool, the Relate marks and the rebuilt store. On a fresh ubuntu runner at 6b904b3, with no key, the clone reached the README's first result in 63 s: Joris van Dijk 95, Jean-Marie Kohler 93, Isioma Oluwakemi 90, the same three as `docs/media/results.png`. The no-key smoke test passed too.
 - The Devpost draft's image gallery is picked: the README's four images, in order, with captions. The architecture diagram stays out, since an image of it would need a renderer download or an outside service while the repo is private; the description links it instead. P11.T11 runs the README capture again after the re-render, so the gallery follows any change.
 
+- The author asked to finish the rest, so the freeze work started a day early. The fix window closed with nothing open (P13.T07). Clone test #1 passed at 95427d2 on the runner (66 s) and on this Mac in a fresh folder with a no-cache build (297 s). That build then ran for over 6.5 hours with the server holding 28 threads and about 644 MiB (DK10); the brief rises to 35 are Docker's health check.
+- Round 2's data and docs walk found I-09 only partly done: 168 degrees from places that can't grant them, which D-063's check missed because it used the generator's own rule. Fixed with the rest of the walk's data faults (D-064, Q-032 to Q-039): schools must read as universities or technical schools, builders in ten countries get names from their own country, each full name is used once, and the summary grammar, an anachronism and a mis-encoded school name are fixed. An independent word list finds no misfit school in the rebuilt store. 316 builders now rank for Fernquill's job (314 before); Lena is still 103rd. The README screenshot is recaptured. Eight ideas went to the improvement list (I-10 to I-17).
+
 Next:
 
-- Dec 3: the freeze, clone test #1 (runner and a fresh folder on the Mac) and round 2.
+- Clone test #1 again on the D-064 commit, then round 2 in Chrome on that build, the live rows on OpenAI, and the G3 review.
 
 Blocked: nothing.
 
-AI used: Claude Code (Claude Opus 5.5) ran the dry run, read its log, and wrote the gallery captions.
+AI used: Claude Code (Claude Opus 5.5) ran the dry run and both clone tests, read their logs, wrote the gallery captions, fixed the generator and rebuilt the store. A Claude Code subagent walked the data and docs read-only and reported the findings, each checked before it was fixed.
 
 Hours:
 

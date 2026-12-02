@@ -17,6 +17,7 @@ import {
   type Universities,
 } from "./employers.ts";
 import type { Dataset, NodeRec, Props, RelRec } from "./model.ts";
+import { NAMES, WELL_KNOWN } from "./names.ts";
 import { type City, loadPlaces, localeFor, type Places, rateFactor } from "./places.ts";
 import {
   DEFAULT_ROLE,
@@ -54,6 +55,11 @@ import {
 } from "./tracks.ts";
 
 /** The currency a post pays in: the city's own, when fx.ts has a rate for it (I-08). */
+/** The year a role or project ended, from "2019-08", or undefined while it goes on. */
+function endYear(to: string | null | undefined): number | undefined {
+  return to ? Number(to.slice(0, 4)) : undefined;
+}
+
 export function payCurrency(local: string | undefined): string {
   return local && USD_PER[local] !== undefined ? local : "USD";
 }
@@ -188,7 +194,7 @@ export function generate(config: GenerateConfig): Dataset {
     as_of: config.asOf,
     datasets: [
       "O*NET 31.0 Software Skills (CC BY 4.0)",
-      "GeoNames cities15000 (CC BY 4.0)",
+      "GeoNames cities15000 and countryInfo (CC BY 4.0)",
       "Job Description Dataset by Ravender Singh Rana, Kaggle (CC0 1.0)",
       "university-domains-list by Hipo (MIT)",
       "data/sources/skills.yaml",
@@ -260,6 +266,7 @@ export function generate(config: GenerateConfig): Dataset {
   const cohorts: Dataset["cohorts"] = { clickhouse: [], decoys: [], clickhouseJobs: [] };
   const clickhouseCount = Math.max(8, Math.round(config.builders * 0.025));
   const decoyCount = Math.max(12, Math.round(config.builders * 0.075));
+  const builderNames = new Set<string>();
   for (let i = 0; i < config.builders; i++) {
     const rng = root.fork(`builder:${i}`);
     const id = `b-${String(i + 1).padStart(4, "0")}`;
@@ -307,7 +314,7 @@ export function generate(config: GenerateConfig): Dataset {
           : {},
     );
 
-    const name = personName(rng, city.country);
+    const name = personName(rng, city.country, builderNames);
     const top = topSkills(ontology, career);
     const industries = [
       ...new Set(career.roles.map((r) => companyById.get(r.companyId)?.industry.name ?? "")),
@@ -317,7 +324,12 @@ export function generate(config: GenerateConfig): Dataset {
     const industryOf = (role: Career["roles"][number]) =>
       companyById.get(role.companyId)?.industry.name ?? "";
     const work: Work[] = career.roles.map((role, i) => ({
-      thing: thingFor(career.track, rng.fork(`role-text:${i}`).int(0, 1000), industryOf(role)),
+      thing: thingFor(
+        career.track,
+        rng.fork(`role-text:${i}`).int(0, 1000),
+        industryOf(role),
+        endYear(role.to),
+      ),
       industry: industryOf(role),
       current: role.to === null,
     }));
@@ -617,7 +629,7 @@ function dressCareer(
       describedAs,
       stackKeys(o, role.skills),
       role.to === null,
-      thingFor(career.track, text.int(0, 1000), industryOf(role)),
+      thingFor(career.track, text.int(0, 1000), industryOf(role), endYear(role.to)),
       named,
     );
     if (description) role.description = description;
@@ -654,10 +666,25 @@ function writeCareer(out: Collector, o: Ontology, builderId: string, career: Car
       (s) => !(o.byName.get(s)?.slots ?? []).some((slot) => GENERIC_SLOTS.has(slot)),
     );
     let text =
-      project.text ?? projectText(career.track, kind, project.role, project.to === null, named);
+      project.text ??
+      projectText(
+        career.track,
+        kind,
+        project.role,
+        project.to === null,
+        named,
+        endYear(project.to),
+      );
     for (let tries = 0; !project.text && titles.has(text.title) && tries < things; tries++) {
       kind += 1;
-      text = projectText(career.track, kind, project.role, project.to === null, named);
+      text = projectText(
+        career.track,
+        kind,
+        project.role,
+        project.to === null,
+        named,
+        endYear(project.to),
+      );
     }
     titles.add(text.title);
     out.node("Project", project.id, {
@@ -809,15 +836,28 @@ const BLOCKED_NAME_TOKENS = new Set([
 const blockedToken = (token: string) =>
   BLOCKED_NAME_TOKENS.has(createHash("sha256").update(token.toLowerCase()).digest("hex"));
 
-function personName(rng: Rng, country: string): string {
-  const faker = allFakers[localeFor(country) as keyof typeof allFakers] ?? allFakers.en;
+function personName(rng: Rng, country: string, taken: Set<string>): string {
+  // One draw from the builder's stream seeds faker, so the names drawn here never move anything
+  // else in the build.
+  const own = NAMES[country];
+  const faker = own
+    ? allFakers.en
+    : (allFakers[localeFor(country) as keyof typeof allFakers] ?? allFakers.en);
   faker.seed(rng.seedFor());
+  const first = own ? () => faker.helpers.arrayElement(own.first) : () => faker.person.firstName();
+  const last = own ? () => faker.helpers.arrayElement(own.last) : () => faker.person.lastName();
   const pick = (draw: () => string) => {
     let name = draw();
     for (let i = 0; i < 20 && name.split(/\s+/).some(blockedToken); i++) name = draw();
     return name;
   };
-  return `${pick(() => faker.person.firstName())} ${pick(() => faker.person.lastName())}`;
+  // A full name is used once, and never one that belongs to someone well known (round 2, D-064).
+  let name = `${pick(first)} ${pick(last)}`;
+  for (let i = 0; i < 50 && (taken.has(name) || WELL_KNOWN.has(name)); i++) {
+    name = `${pick(first)} ${pick(last)}`;
+  }
+  taken.add(name);
+  return name;
 }
 
 /** The skills that say what this builder does: the track's signature slots first, then by time. */
@@ -867,7 +907,7 @@ function writePersonas(
     as_of: config.asOf,
     datasets: [
       "data/sources/personas.yaml",
-      "GeoNames cities15000 (CC BY 4.0)",
+      "GeoNames cities15000 and countryInfo (CC BY 4.0)",
       "university-domains-list by Hipo (MIT)",
     ],
   });

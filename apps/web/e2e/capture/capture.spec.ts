@@ -188,7 +188,7 @@ test("find work (walkthrough): the jobs that fit Inês now, and AWS as the bigge
   await rec.stop();
 });
 
-test("b4: Fernquill's one line ranks 314, and Inês is explained down to her sentence", async () => {
+test("b4: Fernquill's one line ranks 316, and Inês is explained down to her sentence", async () => {
   await open(`/chat/new?lane=hiring&as=h-c-fernquill`);
   await rec.start("b4-hiring");
   await hold(2500);
@@ -196,16 +196,16 @@ test("b4: Fernquill's one line ranks 314, and Inês is explained down to her sen
   await rec.mark("sent");
   const results = page.getByRole("region", { name: "Results card" });
   await expect(results).toBeVisible();
-  await expect(results, "cut 0:53 'ranks 314 builders'").toContainText("314 ranked");
+  await expect(results, "cut 0:53 'ranks 316 builders'").toContainText("316 ranked");
   await expect(results.getByRole("listitem").first(), "cut 0:53 'Joris leads'").toContainText(
     "Joris van Dijk",
   );
   await turnEnds();
   await rec.mark("turn-end");
-  await scrollTo(results.getByText(/314 ranked/));
+  await scrollTo(results.getByText(/316 ranked/));
   await rec.mark("results", {
     results,
-    meta: results.getByText(/314 ranked/),
+    meta: results.getByText(/316 ranked/),
     first: results.getByRole("listitem").first(),
   });
   await hold(14000);
