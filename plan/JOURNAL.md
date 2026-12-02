@@ -2,6 +2,23 @@
 
 One entry per working day, newest first. Keep it short. The "AI used" lines are what the README and the Devpost form draw on for the AI-use statement the rules require, so record every AI tool and what it did.
 
+## 2026-12-02 (Wed)
+
+Done:
+
+- A clone-test dry run before the freeze, since the last one (Nov 24) came before the connection pool, the Relate marks and the rebuilt store. On a fresh ubuntu runner at 6b904b3, with no key, the clone reached the README's first result in 63 s: Joris van Dijk 95, Jean-Marie Kohler 93, Isioma Oluwakemi 90, the same three as `docs/media/results.png`. The no-key smoke test passed too.
+- The Devpost draft's image gallery is picked: the README's four images, in order, with captions. The architecture diagram stays out, since an image of it would need a renderer download or an outside service while the repo is private; the description links it instead. P11.T11 runs the README capture again after the re-render, so the gallery follows any change.
+
+Next:
+
+- Dec 3: the freeze, clone test #1 (runner and a fresh folder on the Mac) and round 2.
+
+Blocked: nothing.
+
+AI used: Claude Code (Claude Opus 5.5) ran the dry run, read its log, and wrote the gallery captions.
+
+Hours:
+
 ## 2026-11-28 (Sat)
 
 Done:

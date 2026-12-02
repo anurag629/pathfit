@@ -106,13 +106,16 @@ relate, cypher, typescript, node.js, hono, react, vite, cytoscape.js, openai, ge
 
 ## Image gallery
 
-To pick in P11.T08. Candidates:
+Picked (P11.T08), in this order, with these captions. They are the README's images, so the gallery and the repo show the same thing.
 
-- [docs/media/hero.png](../docs/media/hero.png): two routes to the same job, one through an interchange and one near miss.
-- [docs/media/results.png](../docs/media/results.png): the ranked list with one builder's routes.
-- [docs/media/builder-chat.gif](../docs/media/builder-chat.gif): Inês confirms one card and her routes redraw, Partial 40 to Match 66 (from the capture footage).
-- [docs/media/explorer.png](../docs/media/explorer.png): the explorer on Inês, with the session line and the dotted source edges to her new facts.
-- The components diagram from [docs/ARCHITECTURE.md](../docs/ARCHITECTURE.md), exported as an image.
+1. [docs/media/hero.png](../docs/media/hero.png): "Every match is a route you can check. Agnieszka reaches Apache Kafka through Kafka Connect; Tomasz is one skill short of ClickHouse."
+2. [docs/media/results.png](../docs/media/results.png): "Fernquill's job, ranked from the graph, with the roles and projects behind each of Agnieszka's routes."
+3. [docs/media/builder-chat.gif](../docs/media/builder-chat.gif): "Inês confirms one card in the builder chat, and her routes redraw: Partial 40 becomes Match 66."
+4. [docs/media/explorer.png](../docs/media/explorer.png): "The explorer on Inês: the chat session sits in the same graph, and each new fact links back to the sentence it came from."
+
+The architecture diagram stays out of the gallery. It is Mermaid, and an image of it would need a renderer download or an outside service while the repo is private (D-058). The description links [docs/ARCHITECTURE.md](../docs/ARCHITECTURE.md), where GitHub draws it.
+
+The images were captured on Nov 24 (hero, explorer), Nov 28 (results) and Nov 20 (the GIF, which crops out the nav, so the D-059 redesign doesn't show in it). P11.T11 runs the README capture again after the re-render and replaces any image that changed. On Dec 10, check the form's file size and shape limits before uploading.
 
 ## Team members (rules: one submitter lists the others)
 
