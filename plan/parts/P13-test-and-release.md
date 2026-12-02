@@ -59,7 +59,7 @@ Out:
 - [x] P13.T06 Round 1 cross-page checks and the docs walk. The findings and an improvement list go to the author
 - [x] P13.T07 The fix window to Dec 2: S1 and S2 first, each with a test, then the improvements the author picked, each checked again in Chrome
 - [x] P13.T08 Firefox and WebKit smoke of the key-free path
-- [ ] P13.T09 Round 2 on Dec 3: the whole checklist on the clone test #1 build
+- [x] P13.T09 Round 2 on Dec 3: the whole checklist on the clone test #1 build
 - [ ] P13.T10 Round 3 on Dec 8: the whole checklist on the release candidate commit
 
 ## Detailed plan
@@ -106,3 +106,7 @@ Planned on 2026-11-23 in plan mode, after the author asked to post and submit no
   - Live Stop and reload can't be timed by hand on these models: a turn ends in 2 to 5 seconds. Both rows pass on the scripted model's slow turn.
   - Open for the author: I-08 and I-09. Everything else from round 1 is fixed.
 
+- 2026-12-02, round 2 (T09), a day early with the author's go-ahead, on fresh clones of a9f1883, then 371dd50 and 9cdfdc0 for the fixes:
+  - Every row has its result in `plan/QA.md`. The sweep and brand specs ran against the Docker build (62 checks), the live spec ran the video's beats on OpenAI (4 of 4), and the rest was done by hand in Chrome.
+  - The sweep's setup saves the made-up e2e key and seeds one chat, which suits the scripted server but not a build that calls a real provider; the volume was reset before the hand checks. Run it against Docker only with that in mind.
+  - Found and fixed: Q-042 (S1, "A new builder" and "A new company" chats started as Inês and Fernquill, and a card could rename Inês), Q-044 (S2, a posted job lost its brief's years), and the data walk's faults (D-064, Q-032 to Q-039). Open: Q-040 (the replay store, at P11.T11), Q-041 and Q-043 (S3, for the author), and the ideas I-10 to I-19.

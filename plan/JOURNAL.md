@@ -12,9 +12,14 @@ Done:
 - The author asked to finish the rest, so the freeze work started a day early. The fix window closed with nothing open (P13.T07). Clone test #1 passed at 95427d2 on the runner (66 s) and on this Mac in a fresh folder with a no-cache build (297 s). That build then ran for over 6.5 hours with the server holding 28 threads and about 644 MiB (DK10); the brief rises to 35 are Docker's health check.
 - Round 2's data and docs walk found I-09 only partly done: 168 degrees from places that can't grant them, which D-063's check missed because it used the generator's own rule. Fixed with the rest of the walk's data faults (D-064, Q-032 to Q-039): schools must read as universities or technical schools, builders in ten countries get names from their own country, each full name is used once, and the summary grammar, an anachronism and a mis-encoded school name are fixed. An independent word list finds no misfit school in the rebuilt store. 316 builders now rank for Fernquill's job (314 before); Lena is still 103rd. The README screenshot is recaptured. Eight ideas went to the improvement list (I-10 to I-17).
 
+- Round 2 is complete, and G3 is met a day early. Clone test #1 passed at 9cdfdc0: 71 s on the runner and 269 s on this Mac with a no-cache build. Every checklist row has its round 2 result, on fresh Docker clones with the key file linked in for the live rows on OpenAI.
+- The live pass found an S1 (Q-042): "A new builder, from nothing" and "A new company" started their chats as Inês and Fernquill, and the card that followed could rename Inês, titled with the new name. Both are fixed, with a browser test and a server test, and checked live: a new builder is created and Inês is untouched. It also found an S2 (Q-044): a job posted from the hiring chat lost the years its brief asked for. Fixed and checked live.
+- R11 fired: the store has been committed six times since Nov 20, and a fresh clone downloads 39 MB. On a slow link that took 14.5 minutes; on a normal one the whole path took 269 s. Squashing the stores' history before the repo goes public is the author's decision.
+
 Next:
 
-- Clone test #1 again on the D-064 commit, then round 2 in Chrome on that build, the live rows on OpenAI, and the G3 review.
+- Dec 4 to 6: P11.T11, the recapture and re-render of both videos with the Relate cards, the re-voiced count (316) and a new replay store (Q-040). The author approves the changed storyboard frames first.
+- For the author: R11 (squash history before Dec 9 or not), the S3 findings Q-041 and Q-043, and the ideas I-10 to I-19.
 
 Blocked: nothing.
 
