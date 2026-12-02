@@ -981,6 +981,7 @@ describe("a hiring chat that starts from a posted job, and new people in the pic
             remote: "hybrid",
             location: { city: "Amsterdam, NL" },
             rate: { max: 130000, unit: "year", currency: "EUR" },
+            experience: { min: 8 },
           },
         ],
       ]),
@@ -1009,8 +1010,10 @@ describe("a hiring chat that starts from a posted job, and new people in the pic
     const posted = second.list.find((e) => e.type === "card" && e.card.kind === "job_posted");
     // biome-ignore lint/suspicious/noExplicitAny: card fields
     const jobId = (posted as any).card.job as string;
-    const post = (await h.json("GET", `/api/jobs/${jobId}`)).body.post;
-    expect(post.budget).toMatchObject({ max: 130000, unit: "year", currency: "EUR" });
+    const stored = (await h.json("GET", `/api/jobs/${jobId}`)).body;
+    expect(stored.post.budget).toMatchObject({ max: 130000, unit: "year", currency: "EUR" });
+    // Q-044: the post keeps the years the brief asked for, not the seniority's range.
+    expect(stored.brief.experience).toEqual({ min: 8 });
 
     const work = harness([callTools([["find_jobs", { limit: 20 }]]), reply("Those fit.")]);
     const session = (

@@ -9,6 +9,7 @@ RETURN j.id AS id, j.title AS title, j.summary AS summary, j.seniority AS senior
   j.engagement AS engagement, j.remote AS remote, j.tz_window AS tz_window,
   j.min_overlap_hours AS min_overlap_hours, j.budget_min AS budget_min,
   j.budget_max AS budget_max, j.budget_unit AS budget_unit, j.currency AS currency,
+  j.min_years AS min_years, j.max_years AS max_years,
   CASE WHEN $vectors THEN j.embedding ELSE null END AS embedding,
   c.id AS city_id, c.name AS city, k.code AS country, c.tz AS tz,
   c.location.latitude AS lat, c.location.longitude AS lon,

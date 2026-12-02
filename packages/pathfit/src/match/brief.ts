@@ -406,9 +406,16 @@ export async function briefsFromJobs(
     if (summary) brief.summary = summary;
     const company = strOrNull(row.company);
     if (company) brief.company = company;
-    const experience = (SENIORITY as readonly string[]).includes(str(row.seniority))
-      ? experienceFor([str(row.seniority) as Seniority])
-      : undefined;
+    // A post made in chat keeps the years its brief asked for (Q-044); generated posts have only a
+    // seniority, which gives its range.
+    const minYears = numOrNull(row.min_years);
+    const maxYears = numOrNull(row.max_years);
+    const experience =
+      minYears !== null
+        ? { min: minYears, ...(maxYears !== null ? { max: maxYears } : {}) }
+        : (SENIORITY as readonly string[]).includes(str(row.seniority))
+          ? experienceFor([str(row.seniority) as Seniority])
+          : undefined;
     if (experience) brief.experience = experience;
     if ((ENGAGEMENTS as readonly string[]).includes(str(row.engagement))) {
       brief.engagement = str(row.engagement) as Engagement;

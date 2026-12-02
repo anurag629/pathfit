@@ -399,6 +399,8 @@ export interface JobPost {
     benefits: string[];
     posted_at: string;
     seniority: Seniority;
+    /** The years the brief asked for; without them a post reads its seniority's range (Q-044). */
+    experience: { min: number; max?: number } | null;
     engagement: string;
     remote: string;
     city: number;
@@ -693,6 +695,7 @@ export function hiringTools(deps: HiringDeps): Tool[] {
           benefits: args.benefits ?? [],
           posted_at: deps.today?.() ?? new Date().toISOString().slice(0, 10),
           seniority,
+          experience: brief.experience ?? null,
           engagement: brief.engagement ?? "full-time",
           remote: brief.remote,
           city: place.id,
@@ -761,7 +764,7 @@ export function hiringTools(deps: HiringDeps): Tool[] {
            min_overlap_hours: $overlap, currency: $currency, posted_at: $postedAt,
            responsibilities: $responsibilities, benefits: $benefits, src: $src})
          SET j.budget_min = $budgetMin, j.budget_max = $budgetMax, j.budget_unit = $budgetUnit,
-           j.description = $description
+           j.description = $description, j.min_years = $minYears, j.max_years = $maxYears
          CREATE (co)-[:POSTED {src: $src}]->(j)
          CREATE (j)-[:LOCATED_IN {src: $src}]->(c)
          WITH j UNWIND $requirements AS r
@@ -786,6 +789,8 @@ export function hiringTools(deps: HiringDeps): Tool[] {
           budgetMin: job.budget?.min ?? null,
           budgetMax: job.budget?.max ?? null,
           budgetUnit: job.budget?.unit ?? null,
+          minYears: job.experience?.min ?? null,
+          maxYears: job.experience?.max ?? null,
           currency: job.budget?.currency ?? "USD",
           requirements: job.requirements,
           src,
