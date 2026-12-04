@@ -21,7 +21,7 @@ It's the Devpost cut's storyboard (`../devpost-cut/STORYBOARD.md`, approved) wit
 
 ## Frame 2: Similarity isn't a skill
 
-- scene: The landing's problem paragraph, the vector view with Lena first at 0.8771, her own summary, then Lena at #102 in the comparison
+- scene: The landing's problem paragraph, the vector view with Lena first at 0.8771, her own summary, then Lena at #103 in the comparison
 - footage: footage/b1-similarity.mp4, footage/w-vector.mp4
 - voiceover: w02-similarity
 
@@ -57,7 +57,7 @@ It's the Devpost cut's storyboard (`../devpost-cut/STORYBOARD.md`, approved) wit
 
 ## Frame 8: The hiring chat
 
-- scene: Fernquill's one line, 316 ranked, and Inês explained down to her sentence
+- scene: Fernquill picks their posted job, 316 ranked, and Inês explained down to her sentence
 - footage: footage/b4-hiring.mp4
 - voiceover: w08-hiring
 
@@ -80,5 +80,5 @@ It's the Devpost cut's storyboard (`../devpost-cut/STORYBOARD.md`, approved) wit
 
 ## Frame 12: Every match is a route
 
-- scene: The route line whole with all eleven stations, the claim, the repo link
+- scene: The route line whole with all eleven stations, the claim, the repo link, then the Relate marks and trademark line as on the Devpost cut's end card (D-062)
 - voiceover: w12-close

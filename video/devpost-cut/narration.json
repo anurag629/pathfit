@@ -8,8 +8,8 @@
         0,
         15
       ],
-      "caption": "Ask vector search for a ClickHouse engineer and Lena comes first. She sounds like the job, but there's no ClickHouse in her profile. Pathfit ranks her 102nd. It matches on routes through a graph, not on wording.",
-      "say": "Ask vector search for a ClickHouse engineer, and LAY-na comes first. She sounds like the job, but there's no ClickHouse in her profile. Pathfit ranks her a hundred and second. It matches on routes through a graph, not on wording."
+      "caption": "Ask vector search for a ClickHouse engineer and Lena comes first. She sounds like the job, but there's no ClickHouse in her profile. Pathfit ranks her 103rd. It matches on routes through a graph, not on wording.",
+      "say": "Ask vector search for a ClickHouse engineer, and LAY-na comes first. She sounds like the job, but there's no ClickHouse in her profile. Pathfit ranks her a hundred and third. It matches on routes through a graph, not on wording."
     },
     {
       "id": "b2-key",
@@ -35,8 +35,8 @@
         53,
         83
       ],
-      "caption": "Now the other side. Fernquill is hiring. One line, and Pathfit builds the brief from their job and ranks 316 builders by route. Joris leads, with both must-haves met directly. Why is Inês a match? Each route ends at her own words, from the chat a minute ago.",
-      "say": "Now the other side. FERN-kwill is hiring. One line, and Pathfit builds the brief from their job, and ranks three hundred and sixteen builders by route. Joris leads, with both must-haves met directly. Why is ee-NESH a match? Each route ends at her own words, from the chat a minute ago."
+      "caption": "Now the other side. Fernquill is hiring. They pick their posted job. Pathfit builds the brief from it and ranks 316 builders by route. Joris leads, with both must-haves met directly. Why is Inês a match? Each route ends at her own words, from the chat a minute ago.",
+      "say": "Now the other side. FERN-kwill is hiring. They pick their posted job. Pathfit builds the brief from it, and ranks three hundred and sixteen builders by route. Joris leads, with both must-haves met directly. Why is ee-NESH a match? Each route ends at her own words, from the chat a minute ago."
     },
     {
       "id": "b5-explorer",

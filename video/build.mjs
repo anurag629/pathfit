@@ -12,7 +12,7 @@
 // frame ends `tail` seconds after the narration. Footage fills each frame from its segments in order;
 // the last segment of a frame stretches or trims to fit.
 import { spawnSync } from "node:child_process";
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 
 const project = resolve(process.argv[2] ?? "");
@@ -113,6 +113,15 @@ const html = [];
 const tl = [];
 const audio = [];
 const captions = [];
+// The Relate logo and mascot (D-062), copied byte for byte from docs/media/brand at every build.
+// They are never animated, filtered or recolored: each appears on a cut and holds still, at its own
+// proportions, on the light ground the logomark's navy is drawn for.
+const BRAND = join(project, "..", "..", "docs", "media", "brand");
+mkdirSync(join(project, "assets", "brand"), { recursive: true });
+for (const f of ["relate-logomark.svg", "relate-archie-laptop.webp"]) {
+  copyFileSync(join(BRAND, f), join(project, "assets", "brand", f));
+}
+const RELATE_LOCK = `<div class="relate-lock"><img src="assets/brand/relate-logomark.svg" alt="Relate"><span>Built on Relate</span></div>`;
 const stations = edit.frames.filter((f) => f.station).map((f) => f.station);
 const SX0 = 160;
 const SXN = 1760;
@@ -148,7 +157,8 @@ for (const f of frames) {
   if (f.kind === "mark") {
     html.push(`<div id="${id}" class="clip scene" data-start="${T}" data-duration="${f.duration}" data-track-index="1">
   <div class="mark"><svg class="mark-svg" viewBox="0 0 520 60" width="520" height="60"><circle id="${id}-dot" cx="20" cy="30" r="14" class="st-open"/><line id="${id}-line" x1="34" y1="30" x2="474" y2="30" class="route" pathLength="1"/><rect id="${id}-end" x="474" y="14" width="32" height="32" class="term"/></svg>
-  <div id="${id}-word" class="wordmark">Pathfit</div><div id="${id}-dek" class="dek">Hiring on a graph · built on Relate</div></div></div>`);
+  <div id="${id}-word" class="wordmark">Pathfit</div><div id="${id}-dek" class="dek">Hiring on a graph</div></div>
+  ${RELATE_LOCK}</div>`);
     tl.push(`tl.fromTo("#${id}-dot",{scale:0,transformOrigin:"50% 50%"},{scale:1,duration:0.35,ease:"power3.out"},${T + 0.1});`);
     tl.push(`tl.fromTo("#${id}-line",{strokeDashoffset:1},{strokeDashoffset:0,duration:0.7,ease:"power2.inOut"},${T + 0.35});`);
     tl.push(`tl.fromTo("#${id}-end",{scale:0,transformOrigin:"50% 50%"},{scale:1,duration:0.3,ease:"power3.out"},${T + 1.0});`);
@@ -270,7 +280,8 @@ for (const f of frames) {
     html.push(`<div id="${id}" class="clip scene" data-start="${T}" data-duration="${f.duration}" data-track-index="1">
   <div id="${id}-claim" class="claim">${esc(f.l?.caption ?? "")}</div>
   <svg class="spine" viewBox="0 0 1920 1080" width="1920" height="1080"><circle cx="${SX0}" cy="${LINE_Y}" r="15" class="st-open"/><line x1="${SX0 + 15}" y1="${LINE_Y}" x2="${sx(stations.length - 1)}" y2="${LINE_Y}" class="route"/><line id="${id}-last" x1="${sx(stations.length - 1)}" y1="${LINE_Y}" x2="${SXN - 18}" y2="${LINE_Y}" class="route" pathLength="1"/>${labels}<rect id="${id}-end" x="${SXN - 18}" y="${LINE_Y - 18}" width="36" height="36" class="term"/></svg>
-  <div id="${id}-foot" class="foot"><span>github.com/anurag629/pathfit</span><span>docker compose up</span></div></div>`);
+  <div id="${id}-foot" class="foot"><span>github.com/anurag629/pathfit</span><span>docker compose up</span></div>
+  <div class="relate-end"><img class="archie" src="assets/brand/relate-archie-laptop.webp" alt="Archie, the Relate mascot"><div class="relate-col">${RELATE_LOCK.replace("relate-lock", "relate-lock relate-lock--end")}<div class="relate-tm">Relate and its logo and mascot are trademarks of Neo4j, Inc. Pathfit isn't affiliated with or endorsed by Neo4j.</div></div></div></div>`);
     tl.push(`tl.fromTo("#${id}-last",{strokeDashoffset:1},{strokeDashoffset:0,duration:0.7,ease:"power2.inOut"},${T + 0.2});`);
     tl.push(`tl.fromTo("#${id}-end",{scale:0,transformOrigin:"50% 50%"},{scale:1,duration:0.35,ease:"power3.out"},${T + 0.85});`);
     tl.push(`tl.fromTo("#${id}-claim",{y:40,opacity:0},{y:0,opacity:1,duration:0.6,ease:"power3.out"},${f.voStart})`);
@@ -362,6 +373,13 @@ line[pathLength]{stroke-dasharray:1}
 .tt{display:block;flex:1}
 .tline{font:400 25px/1.34 "IBM Plex Mono";color:#c9d2cc;white-space:pre-wrap;word-break:break-all}
 .claim{position:absolute;left:160px;right:160px;top:220px;font-family:"Barlow Semi Condensed";font-weight:700;font-size:104px;line-height:1.02;text-align:center}
+.relate-lock{position:absolute;left:0;right:0;top:880px;display:flex;justify-content:center;align-items:center;gap:22px;font-family:"Barlow Semi Condensed";font-weight:600;font-size:44px;line-height:1;color:#141d18}
+.relate-lock img{height:52px;width:auto;display:block}
+.relate-end{position:absolute;left:0;right:0;top:790px;display:flex;justify-content:center;align-items:center;gap:40px}
+.relate-end .archie{width:210px;height:210px;display:block}
+.relate-col{display:flex;flex-direction:column;gap:18px}
+.relate-lock--end{position:static;justify-content:flex-start}
+.relate-tm{max-width:760px;font:400 24px/1.35 "Public Sans";color:#525e57}
 .foot{position:absolute;left:0;right:0;top:700px;display:flex;justify-content:center;gap:64px;font:500 34px/1 "IBM Plex Mono";color:#141d18}
 .cap{top:auto!important;bottom:34px;left:0!important;width:100%!important;height:auto!important;display:flex;justify-content:center;z-index:8}
 .cap span{display:block;max-width:1500px;background:#141d18;color:#ffffff;font:600 38px/1.3 "Public Sans";padding:12px 26px;border-radius:3px;text-align:center}

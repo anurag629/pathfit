@@ -52,4 +52,6 @@ video/*/renders/
 video/*/.hyperframes/
 apps/web/e2e/.results-capture/
 video/*/snapshots/
+# Copies of docs/media/brand that video/build.mjs makes at every build.
+video/*/assets/brand/
 __pycache__/

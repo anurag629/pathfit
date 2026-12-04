@@ -119,7 +119,7 @@
       "clip": "b4-hiring",
       "segments": [
         { "from": 0.6 },
-        { "from": "results+0.2", "say": "The agent turns their job", "cut": "model reply" },
+        { "from": "results+0.2", "say": "The agent turns it into a brief", "cut": "model reply" },
         { "from": "asked-2.5", "say": "Asked why Inês is a match", "early": 0.4 },
         { "from": "explained+0.2", "say": "and both must-haves end", "cut": "model reply" }
       ],

@@ -267,3 +267,4 @@ ORDER BY skill;
 |----------------|-------|---------------------------|-------------------------------------------------------------------------------------------------------------------------|
 | "Apache Kafka" | 2     | "propose_profile_changes" | "Since March 2025 I've been building an ad events pipeline: Go services push the events through Kafka into ClickHouse." |
 | "ClickHouse"   | 2     | "propose_profile_changes" | "Since March 2025 I've been building an ad events pipeline: Go services push the events through Kafka into ClickHouse." |
+| "Go"           | 4     | "propose_profile_changes" | "Since March 2025 I've been building an ad events pipeline: Go services push the events through Kafka into ClickHouse." |

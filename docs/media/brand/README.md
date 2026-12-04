@@ -13,3 +13,5 @@ Each file is byte for byte what its source served on 2026-11-25. The rules say t
 Only the file names changed. The logomark draws itself navy, or white when the viewer's system is in dark mode.
 
 The app (P08.T12) shows both marks. It serves a byte for byte copy of the mascot from `apps/web/public/brand/`. It draws the logomark inline from this file's two paths, in the same two colors, so that the app's theme switch picks the color instead of the system setting, which the file can't see (`apps/web/src/relate-mark.tsx`). `apps/web/src/brand.test.ts` checks the copy and the paths against the files here.
+
+The videos (P11.T11) show the logomark beside "Built on Relate" on the title card, and the mascot, the logomark and the trademark line on the end card. `video/build.mjs` copies both files byte for byte into each video project at every build and places them with `<img>` at their own proportions, on the light ground the logomark's navy is drawn for. They appear on a cut and hold still until the route line's seam covers the frame: no fade, move, filter or recolor is applied to them.

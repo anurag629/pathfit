@@ -14,6 +14,8 @@ import { existsSync, readFileSync, rmSync, statSync } from "node:fs";
 import { basename, dirname, join, resolve } from "node:path";
 import { parseArgs } from "node:util";
 import { runRelate } from "../../packages/relate-kit/src/cli.ts";
+import { envKeyPrefixes, keyLines } from "../datagen/src/key-shapes.ts";
+import { storeProps } from "../datagen/src/store-props.ts";
 
 const ROOT = resolve(import.meta.dirname, "..", "..");
 const { values } = parseArgs({
@@ -48,14 +50,18 @@ sh("docker", [
 const bytes = readFileSync(out);
 console.log(`cloned the capture run's store to ${out}`);
 
-// 2. Secret scan: key shapes, and the exact values .env holds.
-const shapes: [string, RegExp][] = [
-  ["OpenAI or OpenRouter key", /sk-[A-Za-z0-9_-]{20,}/],
-  ["Google API key", /AIza[0-9A-Za-z_-]{30,}/],
-];
+// 2. Secret scan: key shapes, and the exact values .env holds. The shapes and the property reader
+// are the ones `pnpm keys:scan` uses (C38), so a school slug such as "...-ostrovsk-..." isn't read
+// as an OpenAI key (it was, on 2026-12-04, until this scan used the shared shapes).
 const found: string[] = [];
 const text = bytes.toString("latin1");
-for (const [name, re] of shapes) if (re.test(text)) found.push(name);
+// The raw bytes as a backstop, with the longer runs this scan has always used: shorter ones turn up
+// by chance in compressed pages.
+for (const re of [
+  /(?<![A-Za-z0-9_-])sk-[A-Za-z0-9_-]{20,}/,
+  /(?<![A-Za-z0-9_-])AIza[0-9A-Za-z_-]{30,}/,
+])
+  if (re.test(text)) found.push("a key shape in the file's bytes");
 const envFile = join(ROOT, ".env");
 if (existsSync(envFile)) {
   for (const line of readFileSync(envFile, "utf8").split("\n")) {
@@ -64,21 +70,15 @@ if (existsSync(envFile)) {
       found.push(`the value of ${m[1]}`);
   }
 }
-const pattern = "[\\\\s\\\\S]*(sk-[A-Za-z0-9_-]{20,}|AIza[0-9A-Za-z_-]{30,})[\\\\s\\\\S]*";
-for (const [what, match] of [
-  ["node", "MATCH (x)"],
-  ["relationship", "MATCH ()-[x]->()"],
-]) {
-  const query = `${match} UNWIND keys(x) AS k WITH x[k] AS v WHERE v IS :: STRING WITH v WHERE v =~ '${pattern}' RETURN count(*) AS hits`;
-  const scan = runRelate(
-    ["query", "--read-only", "-d", out, "--markdown"],
-    undefined,
-    300_000,
-    query,
-  );
-  if (scan.code !== 0) throw new Error(`the ${what} scan failed: ${scan.stderr || scan.stdout}`);
-  const hits = Number(/\|\s*(\d+)\s*\|\s*$/m.exec(scan.stdout)?.[1] ?? Number.NaN);
-  if (hits !== 0) found.push(`${what} properties shaped like a key (${scan.stdout.trim()})`);
+// Every text property of every node and relationship, read through Relate (the file is compressed).
+const prefixes = envKeyPrefixes(envFile);
+const { props } = await storeProps(out);
+for (const { where, text: value } of props) {
+  // Only the labels and the property name are named: an id can be long, and it is printed nowhere.
+  if (keyLines(value, prefixes).length > 0)
+    found.push(
+      `a property shaped like a key (${where.split(" ")[0]} .${where.split(" .").at(-1)})`,
+    );
 }
 if (found.length > 0) {
   rmSync(out, { force: true });

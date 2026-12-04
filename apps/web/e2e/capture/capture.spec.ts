@@ -188,11 +188,30 @@ test("find work (walkthrough): the jobs that fit Inês now, and AWS as the bigge
   await rec.stop();
 });
 
-test("b4: Fernquill's one line ranks 316, and Inês is explained down to her sentence", async () => {
-  await open(`/chat/new?lane=hiring&as=h-c-fernquill`);
+test("b4: Fernquill picks their posted job, ranks 316, and Inês is explained down to her sentence", async () => {
+  // P11.T11: the beat opens on the hiring start, where Fernquill picks the job they posted. The
+  // chat opens with the job's brief and sends its first line on its own (P12.T09).
+  // The click goes to Settings until the page knows a key is held, so the settings come first.
+  const settingsRead = page.waitForResponse((r) => r.url().endsWith("/api/settings"));
+  await open(`/chat?lane=hiring&as=h-c-fernquill`);
+  await settingsRead;
+  const post = page
+    .getByRole("list", { name: "Your posts" })
+    .getByRole("listitem")
+    .filter({ hasText: "Senior Analytics Engineer" });
+  const search = post.getByRole("button", { name: "Search with this job" });
+  await expect(search).toBeVisible();
   await rec.start("b4-hiring");
-  await hold(2500);
-  await say("Let's find people for our Senior Analytics Engineer role.");
+  await hold(1800);
+  // The post, held, then the button: the voice says "They pick their posted job" over it.
+  await scrollTo(post);
+  await rec.mark("picked", { post });
+  await hold(900);
+  await press(search);
+  await expect(page).toHaveURL(/\/chat\/(new\?|[0-9a-f-]{36}$)/);
+  await expect(
+    page.getByText("Find builders for our Senior Analytics Engineer post.").first(),
+  ).toBeVisible();
   await rec.mark("sent");
   const results = page.getByRole("region", { name: "Results card" });
   await expect(results).toBeVisible();

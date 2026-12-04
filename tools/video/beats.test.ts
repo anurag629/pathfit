@@ -4,6 +4,7 @@
 // The numbers that exist only after Inês's chat (match at 66, her jobs, AWS opening 25) are
 // asserted by the live capture, apps/web/e2e/capture/capture.spec.ts. Who matches through which tier
 // is held by packages/pathfit/src/match/golden.test.ts.
+import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { beforeAll, describe, expect, test } from "vitest";
 import { type Brief, briefFromJob } from "../../packages/pathfit/src/match/brief.ts";
@@ -81,5 +82,28 @@ describe("the video's numbers on data/pathfit.rl", () => {
     const keys = brief.requirements.map((r) => r.key);
     const reach = await store.run(Q.reach as NamedQuery, { keys });
     expect(reach.rows.length, "walkthrough 1:45 '82 rows'").toBe(82);
+  });
+});
+
+// P11.T11: the store's numbers above are what the lines must say. The cut's first line said
+// "102nd" for a week after the store moved Lena to 103rd, and only a reading of the script caught it.
+describe("the narration says the numbers above", () => {
+  type Line = { id: string; caption: string; say: string };
+  const lines = (project: string): Record<string, Line> =>
+    Object.fromEntries(
+      (
+        JSON.parse(readFileSync(join(ROOT, project, "narration.json"), "utf8")) as { lines: Line[] }
+      ).lines.map((l) => [l.id, l]),
+    );
+  const cut = lines("video/devpost-cut");
+  const walk = lines("video/walkthrough");
+
+  test.each([
+    ["b1-similarity", cut, "Pathfit ranks her 103rd", "ranks her a hundred and third"],
+    ["b4-hiring", cut, "ranks 316 builders", "three hundred and sixteen builders"],
+    ["w08-hiring", walk, "ranks 316 builders", "three hundred and sixteen builders"],
+  ])("%s says what beats.test holds", (id, project, caption, say) => {
+    expect(project[id]?.caption, `${id} caption`).toContain(caption);
+    expect(project[id]?.say, `${id} voice`).toContain(say);
   });
 });

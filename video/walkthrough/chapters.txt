@@ -6,6 +6,6 @@
 2:47 The builder chat
 3:30 Find work
 4:03 The hiring chat
-4:29 The agent in the graph
-4:56 Replay
-5:14 Run it yourself
+4:28 The agent in the graph
+4:55 Replay
+5:13 Run it yourself

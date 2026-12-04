@@ -32,7 +32,7 @@ This video tells hackathon judges that every Pathfit match is a route you can ch
 
 ## Frame 1: The mark
 
-- scene: The Pathfit mark draws itself on the ground: a station, the green route line, the square terminus, then the wordmark and "Hiring on a graph · built on Relate"
+- scene: The Pathfit mark draws itself on the ground: a station, the green route line, the square terminus, then the wordmark and "Hiring on a graph". Below it, the Relate logomark and "Built on Relate" hold still from the first frame (D-062)
 - duration: 2.5s
 - transition_in: cut
 - status: outline
@@ -41,7 +41,7 @@ This video tells hackathon judges that every Pathfit match is a route you can ch
 - blueprint: logo-assemble-lockup (Adapt: the mark is the app's own station, line and terminus, drawn left to right)
 
 Scene 1 (0.0–1.2 s): an open station circle pops in left of center; the green line draws rightward from it to a filled square terminus. Centered, about 40% of the frame width.
-Scene 2 (1.2–2.5 s): "Pathfit" in display type slides up under the line, the dek fades in below; the line keeps its place and becomes the spine. Constraint: no logo glow, no spin.
+Scene 2 (1.2–2.5 s): "Pathfit" in display type slides up under the line, the dek fades in below; the line keeps its place and becomes the spine. Constraint: no logo glow, no spin. The Relate logomark is the unmodified file at its own proportions, on a cut, never faded, moved or recolored.
 
 ## Frame 2: Similarity isn't a skill
 
@@ -93,17 +93,17 @@ Scene 6 (26–30 s): held: nothing moves but the footage's own pointer; "she's a
 
 ## Frame 5: Fernquill hires
 
-- scene: The hiring chat as Fernquill. One line, the results card ("316 ranked", Joris van Dijk first), the question "Why is Inês Duarte a match?", and the explanation ending in her own sentence in purple
+- scene: The hiring start as Fernquill: they pick their posted Senior Analytics Engineer job, and the chat opens with it. Then the results card ("316 ranked", Joris van Dijk first), the question "Why is Inês Duarte a match?", and the explanation ending in her own sentence in purple
 - duration: 30s
 - transition_in: route sweep, station "The hiring lead"
 - status: outline
-- voiceover: "Now the other side. Fernquill is hiring. One line, and Pathfit builds the brief from their job and ranks 316 builders by route. Joris leads, with both must-haves met directly. Why is Inês a match? Each route ends at her own words, from the chat a minute ago."
+- voiceover: "Now the other side. Fernquill is hiring. They pick their posted job. Pathfit builds the brief from it and ranks 316 builders by route. Joris leads, with both must-haves met directly. Why is Inês a match? Each route ends at her own words, from the chat a minute ago."
 - src: compositions/05-hiring.html
-- footage: footage/b4-hiring.mp4 (marks: sent, results, turn-end, asked, explained, turn-end-2)
+- footage: footage/b4-hiring.mp4 (marks: picked, sent, results, turn-end, asked, explained, turn-end-2)
 - blueprint: prompt-type-submit-generate (Adapt: the real input and the real answer, twice; the waits are cut)
 
-Scene 1 (0–6 s): the line types into the composer; jump cut to the results card.
-Scene 2 (6–14 s): on "313", punch in to "316 ranked"; on "Joris leads", travel to his row and pin a callout: "both must-haves, direct".
+Scene 1 (0–6 s): the start page lists Fernquill's post; the pointer presses "Search with this job", the chat opens and sends its first line; jump cut to the results card.
+Scene 2 (6–14 s): on "316", punch in to "316 ranked"; on "Joris leads", travel to his row and pin a callout: "both must-haves, direct".
 Scene 3 (14–20 s): the question types; jump cut to the explanation card.
 Scene 4 (20–30 s): on "her own words", punch in to the purple-ruled quote of her sentence and hold it. Constraint: the quote is footage, never retyped.
 
@@ -137,7 +137,7 @@ Scene 2 (4–9 s): on "one file", the relate command types; the label count tabl
 
 ## Frame 8: Every match is a route
 
-- scene: The route line returns whole, with all six stations on it, and "Every match is a route you can check." above it, the repo link and "docker compose up" below
+- scene: The route line returns whole, with all six stations on it, and "Every match is a route you can check." above it, the repo link and "docker compose up" below, then Archie (the Relate mascot), the Relate logomark with "Built on Relate", and the trademark line
 - duration: 5s
 - transition_in: route sweep (the line gathers its stations)
 - status: outline
@@ -146,4 +146,4 @@ Scene 2 (4–9 s): on "one file", the relate command types; the label count tabl
 - blueprint: titlecard-reveal (Reproduce: one restrained move, then a still hold)
 
 Scene 1 (0–1.2 s): the six stations slide together onto one line, left to right, ending at the terminus square.
-Scene 2 (1.2–5 s): the line in display type rises above it; github.com/anurag629/pathfit and `docker compose up` in mono below. Then nothing moves. Constraint: no logo spin, no outro music.
+Scene 2 (1.2–5 s): the line in display type rises above it; github.com/anurag629/pathfit and `docker compose up` in mono below. Then nothing moves. Constraint: no logo spin, no outro music. The Relate marks are there from the first frame of the card, unmodified and still: "Relate and its logo and mascot are trademarks of Neo4j, Inc. Pathfit isn't affiliated with or endorsed by Neo4j."

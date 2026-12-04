@@ -2,6 +2,38 @@
 
 One entry per working day, newest first. Keep it short. The "AI used" lines are what the README and the Devpost form draw on for the AI-use statement the rules require, so record every AI tool and what it did.
 
+## 2026-12-04 (Fri)
+
+Done:
+
+- P11.T11, the recapture and re-render of both videos. Both were captured again from a reset Docker store on the frozen UI, live on OpenAI, and every assertion passed: Lena 103rd, Inês 40 then 66, 316 ranked, Joris first, her four jobs and AWS opening 25.
+- The hiring beat now opens the way P12 built it. Fernquill picks their posted Senior Analytics Engineer job on the hiring start, and the chat opens with its brief and searches. The two hiring lines say they pick their posted job, where they used to say "writes one line", and both say 316.
+- The cut's first line still said "102nd". The store moved Lena to 103rd on Nov 28 and the script said so, but `narration.json` didn't, and the script's hiring row still said 313. Both fixed, and `beats.test.ts` now checks that the lines say the numbers the store gives.
+- Three lines were voiced again on a Colab T4 in the same voice (Ryan): b1, b4 and w08. Whisper hears every number right.
+- The title card shows the Relate logomark and "Built on Relate". The end card shows Archie, the logomark and the trademark and no-endorsement line. `video/build.mjs` copies both files byte for byte at each build, and nothing animates, filters or recolors them. C39 is complete.
+- The renders: the cut is 1:45.7 at -14.1 LUFS and the walkthrough 5:38.1 at -14.8 LUFS. The OCR key scan read 887 frames with no hit, and the Settings frames show no key.
+- `data/demo-session.rl` is this run's store (Q-040 fixed). Its Source node lists the certification names and its posts carry their own currencies: 8.6 MB, three sessions, a clean scan.
+- The README's hero.png and explorer.png were retaken and compared. Nothing in them changed, so they stay; results.png was redone on Dec 2.
+
+Findings:
+
+- `pnpm video:save` refused the first recording. Two School ids are slugs of school names where a place name ending in "sk" runs into the rest of the slug, and the save step's own scan had no word boundary. `pnpm keys:scan` already allowed that case. The save step now uses the shapes and the property reader keys:scan uses, and it still checks the exact `.env` values.
+- Colab dropped the first voice VM mid-job, and the lost VM kept the free tier's one T4 assigned for about 15 minutes, so the next start was refused. The agent's permission check blocked releasing it by hand. Waiting for Colab to reclaim it worked.
+- In both runs the builder card listed Go (level 4, 6.1 to 6.2 years) beside Kafka and ClickHouse. The lines still describe what's on screen, and the provenance table in `docs/queries.md` now shows Go as well.
+- Whisper hears the new b4 take's "Joris leads" as "Yours leads"; the Nov 21 take was heard as "Joris". The voice probably said the Dutch "YOR-is". The author listens and decides.
+
+Next:
+
+- The author looks at the changed frames and listens to the b4 line (P11.T11's gate).
+- Dec 7: clone test #2 (P09.T08). Dec 8: round 3 (P13.T10).
+- R11: the new replay store adds up to 8.6 MB to a fresh clone. Squashing history before Dec 9 is still the author's call.
+
+Blocked: nothing.
+
+AI used: Claude Code (Claude Opus 5.5) changed the capture, the cards and the save step's scan, ran the capture, the voice and the renders, and checked the frames. Qwen3-TTS 12Hz 1.7B CustomVoice voiced three lines, and faster-whisper small.en aligned them. OpenAI's gpt-6-luna answered the recorded chats.
+
+Hours:
+
 ## 2026-12-02 (Wed)
 
 Done:

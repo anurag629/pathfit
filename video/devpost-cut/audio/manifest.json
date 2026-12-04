@@ -23,207 +23,193 @@
   "lines": [
     {
       "line": "b1-similarity",
-      "seconds": 14.16,
+      "seconds": 14.8,
+      "tries": 1,
       "words": [
         {
           "w": "Ask",
           "start": 0,
-          "end": 0.38
+          "end": 0.4
         },
         {
           "w": "Vector",
-          "start": 0.38,
-          "end": 0.8
+          "start": 0.4,
+          "end": 0.72
         },
         {
           "w": "Search",
-          "start": 0.8,
-          "end": 1.1
+          "start": 0.72,
+          "end": 1.04
         },
         {
           "w": "for",
-          "start": 1.1,
-          "end": 1.44
+          "start": 1.04,
+          "end": 1.34
         },
         {
           "w": "a",
-          "start": 1.44,
-          "end": 1.64
+          "start": 1.34,
+          "end": 1.54
         },
         {
           "w": "clickhouse",
-          "start": 1.64,
-          "end": 1.96
+          "start": 1.54,
+          "end": 1.88
         },
         {
           "w": "engineer,",
-          "start": 1.96,
-          "end": 2.52
+          "start": 1.88,
+          "end": 2.42
         },
         {
           "w": "and",
-          "start": 2.88,
+          "start": 2.86,
           "end": 3
         },
         {
-          "w": "Laina",
+          "w": "Lina",
           "start": 3,
-          "end": 3.26
+          "end": 3.28
         },
         {
           "w": "comes",
-          "start": 3.26,
-          "end": 3.58
+          "start": 3.28,
+          "end": 3.68
         },
         {
           "w": "first.",
-          "start": 3.58,
-          "end": 4
+          "start": 3.68,
+          "end": 4.12
         },
         {
           "w": "She",
-          "start": 4.5,
-          "end": 4.66
+          "start": 4.62,
+          "end": 4.74
         },
         {
           "w": "sounds",
-          "start": 4.66,
-          "end": 5.04
+          "start": 4.74,
+          "end": 5.08
         },
         {
           "w": "like",
-          "start": 5.04,
-          "end": 5.3
+          "start": 5.08,
+          "end": 5.34
         },
         {
           "w": "the",
-          "start": 5.3,
-          "end": 5.48
+          "start": 5.34,
+          "end": 5.5
         },
         {
           "w": "job,",
-          "start": 5.48,
-          "end": 5.84
+          "start": 5.5,
+          "end": 5.82
         },
         {
           "w": "but",
-          "start": 6.16,
+          "start": 6.14,
           "end": 6.32
         },
         {
           "w": "there's",
           "start": 6.32,
-          "end": 6.56
+          "end": 6.52
         },
         {
           "w": "no",
-          "start": 6.56,
-          "end": 6.78
+          "start": 6.52,
+          "end": 6.76
         },
         {
           "w": "clickhouse",
-          "start": 6.78,
-          "end": 7.32
+          "start": 6.76,
+          "end": 7.28
         },
         {
           "w": "in",
-          "start": 7.32,
-          "end": 7.5
+          "start": 7.28,
+          "end": 7.44
         },
         {
           "w": "her",
-          "start": 7.5,
-          "end": 7.6
+          "start": 7.44,
+          "end": 7.56
         },
         {
           "w": "profile.",
-          "start": 7.6,
+          "start": 7.56,
           "end": 8.08
         },
         {
           "w": "PathFit",
-          "start": 8.84,
-          "end": 9.08
+          "start": 9.06,
+          "end": 9.28
         },
         {
           "w": "ranks",
-          "start": 9.08,
-          "end": 9.42
+          "start": 9.28,
+          "end": 9.6
         },
         {
           "w": "her",
-          "start": 9.42,
-          "end": 9.62
+          "start": 9.6,
+          "end": 9.82
         },
         {
-          "w": "a",
-          "start": 9.62,
-          "end": 9.76
-        },
-        {
-          "w": "hundred",
-          "start": 9.76,
-          "end": 10.08
-        },
-        {
-          "w": "and",
-          "start": 10.08,
-          "end": 10.34
-        },
-        {
-          "w": "second.",
-          "start": 10.34,
-          "end": 10.74
+          "w": "103rd.",
+          "start": 9.82,
+          "end": 10.86
         },
         {
           "w": "It",
           "start": 11.12,
-          "end": 11.28
+          "end": 11.32
         },
         {
           "w": "matches",
-          "start": 11.28,
-          "end": 11.68
+          "start": 11.32,
+          "end": 11.76
         },
         {
           "w": "on",
-          "start": 11.68,
-          "end": 11.94
+          "start": 11.76,
+          "end": 12.02
         },
         {
           "w": "roots",
-          "start": 11.94,
-          "end": 12.2
+          "start": 12.02,
+          "end": 12.34
         },
         {
           "w": "through",
-          "start": 12.2,
-          "end": 12.48
+          "start": 12.34,
+          "end": 12.64
         },
         {
           "w": "a",
-          "start": 12.48,
-          "end": 12.6
+          "start": 12.64,
+          "end": 12.84
         },
         {
           "w": "graph,",
-          "start": 12.6,
-          "end": 12.94
+          "start": 12.84,
+          "end": 13.3
         },
         {
           "w": "not",
-          "start": 13.18,
-          "end": 13.46
+          "start": 13.6,
+          "end": 13.9
         },
         {
           "w": "on",
-          "start": 13.46,
-          "end": 13.68
+          "start": 13.9,
+          "end": 14.24
         },
         {
           "w": "wording.",
-          "start": 13.68,
-          "end": 13.92
+          "start": 14.24,
+          "end": 14.58
         }
       ]
     },
@@ -616,257 +602,253 @@
     },
     {
       "line": "b4-hiring",
-      "seconds": 17.36,
+      "seconds": 18.56,
+      "tries": 1,
       "words": [
         {
           "w": "Now",
           "start": 0,
-          "end": 0.24
+          "end": 0.32
         },
         {
           "w": "the",
-          "start": 0.24,
-          "end": 0.4
+          "start": 0.32,
+          "end": 0.54
         },
         {
           "w": "other",
-          "start": 0.4,
-          "end": 0.6
+          "start": 0.54,
+          "end": 0.92
         },
         {
-          "w": "side.",
-          "start": 0.6,
-          "end": 0.9
+          "w": "side,",
+          "start": 0.92,
+          "end": 1.38
         },
         {
           "w": "Fernquill",
-          "start": 1.6,
-          "end": 1.9
+          "start": 1.9,
+          "end": 2.34
         },
         {
           "w": "is",
-          "start": 1.9,
-          "end": 2.02
+          "start": 2.34,
+          "end": 2.5
         },
         {
           "w": "hiring.",
-          "start": 2.02,
-          "end": 2.38
+          "start": 2.5,
+          "end": 2.9
         },
         {
-          "w": "One",
-          "start": 2.96,
-          "end": 3.04
+          "w": "They",
+          "start": 3.4,
+          "end": 3.52
         },
         {
-          "w": "line",
-          "start": 3.04,
-          "end": 3.32
-        },
-        {
-          "w": "and",
-          "start": 3.32,
-          "end": 3.62
-        },
-        {
-          "w": "Pathfit",
-          "start": 3.62,
-          "end": 4.06
-        },
-        {
-          "w": "builds",
-          "start": 4.06,
-          "end": 4.4
-        },
-        {
-          "w": "the",
-          "start": 4.4,
-          "end": 4.62
-        },
-        {
-          "w": "brief",
-          "start": 4.62,
-          "end": 4.84
-        },
-        {
-          "w": "from",
-          "start": 4.84,
-          "end": 5.04
+          "w": "pick",
+          "start": 3.52,
+          "end": 3.74
         },
         {
           "w": "their",
-          "start": 5.04,
-          "end": 5.22
+          "start": 3.74,
+          "end": 3.96
         },
         {
-          "w": "job",
-          "start": 5.22,
-          "end": 5.52
+          "w": "posted",
+          "start": 3.96,
+          "end": 4.32
         },
         {
-          "w": "and",
-          "start": 5.52,
-          "end": 5.72
+          "w": "job.",
+          "start": 4.32,
+          "end": 4.78
         },
         {
-          "w": "ranks",
-          "start": 5.72,
-          "end": 5.94
+          "w": "Pathfit",
+          "start": 5.38,
+          "end": 5.68
         },
         {
-          "w": "313",
-          "start": 5.94,
-          "end": 6.88
-        },
-        {
-          "w": "builders",
-          "start": 6.88,
-          "end": 7.48
-        },
-        {
-          "w": "by",
-          "start": 7.48,
-          "end": 7.8
-        },
-        {
-          "w": "route.",
-          "start": 7.8,
-          "end": 8.14
-        },
-        {
-          "w": "Joris",
-          "start": 9.08,
-          "end": 9.18
-        },
-        {
-          "w": "leads",
-          "start": 9.18,
-          "end": 9.56
-        },
-        {
-          "w": "with",
-          "start": 9.56,
-          "end": 9.88
-        },
-        {
-          "w": "both",
-          "start": 9.88,
-          "end": 10.16
-        },
-        {
-          "w": "must",
-          "start": 10.16,
-          "end": 10.44
-        },
-        {
-          "w": "-haves",
-          "start": 10.44,
-          "end": 10.72
-        },
-        {
-          "w": "met",
-          "start": 10.72,
-          "end": 10.94
-        },
-        {
-          "w": "directly.",
-          "start": 10.94,
-          "end": 11.44
-        },
-        {
-          "w": "Why",
-          "start": 12.08,
-          "end": 12.22
-        },
-        {
-          "w": "is",
-          "start": 12.22,
-          "end": 12.44
-        },
-        {
-          "w": "E",
-          "start": 12.44,
-          "end": 12.6
-        },
-        {
-          "w": "-Nesh",
-          "start": 12.6,
-          "end": 12.96
-        },
-        {
-          "w": "a",
-          "start": 12.96,
-          "end": 13.14
-        },
-        {
-          "w": "match?",
-          "start": 13.14,
-          "end": 13.46
-        },
-        {
-          "w": "Each",
-          "start": 14.14,
-          "end": 14.34
-        },
-        {
-          "w": "route",
-          "start": 14.34,
-          "end": 14.64
-        },
-        {
-          "w": "ends",
-          "start": 14.64,
-          "end": 14.98
-        },
-        {
-          "w": "at",
-          "start": 14.98,
-          "end": 15.14
-        },
-        {
-          "w": "her",
-          "start": 15.14,
-          "end": 15.28
-        },
-        {
-          "w": "own",
-          "start": 15.28,
-          "end": 15.48
-        },
-        {
-          "w": "words",
-          "start": 15.48,
-          "end": 15.9
-        },
-        {
-          "w": "from",
-          "start": 15.9,
-          "end": 16.12
+          "w": "builds",
+          "start": 5.68,
+          "end": 6.06
         },
         {
           "w": "the",
-          "start": 16.12,
-          "end": 16.28
+          "start": 6.06,
+          "end": 6.26
+        },
+        {
+          "w": "brief",
+          "start": 6.26,
+          "end": 6.52
+        },
+        {
+          "w": "from",
+          "start": 6.52,
+          "end": 6.76
+        },
+        {
+          "w": "it",
+          "start": 6.76,
+          "end": 6.94
+        },
+        {
+          "w": "and",
+          "start": 6.94,
+          "end": 7.1
+        },
+        {
+          "w": "ranks",
+          "start": 7.1,
+          "end": 7.32
+        },
+        {
+          "w": "316",
+          "start": 7.32,
+          "end": 8.42
+        },
+        {
+          "w": "builders",
+          "start": 8.42,
+          "end": 9.12
+        },
+        {
+          "w": "by",
+          "start": 9.12,
+          "end": 9.46
+        },
+        {
+          "w": "route.",
+          "start": 9.46,
+          "end": 9.8
+        },
+        {
+          "w": "Yours",
+          "start": 10.3,
+          "end": 10.52
+        },
+        {
+          "w": "leads",
+          "start": 10.52,
+          "end": 10.84
+        },
+        {
+          "w": "with",
+          "start": 10.84,
+          "end": 11.16
+        },
+        {
+          "w": "both",
+          "start": 11.16,
+          "end": 11.42
+        },
+        {
+          "w": "must",
+          "start": 11.42,
+          "end": 11.76
+        },
+        {
+          "w": "-haves",
+          "start": 11.76,
+          "end": 12.04
+        },
+        {
+          "w": "met",
+          "start": 12.04,
+          "end": 12.28
+        },
+        {
+          "w": "directly.",
+          "start": 12.28,
+          "end": 12.8
+        },
+        {
+          "w": "Why",
+          "start": 13.44,
+          "end": 13.52
+        },
+        {
+          "w": "is",
+          "start": 13.52,
+          "end": 13.72
+        },
+        {
+          "w": "Inesha",
+          "start": 13.72,
+          "end": 14.32
+        },
+        {
+          "w": "match?",
+          "start": 14.32,
+          "end": 14.6
+        },
+        {
+          "w": "Each",
+          "start": 15.1,
+          "end": 15.32
+        },
+        {
+          "w": "route",
+          "start": 15.32,
+          "end": 15.66
+        },
+        {
+          "w": "ends",
+          "start": 15.66,
+          "end": 16
+        },
+        {
+          "w": "at",
+          "start": 16,
+          "end": 16.16
+        },
+        {
+          "w": "her",
+          "start": 16.16,
+          "end": 16.3
+        },
+        {
+          "w": "own",
+          "start": 16.3,
+          "end": 16.54
+        },
+        {
+          "w": "words",
+          "start": 16.54,
+          "end": 16.98
+        },
+        {
+          "w": "from",
+          "start": 16.98,
+          "end": 17.18
+        },
+        {
+          "w": "the",
+          "start": 17.18,
+          "end": 17.34
         },
         {
           "w": "chat",
-          "start": 16.28,
-          "end": 16.52
+          "start": 17.34,
+          "end": 17.6
         },
         {
           "w": "a",
-          "start": 16.52,
-          "end": 16.74
+          "start": 17.6,
+          "end": 17.88
         },
         {
           "w": "minute",
-          "start": 16.74,
-          "end": 16.92
+          "start": 17.88,
+          "end": 18.08
         },
         {
           "w": "ago.",
-          "start": 16.92,
-          "end": 17.24
+          "start": 18.08,
+          "end": 18.44
         }
       ]
     },
@@ -1229,5 +1211,5 @@
       ]
     }
   ],
-  "total": 91.44000000000001
+  "total": 93.28000000000002
 }

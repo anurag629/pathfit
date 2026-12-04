@@ -48,7 +48,7 @@ Out: third-party music or footage without a license. Typing any key into the UI.
 - [x] P11.T08 Screenshots and a short GIF from the footage
 - [~] P11.T09 The walkthrough (about 8 minutes) through the same pipeline, with chapters, linked from the README and the Devpost description
 - [x] P11.T10 Check the frames of both videos for any key: the Settings frames by eye, every frame's text for key prefixes
-- [ ] P11.T11 After the freeze, recapture and re-render both videos on the P12 store and UI: the hiring beat opens by picking the posted job, the narration numbers follow beats.test, only changed lines are voiced again, and `data/demo-session.rl` is saved again
+- [~] P11.T11 After the freeze, recapture and re-render both videos on the P12 store and UI: the hiring beat opens by picking the posted job, the narration numbers follow beats.test, only changed lines are voiced again, and `data/demo-session.rl` is saved again
 
 ## Detailed plan
 
@@ -65,6 +65,7 @@ Planned on 2026-11-20 (plan mode), after the author changed how the videos are m
 
 ## Notes
 
+- 2026-12-04, T11 run: both videos recaptured from a reset Docker store on the frozen UI, live on OpenAI, with every assertion passing (Lena 103rd, Inês 40 then 66, 316 ranked, Joris first, her four jobs, AWS opening 25). The hiring beat opens on the hiring start: Fernquill picks their posted Senior Analytics Engineer job, and the capture rests on the post so the click lands as the voice says "pick". Three lines voiced again with Ryan: b1 (103rd, which `narration.json` had kept as 102nd), b4 and w08 (316, and the posted job). `beats.test.ts` now checks that the lines say the store's numbers. Both cards carry the Relate marks (D-062). The cut is 1:45.7 at -14.1 LUFS, the walkthrough 5:38.1 at -14.8 LUFS, and the key scan read 887 frames with no hit. `data/demo-session.rl` is this run's store (Q-040). The task is ticked once the author has looked at the changed frames and heard the b4 line, where Whisper hears "Joris" as "Yours".
 - 2026-12-02: after the re-render, T11 also runs the README capture (`apps/web/e2e/capture/capture.spec.ts`) on the frozen build and replaces any of `docs/media/hero.png`, `results.png` or `explorer.png` that changed. The Devpost gallery uses the same four files as the README (`plan/devpost.md`), so they stay in step. The GIF stays unless the builder chat's look changes.
 - 2026-11-25: T11 also puts the Relate logo on the title card and the logo and mascot on the end card of both videos, unmodified (D-062). No beat changes length, and the author approves the changed frames on the storyboard before the render.
 - From P04 (D-034, D-036): storyboard against the hero personas in `data/sources/personas.yaml`.

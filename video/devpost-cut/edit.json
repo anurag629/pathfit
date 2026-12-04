@@ -75,7 +75,7 @@
       "clip": "b4-hiring",
       "segments": [
         { "from": 0.6 },
-        { "from": "results+0.2", "say": "and Pathfit builds the brief", "cut": "model reply" },
+        { "from": "results+0.2", "say": "Pathfit builds the brief", "cut": "model reply" },
         { "from": "asked-2.5", "say": "Why is Inês a match?", "early": 0.4 },
         { "from": "explained+0.2", "say": "Each route ends", "cut": "model reply" }
       ],
