@@ -2,6 +2,37 @@
 
 One entry per working day, newest first. Keep it short. The "AI used" lines are what the README and the Devpost form draw on for the AI-use statement the rules require, so record every AI tool and what it did.
 
+## 2026-12-05 (Sat)
+
+Done:
+
+- The author approved both renders as they are, the b4 line included, which ticks P11.T11 and P11.AC3. R11 is closed: the history stays as it is, as recommended. 179811f is the release candidate.
+- Clone test #2 (P09.T08's first half), two days early: 64 s on a fresh ubuntu runner and 284 s on this Mac in a fresh folder with a no-cache build, both reaching Joris 95, Kohler 93 and Oluwakemi 90 with no key. P09.AC1 is met.
+- Round 3 (P13.T10), three days early: every one of the 87 rows run on a fresh clone of the release candidate. No app code changed since round 2, and the round found nothing a judge would hit.
+  - Scripted: the full browser suite on the scripted server (116 tests), and the sweep and brand specs on the Docker build (62).
+  - Live on OpenAI, through the UI: the live spec (4 of 4), then a new builder made in chat, a pasted job description read, searched and posted with its 8+ years kept, find work with an application, Apply in chat, a reload mid-turn, and a 19-turn chat.
+  - Docker: restart and `down -v`, port 9000, the inspect profile (HTTP, MCP and Bolt with the README's login), the logs after the live chats (no key), the "Without Docker" steps in a fresh clone, and 31 minutes idle (28 PIDs, 595 to 604.5 MiB).
+  - By hand from page text and screenshots: the no-key rows, the near-miss filter (52), the builder panel, the empty state, keyboard focus on three pages, and the server stopped mid-use.
+  - Data: 20 posts and 20 builders by a new seed, read one by one.
+
+Findings:
+
+- Q-049 (S2): `plan/video/script.md` still said the capture's reset check expects Lena 102nd. Fixed.
+- Q-045 (S3): the first Mac clone test failed in `pnpm install` inside Docker when npm downloads ran at 1 to 50 KiB/s; pnpm gave up after its fetch timeout. A retry minutes later passed. A judge on a slow link would hit the same, and running the build again resumes from the failed step.
+- Q-046, Q-047 and Q-048 (S3): nine company names with a tripled letter ("Sorrridge Ledger"), builders in Kenya and Singapore with US-style names (D-064 fixed ten other countries), and a few school names and four degrees that are off. Each needs a store rebuild, which would move the videos' numbers, so they wait for the author.
+- P13.AC3 can't be met as written: the sweep failed on its first five CI runs, which is how Q-001 and Q-002 were found. Every run since has passed it.
+
+Next:
+
+- Dec 9: the author uploads both videos unlisted to YouTube and says yes to going public. Then the links and chapters go into the README and `plan/devpost.md`, the repo goes public, and the anonymous clone from the public URL runs (P09.T08's second half).
+- Dec 10: the Devpost form from `plan/devpost.md`, and the author presses Submit.
+
+Blocked: nothing.
+
+AI used: Claude Code (Claude Opus 5.5) ran both clone tests and round 3, wrote the scripts that drove the UI on the Docker build, read the sampled data, and wrote the findings. OpenAI's gpt-6-luna answered the live chats.
+
+Hours:
+
 ## 2026-12-04 (Fri)
 
 Done:

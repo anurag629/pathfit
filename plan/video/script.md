@@ -85,6 +85,6 @@ Don't open a line on a respelled name. On 2026-11-21 the cut's builder line bega
 
 ## Before each capture
 
-- `pnpm video:reset`: `docker compose down -v && docker compose up -d --wait`, so the store starts from the committed seed, then a check that the key is held, Inês is partial at 40 and Lena is 102nd.
+- `pnpm video:reset`: `docker compose down -v && docker compose up -d --wait`, so the store starts from the committed seed, then a check that the key is held, Inês is partial at 40, Lena is 103rd and 316 builders rank.
 - The capture page is 1280x720 at 1.5x, so every clip is 1920x1080. Light theme.
 - OpenAI `gpt-6-luna` for both videos. Four builder messages took 17 s there, against 52 s on OpenRouter's free model and 70 s on Gemini's.

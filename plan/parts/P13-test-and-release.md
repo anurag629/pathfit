@@ -60,7 +60,7 @@ Out:
 - [x] P13.T07 The fix window to Dec 2: S1 and S2 first, each with a test, then the improvements the author picked, each checked again in Chrome
 - [x] P13.T08 Firefox and WebKit smoke of the key-free path
 - [x] P13.T09 Round 2 on Dec 3: the whole checklist on the clone test #1 build
-- [ ] P13.T10 Round 3 on Dec 8: the whole checklist on the release candidate commit
+- [x] P13.T10 Round 3 on Dec 8: the whole checklist on the release candidate commit
 
 ## Detailed plan
 
@@ -106,6 +106,11 @@ Planned on 2026-11-23 in plan mode, after the author asked to post and submit no
   - Live Stop and reload can't be timed by hand on these models: a turn ends in 2 to 5 seconds. Both rows pass on the scripted model's slow turn.
   - Open for the author: I-08 and I-09. Everything else from round 1 is fixed.
 
+- 2026-12-05, round 3 (T10), three days early with the author's go-ahead, on a fresh clone of the release candidate 179811f:
+  - Every row has its R3 result in `plan/QA.md`. No app code changed since round 2's last commit, so the round confirms the release build: the scripted suite (116 tests) on this machine, the sweep and brand specs on the Docker build (62), the live spec on OpenAI (4 of 4), the live rows driven through the UI on OpenAI by a script, and the no-key rows read page by page from the Docker build.
+  - Found: Q-049 (S2, the video script's reset note still said Lena is 102nd), fixed. Q-045 (a no-cache build can time out in `pnpm install` on a slow link), Q-046 (tripled letters in nine company names), Q-047 (Kenya and Singapore builders keep US-style names) and Q-048 (a few school names and four degrees) are S3, open for the author; three of them need a store rebuild, which would move the videos' numbers. I-20 joins the ideas.
+  - AC2 holds as of round 3: no S1 or S2 is open. AC1 is checked again on the commit that is submitted.
+  - AC3 can't be met as written: the sweep failed on its first five CI runs (Nov 23 to 24), catching Q-001 and Q-002 and one timeout. Every CI run after a7ed365 has passed it, 15 in a row. The author decides whether "from its first green run" is what AC3 meant.
 - 2026-12-02, round 2 (T09), a day early with the author's go-ahead, on fresh clones of a9f1883, then 371dd50 and 9cdfdc0 for the fixes:
   - Every row has its result in `plan/QA.md`. The sweep and brand specs ran against the Docker build (62 checks), the live spec ran the video's beats on OpenAI (4 of 4), and the rest was done by hand in Chrome.
   - The sweep's setup saves the made-up e2e key and seeds one chat, which suits the scripted server but not a build that calls a real provider; the volume was reset before the hand checks. Run it against Docker only with that in mind.

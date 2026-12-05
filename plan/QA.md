@@ -8,7 +8,7 @@ The checklist for P13 (D-058). Each round runs the whole list in Chrome against 
 |---|---|---|---|---|
 | R1 | 2026-11-23 to 24 | da60712 to 86cc5ae | Docker, fresh clone as `pathfit-qa`, no key; then `.env` linked in for the live passes | every row run. 30 findings, all fixed but the two realism ideas left to the author (I-08, I-09); live passes on OpenAI, Gemini and OpenRouter through the API, and on OpenAI in Chrome |
 | R2 | 2026-12-02 | a9f1883 to 9cdfdc0 | Docker, fresh clones at a9f1883 (runner and Mac, no cache, no key), pulled to 371dd50 and 9cdfdc0 for the fixes; `.env` linked in for the live rows; clone test #1 passed again at 9cdfdc0 | every row run. 13 findings (Q-032 to Q-044): the S1 (Q-042) and the S2 (Q-044) fixed and checked live, the data walk's faults fixed with a store rebuild (D-064), two S3s left to the author (Q-041, Q-043) and the replay store to P11.T11 (Q-040). Live rows on OpenAI only |
-| R3 | 2026-12-08 | | Docker, release candidate | |
+| R3 | 2026-12-05 | 179811f (the release candidate), and the script fix for Q-049 | Docker, a fresh clone at 179811f as `pathfit-r3` (no cache, no key); `.env` linked in for the live rows; clone test #2 passed on the runner and the Mac; the scripted suite (116) and the sweep and brand specs on the Docker build (62) | every row run, three days early with the author's go-ahead. No app code changed since R2. 5 findings: Q-049 (S2, a stale rank in the video script) fixed; Q-045 to Q-048 (S3) open for the author, three of them needing a store rebuild. Live chats on OpenAI through the UI for every CH row. No S1 or S2 open |
 
 ## Checklist
 
@@ -16,25 +16,25 @@ The checklist for P13 (D-058). Each round runs the whole list in Chrome against 
 
 | ID | Check | R1 | R2 | R3 |
 |---|---|---|---|---|
-| DK01 | The README's "Setup and run" steps, word for word, from a fresh clone, with no key in the copied `.env`. Time from `git clone` to the first match, under 10 minutes | pass: 298 s from a fresh clone, no cache, no `.env` (5b1464e) | pass at 9cdfdc0: 71 s on the runner, and 269 s on this Mac in a fresh folder with a no-cache build. An earlier Mac run at a9f1883 took 1,032 s, 869 s of it the 39 MB `git clone` on a slow link (about 45 KB/s); R11 fired | |
-| DK02 | The README's curl prints Fernquill's job with three ranked builders and their routes | pass | pass: Joris van Dijk 95, Jean-Marie Kohler 93, Isioma Oluwakemi 90, five routes each | |
-| DK03 | `PATHFIT_PORT=9000 docker compose up` serves on 9000, and nothing listens beyond 127.0.0.1 | pass | pass: 9000 serves, 8787 doesn't, the only bind is 127.0.0.1 | |
-| DK04 | `docker compose restart` keeps a fact written in chat | pass | pass: Inês at Match 66 before and after `docker compose restart` | |
-| DK05 | `docker compose down -v` then `up` brings back the committed store: the chat's fact is gone and Inês is at 40 again | pass | pass: `down -v` then `up` brought back the committed store each time, Inês at Partial 40 | |
-| DK06 | `docker compose --profile inspect up`: Relate's HTTP API on 7474 and MCP on 7475 answer with the README login, and Neo4j Browser connects at bolt://localhost:7687 and runs a README query | pass: HTTP refuses no login and answers with the README's, refuses a write; MCP lists read_cypher and get_schema; Bolt answers the handshake (5.4). Neo4j Browser itself not opened: it needs the login typed into an outside site | pass: HTTP answers 401 with no login, 2,012 builders with the README's, and refuses a write; MCP lists read_cypher and get_schema; Bolt answers the handshake (5.4) | |
-| DK07 | `docker compose logs` after a live chat holds no key and no key prefix | pass, after live chats on all three providers | pass: none of the three keys, no prefix and no key shape in the logs after the live chats | |
-| DK08 | The "Without Docker" steps on this Mac reach the same first match | pass: the README's steps in a fresh clone on this Mac reach the same first match (the pinned CLI and model copied in, then verified) | pass: in the fresh clone, with the pinned CLI and model copied in and verified (nothing downloaded), `pnpm serve` reaches the same first match | |
-| DK09 | The judge's path (D-062): a fresh clone, `.env` from the README's step holding one key, `docker compose up`, then "Run this search in the hiring chat" ranks Fernquill's job. The key file is linked in, never typed, so the row tests what the server reads | n/a: added after round 1 | pass: `.env` linked into the fresh clone, `docker compose up`, and the landing's link ranks Fernquill's job (316, Joris first) | |
-| DK10 | The server holds steady over time (Q-031): after `docker compose up` sits for 30 minutes, `docker stats` shows the same PIDs and memory within 10% of where they were after 5 minutes | n/a: added after round 1 | pass: the server held 28 threads and about 644 MiB from 5 minutes to over 6.5 hours (95427d2 build, no traffic but the health check); the brief rises to 35 PIDs are the health check's own process | |
+| DK01 | The README's "Setup and run" steps, word for word, from a fresh clone, with no key in the copied `.env`. Time from `git clone` to the first match, under 10 minutes | pass: 298 s from a fresh clone, no cache, no `.env` (5b1464e) | pass at 9cdfdc0: 71 s on the runner, and 269 s on this Mac in a fresh folder with a no-cache build. An earlier Mac run at a9f1883 took 1,032 s, 869 s of it the 39 MB `git clone` on a slow link (about 45 KB/s); R11 fired | pass at 179811f: 64 s on the runner, and 284 s on this Mac in a fresh folder with a no-cache build. The first Mac try failed in `pnpm install` on a slow link (Q-045, S3); the retry passed |
+| DK02 | The README's curl prints Fernquill's job with three ranked builders and their routes | pass | pass: Joris van Dijk 95, Jean-Marie Kohler 93, Isioma Oluwakemi 90, five routes each | pass: Joris van Dijk 95, Jean-Marie Kohler 93, Isioma Oluwakemi 90, five routes each, on the runner and the Mac |
+| DK03 | `PATHFIT_PORT=9000 docker compose up` serves on 9000, and nothing listens beyond 127.0.0.1 | pass | pass: 9000 serves, 8787 doesn't, the only bind is 127.0.0.1 | pass: 9000 serves, 8787 doesn't, the only bind is 127.0.0.1 |
+| DK04 | `docker compose restart` keeps a fact written in chat | pass | pass: Inês at Match 66 before and after `docker compose restart` | pass: Inês at Match 66 before and after `docker compose restart` |
+| DK05 | `docker compose down -v` then `up` brings back the committed store: the chat's fact is gone and Inês is at 40 again | pass | pass: `down -v` then `up` brought back the committed store each time, Inês at Partial 40 | pass: after `down -v` and `up`, Inês is at Partial 40 and the builder made in chat is gone |
+| DK06 | `docker compose --profile inspect up`: Relate's HTTP API on 7474 and MCP on 7475 answer with the README login, and Neo4j Browser connects at bolt://localhost:7687 and runs a README query | pass: HTTP refuses no login and answers with the README's, refuses a write; MCP lists read_cypher and get_schema; Bolt answers the handshake (5.4). Neo4j Browser itself not opened: it needs the login typed into an outside site | pass: HTTP answers 401 with no login, 2,012 builders with the README's, and refuses a write; MCP lists read_cypher and get_schema; Bolt answers the handshake (5.4) | pass: HTTP answers 401 with no login; with the README's, 2,012 builders and Fernquill's must-haves, and a write refused (42N18); MCP lists read_cypher and get_schema; Bolt answers the handshake (5.4) |
+| DK07 | `docker compose logs` after a live chat holds no key and no key prefix | pass, after live chats on all three providers | pass: none of the three keys, no prefix and no key shape in the logs after the live chats | pass: after the live chats, 413 log lines hold none of the three keys, no 12-character prefix and no key shape |
+| DK08 | The "Without Docker" steps on this Mac reach the same first match | pass: the README's steps in a fresh clone on this Mac reach the same first match (the pinned CLI and model copied in, then verified) | pass: in the fresh clone, with the pinned CLI and model copied in and verified (nothing downloaded), `pnpm serve` reaches the same first match | pass: a fresh clone at 179811f, `pnpm install`, the pinned CLI and model copied in and verified (Relate v1.1.0, 0 of 5 model files downloaded), `pnpm web:build`, and `pnpm serve` reaches the same first match |
+| DK09 | The judge's path (D-062): a fresh clone, `.env` from the README's step holding one key, `docker compose up`, then "Run this search in the hiring chat" ranks Fernquill's job. The key file is linked in, never typed, so the row tests what the server reads | n/a: added after round 1 | pass: `.env` linked into the fresh clone, `docker compose up`, and the landing's link ranks Fernquill's job (316, Joris first) | pass: `.env` linked into the fresh clone, and the landing's "Run this search in the hiring chat" ranks Fernquill's job (316, Joris first) |
+| DK10 | The server holds steady over time (Q-031): after `docker compose up` sits for 30 minutes, `docker stats` shows the same PIDs and memory within 10% of where they were after 5 minutes | n/a: added after round 1 | pass: the server held 28 threads and about 644 MiB from 5 minutes to over 6.5 hours (95427d2 build, no traffic but the health check); the brief rises to 35 PIDs are the health check's own process | pass: 28 PIDs and 595 MiB after 5 minutes, 28 PIDs and 604.5 MiB after 31 (no traffic but the health check) |
 
 ### Landing
 
 | ID | Check | R1 | R2 | R3 |
 |---|---|---|---|---|
-| LD01 | Every link and button on `/` goes where its label says | fail Q-017 | pass: with no key every chat entry goes to Settings with its lane in `next=` | |
-| LD02 | The README's no-key paths (Jobs and a post, a fact's source, the replay) are each three clicks or fewer from `/`, and with a key "Run this search in the hiring chat" reaches the full ranking | pass | pass | |
-| LD03 | The run commands on the page match the README, and the sample cards match what the app shows | pass, after the clone URL matched the README's (b764d15) | pass | |
-| LD04 | The Relate marks (D-062): the footer on every screen and the landing page show the logomark navy on the light theme and white on the dark one, whatever the system's setting, beside "Built on Relate" linking to relatedb.ai; the mascot is whole and square; the trademark and no-endorsement line is in the footer; at phone and desktop width nothing overlaps | n/a: added after round 1 | pass: the brand spec's four pairings on the Docker build, and phone-width screenshots in both themes | |
+| LD01 | Every link and button on `/` goes where its label says | fail Q-017 | pass: with no key every chat entry goes to Settings with its lane in `next=` | pass: 16 links; with no key every chat entry goes to Settings with its lane in `next=`, and "Built on Relate" opens relatedb.ai |
+| LD02 | The README's no-key paths (Jobs and a post, a fact's source, the replay) are each three clicks or fewer from `/`, and with a key "Run this search in the hiring chat" reaches the full ranking | pass | pass | pass: a post in 2 clicks, the replay in 1, and a fact's source in 3 (Explorer, the list, a fact: "Seed data: data/sources/personas.yaml"); with a key the ranking is 2 clicks (DK09, SR06) |
+| LD03 | The run commands on the page match the README, and the sample cards match what the app shows | pass, after the clone URL matched the README's (b764d15) | pass | pass: the landing's five commands are the README's, and the sample cards match the routes the results page draws |
+| LD04 | The Relate marks (D-062): the footer on every screen and the landing page show the logomark navy on the light theme and white on the dark one, whatever the system's setting, beside "Built on Relate" linking to relatedb.ai; the mascot is whole and square; the trademark and no-endorsement line is in the footer; at phone and desktop width nothing overlaps | n/a: added after round 1 | pass: the brand spec's four pairings on the Docker build, and phone-width screenshots in both themes | pass: the brand spec on the Docker build, and in CI's three browsers |
 
 ### Results, opened from a chat
 
@@ -44,115 +44,115 @@ The checklist for P13 (D-058). Each round runs the whole list in Chrome against 
 | SR02 | Removed with the search form (D-059) | n/a | n/a | n/a |
 | SR03 | Removed with the search form (D-059). A pasted JD is CH04 now | n/a | n/a | n/a |
 | SR04 | Removed with the search form (D-059) | n/a | n/a | n/a |
-| SR05 | `/search` and `/search?tab=brief` land in the hiring chat, and Back doesn't return to `/search` | pass | pass | |
-| SR06 | A hiring chat's results card: "Open all N with their routes" opens the full ranking, and "Back to the chat" returns to the same chat with its history | pass | pass, live: a pasted JD's 327 opened in full, and back to the same chat | |
-| SR07 | The results page with no chat behind it (a find-work card, the replay, a typed URL) offers "Search in the hiring chat" | pass | pass | |
-| RS01 | Ranked by route against "Vector search alone": both lists load, and Lena is first by vector (0.877) and 103rd by route (102nd before I-09's data) | pass | pass: Lena first by vector (0.8771) and 103rd of 316 by route | |
-| RS02 | The near-miss filter shows only near misses, and each names the one missing skill | pass | pass: 52 near misses, each naming the one missing skill | |
-| RS03 | Each route is drawn per requirement: direct, through an interchange, near miss, missing | pass | pass | |
-| RS04 | The builder panel: about, roles with descriptions, school, certifications, and the evidence under each must-have | pass | pass: about, career, degrees newest first, certifications | |
-| RS05 | "Run this search in the hiring chat" on `/` (Settings first with no key) and "Read the live graph instead" land where they say | pass | pass: with no key, Settings first with `next=` to the hiring chat on Fernquill's job; with a key it ranks (DK09) | |
-| RS06 | `/results` with an unknown job id, and with no job, shows a clear notice and a way to the hiring chat | pass | pass | |
+| SR05 | `/search` and `/search?tab=brief` land in the hiring chat, and Back doesn't return to `/search` | pass | pass | pass: `/search` and `/search?tab=brief` land in `/chat?lane=hiring`, and Back doesn't return to `/search` |
+| SR06 | A hiring chat's results card: "Open all N with their routes" opens the full ranking, and "Back to the chat" returns to the same chat with its history | pass | pass, live: a pasted JD's 327 opened in full, and back to the same chat | pass, live: "Open all 316 with their routes", then "Back to the chat" returns to the same chat with its results card |
+| SR07 | The results page with no chat behind it (a find-work card, the replay, a typed URL) offers "Search in the hiring chat" | pass | pass | pass: the results page with no chat behind it offers "Search in the hiring chat" |
+| RS01 | Ranked by route against "Vector search alone": both lists load, and Lena is first by vector (0.877) and 103rd by route (102nd before I-09's data) | pass | pass: Lena first by vector (0.8771) and 103rd of 316 by route | pass: Lena first by vector (0.8771) and 103rd of 316 by route; 3 of the vector top ten make Pathfit's |
+| RS02 | The near-miss filter shows only near misses, and each names the one missing skill | pass | pass: 52 near misses, each naming the one missing skill | pass: 52 near misses (24, 24, 52, 216), each naming the one missing skill |
+| RS03 | Each route is drawn per requirement: direct, through an interchange, near miss, missing | pass | pass | pass: direct, through an interchange, near miss and missing, each drawn per requirement |
+| RS04 | The builder panel: about, roles with descriptions, school, certifications, and the evidence under each must-have | pass | pass: about, career, degrees newest first, certifications | pass: about, career, school, certifications ("None on the profile" for Inês) and the evidence under each must-have |
+| RS05 | "Run this search in the hiring chat" on `/` (Settings first with no key) and "Read the live graph instead" land where they say | pass | pass: with no key, Settings first with `next=` to the hiring chat on Fernquill's job; with a key it ranks (DK09) | pass: with no key, Settings first with `next=` to the hiring chat on Fernquill's job; with a key it ranks (DK09). "Read the live graph instead" on the explorer opened from the replay drops `from=replay` |
+| RS06 | `/results` with an unknown job id, and with no job, shows a clear notice and a way to the hiring chat | pass | pass | pass: an unknown job says "Not found" and no job "Nothing to rank yet", each with "Search in the hiring chat" |
 
 ### Jobs and a job post
 
 | ID | Check | R1 | R2 | R3 |
 |---|---|---|---|---|
-| JB01 | `/jobs` opens ranked for Inês, with the count line and the openers line | pass | pass: 107 posts reach Inês, of 604 | |
-| JB02 | "You are": each builder, a builder made in chat, and "Someone else (no ranking)" | pass (a builder made in chat: chat.test) | pass, and Mira Talvik, made in chat, shows at once | |
-| JB03 | "Ranked for" against "Newest first": order, count line, and the tab state | pass | pass | |
+| JB01 | `/jobs` opens ranked for Inês, with the count line and the openers line | pass | pass: 107 posts reach Inês, of 604 | pass: 107 posts reach Inês, of 604; AWS would open 25 more |
+| JB02 | "You are": each builder, a builder made in chat, and "Someone else (no ranking)" | pass (a builder made in chat: chat.test) | pass, and Mira Talvik, made in chat, shows at once | pass: the heroes, Rui Almada at once after he was made in chat, and "Someone else (no ranking)" |
+| JB03 | "Ranked for" against "Newest first": order, count line, and the tab state | pass | pass | pass: ranked for Inês (107 of 604) against Newest first (604), the tab state in the URL |
 | JB04 | Removed with the filters (D-059) | n/a | n/a | n/a |
-| JB05 | "Show more posts" adds 20 at a time and ends at the last post | pass: 20 at a time to 604 | pass: 20 at a time to 604 | |
-| JB06 | The empty state when no post reaches the picked builder's skills | pass, with the reach response emptied in Playwright | pass, with the reach response emptied in Playwright | |
-| JB07 | `/jobs?order=newest` and `/jobs?as=...` pasted into a new tab show the same list | pass | pass | |
-| JB08 | "ask the find-work chat" opens the find-work chat as the picked builder, or Settings first when no key is held | pass | pass | |
-| JP01 | A post: company line, title, meta line, pay, about, the role, what you'll do, benefits, requirement chips | pass | pass: pay in EUR on Fernquill's post | |
-| JP02 | The fit panel: label, score, rank line, and a note per requirement with the right ink | pass | pass: Partial 40, 45th of the 107 posts that reach Inês | |
-| JP03 | "Ask about this job" opens the find-work chat with the question, or Settings first when no key is held | pass | pass: Settings first with no key, the question kept for the chat | |
-| JP04 | "Find builders in chat" starts the company's hiring chat on that post, which searches (Settings first when no key is held) | pass | pass | |
-| JP05 | "Apply in chat" opens the find-work chat with the application line | pass | pass, live: the application line sent, and apply_to_job after the card | |
-| JP06 | "All jobs" goes back with the same "You are" | pass | pass | |
-| JP07 | `/jobs/no-such-id` shows a clear notice and a way back | pass | pass | |
+| JB05 | "Show more posts" adds 20 at a time and ends at the last post | pass: 20 at a time to 604 | pass: 20 at a time to 604 | pass: 20 at a time to 604, then the button goes |
+| JB06 | The empty state when no post reaches the picked builder's skills | pass, with the reach response emptied in Playwright | pass, with the reach response emptied in Playwright | pass: "None of these posts reach your skills. Try Newest first to see every post.", with the reach response emptied in Playwright |
+| JB07 | `/jobs?order=newest` and `/jobs?as=...` pasted into a new tab show the same list | pass | pass | pass: `/jobs?order=newest&as=h-joris` in a new tab shows the same list |
+| JB08 | "ask the find-work chat" opens the find-work chat as the picked builder, or Settings first when no key is held | pass | pass | pass: Settings first with no key, `next=` the find-work chat as Inês |
+| JP01 | A post: company line, title, meta line, pay, about, the role, what you'll do, benefits, requirement chips | pass | pass: pay in EUR on Fernquill's post | pass: Fernquill's post: company line, title, meta, 85k to 105k EUR a year, about, the role, what you'll do, benefits, chips |
+| JP02 | The fit panel: label, score, rank line, and a note per requirement with the right ink | pass | pass: Partial 40, 45th of the 107 posts that reach Inês | pass: Partial 40, 45th of the 107 posts that reach Inês, a note per requirement |
+| JP03 | "Ask about this job" opens the find-work chat with the question, or Settings first when no key is held | pass | pass: Settings first with no key, the question kept for the chat | pass: Settings first with no key, `next=` the find-work chat |
+| JP04 | "Find builders in chat" starts the company's hiring chat on that post, which searches (Settings first when no key is held) | pass | pass | pass: Settings first with no key, `next=` Fernquill's hiring chat on the post; with a key it searches (DK09) |
+| JP05 | "Apply in chat" opens the find-work chat with the application line | pass | pass, live: the application line sent, and apply_to_job after the card | pass, live: the application line sent, the card confirmed, apply_to_job |
+| JP06 | "All jobs" goes back with the same "You are" | pass | pass | pass: back to `/jobs?as=h-joris` |
+| JP07 | `/jobs/no-such-id` shows a clear notice and a way back | pass | pass | pass: "Not found" with "All jobs" |
 
 ### Settings
 
 | ID | Check | R1 | R2 | R3 |
 |---|---|---|---|---|
-| ST01 | With a key in `.env`: the provider and model show, and the header shows a key is held. The key itself is never shown | pass | pass: "Key held for OpenAI · gpt-6-luna (from the server's environment)", and no key text anywhere | |
-| ST02 | Scripted server: paste the made-up e2e key, save, and the header changes; remove it, and it changes back | pass | pass | |
-| ST03 | `next=` sends you on to the chat after a key is saved | pass | pass | |
-| ST04 | Scripted server: an empty or malformed key gives a clear error | fail Q-016 | pass: empty gives "Paste a key first.", a short key "Paste the whole key. It's longer than that." | |
+| ST01 | With a key in `.env`: the provider and model show, and the header shows a key is held. The key itself is never shown | pass | pass: "Key held for OpenAI · gpt-6-luna (from the server's environment)", and no key text anywhere | pass: "Key held for OpenAI · gpt-6-luna (from the server's environment)", the header says so, and no key text anywhere |
+| ST02 | Scripted server: paste the made-up e2e key, save, and the header changes; remove it, and it changes back | pass | pass | pass (the scripted suite, 116 tests) |
+| ST03 | `next=` sends you on to the chat after a key is saved | pass | pass | pass (the scripted suite: a lane card goes to Settings, then on to that lane) |
+| ST04 | Scripted server: an empty or malformed key gives a clear error | fail Q-016 | pass: empty gives "Paste a key first.", a short key "Paste the whole key. It's longer than that." | pass (the scripted suite: "Paste a key first." and "Paste the whole key. It's longer than that.") |
 
 ### Chat start
 
 | ID | Check | R1 | R2 | R3 |
 |---|---|---|---|---|
-| CS01 | All three lanes (Builder, Hiring, Find work) start a chat as the chosen subject | pass | pass | |
-| CS02 | The pickers list the heroes, then "A new builder, from nothing" or "A new company", and people and companies made in chat | fail Q-018 | pass, after Q-042: a new builder or company starts as one | |
-| CS03 | Hiring: the chosen company's posts, "Search with this job" starts a chat with the brief seeded | pass | pass | |
+| CS01 | All three lanes (Builder, Hiring, Find work) start a chat as the chosen subject | pass | pass | pass, live: builder as Joris, find work as Maya, hiring as Fernquill |
+| CS02 | The pickers list the heroes, then "A new builder, from nothing" or "A new company", and people and companies made in chat | fail Q-018 | pass, after Q-042: a new builder or company starts as one | pass: 12 heroes, then "A new builder, from nothing"; 3 companies, then "A new company"; Rui Almada, made in chat, at once |
+| CS03 | Hiring: the chosen company's posts, "Search with this job" starts a chat with the brief seeded | pass | pass | pass: "Search with this job" opens the chat with the brief seeded and searches (the P11.T11 capture, the scripted suite) |
 | CS04 | Removed with the paste box (D-059). A JD goes into the chat composer: CH04 | n/a | n/a | n/a |
-| CS05 | Hiring: "Describe it in chat" starts an empty chat, and each of the company's posts is its own card | pass | pass | |
-| CS06 | With no key, `/chat` shows "First, add a model key" as step 1, not an error, and "Add a key" goes to Settings and back to the same lane and person | pass | pass | |
+| CS05 | Hiring: "Describe it in chat" starts an empty chat, and each of the company's posts is its own card | pass | pass | pass: "Describe it in chat" starts an empty hiring chat; Fernquill's one post is its own card |
+| CS06 | With no key, `/chat` shows "First, add a model key" as step 1, not an error, and "Add a key" goes to Settings and back to the same lane and person | pass | pass | pass: "First, add a model key" as step 1, and "Add a key" goes to Settings with `next=` the same lane and company |
 
 ### Chat, live (each provider with a key in `.env`)
 
 | ID | Check | R1 | R2 | R3 |
 |---|---|---|---|---|
-| CH01 | Builder lane as Inês: read_profile, then propose_profile_changes; confirm one card and decline another. The routes redraw, Partial 40 to Match 66 | fail Q-027, Q-028 | pass, live (the live spec): one confirmed card takes Inês from Partial 40 to Match 66; rejecting a card is covered on the scripted model | |
-| CH02 | Builder lane, a new builder from nothing: the profile is built in chat and appears in the pickers and on `/jobs` at once | pass | fail Q-042 (S1), fixed in 371dd50; then pass live: Mira Talvik is a new builder in the pickers, 153 posts reach her, Inês unchanged. Q-043 (S3) | |
-| CH03 | Hiring lane from a posted job: update_brief, search_candidates, explain_candidate | pass | pass, live (the live spec) | |
-| CH04 | Hiring lane from a job description pasted into the chat (one with a single pay figure and "8+ years"): parse_job_description, the brief card before the results in the same turn (D-060), the years and pay in the brief, a reply that starts with what it read, then propose_job; the new post shows on `/jobs` at once | fail Q-015, Q-030 | fail Q-044 (S2), fixed in 9cdfdc0 and checked live: the post keeps 6 to 9 years. Otherwise pass: parse, brief, search (327), a reply that starts with what it read, propose_job, and the post first in Newest | |
-| CH05 | Find work as Inês: find_jobs, read_job about a post, apply_to_job after a confirm card | pass | pass, live: find_jobs, read_job, apply_to_job after a confirm | |
-| CH06 | Streaming text, tool steps shown as they run, and the provenance links from a fact to its chat turn | fail Q-026 | pass | |
-| CH07 | Cancel mid-turn stops the turn and the chat can go on | pass on the scripted model; live turns end in 2 to 5 s, before Stop can be pressed | pass on the scripted model (chat.spec at 371dd50); live, Pick it up finishes a stopped turn | |
-| CH08 | Reload mid-turn, then reopen the chat: the history is there and nothing ran twice | pass on the scripted model | pass, live: the message shows once and the turn offers Pick it up | |
-| CH09 | A provider error (stop the network, or a scripted failure) shows a clear notice, not a stuck spinner | pass: a model name OpenAI doesn't have | pass on the scripted model's failures (chat.spec); not forced live | |
-| CH10 | A long chat (20 turns) stays readable and the input keeps working | fail Q-029 | pass, live: 19 typed turns and one picked up, every one answered, no error, the input working at the end | |
+| CH01 | Builder lane as Inês: read_profile, then propose_profile_changes; confirm one card and decline another. The routes redraw, Partial 40 to Match 66 | fail Q-027, Q-028 | pass, live (the live spec): one confirmed card takes Inês from Partial 40 to Match 66; rejecting a card is covered on the scripted model | pass, live (the live spec): one confirmed card takes Inês from Partial 40 to Match 66; rejecting a card on the scripted model |
+| CH02 | Builder lane, a new builder from nothing: the profile is built in chat and appears in the pickers and on `/jobs` at once | pass | fail Q-042 (S1), fixed in 371dd50; then pass live: Mira Talvik is a new builder in the pickers, 153 posts reach her, Inês unchanged. Q-043 (S3) | pass, live: Rui Almada built in chat, in the pickers and on /jobs at once (170 posts reach him), Inês unchanged |
+| CH03 | Hiring lane from a posted job: update_brief, search_candidates, explain_candidate | pass | pass, live (the live spec) | pass, live (the live spec, and the P11.T11 capture from the posted job) |
+| CH04 | Hiring lane from a job description pasted into the chat (one with a single pay figure and "8+ years"): parse_job_description, the brief card before the results in the same turn (D-060), the years and pay in the brief, a reply that starts with what it read, then propose_job; the new post shows on `/jobs` at once | fail Q-015, Q-030 | fail Q-044 (S2), fixed in 9cdfdc0 and checked live: the post keeps 6 to 9 years. Otherwise pass: parse, brief, search (327), a reply that starts with what it read, propose_job, and the post first in Newest | pass, live: parse_job_description, the brief (8+ years, up to 120,000 EUR a year, hybrid in Berlin), a search in the same turn, a reply that starts with what it read, propose_job, and the post first in Newest with its years kept |
+| CH05 | Find work as Inês: find_jobs, read_job about a post, apply_to_job after a confirm card | pass | pass, live: find_jobs, read_job, apply_to_job after a confirm | pass, live: find_jobs, read_job, apply_to_job after a confirm |
+| CH06 | Streaming text, tool steps shown as they run, and the provenance links from a fact to its chat turn | fail Q-026 | pass | pass, live: the reply streams in, tool steps show as they run, and the explorer's "Open that chat" opens the turn |
+| CH07 | Cancel mid-turn stops the turn and the chat can go on | pass on the scripted model; live turns end in 2 to 5 s, before Stop can be pressed | pass on the scripted model (chat.spec at 371dd50); live, Pick it up finishes a stopped turn | pass on the scripted model (Stop, then Pick it up); live, Pick it up finishes a turn cut by a reload (CH08) |
+| CH08 | Reload mid-turn, then reopen the chat: the history is there and nothing ran twice | pass on the scripted model | pass, live: the message shows once and the turn offers Pick it up | pass, live: after a reload mid-turn the message shows once, and Pick it up finishes the turn with one find_jobs |
+| CH09 | A provider error (stop the network, or a scripted failure) shows a clear notice, not a stuck spinner | pass: a model name OpenAI doesn't have | pass on the scripted model's failures (chat.spec); not forced live | pass on the scripted model's failures (the scripted suite); not forced live |
+| CH10 | A long chat (20 turns) stays readable and the input keeps working | fail Q-029 | pass, live: 19 typed turns and one picked up, every one answered, no error, the input working at the end | pass, live: 19 turns, every one answered, no alert, the input working at the end |
 
 ### Explorer and replay
 
 | ID | Check | R1 | R2 | R3 |
 |---|---|---|---|---|
-| EX01 | The explorer opens on Inês, and the panel follows a selected fact back to where it came from | pass | pass | |
-| EX02 | Every toggle changes the graph as its label says | pass | pass: Domain and Provenance change the graph (22 to 2 and 21 nodes), and both layouts | |
-| EX03 | After CH01, Inês's new facts show with the session line and dotted source edges | pass | pass, live (the live spec's beat 4) | |
-| RP01 | The replay steps through `data/demo-session.rl` from start to end, forward and back | pass | pass: forward to step 4 of 4 and back | |
-| RP02 | The replay's numbers match the video's | pass (beats.test) | pass (beats.test); the replay store is the old data until P11.T11 (Q-040) | |
+| EX01 | The explorer opens on Inês, and the panel follows a selected fact back to where it came from | pass | pass | pass: the explorer opens on Inês, and the panel follows her chat-written ClickHouse back to her sentence |
+| EX02 | Every toggle changes the graph as its label says | pass | pass: Domain and Provenance change the graph (22 to 2 and 21 nodes), and both layouts | pass: Domain and Provenance change the graph (22 to 2 and 21 nodes), and both layouts |
+| EX03 | After CH01, Inês's new facts show with the session line and dotted source edges | pass | pass, live (the live spec's beat 4) | pass, live (the live spec's beat 4) |
+| RP01 | The replay steps through `data/demo-session.rl` from start to end, forward and back | pass | pass: forward to step 4 of 4 and back | pass: forward to step 4 of 4 and back, on the store recorded at P11.T11 |
+| RP02 | The replay's numbers match the video's | pass (beats.test) | pass (beats.test); the replay store is the old data until P11.T11 (Q-040) | pass (beats.test); the replay store is current (Q-040 fixed) |
 
 ### Across every page
 
 | ID | Check | R1 | R2 | R3 |
 |---|---|---|---|---|
-| AX01 | Keyboard only: every control reachable, focus always visible, no trap | pass | pass, spot check: focus moves with a 2 px outline | |
-| AX02 | Screen reader names on every control and landmark (Chrome's accessibility tree) | pass | pass (axe, in the sweep on the Docker build) | |
-| AX03 | 375 px wide: no horizontal scroll, nothing cut off, every control usable | pass (sweep) | pass (sweep on the Docker build) | |
-| AX04 | Dark mode on every page | pass (sweep) | pass (sweep on the Docker build) | |
-| AX05 | No console error and no failed request on any page | pass (sweep) | pass (sweep on the Docker build) | |
-| AX06 | Reload, back and forward on every route | pass (sweep) | pass (sweep on the Docker build) | |
-| AX07 | UI copy: no em dashes, no pronouns for people, straight quotes, sentence case | fail Q-023 | pass: no em dash, curly quote or personal pronoun in the built UI strings | |
-| AX08 | Every number in the README, the video script and docs/queries.md matches the app | pass | pass: 316, 103rd, 0.877 and the label counts agree in the README, the docs, the script and the app | |
-| AX09 | Stop the server mid-use: each page shows a clear error, and recovers once it is back | pass | pass, with Q-041 (S3) | |
-| AX10 | Search p95 under 300 ms over 50 searches, and each page loads in under 2 s | pass, run alone; over 300 ms when the whole suite runs at once on this Mac | pass: p95 117 ms over 50 searches; every page under 0.75 s | |
-| AX11 | Firefox and WebKit: the key-free paths (Playwright smoke) | pass (CI, from 5b1464e) | pass (CI at a9f1883, 371dd50 and 9cdfdc0) | |
+| AX01 | Keyboard only: every control reachable, focus always visible, no trap | pass | pass, spot check: focus moves with a 2 px outline | pass: 24, 25 and 24 tab stops on /, /jobs and the hiring start, focus visible on each, starting at "Skip to content" |
+| AX02 | Screen reader names on every control and landmark (Chrome's accessibility tree) | pass | pass (axe, in the sweep on the Docker build) | pass (axe, in the sweep on the Docker build) |
+| AX03 | 375 px wide: no horizontal scroll, nothing cut off, every control usable | pass (sweep) | pass (sweep on the Docker build) | pass (sweep on the Docker build) |
+| AX04 | Dark mode on every page | pass (sweep) | pass (sweep on the Docker build) | pass (sweep on the Docker build) |
+| AX05 | No console error and no failed request on any page | pass (sweep) | pass (sweep on the Docker build) | pass (sweep on the Docker build), and no console error in the live walk |
+| AX06 | Reload, back and forward on every route | pass (sweep) | pass (sweep on the Docker build) | pass (sweep on the Docker build) |
+| AX07 | UI copy: no em dashes, no pronouns for people, straight quotes, sentence case | fail Q-023 | pass: no em dash, curly quote or personal pronoun in the built UI strings | pass: no dash, curly quote or personal pronoun in the built UI's 229 prose strings |
+| AX08 | Every number in the README, the video script and docs/queries.md matches the app | pass | pass: 316, 103rd, 0.877 and the label counts agree in the README, the docs, the script and the app | fail Q-049 (S2), fixed: the script's reset note said 102nd. Otherwise 316, 103rd, 0.877 and 604 agree in the README, the docs, the script and the app |
+| AX09 | Stop the server mid-use: each page shows a clear error, and recovers once it is back | pass | pass, with Q-041 (S3) | pass, with Q-041 (S3) still open: Explorer, Replay, Jobs and Chat say "Can't reach the server", Settings keeps what it last read, and each page recovers |
+| AX10 | Search p95 under 300 ms over 50 searches, and each page loads in under 2 s | pass, run alone; over 300 ms when the whole suite runs at once on this Mac | pass: p95 117 ms over 50 searches; every page under 0.75 s | pass: p95 174 ms over 60 searches; every page under 0.85 s |
+| AX11 | Firefox and WebKit: the key-free paths (Playwright smoke) | pass (CI, from 5b1464e) | pass (CI at a9f1883, 371dd50 and 9cdfdc0) | pass (CI at 878ad28 and 179811f) |
 
 ### Data
 
 | ID | Check | R1 | R2 | R3 |
 |---|---|---|---|---|
-| DT01 | 20 random posts read as real posts from a fictional company, with round pay and a recent date | fail I-08 | pass: 20 posts by seed 20261203, and D-063's rules over all 600 | |
-| DT02 | 20 random profiles read as real people: careers, schools, roles that fit | fail I-09 | fail Q-032 to Q-036, all fixed (D-064, a9f1883); an independent word list over the rebuilt store finds no misfit school | |
-| DT03 | No real person anywhere, and no company that posts a job is real | fail Q-020 | fail Q-037, fixed (D-064); all 241 hiring companies are invented | |
-| DT04 | The clean-room scan passes over the UI strings, the store and the docs | fail Q-019 | pass, on the rebuilt store too | |
-| DT05 | `pnpm keys:scan`: no key shape and no `.env` key prefix in any tracked file or in either store (C38, D-062) | n/a: added after round 1 | pass, on the rebuilt store too | |
+| DT01 | 20 random posts read as real posts from a fictional company, with round pay and a recent date | fail I-08 | pass: 20 posts by seed 20261203, and D-063's rules over all 600 | pass, with Q-046 (S3): 20 posts by seed 20261205 read as real, with local currencies and dates in the last two months; low US pay stays I-10 |
+| DT02 | 20 random profiles read as real people: careers, schools, roles that fit | fail I-09 | fail Q-032 to Q-036, all fixed (D-064, a9f1883); an independent word list over the rebuilt store finds no misfit school | pass, with Q-047 and Q-048 (S3): 20 builders by seed 20261205 read as real people; headline levels stay I-15 |
+| DT03 | No real person anywhere, and no company that posts a job is real | fail Q-020 | fail Q-037, fixed (D-064); all 241 hiring companies are invented | pass: the 241 hiring companies are invented and none shares a real employer's name; real employers appear only as earlier roles |
+| DT04 | The clean-room scan passes over the UI strings, the store and the docs | fail Q-019 | pass, on the rebuilt store too | pass: `pnpm data:cleanroom` on both stores, and CI's clean-room job at 179811f |
+| DT05 | `pnpm keys:scan`: no key shape and no `.env` key prefix in any tracked file or in either store (C38, D-062) | n/a: added after round 1 | pass, on the rebuilt store too | pass: no key in 495 text files and 2 stores |
 
 ### Docs
 
 | ID | Check | R1 | R2 | R3 |
 |---|---|---|---|---|
-| DC01 | README read in full: every step works as written, every link opens | fail Q-022, Q-025 | pass, after Q-039; every external link answers 200 | |
-| DC02 | docs/ARCHITECTURE.md: every diagram renders and matches the code | fail Q-024 | fail Q-038, fixed | |
-| DC03 | docs/queries.md: each query runs in the Relate CLI as written | pass | pass: all twelve queries and the README's, on the rebuilt store | |
-| DC04 | data/sources/LICENSES.md names every source in the store | fail Q-021 | fail Q-039 (fixed) and Q-040 (at P11.T11) | |
+| DC01 | README read in full: every step works as written, every link opens | fail Q-022, Q-025 | pass, after Q-039; every external link answers 200 | pass: every step ran as written (DK01 to DK09); 21 relative links resolve and all 14 external links answer 200 |
+| DC02 | docs/ARCHITECTURE.md: every diagram renders and matches the code | fail Q-024 | fail Q-038, fixed | pass: docs/ARCHITECTURE.md and the code it draws are unchanged since R2's check at 9cdfdc0 |
+| DC03 | docs/queries.md: each query runs in the Relate CLI as written | pass | pass: all twelve queries and the README's, on the rebuilt store | pass: all twelve queries and the README's (queries.test), the session tables regenerated for the P11.T11 replay store |
+| DC04 | data/sources/LICENSES.md names every source in the store | fail Q-021 | fail Q-039 (fixed) and Q-040 (at P11.T11) | pass: every source in both stores' Source nodes, the personas and the model have their section (Q-040 fixed) |
 
 ## Findings
 
@@ -204,6 +204,11 @@ Severity: S1 means a judge can't run it or a demo beat fails. S2 is visibly wron
 | Q-042 | S1 | CH02 | "A new builder, from nothing" started a chat as Inês, and "A new company" as Fernquill: the start page dropped an empty `as` from the chat's URL, and the chat page then used the lane's default subject. A judge following the start page's own example ("I'm Rui Almada...") renames the hero Inês in their store, and the card hid it, titled with the new name ("Update Mira Talvik's profile?") | Live, OpenAI: `/chat?lane=builder`, pick "A new builder, from nothing", Start chat, introduce someone new, confirm | fixed | the Q-042 commit: the URL keeps `as=` for a new subject, and a card for a stored builder is titled with their name and shows a rename as "Name: Inês Duarte, renamed to ...". A browser test and a server test |
 | Q-043 | S3 | CH02 | Told "from 2019 to 2020", gpt-6-luna filled January 2019 to December 2020 without asking, which Q-028's prompt change says not to do | Live, OpenAI: the CH02 introduction | open | prompt wording; models follow it some of the time |
 | Q-044 | S2 | CH04 | A job posted from the hiring chat lost the years its brief asked for: the card said "Experience: 8+ years", but the post stored only its seniority, so fit notes read "the role asks for 9 or more" (the staff range) and the find-work chat quoted 9+ | Live, OpenAI: paste a JD with "8+ years", post it, then ask the find-work chat about it as Inês | fixed | the Q-044 commit: the post stores the brief's years and the job's brief reads them back; generated posts keep their seniority's range. The posting test checks the stored years |
+| Q-045 | S3 | DK01 | On a slow link (npm downloads at 1 to 50 KiB/s), the no-cache Docker build failed in `pnpm install` with "The operation was aborted due to timeout" after 260 s. A retry minutes later, with the link back at about 2.3 MB/s, passed in 284 s | Round 3, the first Mac clone test at 179811f | open | raise pnpm's `fetch-timeout` and `fetch-retries` in `docker/Dockerfile`, or a README line to run the build again; after the freeze, the author's call |
+| Q-046 | S3 | DT01 | 9 of the 572 invented company names have a tripled letter where two name parts join ("Sorrridge Ledger", "Pellloft Media"); 5 of them post jobs (9 posts), and 2 of the 20 sampled posts came from one | Round 3's sample, seed 20261205, then a count over the store | open | generator, company names; needs a store rebuild |
+| Q-047 | S3 | DT02 | Builders in Kenya (25) and Singapore (28) still get US-style generated names ("Deontae Schinner", "Maxie Pagac"). D-064 gave ten other countries their own name lists | Round 3's sample, then names by country | open | generator, `names.ts`; needs a store rebuild |
+| Q-048 | S3 | DT02 | A few school names keep notes from the source list ("Purdue Global University (Student email)"), and 4 degrees come from schools that don't grant them (Nairobi Technical Training Institute, a paper-industry school in France). D-064's rule catches "technical institute" but not "Technical Training Institute" | Round 3's sample, then a count over the 2,057 degrees | open | generator, `employers.ts`; needs a store rebuild |
+| Q-049 | S2 | AX08 | `plan/video/script.md` said the capture's reset check expects Lena 102nd; `tools/video/reset.mjs` and the app say 103rd | Round 3's numbers check | fixed | the line now reads 103rd and 316 |
 
 ## Improvements
 
@@ -230,4 +235,5 @@ Ideas and S3 items for the author to choose from. The chosen ones are done by De
 | I-17 | The hero Marcus Bell shares a name with an NFL defensive tackle of 2001 to 2007. A common name, and not the kind of match Q-020 changed, but it could be renamed | `data/sources/personas.yaml` | |
 | I-18 | Q-041: the network notice could drop its repeated line, and the explorer's error notice could offer Retry, which loads the graph again, instead of a link to Inês | `apps/web/src/ds/notice.tsx`, `apps/web/src/pages/explorer.tsx`; a Claude Design pass first | |
 | I-19 | The hiring chat's cards print money without separators ("Budget: up to 130000 EUR a year"), where the rest of the app writes "130k EUR a year" | `describeBrief` in `packages/pathfit/src/lanes/hiring.ts` | |
+| I-20 | The hiring start's "Pick up an earlier chat" lists every recent chat, Inês's builder and find-work chats among them, while acting as Fernquill. On one machine it's one person playing every part, but a list filtered to the chosen subject would read cleaner | Chat start, earlier chats | |
 
