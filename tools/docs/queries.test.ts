@@ -93,7 +93,8 @@ describe("the docs' queries run as written (P10.AC2)", () => {
     } else {
       expect(printed, "run pnpm docs:results after a data change").toBe(q.expected.trim());
     }
-  });
+    // A whole-graph count takes about 1.6 s alone and passed 5 s on a busy CI runner.
+  }, 30_000);
 
   it.each(oneLiners.map((o) => [`${o.file}: relate ${o.args.join(" ")}`, o] as const))(
     "%s",
