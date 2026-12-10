@@ -4,9 +4,9 @@ The text for the Devpost form (P10.T06), from [docs/requirements/templates/devpo
 
 Still open:
 
-- [ ] The video link (P11.T07) and the gallery images (P11.T08).
+- [x] The video link (P11.T07) and the gallery images (P11.T08), 2026-12-10.
 - [x] The author's wording approval of "AI tools used during development" (P10.T04), 2026-11-22.
-- [ ] Any custom questions on the form. Devpost shows them only to a logged-in entrant at <https://devpost.com/submit-to/32024-relate-by-neo4j-hackathon/manage/submissions>, so the author checks once and they're added here.
+- [x] Any custom questions on the form: four questions and one confirmation, on the form's "Additional info" step. They and the answers given are under "Additional info" below, 2026-12-10.
 - [x] The author's Devpost username in the team table.
 
 ## Project name (rules)
@@ -101,8 +101,8 @@ relate, cypher, typescript, node.js, hono, react, vite, cytoscape.js, openai, ge
 
 ## Video demo link (rules, overview)
 
-- Unlisted YouTube, 2:00 or shorter, no login needed: to add from P11.T07.
-- The longer walkthrough, linked in the description: to add from P11.T09.
+- Unlisted YouTube, 2:00 or shorter, no login needed: <https://www.youtube.com/watch?v=IBXasKvMu5Q> (1:46).
+- The longer walkthrough, linked at the top of the description: <https://youtu.be/qpXKkm0I7kY> (5:38, with chapters).
 
 ## Image gallery
 
@@ -117,6 +117,14 @@ The architecture diagram stays out of the gallery. It is Mermaid, and an image o
 
 The images were captured on Nov 24 (hero, explorer), Nov 28 (results) and Nov 20 (the GIF, which crops out the nav, so the D-059 redesign doesn't show in it). P11.T11 runs the README capture again after the re-render and replaces any image that changed. On Dec 10, check the form's file size and shape limits before uploading.
 
+## Additional info (the form's own questions, for judges and organizers)
+
+- Public GitHub repo URL: https://github.com/anurag629/pathfit
+- Which Relate mode does your project use? (one choice, shown in the project gallery): Directory. The form allows one mode and asks how the project runs Relate. The README's "Mode" line says directory at runtime and a single file committed, and the answer below says both.
+- Path to the persistent store in your repo: `data/pathfit.rl`
+- Why did you choose this mode? "A directory store at runtime, so a read-only follower (relate serve --read-only=live) can run beside the single writer and follow its commits. The graph is committed as one compact file, data/pathfit.rl, which the server clones into its directory store at boot and never writes, so judges get one file to inspect with relate --read-only -d data/pathfit.rl."
+- "I confirm my repo is public and Relate is running in my code." Ticked.
+
 ## Team members (rules: one submitter lists the others)
 
 | Name | Devpost username | Role |
@@ -127,9 +135,9 @@ Solo entry.
 
 ## Before pressing submit
 
-- [ ] Repo is public and has topics `relate`, `relate-neo4j-hackathon`, `relatedb`
-- [ ] README follows the organizer template and names the Relate mode
-- [ ] Persistent store committed and its path is in the README
-- [ ] Video plays in a private window with no login
-- [ ] Every (rules) item above is filled in
+- [x] Repo is public and has topics `relate`, `relate-neo4j-hackathon`, `relatedb`
+- [x] README follows the organizer template and names the Relate mode
+- [x] Persistent store committed and its path is in the README
+- [x] Video plays with no login (YouTube's oEmbed answers 200 logged out, for both videos)
+- [x] Every (rules) item above is filled in
 - [ ] Submitted on Thu Dec 10, before the Fri Dec 11, 2026, 6:00 PM PST deadline. Until Dec 10 this draft lives only here: nothing is saved on Devpost (D-058).

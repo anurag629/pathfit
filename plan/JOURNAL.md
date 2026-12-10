@@ -2,6 +2,30 @@
 
 One entry per working day, newest first. Keep it short. The "AI used" lines are what the README and the Devpost form draw on for the AI-use statement the rules require, so record every AI tool and what it did.
 
+## 2026-12-10 (Thu)
+
+Done:
+
+- The repo is public, a day behind the Dec 9 plan, at the author's yes. A scan of all 116 commits' diffs and messages first found no key shape, no `.env` key prefix and no clean-room term. The anonymous clone on a fresh runner reached the first match in 43 s, and `relate --load` from the raw GitHub URL answered a README query in 3 s (P09.T08's second half).
+- Both videos are on YouTube, unlisted: the cut (1:46) and the walkthrough (5:38, eleven chapters). The author asked the agent to upload them. The browser tool takes 10 MB per call, so each file went in 9 MB pieces joined inside the page, with the SHA-256 checked against the render. Both answer logged out. The README links both. G4 is met, a day late.
+- The Devpost form is filled in from `plan/devpost.md`: overview, details, gallery and video, and the hackathon's own questions (repo URL, Relate mode, store path, why this mode). Devpost showed a reCAPTCHA, which the author solved.
+
+Findings:
+
+- The form asks for one Relate mode. Pathfit runs a directory store and commits a single file, so the answer is Directory, and the "why" names both.
+- GitHub's topic pages sort by stars and don't show a new repo on their first page. The topic search finds it.
+
+Next:
+
+- The author ticks the Official Rules and Terms box on Devpost's last step and presses Submit (P10.T08, G5). The agent's tick on that box was refused.
+- Keep the repo public and tagged until Dec 17 (P10.T09).
+
+Blocked: the Submit press, which is the author's.
+
+AI used: Claude Code (Claude Opus 5.5) made the repo public at the author's word, ran the public clone test, uploaded both videos and filled the Devpost form in the author's Chrome, and wrote these records.
+
+Hours: 
+
 ## 2026-12-05 (Sat)
 
 Done:

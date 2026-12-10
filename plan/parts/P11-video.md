@@ -30,10 +30,10 @@ Out: third-party music or footage without a license. Typing any key into the UI.
 
 ## Acceptance
 
-- [ ] P11.AC1 The final cut is 2:00 or shorter and plays in a private browser window with no login
+- [x] P11.AC1 The final cut is 2:00 or shorter and plays in a private browser window with no login
 - [x] P11.AC2 `data/demo-session.rl` opens read-only with the Relate CLI and a secret scan finds no API key in it
 - [x] P11.AC3 Every beat in the script shows the running app, captured from it, not a slide. Title and end cards are the only frames that aren't footage
-- [ ] P11.AC4 The walkthrough has chapters, plays with no login, and is linked from the README and the Devpost description
+- [x] P11.AC4 The walkthrough has chapters, plays with no login, and is linked from the README and the Devpost description
 - [x] P11.AC5 No frame of either video shows an API key, and no key is typed into the UI during capture
 
 ## Tasks
@@ -44,9 +44,9 @@ Out: third-party music or footage without a license. Typing any key into the UI.
 - [x] P11.T04 Capture the app on the frozen UI with `capture.spec.ts`, from a reset store, one clip per beat at 1920x1080
 - [x] P11.T05 Stop the app and `relate clone` the capture run's store to `data/demo-session.rl`; secret scan; the session queries in `docs/queries.md`
 - [x] P11.T06 Build the cut in HyperFrames: footage cut to the voice, callouts, captions burned in plus an SRT, `hyperframes check`, render, length check
-- [ ] P11.T07 The author uploads both videos unlisted to YouTube on Dec 9, not before (D-058); add the links to the README and `plan/devpost.md`
+- [x] P11.T07 The author uploads both videos unlisted to YouTube on Dec 9, not before (D-058); add the links to the README and `plan/devpost.md`
 - [x] P11.T08 Screenshots and a short GIF from the footage
-- [~] P11.T09 The walkthrough (about 8 minutes) through the same pipeline, with chapters, linked from the README and the Devpost description
+- [x] P11.T09 The walkthrough (about 8 minutes) through the same pipeline, with chapters, linked from the README and the Devpost description
 - [x] P11.T10 Check the frames of both videos for any key: the Settings frames by eye, every frame's text for key prefixes
 - [x] P11.T11 After the freeze, recapture and re-render both videos on the P12 store and UI: the hiring beat opens by picking the posted job, the narration numbers follow beats.test, only changed lines are voiced again, and `data/demo-session.rl` is saved again
 
@@ -65,6 +65,7 @@ Planned on 2026-11-20 (plan mode), after the author changed how the videos are m
 
 ## Notes
 
+- 2026-12-10, T07, T09, AC1 and AC4: at the author's request, the agent uploaded both videos unlisted to the author's YouTube channel through Chrome, a day after D-058's Dec 9. The browser tool takes 10 MB per call, so each file went in 9 MB pieces and was joined inside the page; the joined files' SHA-256 matched the renders. The cut is <https://youtu.be/IBXasKvMu5Q> (1:46) and the walkthrough <https://youtu.be/qpXKkm0I7kY> (5:38), titled and described as planned, with the eleven chapters in the walkthrough's description and "not made for kids" set on both. Logged out, YouTube's oEmbed answers 200 for both, so neither needs a login. The README links both, and the Devpost description links the walkthrough. T09 asked for about 8 minutes; the approved walkthrough is 5:38.
 - 2026-12-04, T11 run: both videos recaptured from a reset Docker store on the frozen UI, live on OpenAI, with every assertion passing (Lena 103rd, Inês 40 then 66, 316 ranked, Joris first, her four jobs, AWS opening 25). The hiring beat opens on the hiring start: Fernquill picks their posted Senior Analytics Engineer job, and the capture rests on the post so the click lands as the voice says "pick". Three lines voiced again with Ryan: b1 (103rd, which `narration.json` had kept as 102nd), b4 and w08 (316, and the posted job). `beats.test.ts` now checks that the lines say the store's numbers. Both cards carry the Relate marks (D-062). The cut is 1:45.7 at -14.1 LUFS, the walkthrough 5:38.1 at -14.8 LUFS, and the key scan read 887 frames with no hit. `data/demo-session.rl` is this run's store (Q-040). Whisper hears the b4 take's "Joris" as "Yours". On 2026-12-05 the author approved both renders as they are, the changed frames and the b4 line with them, which also meets AC3.
 - 2026-12-02: after the re-render, T11 also runs the README capture (`apps/web/e2e/capture/capture.spec.ts`) on the frozen build and replaces any of `docs/media/hero.png`, `results.png` or `explorer.png` that changed. The Devpost gallery uses the same four files as the README (`plan/devpost.md`), so they stay in step. The GIF stays unless the builder chat's look changes.
 - 2026-11-25: T11 also puts the Relate logo on the title card and the logo and mascot on the end card of both videos, unmodified (D-062). No beat changes length, and the author approves the changed frames on the storyboard before the render.

@@ -14,7 +14,7 @@ The generator reads this table. Set the state by hand on the gate's date (see th
 | G1 | 2026-11-24 | met | Walking skeleton: compose boots and clones the store, a structured search returns a path, and one fake-provider chat turn writes a fact with provenance |
 | G2 | 2026-11-29 | met | Core complete: builder lane and hiring lane work end to end in Docker with a real key |
 | G3 | 2026-12-03 | met | Feature freeze and clone test #1 on a clean machine |
-| G4 | 2026-12-09 | pending | Repo public with topics, both videos up unlisted, clone and `relate --load` from the public URL pass |
+| G4 | 2026-12-09 | met | Repo public with topics, both videos up unlisted, clone and `relate --load` from the public URL pass |
 | G5 | 2026-12-10 | pending | Final submission on Devpost |
 
 Gates G3, G4 and G5 don't move. They moved once, on 2026-11-23, at the author's word (D-058). If G0 fails, Relate is reached through `relate serve --http` as the single writer (the P03 HTTP adapter) instead of the embedded Node binding.

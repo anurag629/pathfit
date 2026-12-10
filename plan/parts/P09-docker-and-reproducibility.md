@@ -40,8 +40,8 @@ Out: cloud deploy (D-006), Kubernetes, Windows containers.
 - [x] P09.T05 Native run path without Docker, documented
 - [x] P09.T06 CI: amd64 image build and smoke test
 - [x] P09.T07 Clone test #1 on Dec 3 on a fresh GitHub ubuntu-latest x64 runner (`.github/workflows/clone-test.yml`) and in a fresh folder on the author's Mac with its own compose project and a no-cache build, following the README word for word (D-058)
-- [~] P09.T08 Clone test #2 on Dec 7 on the runner and a fresh Mac folder at the release candidate commit; then on Dec 9, once the repo is public, an anonymous clone from the public URL on the runner, plus `relate --load` of the committed store from its GitHub blob URL
-- [ ] P09.T09 Fixes from the clone tests
+- [x] P09.T08 Clone test #2 on Dec 7 on the runner and a fresh Mac folder at the release candidate commit; then on Dec 9, once the repo is public, an anonymous clone from the public URL on the runner, plus `relate --load` of the committed store from its GitHub blob URL
+- [x] P09.T09 Fixes from the clone tests
 
 ## Detailed plan
 
@@ -58,6 +58,7 @@ Planned on 2026-11-19, after P06 and before P08 (the user's order), and T01 to T
 
 ## Notes
 
+- 2026-12-10, the public half of T08: with the author's yes, the repo went public at fa00260. An anonymous clone from the public URL on a fresh runner reached the first match in 43 s (Joris 95, Kohler 93, Oluwakemi 90; smoke 6/6), and `relate --load https://raw.githubusercontent.com/anurag629/pathfit/main/data/pathfit.rl` answered a README query in 3 s (2,012 builders). T09 needed no code fix; Q-045 (S3, a slow-link build timeout) stays the author's call.
 - 2026-12-05, clone test #2 at the release candidate 179811f, two days early with the author's go-ahead: 64 s on a fresh ubuntu runner, and 284 s on this Mac in a fresh folder with a no-cache build, both reaching Joris 95, Kohler 93 and Oluwakemi 90 with no key. That meets AC1. The first Mac try failed in `pnpm install` on a slow link (Q-045, S3), and a retry minutes later passed. The Dec 9 half, an anonymous clone from the public URL and `relate --load` of the store's blob URL, waits for the repo to go public. T09 has nothing to fix so far.
 - Relate publishes no Docker image, and its container guide compiles from source. The v1.1.0 release ships `relate-linux-amd64` and `relate-linux-arm64` binaries; download those instead.
 - From P02: `onnxruntime-node` is about 300 MB unpacked because it bundles every platform's binaries. Prune the other platforms in the final image. Fetch the model with `tools/models/fetch.mjs --dest /models`, and keep its postinstall blocked so linux/x64 doesn't download CUDA.

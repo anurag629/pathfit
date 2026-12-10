@@ -6,7 +6,7 @@ Hiring matches you can argue with. Builders and companies talk to an agent inste
 
 <a href="https://relatedb.ai/"><img src="docs/media/brand/relate-header.png" alt="Relate, the agent-native graph database" width="300"></a>
 
-Built on [Relate](https://relatedb.ai/) for the [Relate by Neo4j Hackathon](https://relate.devpost.com/). Pathfit isn't affiliated with or endorsed by Neo4j. Demo video (under 2 minutes): to come with the final submission. The plan and its live status are in [plan/STATUS.md](plan/STATUS.md).
+Built on [Relate](https://relatedb.ai/) for the [Relate by Neo4j Hackathon](https://relate.devpost.com/). Pathfit isn't affiliated with or endorsed by Neo4j. Demo video (1:46): <https://youtu.be/IBXasKvMu5Q>. The longer walkthrough (5:38, with chapters): <https://youtu.be/qpXKkm0I7kY>. The plan and its live status are in [plan/STATUS.md](plan/STATUS.md).
 
 ## Use case
 
