@@ -40,7 +40,7 @@ Out: marketing pages.
 - [x] P10.T05 Data licenses and attribution in the README
 - [x] P10.T06 Devpost draft: title, pitch, description, built with, repo link, video link, images
 - [x] P10.T07 Make the repo public on Dec 9, with the author's yes that day, and confirm the topics show on github.com/topics/relate
-- [~] P10.T08 Final pass through COMPLIANCE.md, then on Dec 10 fill the Devpost form from `plan/devpost.md` with the author's go-ahead; the author checks it and presses Submit
+- [x] P10.T08 Final pass through COMPLIANCE.md, then on Dec 10 fill the Devpost form from `plan/devpost.md` with the author's go-ahead; the author checks it and presses Submit
 - [ ] P10.T09 Keep the repo public and tagged until winners are announced on Dec 17
 - [x] P10.T10 The README makes one model key a prerequisite and copies `.env.example` before `docker compose up`, and the Devpost draft guides judges by criterion (D-062)
 - [x] P10.T11 The Relate logo in the README header, linked to relatedb.ai, with the trademark and no-endorsement lines in the README and `data/sources/LICENSES.md` (D-062)
@@ -51,6 +51,7 @@ Planned on 2026-11-20, ahead of the Nov 30 start, once G2 was met. Four steps, o
 
 ## Notes
 
+- 2026-12-10, T08: the author ticked the Official Rules and Terms box and pressed Submit at about 08:50 PST, 33 hours before the deadline. The project page now lists Pathfit under "Submitted to Relate by Neo4j Hackathon", with no incomplete banner. Devpost keeps the entry editable until the deadline. P10.AC1 stays open on C05 alone: the repo stays public and tagged until Dec 17 (T09).
 - 2026-12-10, T06 to T08: the agent filled the Devpost form at the author's word ("submit it and complete it all"). Overview: the name, the pitch, and `hero.png` padded to 3:2 with white as the thumbnail, since Devpost crops thumbnails to 3:2 and cut the headline. Details: the About text from `plan/devpost.md` with the repo-relative links made absolute and the internal markers taken out, the 15 Built with tags, the repo as the Try it out link, the four gallery images with their captions, and the cut as the video. The form's own questions and the answers given are in `plan/devpost.md`. Devpost showed a reCAPTCHA on Create project, which the author solved. The last step, agreeing to the Official Rules and Devpost's Terms and pressing Submit, is the author's: the agent's tick on that box was refused. T07: GitHub's topic search finds the repo under `relate` and `relate-neo4j-hackathon`; the topic pages sort by stars, so their first page doesn't list a repo with none.
 - 2026-12-10 (Dec 9 in PST), T07: the author said yes, and the repo is public at fa00260 with the topics `relate`, `relate-neo4j-hackathon` and `relatedb`. Before the switch, a scan of all 116 commits' diffs and messages found no key shape, no `.env` key prefix and no clean-room term. The page and the clone URL answer without a login. GitHub's topic search hadn't listed it within the first minutes; T07 is ticked once github.com/topics/relate shows it.
 - From P09: the README's "Setup and run" and "Where the data lives" sections are written: Docker and native paths, keys, ports, reset and the inspect profile. Update the line that says the web UI comes with P08 once it does.

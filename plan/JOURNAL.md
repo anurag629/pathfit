@@ -9,6 +9,8 @@ Done:
 - The repo is public, a day behind the Dec 9 plan, at the author's yes. A scan of all 116 commits' diffs and messages first found no key shape, no `.env` key prefix and no clean-room term. The anonymous clone on a fresh runner reached the first match in 43 s, and `relate --load` from the raw GitHub URL answered a README query in 3 s (P09.T08's second half).
 - Both videos are on YouTube, unlisted: the cut (1:46) and the walkthrough (5:38, eleven chapters). The author asked the agent to upload them. The browser tool takes 10 MB per call, so each file went in 9 MB pieces joined inside the page, with the SHA-256 checked against the render. Both answer logged out. The README links both. G4 is met, a day late.
 - The Devpost form is filled in from `plan/devpost.md`: overview, details, gallery and video, and the hackathon's own questions (repo URL, Relate mode, store path, why this mode). Devpost showed a reCAPTCHA, which the author solved.
+- Submitted. The author ticked the Official Rules and Terms box and pressed Submit at about 08:50 PST, 33 hours before the deadline. Devpost lists Pathfit as submitted to the Relate by Neo4j Hackathon. G5 is met (P10.T08).
+- CI: the docs' query tests now get 30 s each. The whole-graph IMPLIES count in `docs/queries.md` takes about 1.6 s locally and went past Vitest's 5 s default on a busy runner twice.
 
 Findings:
 
@@ -17,12 +19,12 @@ Findings:
 
 Next:
 
-- The author ticks the Official Rules and Terms box on Devpost's last step and presses Submit (P10.T08, G5). The agent's tick on that box was refused.
+- Devpost keeps the entry editable until the deadline. Any change goes through the author.
 - Keep the repo public and tagged until Dec 17 (P10.T09).
 
-Blocked: the Submit press, which is the author's.
+Blocked: nothing.
 
-AI used: Claude Code (Claude Opus 5.5) made the repo public at the author's word, ran the public clone test, uploaded both videos and filled the Devpost form in the author's Chrome, and wrote these records.
+AI used: Claude Code (Claude Opus 5.5) made the repo public at the author's word, ran the public clone test, uploaded both videos and filled the Devpost form in the author's Chrome, checked the submitted page, and wrote these records. The Terms tick and the Submit press were the author's.
 
 Hours: 
 

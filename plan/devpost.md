@@ -140,4 +140,4 @@ Solo entry.
 - [x] Persistent store committed and its path is in the README
 - [x] Video plays with no login (YouTube's oEmbed answers 200 logged out, for both videos)
 - [x] Every (rules) item above is filled in
-- [ ] Submitted on Thu Dec 10, before the Fri Dec 11, 2026, 6:00 PM PST deadline. Until Dec 10 this draft lives only here: nothing is saved on Devpost (D-058).
+- [x] Submitted on Thu Dec 10, 2026, at about 08:50 PST, before the Fri Dec 11, 6:00 PM PST deadline. The author pressed Submit; Devpost lists the project as submitted to the hackathon.

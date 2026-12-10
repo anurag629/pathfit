@@ -15,7 +15,7 @@ The generator reads this table. Set the state by hand on the gate's date (see th
 | G2 | 2026-11-29 | met | Core complete: builder lane and hiring lane work end to end in Docker with a real key |
 | G3 | 2026-12-03 | met | Feature freeze and clone test #1 on a clean machine |
 | G4 | 2026-12-09 | met | Repo public with topics, both videos up unlisted, clone and `relate --load` from the public URL pass |
-| G5 | 2026-12-10 | pending | Final submission on Devpost |
+| G5 | 2026-12-10 | met | Final submission on Devpost |
 
 Gates G3, G4 and G5 don't move. They moved once, on 2026-11-23, at the author's word (D-058). If G0 fails, Relate is reached through `relate serve --http` as the single writer (the P03 HTTP adapter) instead of the embedded Node binding.
 
@@ -44,8 +44,8 @@ Gates G3, G4 and G5 don't move. They moved once, on 2026-11-23, at the author's 
 | Sun Dec 6 | The author approves both cuts. Gallery images from the new footage. | | |
 | Mon Dec 7 | Clone test #2 on the runner and a fresh Mac folder at the release candidate commit (P09.T08). Devpost text and gallery final in the repo. | | |
 | Tue Dec 8 | Fixes from clone test #2 only (P09.T09). Version pins. Full compliance pass. Round 3 in Chrome (P13.T10). | | |
-| Wed Dec 9 | The author uploads both videos unlisted (P11.T07); the links go into the README and `plan/devpost.md`. With the author's yes, the repo goes public and the topics are checked (P10.T07). Clone from the public URL on the runner, `relate --load` from the blob URL, the README and both videos in a logged-out browser (P09.T08). S1 fixes only after this. G4 review. | | G4 |
-| Thu Dec 10 | The Devpost form filled from `plan/devpost.md` with the author's go-ahead; the author checks it and presses Submit (P10.T08). G5 review. | | G5 |
+| Wed Dec 9 | The author uploads both videos unlisted (P11.T07); the links go into the README and `plan/devpost.md`. With the author's yes, the repo goes public and the topics are checked (P10.T07). Clone from the public URL on the runner, `relate --load` from the blob URL, the README and both videos in a logged-out browser (P09.T08). S1 fixes only after this. G4 review. | Done a day late, on Dec 10 at the author's yes. | G4 |
+| Thu Dec 10 | The Devpost form filled from `plan/devpost.md` with the author's go-ahead; the author checks it and presses Submit (P10.T08). G5 review. | Repo public, both videos up, the public clone test, the form filled. The author pressed Submit at about 08:50 PST. G4 and G5 met. | G5 |
 | Fri Dec 11 | Buffer until 6:00 PM PST. Confirm the entry is visible in the gallery. No changes. | | |
 
 Critical path: P01 T08 (the Node binding works in Linux Docker), then P03, P04 v0, P07, P08 path view and structured search, clone test #1, P11, P10 submit. Loom (P05, P06) runs in parallel and is critical only for video beats 2 and 4 and for the replay.
