@@ -83,18 +83,22 @@ describe("the docs' queries run as written (P10.AC2)", () => {
     expect(queries.filter((q) => q.file === "docs/queries.md").length).toBeGreaterThanOrEqual(9);
   });
 
-  it.each(queries.map((q) => [`${q.file}:${q.line}`, q] as const))("%s", (_where, q) => {
-    expect(existsSync(join(ROOT, q.store)), `${q.store} is missing`).toBe(true);
-    const run = runBlock(q);
-    expect(run.code, run.stderr).toBe(0);
-    const printed = run.stdout.trim();
-    if (q.expected === null) {
-      expect(printed.split("\n").length, "the query returned no rows").toBeGreaterThan(2);
-    } else {
-      expect(printed, "run pnpm docs:results after a data change").toBe(q.expected.trim());
-    }
-    // A whole-graph count takes about 1.6 s alone and passed 5 s on a busy CI runner.
-  }, 30_000);
+  it.each(queries.map((q) => [`${q.file}:${q.line}`, q] as const))(
+    "%s",
+    (_where, q) => {
+      expect(existsSync(join(ROOT, q.store)), `${q.store} is missing`).toBe(true);
+      const run = runBlock(q);
+      expect(run.code, run.stderr).toBe(0);
+      const printed = run.stdout.trim();
+      if (q.expected === null) {
+        expect(printed.split("\n").length, "the query returned no rows").toBeGreaterThan(2);
+      } else {
+        expect(printed, "run pnpm docs:results after a data change").toBe(q.expected.trim());
+      }
+      // A whole-graph count takes about 1.6 s alone and passed 5 s on a busy CI runner.
+    },
+    30_000,
+  );
 
   it.each(oneLiners.map((o) => [`${o.file}: relate ${o.args.join(" ")}`, o] as const))(
     "%s",
